@@ -48,67 +48,89 @@
       }).addTo(map);
 
       // Adding Voyager Labels
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}.png', {
-          maxZoom: 18,
-          zIndex: 10
-      }).addTo(map);
+      // L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}.png', {
+          // maxZoom: 18,
+          // zIndex: 10
+      // }).addTo(map);
 
       // Setting up Carto
       var client = new carto.Client({
-        apiKey: '29637274fc92de4887a6c25f2c8c5a8df3f5fed7',
-        username: 'katherinefperry'
+        apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
+        username: 'infographics'
       });
 
       // Adding Layers
-      const europeanCountriesDataset = new
+      const regions = new
       carto.source.Dataset(`
-        ne_adm0_europe
+        nsrcregions
       `);
 
-      const europeanCountriesStyle = new
+      const regionsStyle = new
       carto.style.CartoCSS(`
         #layer {
-          polygon-fill: #162945;
-            polygon-opacity: 0.2;
-              ::outline {
-                line-width: 1;
-                line-color: #FFFFFF;
-                line-opacity: 0.5;
+          polygon-fill: #e2e1c4;
+          polygon-opacity: 0.6;
+        }
+        #layer::outline {
+          line-width: 4;
+          line-color: ramp([region], (#855C75, #D9AF6B, #AF6458, #736F4C, #526A83, #625377, #68855C, #9C9C5E, #A06177, #8C785D, #467378, #7C7C7C), ("Africa", "Europe", "Asia", "Middle East", "Central america and carribean", "South America", "Oceania", "North America", "Antarctica"), "=");
+          line-opacity: 0.8;
+        }
+
+        #layer[zoom>=3] {
+          text-name: [country];
+          text-face-name: "Lato Bold";
+          text-size: 9;
+          text-fill: #2b2b2b;
+          text-halo-radius: 1;
+          text-allow-overlap: false;
+          text-character-spacing: 1.5;
+          text-transform: uppercase;
+          text-wrap-width:10;
+          text-placement-type: simple;
+          text-avoid-edges: true;
+              [zoom>=5]{
+                text-size: 12;
+                text-halo-radius: 2;
+                text-character-spacing: 3;
               }
+
+              [zoom>=6]{
+                text-size: 20;
+                text-character-spacing: 8;
+              }
+
             }
         `);
 
-      const europeanCountries = new
-      carto.layer.Layer(europeanCountriesDataset, europeanCountriesStyle);
+      const nsrcRegions = new
+      carto.layer.Layer(regions, regionsStyle);
 
-      const populatedPlacesSource = new
-      carto.source.SQL(`
-        SELECT *
-          FROM ne_10m_populated_places_simple
-          WHERE adm0name IN (SELECT admin FROM ne_adm0_europe)
-          `);
+      const activity_g_source = new
+      carto.source.Dataset(`
+        nsrc_activities_jan23_geocoded
+      `);
 
-      const populatedPlacesStyle = new
+      const activityStyle = new
       carto.style.CartoCSS(`
         #layer {
-          marker-width: 8;
-          marker-fill: #FF583E;
-          marker-fill-opacity: 0.9;
-          marker-line-width: 0.5;
-          marker-line-color: #FFFFFF;
+          marker-width: 7;
+          marker-fill: ramp([activity_group], (#66C5CC, #F6CF71, #F89C74, #DCB0F2, #87C55F, #9EB9F3, #FE88B1, #C9DB74, #8BE0A4, #B497E7, #D3B484, #B3B3B3), ("Workshop", "Assist with infrastructure", "Attend technical conference", "Presentation", "Tutorial"), "=");
+          marker-fill-opacity: 1;
+          marker-allow-overlap: true;
+          marker-line-width: 0.8;
+          marker-line-color: #000000;
           marker-line-opacity: 1;
-          marker-type: ellipse;
-          marker-allow-overlap: false;
         }
       `);
 
-      const populatedPlaces = new
-      carto.layer.Layer(populatedPlacesSource,
-        populatedPlacesStyle, {
-          featureOverColumns: ['name']
+      const activity_g = new
+      carto.layer.Layer(activity_g_source,
+        activityStyle, {
+          featureOverColumns: ['activity_group']
         });
 
-      client.addLayers([europeanCountries, populatedPlaces]);
+      client.addLayers([nsrcRegions, activity_g]);
 
       client.getLeafletLayer().addTo(map);
       
@@ -128,7 +150,7 @@
 
       // Create Country Selector Widget
       const countriesDataview = new
-      carto.dataview.Category(europeanCountriesDataset, 'admin', {
+      carto.dataview.Category(regions, 'admin', {
         limit: 100
       });
 
@@ -176,7 +198,7 @@
             }
           `;
         }
-        europeanCountriesStyle.setContent(cartoCSS);
+        regionsStyle.setContent(cartoCSS);
       }
 
 
@@ -184,7 +206,7 @@
         let query = `
           SELECT *
             FROM ne_10m_populated_places_simple
-            WHERE adm0name IN (SELECT admin FROM ne_adm0_europe)
+            WHERE adm0name IN (SELECT admin FROM nsrcregions)
         `;
         if (admin) {
           query = `
@@ -193,12 +215,12 @@
               WHERE adm0name='${admin}'
           `;
         }
-        populatedPlacesSource.setQuery(query);
+        activity_g_source.setQuery(query);
       }
 
     client.addDataview(countriesDataview);
 
-    const averagePopulation = new carto.dataview.Formula(populatedPlacesSource, 'pop_max', {
+    const averagePopulation = new carto.dataview.Formula(activity_g_source, 'pop_max', {
       operation: carto.operation.AVG
     });
 
