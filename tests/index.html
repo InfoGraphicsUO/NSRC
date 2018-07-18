@@ -65,7 +65,7 @@
         ne_adm0_europe
       `);
 
-      const europeanCoutriesStyle = new
+      const europeanCountriesStyle = new
       carto.style.CartoCSS(`
         #layer {
           polygon-fill: #162945;
@@ -79,7 +79,7 @@
         `);
 
       const europeanCountries = new
-      carto.layer.Layer(europeanCountriesDataset, europeanCoutriesStyle);
+      carto.layer.Layer(europeanCountriesDataset, europeanCountriesStyle);
 
       const populatedPlacesSource = new
       carto.source.SQL(`
@@ -126,14 +126,15 @@
         popup.removeFrom(map);
       });
 
-      // Defining Category Dataview
+      // Create Country Selector Widget
       const countriesDataview = new
       carto.dataview.Category(europeanCountriesDataset, 'admin', {
         limit: 100
       });
 
-      countriesDataview.on('dataChanged', data=>{
+      countriesDataview.on('dataChanged', data => {
         const countryNames = data.categories.map(category => category.name).sort();
+        refreshCountriesWidget(countryNames);
       });
 
       function refreshCountriesWidget(adminNames) {
@@ -146,8 +147,72 @@
           filterPopulatedPlacesByCountry(admin);
         };
 
-      
+        // Fill in the list of countries
+        adminNames.forEach(admin => {
+          const option = document.createElement('option');
+          option.innerHTML = admin;
+          option.value = admin;
+          countriesDom.appendChild(option);
+        });
       }
+
+      function highlightCountry(admin) {
+        let cartoCSS = `
+          #layer {
+            polygon-fill: #162945;
+            polygon-opacity: 0.5;
+            ::outline {
+              line-width: 1;
+              line-color: #FFFFFF;
+              line-opacity: 0.5;
+            }
+          }
+        `;
+        if (admin) {
+          cartoCSS = `
+            ${cartoCSS}
+            #layer[admin!='${admin}'] {
+              polygon-fill: #CDCDCD;
+            }
+          `;
+        }
+        europeanCountriesStyle.setContent(cartoCSS);
+      }
+
+
+      function filterPopulatedPlacesByCountry(admin) {
+        let query = `
+          SELECT *
+            FROM ne_10m_populated_places_simple
+            WHERE adm0name IN (SELECT admin FROM ne_adm0_europe)
+        `;
+        if (admin) {
+          query = `
+            SELECT *
+              FROM ne_10m_populated_places_simple
+              WHERE adm0name='${admin}'
+          `;
+        }
+        populatedPlacesSource.setQuery(query);
+      }
+
+    client.addDataview(countriesDataview);
+
+    const averagePopulation = new carto.dataview.Formula(populatedPlacesSource, 'pop_max', {
+      operation: carto.operation.AVG
+    });
+
+    averagePopulation.on('dataChanged', data => {
+      refreshAveragePopulationWidget(data.result);
+    });
+
+    function refreshAveragePopulationWidget(avgPopulation) {
+      const widgetDom = document.querySelector('#avgPopulationWidget');
+      const averagePopulationDom = widgetDom.querySelector('.js-average-population');
+      averagePopulationDom.innerText = Math.floor(avgPopulation);
+    }
+
+    client.addDataview(averagePopulation);
 
 
     </script>
