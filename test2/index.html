@@ -84,7 +84,7 @@
 
         <div id="activityTypesChart">
           <!-- chart goes here -->
-        </div><a href="javascript:resetLayerQuery(crimeDataset, sqlCrimeBase);">Clear</a>
+        </div><a href="javascript:resetLayerQuery(activitiesDataset, sqlActivities);">Clear</a>
       </div>
 
     </div>
@@ -139,7 +139,7 @@
         point: {
           events: {
             click: function() {
-              appendLayerQuery(crimeDataset, sqlCrimeBase, "WHERE crime_type = '" + this.name + "'");
+              appendLayerQuery(activitiesDataset, sqlActivities, "WHERE activity_group = '" + this.name + "'");
             }
           }
         }
@@ -173,7 +173,7 @@
         username: 'infographics'
       });
 
-    // var sqlCrimeBase = "SELECT * FROM merged_surrey_street_crime";
+    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded";
 
     const regions = new
       carto.source.Dataset(`
@@ -249,44 +249,45 @@
 
       client.getLeafletLayer().addTo(map);
 
-    //var crimeDatasetSimple = new carto.source.Dataset('merged_surrey_street_crime');
-    /*var crimeDataset = new carto.source.SQL(sqlCrimeBase);
-    var crimeDatasetForWidget = new carto.source.SQL(sqlCrimeBase);
-    var crimePointStyle = new carto.style.CartoCSS(`
+    var activityDatasetSimple = new carto.source.Dataset('nsrc_activities_jan23_geocoded');
+    var activitiesDataset = new carto.source.SQL(sqlActivities);
+    var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
+    /*var crimePointStyle = new carto.style.CartoCSS(`
   #layer {
   marker-width: 7;
-  marker-fill: ramp([crime_type], (#5F4690, #1D6996, #38A6A5, #0F8554, #73AF48, #EDAD08, #E17C05, #CC503E, #94346E, #6F4070, #666666), ("Anti-social behaviour", "Violence and sexual offences", "Criminal damage and arson", "Other theft", "Public order", "Burglary", "Vehicle crime", "Shoplifting", "Drugs", "Other crime"), "=");
+  marker-fill: ramp([activity_group], (#5F4690, #1D6996, #38A6A5, #0F8554, #73AF48, #EDAD08, #E17C05, #CC503E, #94346E, #6F4070, #666666), ("Anti-social behaviour", "Violence and sexual offences", "Criminal damage and arson", "Other theft", "Public order", "Burglary", "Vehicle crime", "Shoplifting", "Drugs", "Other crime"), "=");
   marker-fill-opacity: 1;
   marker-allow-overlap: true;
   marker-line-width: 1;
   marker-line-color: #FFFFFF;
   marker-line-opacity: 1;
 }`);
-    var crimeLayer = new carto.layer.Layer(crimeDataset, crimePointStyle, {
-      featureClickColumns: ['location', 'crime_type', 'month']
-    });
 
     cto.addLayer(crimeLayer);
 
     cto.getLeafletLayer().addTo(map);*/
 
+    var activityLayer = new carto.layer.Layer(activitiesDataset, activityStyle, {
+      featureClickColumns: ['activity_group']
+    });
+
     var popup = L.popup();
-    crimeLayer.on('featureClicked', function(featureEvent) {
+    activityLayer.on('featureClicked', function(featureEvent) {
       popup.setLatLng(featureEvent.latLng);
-      popup.setContent(featureEvent.data.location + '<br/>' + featureEvent.data.crime_type + '<br/>' + featureEvent.data.month);
+      popup.setContent(featureEvent.data.activity_group);
       popup.openOn(map);
     });
 
-    var crimeTypesDataview = new carto.dataview.Category(crimeDatasetForWidget, 'crime_type', {
+    var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'activity_group', {
       limit: 100
     });
 
-    var numberOfCrimes = new carto.dataview.Formula(crimeDataset, 'crime_type', {
+    var numberOfCrimes = new carto.dataview.Formula(activitiesDataset, 'activity_group', {
       operation: carto.operation.COUNT
     });
 
 
-    crimeTypesDataview.on('dataChanged', function(newData) {
+    activityTypesDataview.on('dataChanged', function(newData) {
       var crimeTypes = newData.categories.map(function(category) {
         return [category.name, category.value];
       }).sort(function(a, b) {
@@ -322,8 +323,8 @@
       activityTypesChart.redraw();
     };
 
-    cto.addDataview(crimeTypesDataview);
-    cto.addDataview(numberOfCrimes);
+    client.addDataview(activityTypesDataview);
+    client.addDataview(numberOfCrimes);
   </script>
 </body>
 
