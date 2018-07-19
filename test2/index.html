@@ -288,12 +288,12 @@
 
 
     activityTypesDataview.on('dataChanged', function(newData) {
-      var crimeTypes = newData.categories.map(function(category) {
+      var activityTypes = newData.categories.map(function(category) {
         return [category.name, category.value];
       }).sort(function(a, b) {
         return b[1] - a[1]
       });
-      refreshCrimetypesWidget(crimeTypes);
+      refreshactivityTypesWidget(activityTypes);
     });
 
     numberOfCrimes.on('dataChanged', function(newData) {
@@ -305,8 +305,8 @@
       var labelCrimes = $("#crime-count-result").text(Math.floor(numCrimes));
     };
 
-    function refreshCrimetypesWidget(crimeTypes) {
-      activityTypesChart.series[0].setData(crimeTypes, true);
+    function refreshactivityTypesWidget(activityTypes) {
+      activityTypesChart.series[0].setData(activityTypes, true);
     };
 
     function appendLayerQuery(dataset, sqlBase, appendText) {
