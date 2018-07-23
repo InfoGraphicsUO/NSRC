@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=windows-1252"><meta name="viewport" content="width=device-width"><title>https://afterfibre.nsrc.org/</title><link rel="stylesheet" type="text/css" href="https%20_afterfibre.nsrc.org__files/viewsource.css"></head><body id="viewsource" class="highlight" style="-moz-tab-size: 4" contextmenu="actions"><pre id="line1"><span></span><span class="error" title="Start tag seen without seeing a doctype first. Expected “&lt;!DOCTYPE html&gt;”.">&lt;<span class="start-tag">html</span>&gt;</span><span>
+<span id="line2"></span>
+<span id="line3"></span></span><span>&lt;<span class="start-tag">head</span>&gt;</span><span>
+<span id="line4"></span>    </span><span>&lt;<span class="start-tag">meta</span> <span class="attribute-name">name</span>="<a class="attribute-value">viewport</a>" <span class="attribute-name">content</span>="<a class="attribute-value">initial-scale=1.0, user-scalable=no</a>" <span>/</span>&gt;</span><span>
+<span id="line5"></span>    </span><span>&lt;<span class="start-tag">meta</span> <span class="attribute-name">http-equiv</span>="<a class="attribute-value">content-type</a>" <span class="attribute-name">content</span>="<a class="attribute-value">text/html; charset=UTF-8</a>" <span>/</span>&gt;</span><span>
+<span id="line6"></span>    </span><span>&lt;<span class="start-tag">link</span> <span class="attribute-name">rel</span>="<a class="attribute-value">stylesheet</a>" <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://cartodb-libs.global.ssl.fastly.net/cartodb.js/v3/3.15/themes/css/cartodb.css">https://cartodb-libs.global.ssl.fastly.net/cartodb.js/v3/3.15/themes/css/cartodb.css</a>" <span>/</span>&gt;</span><span>
+<span id="line7"></span>    </span><span class="comment">&lt;!--[if lte IE 8]&gt;
+<span id="line8"></span>    &lt;link rel="stylesheet" href="http://libs.cartocdn.com/cartodb.js/v2/themes/css/cartodb.ie.css" /&gt;
+<span id="line9"></span>  &lt;![endif]--&gt;</span><span>
+<span id="line10"></span>    </span><span>&lt;<span class="start-tag">style</span>&gt;</span><span>
+<span id="line11"></span>    html,
+<span id="line12"></span>    body {
+<span id="line13"></span>        width: 100%;
+<span id="line14"></span>        height: 100%;
+<span id="line15"></span>        padding: 0;
+<span id="line16"></span>        margin: 0;
+<span id="line17"></span>    }
+<span id="line18"></span>
+<span id="line19"></span>    #cartodb-map {
+<span id="line20"></span>        width: 100%;
+<span id="line21"></span>        height: 100%;
+<span id="line22"></span>        background: black;
+<span id="line23"></span>    }
+<span id="line24"></span>    </span><span>&lt;/<span class="end-tag">style</span>&gt;</span><span>
+<span id="line25"></span>    </span><span>&lt;<span class="start-tag">link</span> <span class="attribute-name">rel</span>="<a class="attribute-value">stylesheet</a>" <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://afterfibre.nsrc.org/css/afterfibre.css">/css/afterfibre.css</a>" <span>/</span>&gt;</span><span>
+<span id="line26"></span>    </span><span>&lt;<span class="start-tag">script</span> <span class="attribute-name">type</span>="<a class="attribute-value">infowindow/html</a>" <span class="attribute-name">id</span>="<a class="attribute-value">aftinfo</a>"&gt;</span><span>
+<span id="line27"></span>        </span><span>&lt;d</span><span>iv class='cartodb-popup v2 orange'&gt;
+<span id="line28"></span>            </span><span>&lt;a</span><span> href="#close" class="cartodb-popup-close-button close"&gt;x</span><span>&lt;/<span></span>a</span><span>&gt;
+<span id="line29"></span>            </span><span>&lt;d</span><span>iv class="cartodb-popup-content-wrapper"&gt;
+<span id="line30"></span>                </span><span>&lt;d</span><span>iv class="cartodb-popup-header"&gt;
+<span id="line31"></span>                    </span><span>&lt;d</span><span>iv class="rTableTitle"&gt;
+<span id="line32"></span>                        </span><span>&lt;d</span><span>iv class="rTableRow"&gt;
+<span id="line33"></span>                            </span><span>&lt;d</span><span>iv class="rTableCell"&gt;</span><span>&lt;i</span><span>mg src="/flag/{{iso2}}.png"&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line34"></span>                            </span><span>&lt;d</span><span>iv class="rTableCellTitle"&gt;
+<span id="line35"></span>                                </span><span>&lt;h</span><span>4 style="font-size: larger;"&gt;</span><span>&lt;a</span><span> href="{{operator_web_url}}" target="_blank"&gt;{{operator_name}}</span><span>&lt;/<span></span>a</span><span>&gt;</span><span>&lt;/<span></span>h</span><span>4&gt;
+<span id="line36"></span>                            </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line37"></span>                        </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line38"></span>                    </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line39"></span>                </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line40"></span>            </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line41"></span>            </span><span>&lt;d</span><span>iv class="cartodb-popup-content"&gt;
+<span id="line42"></span>                </span><span>&lt;!</span><span>-- content.data contains the field info --&gt;
+<span id="line43"></span>                </span><span>&lt;d</span><span>iv class="rTable"&gt;
+<span id="line44"></span>                    </span><span>&lt;d</span><span>iv class="rTableRow"&gt;
+<span id="line45"></span>                        </span><span>&lt;d</span><span>iv class="rTableCellRight"&gt;
+<span id="line46"></span>                            </span><span>&lt;h</span><span>4 style="color: green;"&gt;Phase</span><span>&lt;/<span></span>h</span><span>4&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line47"></span>                        </span><span>&lt;d</span><span>iv class="rTableCell"&gt;{{phase_name}}</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line48"></span>                    </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line49"></span>                    </span><span>&lt;d</span><span>iv class="rTableRow"&gt;
+<span id="line50"></span>                        </span><span>&lt;d</span><span>iv class="rTableCellRight"&gt;
+<span id="line51"></span>                            </span><span>&lt;h</span><span>4 style="color: green;"&gt;Country</span><span>&lt;/<span></span>h</span><span>4&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line52"></span>                        </span><span>&lt;d</span><span>iv class="rTableCell"&gt;{{country}}</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line53"></span>                    </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line54"></span>                    </span><span>&lt;d</span><span>iv class="rTableRow"&gt;
+<span id="line55"></span>                        </span><span>&lt;d</span><span>iv class="rTableCellRight"&gt;
+<span id="line56"></span>                            </span><span>&lt;h</span><span>4 style="color: green;"&gt;Operator</span><span>&lt;/<span></span>h</span><span>4&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line57"></span>                        </span><span>&lt;d</span><span>iv class="rTableCell"&gt;</span><span>&lt;a</span><span> href="{{operator_web_url}}" target="_blank"&gt;{{operator_name}}</span><span>&lt;/<span></span>a</span><span>&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line58"></span>                    </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line59"></span>                    </span><span>&lt;d</span><span>iv class="rTableRow"&gt;
+<span id="line60"></span>                        </span><span>&lt;d</span><span>iv class="rTableCellRight"&gt;
+<span id="line61"></span>                            </span><span>&lt;h</span><span>4 style="color: green;"&gt;Owner</span><span>&lt;/<span></span>h</span><span>4&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line62"></span>                        </span><span>&lt;d</span><span>iv class="rTableCell"&gt;</span><span>&lt;a</span><span> href="{{owner_web_url}}" target="_blank"&gt;{{owner_name}}</span><span>&lt;/<span></span>a</span><span>&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line63"></span>                    </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line64"></span>                    </span><span>&lt;d</span><span>iv class="rTableRow"&gt;
+<span id="line65"></span>                        </span><span>&lt;d</span><span>iv class="rTableCellRight"&gt;
+<span id="line66"></span>                            </span><span>&lt;h</span><span>4 style="color: green;"&gt;Type</span><span>&lt;/<span></span>h</span><span>4&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line67"></span>                        </span><span>&lt;d</span><span>iv class="rTableCell"&gt;{{type}}</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line68"></span>                    </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line69"></span>                    </span><span>&lt;d</span><span>iv class="rTableRow"&gt;
+<span id="line70"></span>                        </span><span>&lt;d</span><span>iv class="rTableCellRight"&gt;
+<span id="line71"></span>                            </span><span>&lt;h</span><span>4 style="color: green;"&gt;In Service</span><span>&lt;/<span></span>h</span><span>4&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line72"></span>                        </span><span>&lt;d</span><span>iv class="rTableCell"&gt;{{go_live}}</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line73"></span>                    </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line74"></span>                    </span><span>&lt;d</span><span>iv class="rTableRow"&gt;
+<span id="line75"></span>                        </span><span>&lt;d</span><span>iv class="rTableCellRight"&gt;
+<span id="line76"></span>                            </span><span>&lt;h</span><span>4 style="color: green;"&gt;Source</span><span>&lt;/<span></span>h</span><span>4&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line77"></span>                        </span><span>&lt;d</span><span>iv class="rTableCell"&gt;</span><span>&lt;a</span><span> href="{{source_url}}" target="_blank"&gt;map</span><span>&lt;/<span></span>a</span><span>&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line78"></span>                    </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line79"></span>                    </span><span>&lt;d</span><span>iv class="rTableRow"&gt;
+<span id="line80"></span>                        </span><span>&lt;d</span><span>iv class="rTableCellRight"&gt;
+<span id="line81"></span>                            </span><span>&lt;h</span><span>4 style="color: green;"&gt;Contribute</span><span>&lt;/<span></span>h</span><span>4&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line82"></span>                        </span><span>&lt;d</span><span>iv class="rTableCell"&gt;</span><span>&lt;a</span><span> href="http://twitter.com/home?status=%23AfTerFibre map for {{phase_name}} {{orgname}} needs updating! %23{{country}}" target="_blank"&gt;Tweet a correction!</span><span>&lt;/<span></span>a</span><span>&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line83"></span>                    </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line84"></span>                    </span><span>&lt;p</span><span>&gt;</span><span>&lt;/<span></span>p</span><span>&gt;
+<span id="line85"></span>                </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line86"></span>            </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line87"></span>        </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line88"></span>        </span><span>&lt;d</span><span>iv class="cartodb-popup-tip-container"&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line89"></span>        </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line90"></span>    </span><span>&lt;/<span class="end-tag">script</span>&gt;</span><span>
+<span id="line91"></span>    </span><span>&lt;<span class="start-tag">script</span> <span class="attribute-name">type</span>="<a class="attribute-value">infowindow/html</a>" <span class="attribute-name">id</span>="<a class="attribute-value">aucinfo</a>"&gt;</span><span>
+<span id="line92"></span>        </span><span>&lt;d</span><span>iv class="cartodb-popup v2 orange"&gt;
+<span id="line93"></span>            </span><span>&lt;a</span><span> href="#close" class="cartodb-popup-close-button close"&gt;x</span><span>&lt;/<span></span>a</span><span>&gt;
+<span id="line94"></span>            </span><span>&lt;d</span><span>iv class="cartodb-popup-content-wrapper"&gt;
+<span id="line95"></span>                </span><span>&lt;d</span><span>iv class="cartodb-popup-header"&gt;
+<span id="line96"></span>                    </span><span>&lt;h</span><span>4 style="margin-left: -15px; margin-right: -15px; width: auto; margin-top: -15px; padding: 14px; text-align:center; color:green; font-weight: normal; text-transform: none; font-size: 20px"&gt;</span><span>&lt;a</span><span> href="{{url1}}" target="_blank"&gt;{{name}}</span><span>&lt;/<span></span>a</span><span>&gt;</span><span>&lt;/<span></span>h</span><span>4&gt;
+<span id="line97"></span>                </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line98"></span>                </span><span>&lt;d</span><span>iv class="cartodb-popup-content"&gt;
+<span id="line99"></span>                    </span><span>&lt;!</span><span>-- content.data contains the field info --&gt;
+<span id="line100"></span>                    </span><span>&lt;d</span><span>iv class="rTable"&gt;
+<span id="line101"></span>                        </span><span>&lt;d</span><span>iv class="rTableRow"&gt;
+<span id="line102"></span>                            </span><span>&lt;d</span><span>iv class="rTableCellRight"&gt;
+<span id="line103"></span>                                </span><span>&lt;h</span><span>4 style="color: green;"&gt;Capacity</span><span>&lt;/<span></span>h</span><span>4&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line104"></span>                            </span><span>&lt;d</span><span>iv class="rTableCell"&gt;{{capacity_g}} Gbps</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line105"></span>                        </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line106"></span>                        </span><span>&lt;d</span><span>iv class="rTableRow"&gt;
+<span id="line107"></span>                            </span><span>&lt;d</span><span>iv class="rTableCellRight"&gt;
+<span id="line108"></span>                                </span><span>&lt;h</span><span>4 style="color: green;"&gt;Length</span><span>&lt;/<span></span>h</span><span>4&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line109"></span>                            </span><span>&lt;d</span><span>iv class="rTableCell"&gt;{{distance_k}} km</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line110"></span>                        </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line111"></span>                        </span><span>&lt;d</span><span>iv class="rTableRow"&gt;
+<span id="line112"></span>                            </span><span>&lt;d</span><span>iv class="rTableCellRight"&gt;
+<span id="line113"></span>                                </span><span>&lt;h</span><span>4 style="color: green;"&gt;In Service</span><span>&lt;/<span></span>h</span><span>4&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line114"></span>                            </span><span>&lt;d</span><span>iv class="rTableCell"&gt;{{inservice}}</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line115"></span>                        </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line116"></span>                        </span><span>&lt;d</span><span>iv class="rTableRow"&gt;
+<span id="line117"></span>                            </span><span>&lt;d</span><span>iv class="rTableCellRight"&gt;
+<span id="line118"></span>                                </span><span>&lt;h</span><span>4 style="color: green;"&gt;Notes</span><span>&lt;/<span></span>h</span><span>4&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line119"></span>                            </span><span>&lt;d</span><span>iv class="rTableCell"&gt;{{notes}}</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line120"></span>                        </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line121"></span>                    </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line122"></span>                </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line123"></span>            </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line124"></span>            </span><span>&lt;d</span><span>iv class="cartodb-popup-tip-container"&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line125"></span>        </span><span>&lt;/<span></span>d</span><span>iv&gt;
+<span id="line126"></span>    </span><span>&lt;/<span class="end-tag">script</span>&gt;</span><span>
+<span id="line127"></span>    </span><span class="comment">&lt;!-- Header include and title are below --&gt;</span><span>
+<span id="line128"></span>    
+<span id="line129"></span></span><span>&lt;/<span class="end-tag">head</span>&gt;</span><span>
+<span id="line130"></span>
+<span id="line131"></span></span><span>&lt;<span class="start-tag">body</span>&gt;</span><span>
+<span id="line132"></span>    </span><span>&lt;<span class="start-tag">div</span> <span class="attribute-name">id</span>='<a class="attribute-value">cartodb-map</a>'&gt;</span><span></span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line133"></span>    </span><span>&lt;<span class="start-tag">div</span> <span class="attribute-name">id</span>='<a class="attribute-value">nsrcTitle</a>'&gt;</span><span>
+<span id="line134"></span>        </span><span>&lt;<span class="start-tag">div</span> <span class="attribute-name">class</span>='<a class="attribute-value">mapTitle</a>'&gt;</span><span>African Undersea and Terrestrial Fibre Optic Cables</span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line135"></span>        </span><span>&lt;<span class="start-tag">div</span> <span class="attribute-name">class</span>='<a class="attribute-value">left</a>'&gt;</span><span></span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://nsrc.org/">https://nsrc.org</a>"&gt;</span><span></span><span>&lt;<span class="start-tag">img</span> <span class="attribute-name">src</span>="<a class="attribute-value" href="view-source:https://afterfibre.nsrc.org/images/nsrc-main-logo-transparent.png">/images/nsrc-main-logo-transparent.png</a>"&gt;</span><span></span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span></span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line136"></span>        </span><span>&lt;<span class="start-tag">div</span> <span class="attribute-name">class</span>='<a class="attribute-value">mapLinks</a>'&gt;</span><span>
+<span id="line137"></span>            </span><span>&lt;<span class="start-tag">div</span> <span class="attribute-name">class</span>='<a class="attribute-value">left</a>'&gt;</span><span></span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://afterfibre.nsrc.org/#aftAbout">#aftAbout</a>"&gt;</span><span>About</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span></span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line138"></span>            </span><span>&lt;<span class="start-tag">div</span> <span class="attribute-name">class</span>='<a class="attribute-value">right</a>'&gt;</span><span></span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://afterfibre.nsrc.org/#aftContribute">#aftContribute</a>"&gt;</span><span>Contribute</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span></span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line139"></span>            </span><span>&lt;<span class="start-tag">div</span> <span class="attribute-name">class</span>='<a class="attribute-value">left</a>'&gt;</span><span></span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://afterfibre.nsrc.org/#topFiveContainer">#topFiveContainer</a>"&gt;</span><span>Map Updates</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span></span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line140"></span>            </span><span>&lt;<span class="start-tag">div</span>&gt;</span><span></span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://afterfibre.nsrc.org/#aftTwitterFeed">#aftTwitterFeed</a>"&gt;</span><span>News</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span></span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line141"></span>        </span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line142"></span>    </span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line143"></span>    </span><span>&lt;<span class="start-tag">div</span> <span class="attribute-name">id</span>="<a class="attribute-value">aftAbout</a>" <span class="attribute-name">class</span>="<a class="attribute-value">modalDialog</a>"&gt;</span><span>
+<span id="line144"></span>        </span><span>&lt;<span class="start-tag">div</span>&gt;</span><span> </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://afterfibre.nsrc.org/#close">#close</a>" <span class="attribute-name">title</span>="<a class="attribute-value">Close</a>" <span class="attribute-name">class</span>="<a class="attribute-value">close</a>"&gt;</span><span>X</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span>
+<span id="line145"></span>            </span><span>&lt;<span class="start-tag">h2</span>&gt;</span><span>About AfTerFibre</span><span>&lt;/<span class="end-tag">h2</span>&gt;</span><span>
+<span id="line146"></span>            </span><span>&lt;<span class="start-tag">p</span>&gt;</span><span>AfTerFibre or </span><span>&lt;<span class="start-tag">i</span>&gt;</span><span></span><span>&lt;<span class="start-tag">span</span> <span class="attribute-name">style</span>="<a class="attribute-value">color: blue;</a>"&gt;</span><span>Af</span><span>&lt;/<span class="end-tag">span</span>&gt;</span><span>rican </span><span>&lt;<span class="start-tag">span</span> <span class="attribute-name">style</span>="<a class="attribute-value">color: blue;</a>"&gt;</span><span>Ter</span><span>&lt;/<span class="end-tag">span</span>&gt;</span><span>restrial </span><span>&lt;<span class="start-tag">span</span> <span class="attribute-name">style</span>="<a class="attribute-value">color: blue;</a>"&gt;</span><span>Fibre</span><span>&lt;/<span class="end-tag">span</span>&gt;</span><span></span><span>&lt;/<span class="end-tag">i</span>&gt;</span><span> is a map of African terrestrial (and now undersea) fibre optic infrastructure initiatives. It was developed with some initial support from Google and is now hosted and supported by the </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://nsrc.org/">https://nsrc.org</a>"&gt;</span><span>Network Startup Resource Center</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span></span><span>&lt;/<span class="end-tag">p</span>&gt;</span><span>
+<span id="line147"></span>            </span><span>&lt;<span class="start-tag">p</span>&gt;</span><span>AfTerFibre is an Open Data initiative with data sources available for public download. The dataset for the terrestrial fibre maps displayed can be downloaded in a variety of formats, including </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:http://afterfibre.cartodb.com/api/v2/sql?format=csv&amp;q=SELECT+*+FROM+af_fibrephase">http://afterfibre.cartodb.com/api/v2/sql?format=csv<span><span class="error" title="“&amp;” did not start a character reference. (“&amp;” probably should have been escaped as “&amp;amp;”.)">&amp;</span>q</span>=SELECT+*+FROM+af_fibrephase</a>"&gt;</span><span>CSV</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span>, </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:http://afterfibre.cartodb.com/api/v2/sql?format=shp&amp;q=SELECT+*+FROM+af_fibrephase">http://afterfibre.cartodb.com/api/v2/sql?format=shp<span><span class="error" title="“&amp;” did not start a character reference. (“&amp;” probably should have been escaped as “&amp;amp;”.)">&amp;</span>q</span>=SELECT+*+FROM+af_fibrephase</a>"&gt;</span><span>SHP</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span>, </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:http://afterfibre.cartodb.com/api/v2/sql?format=kml&amp;q=SELECT+*+FROM+af_fibrephase">http://afterfibre.cartodb.com/api/v2/sql?format=kml<span><span class="error" title="“&amp;” did not start a character reference. (“&amp;” probably should have been escaped as “&amp;amp;”.)">&amp;</span>q</span>=SELECT+*+FROM+af_fibrephase</a>"&gt;</span><span>KML</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span>, </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:http://afterfibre.cartodb.com/api/v2/sql?format=geojson&amp;q=SELECT+*+FROM+af_fibrephase">http://afterfibre.cartodb.com/api/v2/sql?format=geojson<span><span class="error" title="“&amp;” did not start a character reference. (“&amp;” probably should have been escaped as “&amp;amp;”.)">&amp;</span>q</span>=SELECT+*+FROM+af_fibrephase</a>"&gt;</span><span>GEO JSON</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span>, and </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:http://afterfibre.cartodb.com/api/v2/sql?format=svg&amp;q=SELECT+*+FROM+af_fibrephase">http://afterfibre.cartodb.com/api/v2/sql?format=svg<span><span class="error" title="“&amp;” did not start a character reference. (“&amp;” probably should have been escaped as “&amp;amp;”.)">&amp;</span>q</span>=SELECT+*+FROM+af_fibrephase</a>"&gt;</span><span>SVG</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span></span><span>&lt;/<span class="end-tag">p</span>&gt;</span><span>
+<span id="line148"></span>            </span><span>&lt;<span class="start-tag">p</span>&gt;</span><span>Maps for AfTerFibre are typically sourced as raster images, sometimes from the corporate websites of operators, sometimes from studies or reports on regional infrastructure development, and sometimes through personal contacts. Maps that are not already available on the web are uploaded to a </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://www.flickr.com/photos/ssong/albums/72157627195113720">https://www.flickr.com/photos/ssong/albums/72157627195113720</a>"&gt;</span><span>Flickr website</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span>. The raster images are then digitally traced and converted into GIS format and uploaded to the </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:http://www.cartodb.com/">http://www.cartodb.com</a>"&gt;</span><span>CartoDB</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span>, a cloud-based GIS platform.</span><span>&lt;/<span class="end-tag">p</span>&gt;</span><span>
+<span id="line149"></span>            </span><span>&lt;<span class="start-tag">p</span>&gt;</span><span>The source code for this website can be </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://github.com/stevesong/nsrc-afterfibre/">https://github.com/stevesong/nsrc-afterfibre/</a>"&gt;</span><span>found on Github</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span> and is available under a </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://en.wikipedia.org/wiki/GNU_General_Public_License">https://en.wikipedia.org/wiki/GNU_General_Public_License</a>"&gt;</span><span>General Public License</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span></span><span>&lt;/<span class="end-tag">p</span>&gt;</span><span>
+<span id="line150"></span>        </span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line151"></span>    </span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line152"></span>    </span><span>&lt;<span class="start-tag">div</span> <span class="attribute-name">id</span>="<a class="attribute-value">aftContribute</a>" <span class="attribute-name">class</span>="<a class="attribute-value">modalDialog</a>"&gt;</span><span>
+<span id="line153"></span>        </span><span>&lt;<span class="start-tag">div</span>&gt;</span><span> </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://afterfibre.nsrc.org/#close">#close</a>" <span class="attribute-name">title</span>="<a class="attribute-value">Close</a>" <span class="attribute-name">class</span>="<a class="attribute-value">close</a>"&gt;</span><span>X</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span>
+<span id="line154"></span>            </span><span>&lt;<span class="start-tag">h2</span>&gt;</span><span>Contribute to AfTerFibre</span><span>&lt;/<span class="end-tag">h2</span>&gt;</span><span>
+<span id="line155"></span>            </span><span>&lt;<span class="start-tag">p</span>&gt;</span><span>There are many ways to contribute to the AfTerFibre map. Perhaps the easiest way is to simply point out an error. You can do this easily by tweeting with the hashtag #AfTerFibre. For convenience, when you click on an fibre segment, there is a link in the infowindow that will pre-populate a tweet with details of the segment you wish to have corrected.</span><span>&lt;/<span class="end-tag">p</span>&gt;</span><span>
+<span id="line156"></span>            </span><span>&lt;<span class="start-tag">p</span>&gt;</span><span>Another way to contribute is to point out missing sources or more up-to-date map sources. You can do that via </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:http://twitter.com/home?status=%23AfTerFibre">http://twitter.com/home?status=%23AfTerFibre</a>" <span class="attribute-name">target</span>="<a class="attribute-value">_blank</a>"&gt;</span><span>twitter</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span> or you can email </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="mailto:stevesong@nsrc.org">mailto:stevesong@nsrc.org</a>"&gt;</span><span>me</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span> directly.</span><span>&lt;/<span class="end-tag">p</span>&gt;</span><span>
+<span id="line157"></span>            </span><span>&lt;<span class="start-tag">p</span>&gt;</span><span>If you're interested in helping improve the look and utility of the website, you can find the source code for it </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://github.com/stevesong/nsrc-afterfibre/">https://github.com/stevesong/nsrc-afterfibre/</a>"&gt;</span><span>on Github</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span>. Feel free to make suggestions, contribute, or fork the code for your own purposes.</span><span>&lt;/<span class="end-tag">p</span>&gt;</span><span>
+<span id="line158"></span>            </span><span>&lt;<span class="start-tag">p</span>&gt;</span><span>There is also an </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://groups.google.com/forum/#!forum/afterfibre">https://groups.google.com/forum/#!forum/afterfibre</a>"&gt;</span><span>AfTerFibre Google Group</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span> where you can ask questions and get more involved.</span><span>&lt;/<span class="end-tag">p</span>&gt;</span><span>
+<span id="line159"></span>        </span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line160"></span>    </span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line161"></span>    </span><span>&lt;<span class="start-tag">div</span> <span class="attribute-name">id</span>="<a class="attribute-value">aftTwitterFeed</a>" <span class="attribute-name">class</span>="<a class="attribute-value">modalDialogTwitter</a>"&gt;</span><span>
+<span id="line162"></span>        </span><span>&lt;<span class="start-tag">div</span>&gt;</span><span> </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://afterfibre.nsrc.org/#close">#close</a>" <span class="attribute-name">title</span>="<a class="attribute-value">Close</a>" <span class="attribute-name">class</span>="<a class="attribute-value">close</a>"&gt;</span><span>X</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span>
+<span id="line163"></span>            </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">class</span>="<a class="attribute-value">twitter-timeline</a>" <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://twitter.com/hashtag/AfTerFibre">https://twitter.com/hashtag/AfTerFibre</a>" <span class="attribute-name">data-widget-id</span>="<a class="attribute-value">733283686251147264</a>"&gt;</span><span>#AfTerFibre Tweets</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span>
+<span id="line164"></span>            </span><span>&lt;<span class="start-tag">script</span>&gt;</span><span>
+<span id="line165"></span>            ! function(d, s, id) { var js, fjs = d.getElementsByTagName(s)[0],
+<span id="line166"></span>                    p = /^http:/.test(d.location) ? 'http' : 'https'; if (!d.getElementById(id)) { js = d.createElement(s);
+<span id="line167"></span>                    js.id = id;
+<span id="line168"></span>                    js.src = p + "://platform.twitter.com/widgets.js";
+<span id="line169"></span>                    fjs.parentNode.insertBefore(js, fjs); } }(document, "script", "twitter-wjs");
+<span id="line170"></span>            </span><span>&lt;/<span class="end-tag">script</span>&gt;</span><span>
+<span id="line171"></span>        </span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line172"></span>    </span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line173"></span>    </span><span>&lt;<span class="start-tag">div</span> <span class="attribute-name">id</span>="<a class="attribute-value">topFiveContainer</a>" <span class="attribute-name">class</span>="<a class="attribute-value">modalDialog2</a>"&gt;</span><span>
+<span id="line174"></span>        </span><span>&lt;<span class="start-tag">div</span>&gt;</span><span> </span><span>&lt;<span class="start-tag">a</span> <span class="attribute-name">href</span>="<a class="attribute-value" href="view-source:https://afterfibre.nsrc.org/#close">#close</a>" <span class="attribute-name">title</span>="<a class="attribute-value">Close</a>" <span class="attribute-name">class</span>="<a class="attribute-value">close</a>"&gt;</span><span>X</span><span>&lt;/<span class="end-tag">a</span>&gt;</span><span>
+<span id="line175"></span>            </span><span>&lt;<span class="start-tag">div</span> <span class="attribute-name">id</span>="<a class="attribute-value">topFiveList</a>"&gt;</span><span>
+<span id="line176"></span>            </span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line177"></span>        </span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line178"></span>    </span><span>&lt;/<span class="end-tag">div</span>&gt;</span><span>
+<span id="line179"></span>    </span><span>&lt;<span class="start-tag">script</span> <span class="attribute-name">src</span>="<a class="attribute-value" href="view-source:https://cartodb-libs.global.ssl.fastly.net/cartodb.js/v3/3.15/cartodb.js">https://cartodb-libs.global.ssl.fastly.net/cartodb.js/v3/3.15/cartodb.js</a>"&gt;</span><span></span><span>&lt;/<span class="end-tag">script</span>&gt;</span><span>
+<span id="line180"></span>    </span><span>&lt;<span class="start-tag">script</span> <span class="attribute-name">type</span>="<a class="attribute-value">text/javascript</a>"&gt;</span><span>
+<span id="line181"></span>    function main() {
+<span id="line182"></span>        var layerSource = {
+<span id="line183"></span>            user_name: 'afterfibre',
+<span id="line184"></span>            type: 'cartodb',
+<span id="line185"></span>            sublayers: [{
+<span id="line186"></span>                    sql: "SELECT fibre.*, op.name AS operator_name, op.web_url AS operator_web_url, own.name AS owner_name, own.web_url AS owner_web_url FROM af_fibrephase AS fibre LEFT OUTER JOIN af_organisation op on fibre.operator_id = op.organisation_id LEFT OUTER JOIN af_organisation own on fibre.owner_id = own.organisation_id", // fibre phases
+<span id="line187"></span>                    cartocss: '#af_fibrephase{line-width:2;line-opacity:0.7;} #af_fibrephase[live=false]{line-color: #D6301D;} #af_fibrephase[live=true]{line-color: #FF9900;}',
+<span id="line188"></span>                    interactivity: ['cartodb_id', 'phase_name', 'operator', 'owner', 'iso2', 'orgname']
+<span id="line189"></span>                },
+<span id="line190"></span>                {
+<span id="line191"></span>                    sql: "SELECT * FROM auc", // undersea cables
+<span id="line192"></span>                    cartocss: '#auc{line-color: #EDF8FB;line-width: 2;line-opacity: 0.8;} #auc [ capacity_g </span><span>&lt;=</span><span> 48000] {line-color: #005824;} #auc [ capacity_g </span><span>&lt;=</span><span> 17000] {line-color: #238B45;} #auc [ capacity_g </span><span>&lt;=</span><span> 4280] {line-color: #41AE76;} #auc [ capacity_g </span><span>&lt;=</span><span> 1600] {line-color: #66C2A4;} #auc [ capacity_g </span><span>&lt;=</span><span> 540] {line-color: #CCECE6;} #auc [ capacity_g </span><span>&lt;=</span><span> 310] {line-color: #D7FAF4;} #auc [ capacity_g </span><span>&lt;=</span><span> 60] {line-color: #EDF8FB;}'
+<span id="line193"></span>                }
+<span id="line194"></span>            ]
+<span id="line195"></span>        };
+<span id="line196"></span>
+<span id="line197"></span>        var af_sql = new cartodb.SQL({ user: 'afterfibre', format: 'geojson' });
+<span id="line198"></span>        var auc_sql = new cartodb.SQL({ user: 'afterfibre', format: 'geojson' });
+<span id="line199"></span>        var topFive_sql = new cartodb.SQL({ user: 'afterfibre' });
+<span id="line200"></span>        var af_polyline;
+<span id="line201"></span>        var auc_polyline;
+<span id="line202"></span>
+<span id="line203"></span>        // function to highlight the selected polyline when clicked on
+<span id="line204"></span>        function showAftGlow(cartodb_id) {
+<span id="line205"></span>            af_sql.execute("select the_geom from af_fibrephase where cartodb_id = {{cartodb_id}}", { cartodb_id: cartodb_id }).done(function(geojson) {
+<span id="line206"></span>                if (af_polyline) {
+<span id="line207"></span>                    map_object.removeLayer(af_polyline);
+<span id="line208"></span>                }
+<span id="line209"></span>                af_polyline = L.geoJson(geojson, {
+<span id="line210"></span>                    style: {
+<span id="line211"></span>                        color: "#0AF",
+<span id="line212"></span>                        weight: 6,
+<span id="line213"></span>                        opacity: 0.3
+<span id="line214"></span>                    }
+<span id="line215"></span>                }).addTo(map_object);
+<span id="line216"></span>            });
+<span id="line217"></span>        }
+<span id="line218"></span>
+<span id="line219"></span>        function showAucGlow(cartodb_id) {
+<span id="line220"></span>            auc_sql.execute("select the_geom from auc where cartodb_id = {{cartodb_id}}", { cartodb_id: cartodb_id }).done(function(geojson) {
+<span id="line221"></span>                if (auc_polyline) {
+<span id="line222"></span>                    map_object.removeLayer(auc_polyline);
+<span id="line223"></span>                }
+<span id="line224"></span>                auc_polyline = L.geoJson(geojson, {
+<span id="line225"></span>                    style: {
+<span id="line226"></span>                        color: "#0AF",
+<span id="line227"></span>                        weight: 6,
+<span id="line228"></span>                        opacity: 0.3
+<span id="line229"></span>                    }
+<span id="line230"></span>                }).addTo(map_object);
+<span id="line231"></span>            });
+<span id="line232"></span>        }
+<span id="line233"></span>
+<span id="line234"></span>        // select 5 most recent entries updated on the map
+<span id="line235"></span>        var topFive = "</span><span>&lt;h</span><span>2&gt;Recent Updates</span><span>&lt;/<span></span>h</span><span>2&gt;</span><span>&lt;t</span><span>able&gt;</span><span>&lt;t</span><span>r&gt;</span><span>&lt;t</span><span>h&gt;Country</span><span>&lt;/<span></span>t</span><span>h&gt;</span><span>&lt;t</span><span>h&gt;Operator</span><span>&lt;/<span></span>t</span><span>h&gt;</span><span>&lt;t</span><span>h&gt;Phase</span><span>&lt;/<span></span>t</span><span>h&gt;</span><span>&lt;t</span><span>h&gt;Date Added</span><span>&lt;/<span></span>t</span><span>h&gt;</span><span>&lt;/<span></span>t</span><span>r&gt;";
+<span id="line236"></span>        topFive_sql.execute("SELECT cartodb_id,operator,country,phase_name,created_at FROM af_fibrephase ORDER BY cartodb_id DESC LIMIT 5").done(function(data) {
+<span id="line237"></span>            for (i = 0; i </span><span>&lt; </span><span>5; i++) {
+<span id="line238"></span>                topFive += '</span><span>&lt;t</span><span>r&gt;</span><span>&lt;t</span><span>d&gt;' + data.rows[i].country + '</span><span>&lt;/<span></span>t</span><span>d&gt;</span><span>&lt;t</span><span>d&gt;' + data.rows[i].operator + '</span><span>&lt;/<span></span>t</span><span>d&gt;</span><span>&lt;t</span><span>d&gt;' + data.rows[i].phase_name + '</span><span>&lt;/<span></span>t</span><span>d&gt;</span><span>&lt;t</span><span>d&gt;' + data.rows[i].created_at.substring(0, 10) + '</span><span>&lt;/<span></span>t</span><span>d&gt;</span><span>&lt;/<span></span>t</span><span>r&gt;';
+<span id="line239"></span>            }
+<span id="line240"></span>            topFive += "</span><span>&lt;/<span></span>t</span><span>able&gt;";
+<span id="line241"></span>            div = document.getElementById('topFiveList');
+<span id="line242"></span>            div.insertAdjacentHTML('beforeend', topFive);
+<span id="line243"></span>            /* console.log(topFive); */
+<span id="line244"></span>        });
+<span id="line245"></span>
+<span id="line246"></span>
+<span id="line247"></span>        // Choose center and zoom level
+<span id="line248"></span>        var options = {
+<span id="line249"></span>            center: [0, 20], // Africa
+<span id="line250"></span>            zoom: 5,
+<span id="line251"></span>            legends: true
+<span id="line252"></span>        };
+<span id="line253"></span>
+<span id="line254"></span>        // Instantiate map on specified DOM element
+<span id="line255"></span>        var map_object = new L.Map('cartodb-map', options);
+<span id="line256"></span>
+<span id="line257"></span>        // Add basemap to the map object just created
+<span id="line258"></span>        L.tileLayer('https://dnv9my2eseobd.cloudfront.net/v3/cartodb.map-4xtxp73f/{z}/{x}/{y}.png', {
+<span id="line259"></span>            attribution: 'Undersea cable data courtesy </span><span>&lt;a</span><span> href="http://cablemap.info"&gt;Greg Malknecht</span><span>&lt;/<span></span>a</span><span>&gt;'
+<span id="line260"></span>        }).addTo(map_object);
+<span id="line261"></span>
+<span id="line262"></span>        // hack to display custom attribution until CartoDB issue resolved
+<span id="line263"></span>        // L.control.attribution({position: 'topright', prefix: ''}).addTo(map_object);
+<span id="line264"></span>
+<span id="line265"></span>        var aftOptions = {
+<span id="line266"></span>            https: true, // Africa
+<span id="line267"></span>            legends: true
+<span id="line268"></span>        };
+<span id="line269"></span>
+<span id="line270"></span>        cartodb.createLayer(map_object, layerSource, aftOptions)
+<span id="line271"></span>            .addTo(map_object)
+<span id="line272"></span>            .on('done', function(layer) {
+<span id="line273"></span>                // do stuff
+<span id="line274"></span>                var aftLayer = layer.getSubLayer(0);
+<span id="line275"></span>                var aucLayer = layer.getSubLayer(1);
+<span id="line276"></span>                aftLayer.setInteraction(true);
+<span id="line277"></span>                aftLayer.setInteractivity('cartodb_id,phase_name,iso2,operator_name, operator_web_url,owner_name,owner_web_url');
+<span id="line278"></span>                aucLayer.setInteraction(true);
+<span id="line279"></span>                aucLayer.setInteractivity('cartodb_id', 'name');
+<span id="line280"></span>
+<span id="line281"></span>                //aftLayer.on('featureClick',function(event, latlng, pos, data, layerIndex) {
+<span id="line282"></span>                //    console.log(data);
+<span id="line283"></span>                //});
+<span id="line284"></span>                // show infowindows on click
+<span id="line285"></span>                cdb.vis.Vis.addInfowindow(map_object, aftLayer, ['cartodb_id', 'phase_name', 'operator_name', 'owner_name', 'iso2', 'country', 'go_live', 'owner_web_url', 'operator_web_url', 'source_url', 'type'], { infowindowTemplate: $('#aftinfo').html() });
+<span id="line286"></span>                cdb.vis.Vis.addInfowindow(map_object, aucLayer, ['cartodb_id', 'capacity_g', 'name', 'inservice', 'notes', 'distance_k', 'url1', 'notlive'], { infowindowTemplate: $('#aucinfo').html() });
+<span id="line287"></span>
+<span id="line288"></span>                // set up Undersea Cable legend
+<span id="line289"></span>                var aucLegend = new cdb.geo.ui.Legend.Choropleth({
+<span id="line290"></span>                    title: "Undersea Fibre Optic Cables",
+<span id="line291"></span>                    left: "60Gbps",
+<span id="line292"></span>                    right: "5Tbps",
+<span id="line293"></span>                    colors: ["#EDF8FB", "#D7FAF4", "#CCECE6", "#66C2A4", "#41AE76", "#238B45", "#005824"]
+<span id="line294"></span>                });
+<span id="line295"></span>
+<span id="line296"></span>                // set up Terrestrial Fibre legend  
+<span id="line297"></span>                var aftLegend = new cdb.geo.ui.Legend.Custom({
+<span id="line298"></span>                    title: "Terrestrial Fibre Status",
+<span id="line299"></span>                    data: [
+<span id="line300"></span>                        { name: "Live", value: "#FF9900" },
+<span id="line301"></span>                        { name: "Under Construction", value: "#D6301D" }
+<span id="line302"></span>                    ]
+<span id="line303"></span>                });
+<span id="line304"></span>
+<span id="line305"></span>                // combine legends
+<span id="line306"></span>                var stackedLegend = new cdb.geo.ui.StackedLegend({
+<span id="line307"></span>                    legends: [aftLegend, aucLegend]
+<span id="line308"></span>                });
+<span id="line309"></span>
+<span id="line310"></span>                // render legend on map
+<span id="line311"></span>                $('#cartodb-map').append(stackedLegend.render().el);
+<span id="line312"></span>
+<span id="line313"></span>                // mouseover information for terrestrial fibre
+<span id="line314"></span>                layer.leafletMap.viz.addOverlay({
+<span id="line315"></span>                    type: 'tooltip',
+<span id="line316"></span>                    layer: aftLayer,
+<span id="line317"></span>                    template: '</span><span>&lt;d</span><span>iv class="cartodb-tooltip-content-wrapper"&gt;</span><span>&lt;i</span><span>mg src="/flag/{{iso2}}.png"&gt; </span><span>&lt;b</span><span>&gt;{{operator_name}}</span><span>&lt;/<span></span>b</span><span>&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;',
+<span id="line318"></span>                    width: 200,
+<span id="line319"></span>                    position: 'bottom|right',
+<span id="line320"></span>                    fields: [{ name: 'operator' }]
+<span id="line321"></span>                });
+<span id="line322"></span>
+<span id="line323"></span>                // mouseover information for undersea fibre
+<span id="line324"></span>                layer.leafletMap.viz.addOverlay({
+<span id="line325"></span>                    type: 'tooltip',
+<span id="line326"></span>                    layer: aucLayer,
+<span id="line327"></span>                    template: '</span><span>&lt;d</span><span>iv class="cartodb-tooltip-content-wrapper"&gt;</span><span>&lt;b</span><span>&gt;{{name}}</span><span>&lt;/<span></span>b</span><span>&gt;</span><span>&lt;/<span></span>d</span><span>iv&gt;',
+<span id="line328"></span>                    width: 200,
+<span id="line329"></span>                    height: 50,
+<span id="line330"></span>                    position: 'bottom|right',
+<span id="line331"></span>                    fields: [{ name: 'name' }]
+<span id="line332"></span>                });
+<span id="line333"></span>
+<span id="line334"></span>                // highlight the selected polyline when clicked on
+<span id="line335"></span>                layer.on('featureClick', function(e, pos, latlng, data, aftLayer) {
+<span id="line336"></span>                    showAftGlow(data.cartodb_id);
+<span id="line337"></span>                });
+<span id="line338"></span>
+<span id="line339"></span>                // highlight the selected polyline when clicked on
+<span id="line340"></span>                layer.on('featureClick', function(e, pos, latlng, data, aucLayer) {
+<span id="line341"></span>                    showAucGlow(data.cartodb_id);
+<span id="line342"></span>                });
+<span id="line343"></span>
+<span id="line344"></span>            })
+<span id="line345"></span>            .on('error', function(err) {
+<span id="line346"></span>                // report error
+<span id="line347"></span>                console.log("An error occurred: " + err);
+<span id="line348"></span>            });
+<span id="line349"></span>    }
+<span id="line350"></span>    window.onload = main;
+<span id="line351"></span>    </span><span>&lt;/<span class="end-tag">script</span>&gt;</span><span>
+<span id="line352"></span></span><span>&lt;/<span class="end-tag">body</span>&gt;</span><span>
+<span id="line353"></span>
+<span id="line354"></span></span><span>&lt;/<span class="end-tag">html</span>&gt;</span><span></span></pre><menu type="context" id="actions"><menuitem id="goToLine" label="Go to Line…" accesskey="L"></menuitem><menuitem id="wrapLongLines" label="Wrap Long Lines" type="checkbox"></menuitem><menuitem id="highlightSyntax" label="Syntax Highlighting" type="checkbox" checked="true"></menuitem></menu></body></html>
