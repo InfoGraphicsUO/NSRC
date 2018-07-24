@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <head>
   <meta charset="UTF-8">
-  <title>Carto.js Guide</title>
+  <title>NSRC Worlwide Activities</title>
 
-  <!-- Include Leaflet 1.2.0 Library -->
+<!--   Include Leaflet 1.2.0 Library -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"></script>
 
@@ -14,10 +14,13 @@
 
   <!-- Include cartodb.js Library -->
   <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.28/carto.js"></script>
+  <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
 
-  <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+  <!-- dropping jquery integrity  --> 
+   <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script> 
+<!--    <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>  -->
 
-  <script src="https://code.highcharts.com/highcharts.js"></script>
+   <script src="https://code.highcharts.com/highcharts.js"></script>
   <script src="https://code.highcharts.com/modules/exporting.js"></script>
 
 
@@ -63,11 +66,19 @@
     
     .widget h1 {
       font-size: 1.2em;
+      color: green;
     }
     
     .widget-formula .result {
       font-size: 2em;
     }
+
+    h4 {
+      font-variant: small-caps;
+      color: green;
+    }
+
+
   </style>
 </head>
 
@@ -75,16 +86,16 @@
   <div id="container">
     <div id="map"></div>
     <div id="widgets">
-      <div id="numCrimesWidget" class="widget widget-formula">
-        <h1>Number of Crimes</h1>
-        <p><span class="js-crime-count" id="crime-count-result">xxx</span> crimes</p>
+      <div id="numActivityWidget" class="widget widget-formula">
+        <h1>Worldide NSRC Activities</h1>
+        <p><span class="js-activity-count" id="activity-count-result">xxx</span> activities</p>
       </div>
       <div id="countriesWidget" class="widget">
-        <h1>Crime Types</h1>
+        <h1>Activity Types</h1>
 
         <div id="activityTypesChart">
           <!-- chart goes here -->
-        </div><a href="javascript:resetLayerQuery(activitiesDataset, sqlActivities);">Clear</a>
+        </div><a href="javascript:resetLayerQuery(activityDataset, sqlActivities);">Clear</a>
       </div>
 
     </div>
@@ -139,7 +150,7 @@
         point: {
           events: {
             click: function() {
-              appendLayerQuery(activitiesDataset, sqlActivities, "WHERE activity_group = '" + this.name + "'");
+              appendLayerQuery(activityDataset, sqlActivities, "WHERE activity_group = '" + this.name + "'");
             }
           }
         }
@@ -168,19 +179,35 @@
 
     L.control.scale().addTo(map);
 
-      var client = new carto.Client({
-        apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
-        username: 'infographics'
-      });
+
+    var client = new carto.Client({
+      apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
+      username: 'infographics'
+    });
 
     var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded";
 
-    const regions = new
+    var activityDataset = new carto.source.SQL(sqlActivities);
+    var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
+    var activityStyle = new  carto.style.CartoCSS(`
+        #layer {
+          marker-width: 7;
+          marker-fill: ramp([activity_group], (#66C5CC, #F6CF71, #F89C74, #DCB0F2, #87C55F), ("Workshop", "Assist with infrastructure", "Attend technical conference", "Presentation", "Tutorial"), "=");
+          marker-fill-opacity: 1;
+          marker-allow-overlap: true;
+          marker-line-width: 1;
+          marker-line-color: #888888;
+          marker-line-opacity: 1;
+        }
+      `);
+
+/*
+    regions = new
       carto.source.Dataset(`
         nsrcregions
       `);
 
-    const regionsStyle = new
+    regionsStyle = new
       carto.style.CartoCSS(`
         #layer {
           polygon-fill: #e2e1c4;
@@ -218,74 +245,41 @@
             }
         `);
 
-      const nsrcRegions = new
+      nsrcRegions = new
       carto.layer.Layer(regions, regionsStyle);
+*/
+      // activity_g_source = new
+      // carto.source.Dataset(`
+      //   nsrc_activities_jan23_geocoded
+      // `);
+    
 
-      const activity_g_source = new
-      carto.source.Dataset(`
-        nsrc_activities_jan23_geocoded
-      `);
-
-      const activityStyle = new
-      carto.style.CartoCSS(`
-        #layer {
-          marker-width: 7;
-          marker-fill: ramp([activity_group], (#66C5CC, #F6CF71, #F89C74, #DCB0F2, #87C55F, #9EB9F3, #FE88B1, #C9DB74, #8BE0A4, #B497E7, #D3B484, #B3B3B3), ("Workshop", "Assist with infrastructure", "Attend technical conference", "Presentation", "Tutorial"), "=");
-          marker-fill-opacity: 1;
-          marker-allow-overlap: true;
-          marker-line-width: 0.8;
-          marker-line-color: #000000;
-          marker-line-opacity: 1;
-        }
-      `);
-
-      const activity_g = new
-      carto.layer.Layer(activity_g_source,
+    var activityLayer = new carto.layer.Layer(activityDataset,
         activityStyle, {
-          featureOverColumns: ['activity_group']
+          featureClickColumns: ['activity','activity_group','start_date_string']
         });
 
-      client.addLayers([nsrcRegions, activity_g]);
 
-      client.getLeafletLayer().addTo(map);
+   //client.addLayers([nsrcRegions, activity_g]);
+    client.addLayer(activityLayer);
+    client.getLeafletLayer().addTo(map);
 
-    var activityDatasetSimple = new carto.source.Dataset('nsrc_activities_jan23_geocoded');
-    var activitiesDataset = new carto.source.SQL(sqlActivities);
-    var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
-    /*var crimePointStyle = new carto.style.CartoCSS(`
-  #layer {
-  marker-width: 7;
-  marker-fill: ramp([activity_group], (#5F4690, #1D6996, #38A6A5, #0F8554, #73AF48, #EDAD08, #E17C05, #CC503E, #94346E, #6F4070, #666666), ("Anti-social behaviour", "Violence and sexual offences", "Criminal damage and arson", "Other theft", "Public order", "Burglary", "Vehicle crime", "Shoplifting", "Drugs", "Other crime"), "=");
-  marker-fill-opacity: 1;
-  marker-allow-overlap: true;
-  marker-line-width: 1;
-  marker-line-color: #FFFFFF;
-  marker-line-opacity: 1;
-}`);
-
-    cto.addLayer(crimeLayer);
-
-    cto.getLeafletLayer().addTo(map);*/
-
-    var activityLayer = new carto.layer.Layer(activitiesDataset, activityStyle, {
-      featureClickColumns: ['activity_group']
-    });
 
     var popup = L.popup();
     activityLayer.on('featureClicked', function(featureEvent) {
       popup.setLatLng(featureEvent.latLng);
-      popup.setContent(featureEvent.data.activity_group);
+      popup.setContent("<h4>Activity Type</h4>" + featureEvent.data.activity_group + "<br/><h4>Activity</h4>"+ featureEvent.data.activity+  "<br/><h4>Start Date</h4>" + featureEvent.data.start_date_string);
       popup.openOn(map);
+      //console.log("click")
     });
 
     var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'activity_group', {
       limit: 100
     });
 
-    var numberOfCrimes = new carto.dataview.Formula(activitiesDataset, 'activity_group', {
+    var numberOfActivities = new carto.dataview.Formula(activityDataset, 'activity_group', {
       operation: carto.operation.COUNT
     });
-
 
     activityTypesDataview.on('dataChanged', function(newData) {
       var activityTypes = newData.categories.map(function(category) {
@@ -296,16 +290,17 @@
       refreshactivityTypesWidget(activityTypes);
     });
 
-    numberOfCrimes.on('dataChanged', function(newData) {
-      refreshNumberOfCrimesWidget(newData.result);
+    numberOfActivities.on('dataChanged', function(newData) {
+      refreshNumberOfActivitiesWidget(newData.result);
     });
 
-    var refreshNumberOfCrimesWidget = function(numCrimes) {
-      var widget = document.querySelector('#numCrimesWidget');
-      var labelCrimes = $("#crime-count-result").text(Math.floor(numCrimes));
+    var refreshNumberOfActivitiesWidget = function(numActivities) {
+      var widget = document.querySelector('#numActivityWidget');
+      var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
+      console.log("Number = " + numActivities);
     };
 
-    function refreshactivityTypesWidget(activityTypes) {
+    function refreshActivityTypesWidget(activityTypes) {
       activityTypesChart.series[0].setData(activityTypes, true);
     };
 
@@ -315,6 +310,7 @@
     };
 
     function resetLayerQuery(dataset, sqlBase) {
+      console.log("resetting")
       dataset.setQuery(sqlBase);
       var selectedPoints = activityTypesChart.getSelectedPoints();
       $.each(selectedPoints, function(i, p) {
@@ -324,7 +320,10 @@
     };
 
     client.addDataview(activityTypesDataview);
-    client.addDataview(numberOfCrimes);
+    client.addDataview(numberOfActivities);
+
+
+
   </script>
 </body>
 
