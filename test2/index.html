@@ -171,7 +171,7 @@
     });
 
     //  CARTO.js code
-    var map = L.map('map').setView([36.270478, -7.595276], 3);
+    var map = L.map('map').setView([36.270478, -7.595276], 2);
 
     // Adding Voyager Basemap
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
@@ -210,57 +210,6 @@
         }
       `);
 
-/*
-    regions = new
-      carto.source.Dataset(`
-        nsrcregions
-      `);
-
-    regionsStyle = new
-      carto.style.CartoCSS(`
-        #layer {
-          polygon-fill: #e2e1c4;
-          polygon-opacity: 0.6;
-        }
-        #layer::outline {
-          line-width: 4;
-          line-color: ramp([region], (#855C75, #D9AF6B, #AF6458, #736F4C, #526A83, #625377, #68855C, #9C9C5E, #A06177, #8C785D, #467378, #7C7C7C), ("Africa", "Europe", "Asia", "Middle East", "Central america and carribean", "South America", "Oceania", "North America", "Antarctica"), "=");
-          line-opacity: 0.8;
-        }
-
-        #layer[zoom>=3] {
-          text-name: [country];
-          text-face-name: "Lato Bold";
-          text-size: 9;
-          text-fill: #2b2b2b;
-          text-halo-radius: 1;
-          text-allow-overlap: false;
-          text-character-spacing: 1.5;
-          text-transform: uppercase;
-          text-wrap-width:10;
-          text-placement-type: simple;
-          text-avoid-edges: true;
-              [zoom>=5]{
-                text-size: 12;
-                text-halo-radius: 2;
-                text-character-spacing: 3;
-              }
-
-              [zoom>=6]{
-                text-size: 20;
-                text-character-spacing: 8;
-              }
-
-            }
-        `);
-
-      nsrcRegions = new
-      carto.layer.Layer(regions, regionsStyle);
-*/
-      // activity_g_source = new
-      // carto.source.Dataset(`
-      //   nsrc_activities_jan23_geocoded
-      // `);
     
 
     var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
@@ -338,6 +287,57 @@
     client.addDataview(activityTypesDataview);
     client.addDataview(numberOfActivities);
     //console.log("here 1"  );
+
+
+
+    var sqlRegions = "SELECT * FROM nsrcregions";
+
+    var regionsDataset = new carto.source.SQL(sqlRegions);
+    var regionsDatasetForWidget = new carto.source.SQL(sqlRegions);
+    var regionsStyle = new  carto.style.CartoCSS(`
+        #layer {
+          polygon-fill: #e2e1c4;
+          polygon-opacity: 0;
+        }
+        #layer::outline {
+          line-width: 2;
+          line-color: ramp([region], (#855C75, #D9AF6B, #AF6458, #736F4C, #526A83, #625377, #68855C, #9C9C5E, #A06177, #8C785D, #467378, #7C7C7C), ("Africa", "Europe", "Asia", "Middle East", "Central america and carribean", "South America", "Oceania", "North America", "Antarctica"), "=");
+          line-opacity: 1;
+        }
+
+        #layer[zoom>=3] {
+          text-name: [country];
+          text-face-name: "Lato Bold";
+          text-size: 9;
+          text-fill: #2b2b2b;
+          text-halo-radius: 1;
+          text-allow-overlap: false;
+          text-character-spacing: 1.5;
+          text-transform: uppercase;
+          text-wrap-width:10;
+          text-placement-type: simple;
+          text-avoid-edges: true;
+              [zoom>=5]{
+                text-size: 12;
+                text-halo-radius: 2;
+                text-character-spacing: 3;
+              }
+
+              [zoom>=6]{
+                text-size: 20;
+                text-character-spacing: 8;
+              }
+
+            }
+      `);
+
+    var regionsLayer = new carto.layer.Layer(regionsDataset, regionsStyle);
+
+
+   //client.addLayers([nsrcRegions, activity_g]);
+    client.addLayer(regionsLayer);
+    client.getLeafletLayer().addTo(map);
+  
 
   </script>
 </body>
