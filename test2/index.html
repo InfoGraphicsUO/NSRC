@@ -78,7 +78,8 @@
     .highcharts-point-select {
       stroke: black;
       stroke-width: 4;
-      fill: initial; /*goal - keep to bar's original color, this currently doesn't work.*/
+      /*fill: initial; goal - keep to bar's original color, this currently doesn't work.*/
+      fill: grey;
 }
 
   </style>
@@ -90,11 +91,12 @@
     <div id="widgets">
       <div id="numActivityWidget" class="widget widget-formula">
         <h1>Worldwide NSRC Activities</h1>
-        <p><span class="js-activity-count" id="activity-count-result">xxx</span> activities</p>
+        
       </div>
       <div id="ActivityTypeWidget" class="widget">
-        <h1>Activity Types</h1>
-        <h6>Click the activity types below to filter the map</h6>
+        <h1>Activities by Type</h1>
+        <p><span class="js-activity-count" id="activity-count-result">xxx</span> activities</p>
+        <h6>Click the bars below to filter the map</h6>
         <div id="activityTypesChart"  data-highcharts-chart="0">
 
           <!-- chart goes here -->
@@ -198,7 +200,7 @@
     var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
     var activityStyle = new  carto.style.CartoCSS(`
         #layer {
-          marker-width: 7;
+          marker-width: 9;
           marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Attend technical conference", "Presentation", "Tutorial"), "=");
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
@@ -269,14 +271,14 @@
    //client.addLayers([nsrcRegions, activity_g]);
     client.addLayer(activityLayer);
     client.getLeafletLayer().addTo(map);
-    console.log("here 8");
+    //console.log("here 8");
 
     var popup = L.popup();
     activityLayer.on('featureClicked', function(featureEvent) {
       popup.setLatLng(featureEvent.latLng);
       popup.setContent("<h4>Activity Type</h4>" + featureEvent.data.activity_group + "<br/><h4>Activity</h4>"+ featureEvent.data.activity+  "<br/><h4>Start Date</h4>" + featureEvent.data.start_date_string);
       popup.openOn(map);
-      console.log("click")
+      //console.log("click")
     });
 
     var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'activity_group', {
@@ -288,23 +290,23 @@
     });
 
     activityTypesDataview.on('dataChanged', function(newData) {
-      console.log("here 7");
+      //console.log("here 7");
       var activityTypes = newData.categories.map(function(category) {
         return [category.name, category.value];
       }).sort(function(a, b) {
         return b[1] - a[1]
       });
       refreshActivityTypesWidget(activityTypes);
-      console.log("here 6");
+      //console.log("here 6");
     });
 
     numberOfActivities.on('dataChanged', function(newData) {
       refreshNumberOfActivitiesWidget(newData.result);
-      console.log("here 5");
+      //console.log("here 5");
     });
 
     var refreshNumberOfActivitiesWidget = function(numActivities) {
-      console.log("here 4");
+      //console.log("here 4");
       var widget = document.querySelector('#numActivityWidget');
       var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
       console.log("Number = " + numActivities);
@@ -312,17 +314,17 @@
 
     function refreshActivityTypesWidget(activityTypes) {
       activityTypesChart.series[0].setData(activityTypes, true);
-      console.log("here 3");
+     // console.log("here 3");
     };
 
     function appendLayerQuery(dataset, sqlBase, appendText) {
       var sql = sqlBase + ' ' + appendText;
       dataset.setQuery(sql);
-      console.log("here 2");
+     // console.log("here 2");
     };
 
     function resetLayerQuery(dataset, sqlBase) {
-      console.log("resetting");
+      //console.log("resetting");
       console.log(sqlBase);
 
       dataset.setQuery(sqlBase);
@@ -335,7 +337,7 @@
 
     client.addDataview(activityTypesDataview);
     client.addDataview(numberOfActivities);
-    console.log("here 1"  );
+    //console.log("here 1"  );
 
   </script>
 </body>
