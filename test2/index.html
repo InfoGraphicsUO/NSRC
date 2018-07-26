@@ -74,6 +74,13 @@
       color: green;
     }
 
+    /*stlye for selected bar on chart*/
+    .highcharts-point-select {
+      stroke: black;
+      stroke-width: 4;
+      fill: initial; /*goal - keep to bar's original color, this currently doesn't work.*/
+}
+
   </style>
 </head>
 
@@ -87,8 +94,8 @@
       </div>
       <div id="ActivityTypeWidget" class="widget">
         <h1>Activity Types</h1>
-        Click the activity types below to filter the map
-        <div id="activityTypesChart">
+        <h6>Click the activity types below to filter the map</h6>
+        <div id="activityTypesChart"  data-highcharts-chart="0">
 
           <!-- chart goes here -->
         </div><a href="javascript:resetLayerQuery(activityDataset, sqlActivities);">Show all activities</a>
@@ -97,6 +104,9 @@
   </div>
   <script>
     // Highcharts code
+
+    //activity colors. used by both the chart and the map.
+    var activityColors = ['#194B91', '#3A9F1D', '#F1A400', '#D62222', '#2C292A'];
 
     var activityTypesChart = new Highcharts.chart('activityTypesChart', {
       chart: {
@@ -126,6 +136,7 @@
       },
       plotOptions: {
         bar: {
+          colorByPoint: true,
           allowPointSelect: true,
           dataLabels: {
             enabled: true
@@ -148,7 +159,9 @@
               appendLayerQuery(activityDataset, sqlActivities, "WHERE activity_group = '" + this.name + "'");
             }
           }
-        }
+        },
+        //colors for bar chart
+        colors: activityColors
       }],
       exporting: {
         enabled: false
@@ -186,11 +199,11 @@
     var activityStyle = new  carto.style.CartoCSS(`
         #layer {
           marker-width: 7;
-          marker-fill: ramp([activity_group], (#66C5CC, #F6CF71, #F89C74, #DCB0F2, #87C55F), ("Workshop", "Assist with infrastructure", "Attend technical conference", "Presentation", "Tutorial"), "=");
+          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Attend technical conference", "Presentation", "Tutorial"), "=");
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
-          marker-line-width: 1;
-          marker-line-color: #888888;
+          marker-line-width: 0.5;
+          marker-line-color: #FFFFFF;
           marker-line-opacity: 1;
         }
       `);
@@ -258,7 +271,6 @@
     client.getLeafletLayer().addTo(map);
     console.log("here 8");
 
-
     var popup = L.popup();
     activityLayer.on('featureClicked', function(featureEvent) {
       popup.setLatLng(featureEvent.latLng);
@@ -310,7 +322,9 @@
     };
 
     function resetLayerQuery(dataset, sqlBase) {
-      console.log("resetting")
+      console.log("resetting");
+      console.log(sqlBase);
+
       dataset.setQuery(sqlBase);
       var selectedPoints = activityTypesChart.getSelectedPoints();
       $.each(selectedPoints, function(i, p) {
@@ -321,7 +335,7 @@
 
     client.addDataview(activityTypesDataview);
     client.addDataview(numberOfActivities);
-    console.log("here 1" +  );
+    console.log("here 1"  );
 
   </script>
 </body>
