@@ -10,6 +10,7 @@
 
   <!-- Fonts -->
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href="https://fonts.googleapis.com/css?family=Lato:400,700,900" rel="stylesheet">
 
   <!-- Include cartodb.js Library -->
   <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.28/carto.js"></script>
@@ -20,6 +21,10 @@
 
   <script src="https://code.highcharts.com/highcharts.js"></script>
   <script src="https://code.highcharts.com/modules/exporting.js"></script>
+
+  <!-- boostrap css + js -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ" crossorigin="anonymous">
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js" integrity="sha384-vBWWzlZJ8ea9aCX4pEW3rVHjgjt7zpkNpZk+02D9phzyeVkE+jo0ieGizqPLForn" crossorigin="anonymous"></script>
 
   <style>
     * {
@@ -35,7 +40,11 @@
     body {
       background: #f2f6f9;
       height: 100%;
-      font-family: "Open sans", Helvetica, Arial, sans-serif;
+      font-family: Lato, "Open sans", Helvetica, Arial, sans-serif;
+    }
+
+    h1 {
+      padding: 0 0;
     }
     
     #container {
@@ -47,6 +56,7 @@
     #map {
       flex: 1;
       margin: 10px;
+      border-radius: 8px;
     }
     
     #widgets {
@@ -62,7 +72,18 @@
     
     .widget h1 {
       font-size: 1.2em;
-      color: green;
+      color: #222222;
+    }
+
+    #ActivityTypeWidget h1 {
+      margin-bottom: .1em;
+      font-weight: 700;
+      color: #222222;
+    }
+
+    #ActivityTypeWidget h6 {
+      font-size: .8em;
+      margin-bottom: .25em;
     }
     
     .widget-formula .result {
@@ -71,7 +92,27 @@
 
     h4 {
       font-variant: small-caps;
-      color: green;
+      color: #222;
+    }
+
+    p {
+      margin-bottom: .1em;
+      font-weight: 700;
+    }
+
+    .btn .btn-secondary .btn-sm {
+      padding: auto auto;
+      margin: auto auto;
+      text-align: center;
+      max-width: 150px;
+    }
+
+    #numActivityWidget, #showRegionsWidget, #ActivityTypeWidget {
+      border-radius: 8px;
+    }
+
+    #numActivityWidget {
+      max-height: 2.5em;
     }
 
     /*stlye for selected bar on chart*/
@@ -80,7 +121,8 @@
       stroke-width: 4;
       /*fill: initial; goal - keep to bar's original color, this currently doesn't work.*/
       fill: grey;
-}
+    }
+
 
   </style>
 </head>
@@ -90,7 +132,7 @@
     <div id="map"></div>
     <div id="widgets">
       <div id="numActivityWidget" class="widget widget-formula">
-        <h1>Worldwide NSRC Activities</h1>
+        <h1 style="font-weight: 900">Worldwide NSRC Activities</h1>
         
       </div>
       <div id="showRegionsWidget" class="widget widget-formula">
@@ -103,7 +145,8 @@
         <div id="activityTypesChart"  data-highcharts-chart="0">
 
           <!-- chart goes here -->
-        </div><a href="javascript:resetLayerQuery(activityDataset, sqlActivities);">Show all activities</a>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm"><a href="javascript:resetLayerQuery(activityDataset, sqlActivities);" style="text-decoration: none; font-size: .75em" >Reset filter</a></div>
       </div>
     </div>
   </div>
@@ -115,7 +158,10 @@
 
     var activityTypesChart = new Highcharts.chart('activityTypesChart', {
       chart: {
-        type: 'bar'
+        type: 'bar',
+        height: 280,
+        spacingBottom: 0,
+        fontFamily: 'Lato'
       },
       title: {
         text: null
@@ -336,9 +382,7 @@
       activityTypesChart.redraw();
     };
 
-    client.addDataview(activityTypesDataview);
-    client.addDataview(numberOfActivities);
-    //console.log("here 1"  );
+
 
     // regions toggle
     document.getElementById('showRegions').checked = false;
@@ -353,6 +397,9 @@
             }
           }
 
+    client.addDataview(activityTypesDataview);
+    client.addDataview(numberOfActivities);
+    //console.log("here 1"  );
 
   
 
