@@ -93,6 +93,9 @@
         <h1>Worldwide NSRC Activities</h1>
         
       </div>
+      <div id="showRegionsWidget" class="widget widget-formula">
+          <input type="checkbox" id="showRegions" name="showRegions" onclick="showRegions();"/> Show Regions
+        </div>
       <div id="ActivityTypeWidget" class="widget">
         <h1>Activities by Type</h1>
         <p><span class="js-activity-count" id="activity-count-result">xxx</span> activities</p>
@@ -138,7 +141,7 @@
       },
       plotOptions: {
         bar: {
-          colorByPoint: true,
+          colorByPoint: true, // allows bars to be unique colors
           allowPointSelect: true,
           dataLabels: {
             enabled: true
@@ -162,8 +165,7 @@
             }
           }
         },
-        //colors for bar chart
-        colors: activityColors
+        colors: activityColors //colors for bar chart
       }],
       exporting: {
         enabled: false
@@ -171,12 +173,12 @@
     });
 
     //  CARTO.js code
-    var map = L.map('map').setView([36.270478, -7.595276], 2);
+    var map = L.map('map').setView([25.270478, -15.595276], 2);
 
     // Adding Voyager Basemap
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
       maxZoom: 18,
-      attribution: '&copy;<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy;<a href="https://carto.com/attribution">CARTO</a>'
+      attribution: '&copy;<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy;<a href="https://carto.com/attribution">CARTO</a> | <a href="https://www.highcharts.com/">Highcharts</a>'
     }).addTo(map);
 
     // Adding Voyager Labels
@@ -194,101 +196,6 @@
       username: 'infographics'
     });
 
-    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded";
-
-    var activityDataset = new carto.source.SQL(sqlActivities);
-    var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
-    var activityStyle = new  carto.style.CartoCSS(`
-        #layer {
-          marker-width: 9;
-          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Attend technical conference", "Presentation", "Tutorial"), "=");
-          marker-fill-opacity: 1;
-          marker-allow-overlap: true;
-          marker-line-width: 0.5;
-          marker-line-color: #FFFFFF;
-          marker-line-opacity: 1;
-        }
-      `);
-
-    
-
-    var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
-          featureClickColumns: ['activity','activity_group','start_date_string']
-    });
-
-
-   //client.addLayers([nsrcRegions, activity_g]);
-    client.addLayer(activityLayer);
-    client.getLeafletLayer().addTo(map);
-    //console.log("here 8");
-
-    var popup = L.popup();
-    activityLayer.on('featureClicked', function(featureEvent) {
-      popup.setLatLng(featureEvent.latLng);
-      popup.setContent("<h4>Activity Type</h4>" + featureEvent.data.activity_group + "<br/><h4>Activity</h4>"+ featureEvent.data.activity+  "<br/><h4>Start Date</h4>" + featureEvent.data.start_date_string);
-      popup.openOn(map);
-      //console.log("click")
-    });
-
-    var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'activity_group', {
-      limit: 100
-    });
-
-    var numberOfActivities = new carto.dataview.Formula(activityDataset, 'activity_group', {
-      operation: carto.operation.COUNT
-    });
-
-    activityTypesDataview.on('dataChanged', function(newData) {
-      //console.log("here 7");
-      var activityTypes = newData.categories.map(function(category) {
-        return [category.name, category.value];
-      }).sort(function(a, b) {
-        return b[1] - a[1]
-      });
-      refreshActivityTypesWidget(activityTypes);
-      //console.log("here 6");
-    });
-
-    numberOfActivities.on('dataChanged', function(newData) {
-      refreshNumberOfActivitiesWidget(newData.result);
-      //console.log("here 5");
-    });
-
-    var refreshNumberOfActivitiesWidget = function(numActivities) {
-      //console.log("here 4");
-      var widget = document.querySelector('#numActivityWidget');
-      var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
-      console.log("Number = " + numActivities);
-    };
-
-    function refreshActivityTypesWidget(activityTypes) {
-      activityTypesChart.series[0].setData(activityTypes, true);
-     // console.log("here 3");
-    };
-
-    function appendLayerQuery(dataset, sqlBase, appendText) {
-      var sql = sqlBase + ' ' + appendText;
-      dataset.setQuery(sql);
-     // console.log("here 2");
-    };
-
-    function resetLayerQuery(dataset, sqlBase) {
-      //console.log("resetting");
-      console.log(sqlBase);
-
-      dataset.setQuery(sqlBase);
-      var selectedPoints = activityTypesChart.getSelectedPoints();
-      $.each(selectedPoints, function(i, p) {
-        p.select(); //Set the selected points to unselected
-      });
-      activityTypesChart.redraw();
-    };
-
-    client.addDataview(activityTypesDataview);
-    client.addDataview(numberOfActivities);
-    //console.log("here 1"  );
-
-
 
     var sqlRegions = "SELECT * FROM nsrcregions";
 
@@ -301,7 +208,7 @@
         }
         #layer::outline {
           line-width: 2;
-          line-color: ramp([region], (#855C75, #D9AF6B, #AF6458, #736F4C, #526A83, #625377, #68855C, #9C9C5E, #A06177, #8C785D, #467378, #7C7C7C), ("Africa", "Europe", "Asia", "Middle East", "Central america and carribean", "South America", "Oceania", "North America", "Antarctica"), "=");
+          line-color: ramp([region], (#C3ACBA, #D9AF6B, #AF6458, #736F4C, #526A83, #625377, #68855C, #9C9C5E, #A06177, #8C785D, #467378, #7C7C7C), ("Africa", "Europe", "Asia", "Middle East", "Central america and carribean", "South America", "Oceania", "North America", "Antarctica"), "=");
           line-opacity: 1;
         }
 
@@ -337,6 +244,116 @@
    //client.addLayers([nsrcRegions, activity_g]);
     client.addLayer(regionsLayer);
     client.getLeafletLayer().addTo(map);
+
+
+    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded";
+
+    var activityDataset = new carto.source.SQL(sqlActivities);
+    var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
+    var activityStyle = new  carto.style.CartoCSS(`
+        #layer {
+          marker-width: 9;
+          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Attend technical conference", "Presentation", "Tutorial"), "=");
+          marker-fill-opacity: 1;
+          marker-allow-overlap: true;
+          marker-line-width: 0.5;
+          marker-line-color: #FFFFFF;
+          marker-line-opacity: 1;
+        }
+      `);
+
+    
+
+    var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
+          featureClickColumns: ['activity','activity_group','start_date_string','end_date_string']
+    });
+
+
+   //client.addLayers([nsrcRegions, activity_g]);
+    client.addLayer(activityLayer);
+    client.getLeafletLayer().addTo(map);
+    //console.log("here 8");
+
+    var popup = L.popup();
+    activityLayer.on('featureClicked', function(featureEvent) {
+      popup.setLatLng(featureEvent.latLng);
+      popup.setContent("<h4>Activity Type</h4>" + featureEvent.data.activity_group + "<br/><h4>Activity</h4>"+ featureEvent.data.activity+  "<br/><h4>Dates</h4>" + featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string);
+      popup.openOn(map);
+      //console.log("click")
+    });
+
+    var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'activity_group', {
+      limit: 100
+    });
+
+    var numberOfActivities = new carto.dataview.Formula(activityDataset, 'activity_group', {
+      operation: carto.operation.COUNT
+    });
+
+    activityTypesDataview.on('dataChanged', function(newData) {
+      //console.log("here 7");
+      var activityTypes = newData.categories.map(function(category) {
+        return [category.name, category.value];
+      }).sort(function(a, b) {
+        return b[1] - a[1]
+      });
+      refreshActivityTypesWidget(activityTypes);
+      //console.log("here 6");
+    });
+
+    numberOfActivities.on('dataChanged', function(newData) {
+      refreshNumberOfActivitiesWidget(newData.result);
+      //console.log("here 5");
+    });
+
+    var refreshNumberOfActivitiesWidget = function(numActivities) {
+      //console.log("here 4");
+      var widget = document.querySelector('#numActivityWidget');
+      var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
+      //console.log("Number = " + numActivities);
+    };
+
+    function refreshActivityTypesWidget(activityTypes) {
+      activityTypesChart.series[0].setData(activityTypes, true);
+     // console.log("here 3");
+    };
+
+    function appendLayerQuery(dataset, sqlBase, appendText) {
+      var sql = sqlBase + ' ' + appendText;
+      dataset.setQuery(sql);
+     // console.log("here 2");
+    };
+
+    function resetLayerQuery(dataset, sqlBase) {
+      //console.log("resetting");
+      console.log(sqlBase);
+
+      dataset.setQuery(sqlBase);
+      var selectedPoints = activityTypesChart.getSelectedPoints();
+      $.each(selectedPoints, function(i, p) {
+        p.select(); //Set the selected points to unselected
+      });
+      activityTypesChart.redraw();
+    };
+
+    client.addDataview(activityTypesDataview);
+    client.addDataview(numberOfActivities);
+    //console.log("here 1"  );
+
+    // regions toggle
+    document.getElementById('showRegions').checked = false;
+          showRegions();
+
+    function showRegions() {
+            if (document.getElementById('showRegions').checked) 
+            {
+              regionsLayer.show();
+            } else {
+              regionsLayer.hide();
+            }
+          }
+
+
   
 
   </script>
