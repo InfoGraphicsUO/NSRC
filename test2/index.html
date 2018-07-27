@@ -125,14 +125,11 @@
 
 
   </style>
-=======
   <!-- NSRC CSS -->
   <link rel="stylesheet" href="css/nsrc.css">
 
   <!-- Tether -->
   <script href="tether-1.3.3"></script>
-
->>>>>>> cbe5be972bdc59e00183b29dbbcad04ee2a19030
 </head>
 
 <body>
@@ -310,7 +307,7 @@
         point: {
           events: {
             click: function() {
-              appendLayerQuery(regionsDataset, sqlRegions, "WHERE region = '" + this.name + "'");
+              appendLayerQuery(regionsDataset, sqlRegionsWidget, "WHERE region = '" + this.name + "'");
             }
           }
         },
@@ -348,9 +345,12 @@
 
 
     var sqlRegions = "SELECT * FROM nsrcregions";
+    var sqlRegionsWidget = "SELECT * FROM nsrc_activities_jan23_geocoded";
 
-    var regionsDataset = new carto.source.SQL(sqlRegions);
-    var regionsDatasetForWidget = new carto.source.SQL(sqlRegions);
+    var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
+    
+    var regionsDataset = new carto.source.SQL(sqlRegionsWidget);
+    var regionsDatasetForWidget = new carto.source.SQL(sqlRegionsWidget);
     var regionsStyle = new  carto.style.CartoCSS(`
         #layer {
           polygon-fill: #e2e1c4;
@@ -388,7 +388,7 @@
             }
       `);
 
-    var regionsLayer = new carto.layer.Layer(regionsDataset, regionsStyle);
+    var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
 
 
    //client.addLayers([nsrcRegions, activity_g]);
@@ -487,15 +487,15 @@
     };
 
 
-
+/*
 
     // regions Dataview
-/*
+
     var regionsDataview = new carto.dataview.Category(regionsDatasetForWidget, 'region', {
       limit: 100
     });
 
-    var numberOfActivities = new carto.dataview.Formula(regionsDataset, 'region', {
+    var numberOfRegions = new carto.dataview.Formula(regionsDataset, 'region', {
       operation: carto.operation.COUNT
     });
 
@@ -510,7 +510,7 @@
       //console.log("here 6");
     });
 
-    numberOfActivities.on('dataChanged', function(newData) {
+    numberOfRegions.on('dataChanged', function(newData) {
       refreshNumberOfActivitiesByRegionWidget(newData.result);
       //console.log("here 5");
     });
@@ -522,7 +522,7 @@
       //console.log("Number = " + numActivities);
     };
 
-    function refreshActivityTypesWidget(activityTypes) {
+    function refreshRegionsWidget(activityTypes) {
       activityTypesChart.series[0].setData(activityTypes, true);
      // console.log("here 3");
     };
@@ -562,6 +562,8 @@
 
     client.addDataview(activityTypesDataview);
     client.addDataview(numberOfActivities);
+    client.addDataview(regionsDataview);
+    client.addDataview(numberOfRegions);
     //console.log("here 1"  );
 
   
