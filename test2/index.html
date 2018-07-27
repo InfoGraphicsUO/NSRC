@@ -42,19 +42,47 @@
         <h1 style="font-weight: 900">Worldwide NSRC Activities</h1>
         
       </div>
+      
       <div id="showRegionsWidget" class="widget widget-formula">
           <input type="checkbox" id="showRegions" name="showRegions" onclick="showRegions();"/> Show Regions
-        </div>
+      </div>
+
       <div id="ActivityTypeWidget" class="widget">
         <h1>Activities by Type</h1>
-        <p><span class="js-activity-count" id="activity-count-result">xxx</span> activities</p>
+        <p>
+          <span class="js-activity-count" id="activity-count-result">xxx</span> activities
+        </p>
+        
         <h6>Click the bars below to filter the map</h6>
-        <div id="activityTypesChart"  data-highcharts-chart="0">
+          
+          <div id="activityTypesChart"  data-highcharts-chart="0">
+
+
+            <!-- chart goes here -->
+          </div>
+            <button type="button" class="btn btn-secondary btn-sm"><a href="javascript:resetLayerQuery(activityDataset, sqlActivities);" style="text-decoration: none; font-size: .75em" >Reset filter</a></button>
+          
+      </div>
+
+      <div id="RegionsWidget" class="widget">
+        <h1>Activities by Region</h1>
+        <p>
+          <span class="js-activity-count" id="regions-count-result">xxx</span> activities
+        </p>
+        
+        <h6>Click the bars below to filter the map</h6>
+        
+          <div id="regionsChart"  data-highcharts-chart="0">
+          
 
           <!-- chart goes here -->
         </div>
-        <button type="button" class="btn btn-secondary btn-sm"><a href="javascript:resetLayerQuery(activityDataset, sqlActivities);" style="text-decoration: none; font-size: .75em" >Reset filter</a></div>
+
+
+        <button type="button" class="btn btn-secondary btn-sm"><a href="javascript:resetLayerQuery(activityDataset, sqlActivities);" style="text-decoration: none; font-size: .75em" >Reset filter</a></button>
+
       </div>
+
     </div>
   </div>
   <script>
@@ -64,7 +92,7 @@
     var activityColors = ['#194B91', '#3A9F1D', '#F1A400', '#D62222', '#2C292A'];
     //var regionColors = ['#C3ACBA', '#B0BBC0', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
 
-        var activityTypesChart = new Highcharts.chart('activityTypesChart', {
+    var activityTypesChart = new Highcharts.chart('activityTypesChart', {
       chart: {
         type: 'bar',
         height: 280,
@@ -125,9 +153,73 @@
         enabled: false
       }
     });
+/*
+    // Regions HighChart
 
-    
-    
+    var regionsColors = ['#C3ACBA', '#B0BBC0', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
+
+    var regionsChart = new Highcharts.chart('regionsChart', {
+      chart: {
+        type: 'bar',
+        height: 280,
+        spacingBottom: 0,
+        fontFamily: 'Lato'
+      },
+      title: {
+        text: null
+      },
+      xAxis: {
+        type: 'category',
+        title: {
+          text: null
+        }
+      },
+      yAxis: {
+        min: 0,
+        title: {
+          text: 'Number of Activities'
+        },
+        labels: {
+          overflow: 'justify'
+        }
+      },
+      tooltip: {
+        enabled: false,
+        valueSuffix: ' millions'
+      },
+      plotOptions: {
+        bar: {
+          colorByPoint: true, // allows bars to be unique colors
+          allowPointSelect: true,
+          dataLabels: {
+            enabled: true
+          }
+        }
+      },
+      credits: {
+        enabled: false
+      },
+      legend: {
+        enabled: false
+      },
+      series: [{
+        name: 's1',
+        data: null,
+        cursor: 'pointer',
+        point: {
+          events: {
+            click: function() {
+              appendLayerQuery(regionsDataset, sqlRegions, "WHERE region = '" + this.name + "'");
+            }
+          }
+        },
+        colors: regionsColors //colors for bar chart
+      }],
+      exporting: {
+        enabled: false
+      }
+    });    
+*/
 
     //  CARTO.js code
     var map = L.map('map').setView([25.270478, -15.595276], 2);
@@ -294,6 +386,65 @@
     };
 
 
+
+
+    // regions Dataview
+/*
+    var regionsDataview = new carto.dataview.Category(regionsDatasetForWidget, 'region', {
+      limit: 100
+    });
+
+    var numberOfActivities = new carto.dataview.Formula(regionsDataset, 'region', {
+      operation: carto.operation.COUNT
+    });
+
+    regionsDataview.on('dataChanged', function(newData) {
+      //console.log("here 7");
+      var regionsVar = newData.categories.map(function(category) {
+        return [category.name, category.value];
+      }).sort(function(a, b) {
+        return b[1] - a[1]
+      });
+      refreshRegionsWidget(regionsVar);
+      //console.log("here 6");
+    });
+
+    numberOfActivities.on('dataChanged', function(newData) {
+      refreshNumberOfActivitiesByRegionWidget(newData.result);
+      //console.log("here 5");
+    });
+
+    var refreshNumberOfActivitiesByRegionWidget = function(numActivities) {
+      //console.log("here 4");
+      var widget = document.querySelector('#numActivityWidget');
+      var labelActivities = $("#regions-count-result").text(Math.floor(numActivities));
+      //console.log("Number = " + numActivities);
+    };
+
+    function refreshActivityTypesWidget(activityTypes) {
+      activityTypesChart.series[0].setData(activityTypes, true);
+     // console.log("here 3");
+    };
+
+    function appendLayerQuery(dataset, sqlBase, appendText) {
+      var sql = sqlBase + ' ' + appendText;
+      dataset.setQuery(sql);
+     // console.log("here 2");
+    };
+
+    function resetLayerQuery(dataset, sqlBase) {
+      //console.log("resetting");
+      console.log(sqlBase);
+
+      dataset.setQuery(sqlBase);
+      var selectedPoints = activityTypesChart.getSelectedPoints();
+      $.each(selectedPoints, function(i, p) {
+        p.select(); //Set the selected points to unselected
+      });
+      activityTypesChart.redraw();
+    };    
+
+*/
 
     // regions toggle
     document.getElementById('showRegions').checked = false;
