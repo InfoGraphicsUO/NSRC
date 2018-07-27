@@ -29,6 +29,9 @@
   <!-- NSRC CSS -->
   <link rel="stylesheet" href="css/nsrc.css">
 
+  <!-- Tether -->
+  <script href="tether-1.3.3"></script>
+
 </head>
 
 <body>
@@ -164,7 +167,7 @@
    //client.addLayers([nsrcRegions, activity_g]);
     client.addLayer(activityLayer);
     client.getLeafletLayer().addTo(map);
-    //console.log("here 8");
+    // console.log("here 8");
 
     var popup = L.popup();
     activityLayer.on('featureClicked', function(featureEvent) {
