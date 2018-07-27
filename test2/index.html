@@ -64,6 +64,68 @@
     var activityColors = ['#194B91', '#3A9F1D', '#F1A400', '#D62222', '#2C292A'];
     //var regionColors = ['#C3ACBA', '#B0BBC0', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
 
+        var activityTypesChart = new Highcharts.chart('activityTypesChart', {
+      chart: {
+        type: 'bar',
+        height: 280,
+        spacingBottom: 0,
+        fontFamily: 'Lato'
+      },
+      title: {
+        text: null
+      },
+      xAxis: {
+        type: 'category',
+        title: {
+          text: null
+        }
+      },
+      yAxis: {
+        min: 0,
+        title: {
+          text: 'Number of Activities'
+        },
+        labels: {
+          overflow: 'justify'
+        }
+      },
+      tooltip: {
+        enabled: false,
+        valueSuffix: ' millions'
+      },
+      plotOptions: {
+        bar: {
+          colorByPoint: true, // allows bars to be unique colors
+          allowPointSelect: true,
+          dataLabels: {
+            enabled: true
+          }
+        }
+      },
+      credits: {
+        enabled: false
+      },
+      legend: {
+        enabled: false
+      },
+      series: [{
+        name: 's1',
+        data: null,
+        cursor: 'pointer',
+        point: {
+          events: {
+            click: function() {
+              appendLayerQuery(activityDataset, sqlActivities, "WHERE activity_group = '" + this.name + "'");
+            }
+          }
+        },
+        colors: activityColors //colors for bar chart
+      }],
+      exporting: {
+        enabled: false
+      }
+    });
+
     
     
 
