@@ -153,7 +153,37 @@
       }
     });
 
-    // Regions HighChart
+    
+
+    //  CARTO.js code
+    var map = L.map('map').setView([25.270478, -15.595276], 2);
+
+    // Adding Voyager Basemap
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy;<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy;<a href="https://carto.com/attribution">CARTO</a> | <a href="https://www.highcharts.com/">Highcharts</a>'
+    }).addTo(map);
+
+    // Adding Voyager Labels
+    //L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}.png', {
+      //maxZoom: 18,
+      //attribution: '&copy;<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy;<a href="https://carto.com/attribution">CARTO</a>',
+      //zIndex: 100
+    //}).addTo(map);
+
+    L.control.scale().addTo(map);
+
+
+    var client = new carto.Client({
+      apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
+      username: 'infographics'
+    });
+
+
+    
+   
+
+// Regions HighChart
 
     var regionsColors = ['#C3ACBA', '#B0BBC0', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
 
@@ -220,32 +250,7 @@
     });    
 
 
-    //  CARTO.js code
-    var map = L.map('map').setView([25.270478, -15.595276], 2);
-
-    // Adding Voyager Basemap
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
-      maxZoom: 18,
-      attribution: '&copy;<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy;<a href="https://carto.com/attribution">CARTO</a> | <a href="https://www.highcharts.com/">Highcharts</a>'
-    }).addTo(map);
-
-    // Adding Voyager Labels
-    //L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}.png', {
-      //maxZoom: 18,
-      //attribution: '&copy;<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy;<a href="https://carto.com/attribution">CARTO</a>',
-      //zIndex: 100
-    //}).addTo(map);
-
-    L.control.scale().addTo(map);
-
-
-    var client = new carto.Client({
-      apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
-      username: 'infographics'
-    });
-
-
-    var sqlRegions = "SELECT * FROM nsrcregions";
+var sqlRegions = "SELECT * FROM nsrcregions";
     var sqlRegionsWidget = "SELECT * FROM nsrc_activities_jan23_geocoded";
 
     var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
@@ -259,7 +264,7 @@
         }
         #layer::outline {
           line-width: 2;
-          line-color: ramp([region], (#C3ACBA, #B0BBC0, #8AC9C1, #EFD492, #F9CCA8, #F4BDAF, #68855C, #B5CB9E, #A06177, #8C785D, #467378, #7C7C7C), ("Africa", "Europe", "Asia", "Middle East", "Central america and carribean", "South America", "Oceania", "North America", "Antarctica"), "=");
+          line-color: ramp([region], (#C3ACBA, #B0BBC0, #8AC9C1, #EFD492, #F4BDAF, #F4BDAF, #68855C, #B5CB9E, #A06177, #8C785D, #467378, #7C7C7C), ("Africa", "Europe", "Asia", "Middle East", "Central america and carribean", "South America", "Oceania", "North America", "Antarctica"), "=");
           line-opacity: 1;
         }
 
@@ -295,6 +300,76 @@
    //client.addLayers([nsrcRegions, activity_g]);
     client.addLayer(regionsLayer);
     client.getLeafletLayer().addTo(map);
+
+    
+    // regions Dataview
+
+    var regionsDataview = new carto.dataview.Category(regionsDatasetForWidget, 'region', {
+      limit: 100
+    });
+
+    var numberOfRegions = new carto.dataview.Formula(regionsDataset, 'region', {
+      operation: carto.operation.COUNT
+    });
+
+    regionsDataview.on('dataChanged', function(newData) {
+      //console.log("here 7");
+      var regionsVar = newData.categories.map(function(category) {
+        return [category.name, category.value];
+      }).sort(function(a, b) {
+        return b[1] - a[1]
+      });
+      refreshRegionsWidget(regionsVar);
+      //console.log("here 6");
+    });
+
+    numberOfRegions.on('dataChanged', function(newData) {
+      refreshNumberOfActivitiesByRegionWidget(newData.result);
+      //console.log("here 5");
+    });
+
+    var refreshNumberOfActivitiesByRegionWidget = function(numActivities) {
+      //console.log("here 4");
+      var widget = document.querySelector('#numActivityWidget');
+      var labelActivities = $("#regions-count-result").text(Math.floor(numActivities));
+      //console.log("Number = " + numActivities);
+    };
+
+    function refreshRegionsWidget(regionsVar) {
+      regionsChart.series[0].setData(regionsVar, true);
+     // console.log("here 3");
+    };
+
+    function appendLayerQuery(dataset, sqlBase, appendText) {
+      var sql = sqlBase + ' ' + appendText;
+      dataset.setQuery(sql);
+     // console.log("here 2");
+    };
+
+    function resetLayerQuery(dataset, sqlBase) {
+      //console.log("resetting");
+      console.log(sqlBase);
+
+      dataset.setQuery(sqlBase);
+      var selectedPoints = regionsChart.getSelectedPoints();
+      $.each(selectedPoints, function(i, p) {
+        p.select(); //Set the selected points to unselected
+      });
+      regionsChart.redraw();
+    }; 
+
+    // regions toggle
+    document.getElementById('showRegions').checked = false;
+          showRegions();
+
+    function showRegions() {
+            if (document.getElementById('showRegions').checked) 
+            {
+              regionsLayer.show();
+            } else {
+              regionsLayer.hide();
+            }
+          }
 
 
     var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded";
@@ -389,77 +464,6 @@
 
 
 
-
-    // regions Dataview
-
-    var regionsDataview = new carto.dataview.Category(regionsDatasetForWidget, 'region', {
-      limit: 100
-    });
-
-    var numberOfRegions = new carto.dataview.Formula(regionsDataset, 'region', {
-      operation: carto.operation.COUNT
-    });
-
-    regionsDataview.on('dataChanged', function(newData) {
-      //console.log("here 7");
-      var regionsVar = newData.categories.map(function(category) {
-        return [category.name, category.value];
-      }).sort(function(a, b) {
-        return b[1] - a[1]
-      });
-      refreshRegionsWidget(regionsVar);
-      //console.log("here 6");
-    });
-
-    numberOfRegions.on('dataChanged', function(newData) {
-      refreshNumberOfActivitiesByRegionWidget(newData.result);
-      //console.log("here 5");
-    });
-
-    var refreshNumberOfActivitiesByRegionWidget = function(numActivities) {
-      //console.log("here 4");
-      var widget = document.querySelector('#numActivityWidget');
-      var labelActivities = $("#regions-count-result").text(Math.floor(numActivities));
-      //console.log("Number = " + numActivities);
-    };
-
-    function refreshRegionsWidget(regionsVar) {
-      regionsChart.series[0].setData(regionsVar, true);
-     // console.log("here 3");
-    };
-
-    function appendLayerQuery(dataset, sqlBase, appendText) {
-      var sql = sqlBase + ' ' + appendText;
-      dataset.setQuery(sql);
-     // console.log("here 2");
-    };
-
-    function resetLayerQuery(dataset, sqlBase) {
-      //console.log("resetting");
-      console.log(sqlBase);
-
-      dataset.setQuery(sqlBase);
-      var selectedPoints = regionsChart.getSelectedPoints();
-      $.each(selectedPoints, function(i, p) {
-        p.select(); //Set the selected points to unselected
-      });
-      regionsChart.redraw();
-    };    
-
-
-
-    // regions toggle
-    document.getElementById('showRegions').checked = false;
-          showRegions();
-
-    function showRegions() {
-            if (document.getElementById('showRegions').checked) 
-            {
-              regionsLayer.show();
-            } else {
-              regionsLayer.hide();
-            }
-          }
 
     client.addDataview(activityTypesDataview);
     client.addDataview(numberOfActivities);
