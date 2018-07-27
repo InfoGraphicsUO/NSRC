@@ -52,7 +52,18 @@ h1 {
   color: #222222;
 }
 
+#RegionsWidget h1 {
+  margin-bottom: .1em;
+  font-weight: 700;
+  color: #222222;
+}
+
 #ActivityTypeWidget h6 {
+  font-size: .8em;
+  margin-bottom: .25em;
+}
+
+#RegionsWidget h6 {
   font-size: .8em;
   margin-bottom: .25em;
 }
