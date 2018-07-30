@@ -73,8 +73,11 @@ h1 {
 }
 
 h4 {
-  font-variant: small-caps;
   color: #222;
+  font-family: Lato;
+  font-size: 1.2em;
+  font-weight: 700;
+  margin-bottom: 0;
 }
 
 p {
@@ -95,6 +98,11 @@ p {
 
 #numActivityWidget {
   max-height: 2.5em;
+}
+
+.popup h4 {
+  font-family: Lato;
+  font-size: 1em;
 }
 
 /*stlye for selected bar on chart*/

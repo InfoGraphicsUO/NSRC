@@ -39,8 +39,11 @@
     <div id="widgets">
       <div id="numActivityWidget" class="widget widget-formula">
         <h1 style="font-weight: 900">Worldwide NSRC Activities</h1>
-        
+        <!-- <p>
+          <span class="js-activity-count" id="activity-count-result">xxx</span> visible activities
+        </p> -->
       </div>
+              
       
       <div id="showRegionsWidget" class="widget widget-formula">
           <input type="checkbox" id="showRegions" name="showRegions" onclick="showRegions();"/> Show Regions
@@ -58,8 +61,8 @@
 
 
             <!-- chart goes here -->
-          </div>
-            <button type="button" class="btn btn-secondary btn-sm"><a href="javascript:resetLayerQuery(activityDataset, sqlActivities);" style="text-decoration: none; font-size: .75em" >Reset filter</a></button>
+          </div> 
+            <button type="button" class="btn btn-secondary btn-sm"><a href="javascript:resetLayerQueryA(activityDataset, sqlActivities);" style="text-decoration: none; font-size: .75em" >Reset filter</a></button> <!-- to do refresh both charts? -->
           
       </div>
 
@@ -78,7 +81,7 @@
         </div>
 
 
-        <button type="button" class="btn btn-secondary btn-sm"><a href="javascript:resetLayerQuery(activityDataset, sqlActivities);" style="text-decoration: none; font-size: .75em" >Reset filter</a></button>
+        <button type="button" class="btn btn-secondary btn-sm"><a href="javascript:resetLayerQueryR(activityDataset, sqlActivities);" style="text-decoration: none; font-size: .75em" >Reset filter</a></button>
 
       </div>
 
@@ -91,8 +94,14 @@
     var activityColors = ['#194B91', '#3A9F1D', '#F1A400', '#D62222', '#2C292A'];
     //var regionColors = ['#C3ACBA', '#B0BBC0', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
 
-    var activityTypesChart = new Highcharts.chart('activityTypesChart', {
+    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded";
+    var activityDataset = new carto.source.SQL(sqlActivities);
+    var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
+
+    // var activityTypesChart = new Highcharts.chart('activityTypesChart', {
+    var activityTypesChart = new Highcharts.chart({
       chart: {
+        renderTo:'activityTypesChart',
         type: 'bar',
         height: 280,
         spacingBottom: 0,
@@ -187,8 +196,10 @@
 
     var regionsColors = ['#C3ACBA', '#B0BBC0', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
 
-    var regionsChart = new Highcharts.chart('regionsChart', {
+    // var regionsChart = new Highcharts.chart('regionsChart', {
+    var regionsChart = new Highcharts.chart({
       chart: {
+        renderTo:'regionsChart',
         type: 'bar',
         height: 280,
         spacingBottom: 0,
@@ -238,7 +249,7 @@
         point: {
           events: {
             click: function() {
-              appendLayerQuery(regionsDataset, sqlRegionsWidget, "WHERE region = '" + this.name + "'");
+              appendLayerQuery(activityDataset, sqlActivities, "WHERE region = '" + this.name + "'");
             }
           }
         },
@@ -249,14 +260,16 @@
       }
     });    
 
-
-var sqlRegions = "SELECT * FROM nsrcregions";
-    var sqlRegionsWidget = "SELECT * FROM nsrc_activities_jan23_geocoded";
+    //bg regions
+    var sqlRegions = "SELECT * FROM nsrcregions";
+    //var sqlRegionsWidget = "SELECT * FROM nsrc_activities_jan23_geocoded";
 
     var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
     
-    var regionsDataset = new carto.source.SQL(sqlRegionsWidget);
-    var regionsDatasetForWidget = new carto.source.SQL(sqlRegionsWidget);
+
+    //regions filter
+    var regionsDataset = new carto.source.SQL(sqlActivities);
+    var regionsDatasetForWidget = new carto.source.SQL(sqlActivities);
     var regionsStyle = new  carto.style.CartoCSS(`
         #layer {
           polygon-fill: #e2e1c4;
@@ -293,22 +306,18 @@ var sqlRegions = "SELECT * FROM nsrcregions";
 
             }
       `);
-
+    //bg regions
     var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
-
-
-   //client.addLayers([nsrcRegions, activity_g]);
     client.addLayer(regionsLayer);
     client.getLeafletLayer().addTo(map);
 
     
-    // regions Dataview
-
+    // regions chart Dataview
     var regionsDataview = new carto.dataview.Category(regionsDatasetForWidget, 'region', {
       limit: 100
     });
 
-    var numberOfRegions = new carto.dataview.Formula(regionsDataset, 'region', {
+    var numberOfRegions = new carto.dataview.Formula(activityDataset, 'region', {
       operation: carto.operation.COUNT
     });
 
@@ -323,11 +332,13 @@ var sqlRegions = "SELECT * FROM nsrcregions";
       //console.log("here 6");
     });
 
+    //when region data count changes, call refreshNumberOfActivitiesByRegionWidget() 
     numberOfRegions.on('dataChanged', function(newData) {
       refreshNumberOfActivitiesByRegionWidget(newData.result);
       //console.log("here 5");
     });
 
+    //changes label value
     var refreshNumberOfActivitiesByRegionWidget = function(numActivities) {
       //console.log("here 4");
       var widget = document.querySelector('#numActivityWidget');
@@ -340,13 +351,14 @@ var sqlRegions = "SELECT * FROM nsrcregions";
      // console.log("here 3");
     };
 
-    function appendLayerQuery(dataset, sqlBase, appendText) {
+  /*  function appendLayerQuery(dataset, sqlBase, appendText) {
       var sql = sqlBase + ' ' + appendText;
       dataset.setQuery(sql);
      // console.log("here 2");
     };
 
-    function resetLayerQuery(dataset, sqlBase) {
+*/
+    function resetLayerQueryR(dataset, sqlBase) {
       //console.log("resetting");
       console.log(sqlBase);
 
@@ -372,10 +384,9 @@ var sqlRegions = "SELECT * FROM nsrcregions";
           }
 
 
-    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded";
+  //  var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded";
 
-    var activityDataset = new carto.source.SQL(sqlActivities);
-    var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
+
     var activityStyle = new  carto.style.CartoCSS(`
         #layer {
           marker-width: 9;
@@ -385,6 +396,12 @@ var sqlRegions = "SELECT * FROM nsrcregions";
           marker-line-width: 0.5;
           marker-line-color: #FFFFFF;
           marker-line-opacity: 1;
+          [zoom > 4] {
+            marker-width: 12;
+          }
+          [zoom = 10] {
+            marker-width: 25;
+          }
         }
       `);
 
@@ -403,13 +420,13 @@ var sqlRegions = "SELECT * FROM nsrcregions";
     var popup = L.popup();
     activityLayer.on('featureClicked', function(featureEvent) {
       popup.setLatLng(featureEvent.latLng);
-      popup.setContent("<h4>Activity Type</h4>" + featureEvent.data.activity_group + "<br/><h4>Activity</h4>"+ featureEvent.data.activity+  "<br/><h4>Dates</h4>" + featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string);
+      popup.setContent("<h4>Activity Type</h4>" + featureEvent.data.activity_group + "<br><br/><h4>Activity</h4>"+ featureEvent.data.activity+  "<br><br/><h4>Dates</h4>" + featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string);
       popup.openOn(map);
       //console.log("click")
     });
 
     var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'activity_group', {
-      limit: 100
+       limit: 100
     });
 
     var numberOfActivities = new carto.dataview.Formula(activityDataset, 'activity_group', {
@@ -417,14 +434,14 @@ var sqlRegions = "SELECT * FROM nsrcregions";
     });
 
     activityTypesDataview.on('dataChanged', function(newData) {
-      //console.log("here 7");
+      
       var activityTypes = newData.categories.map(function(category) {
         return [category.name, category.value];
       }).sort(function(a, b) {
         return b[1] - a[1]
       });
+      console.log(activityTypes);
       refreshActivityTypesWidget(activityTypes);
-      //console.log("here 6");
     });
 
     numberOfActivities.on('dataChanged', function(newData) {
@@ -440,8 +457,9 @@ var sqlRegions = "SELECT * FROM nsrcregions";
     };
 
     function refreshActivityTypesWidget(activityTypes) {
+      console.log(activityTypes);
       activityTypesChart.series[0].setData(activityTypes, true);
-     // console.log("here 3");
+     
     };
 
     function appendLayerQuery(dataset, sqlBase, appendText) {
@@ -450,7 +468,7 @@ var sqlRegions = "SELECT * FROM nsrcregions";
      // console.log("here 2");
     };
 
-    function resetLayerQuery(dataset, sqlBase) {
+    function resetLayerQueryA(dataset, sqlBase) {
       //console.log("resetting");
       console.log(sqlBase);
 
