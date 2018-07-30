@@ -18,6 +18,25 @@ h1 {
   padding: 0 0;
 }
     
+h4 {
+  color: #222;
+  font-family: Lato;
+  font-size: 1.2em;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+p {
+  margin-bottom: .1em;
+  font-weight: 700;
+}
+
+h5 {
+  margin-bottom: -.5em;
+  font-size: 1em;
+  font-family: Lato;
+}
+
 #container {
   display: flex;
   width: 100%;
@@ -70,19 +89,6 @@ h1 {
 
 .widget-formula .result {
   font-size: 2em;
-}
-
-h4 {
-  color: #222;
-  font-family: Lato;
-  font-size: 1.2em;
-  font-weight: 700;
-  margin-bottom: 0;
-}
-
-p {
-  margin-bottom: .1em;
-  font-weight: 700;
 }
 
 .btn .btn-secondary .btn-sm {

@@ -277,7 +277,7 @@
         }
         #layer::outline {
           line-width: 2;
-          line-color: ramp([region], (#C3ACBA, #B0BBC0, #8AC9C1, #EFD492, #F4BDAF, #F4BDAF, #68855C, #B5CB9E, #A06177, #8C785D, #467378, #7C7C7C), ("Africa", "Europe", "Asia", "Middle East", "Central america and carribean", "South America", "Oceania", "North America", "Antarctica"), "=");
+          line-color: ramp([region], (#C3ACBA, #F9CCA8, #B0BBC0, #F4BDAF, #EFD492, #EFD492, #B0BBC0, #8AC9C1, #A06177, #8C785D, #467378, #7C7C7C), ("Africa", "Europe", "Asia", "Middle East", "Central america and carribean", "South America", "Oceania", "North America", "Antarctica"), "=");
           line-opacity: 1;
         }
 
@@ -418,9 +418,9 @@
     // console.log("here 8");
 
     var popup = L.popup();
-    activityLayer.on('featureClicked', function(featureEvent) {
+    activityLayer.on('featureOver', function(featureEvent) {
       popup.setLatLng(featureEvent.latLng);
-      popup.setContent("<h4>Activity Type</h4>" + featureEvent.data.activity_group + "<br><br/><h4>Activity</h4>"+ featureEvent.data.activity+  "<br><br/><h4>Dates</h4>" + featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string);
+      popup.setContent("<h4>Activity Type</h4>" + "<h5 class = 'acttype'>" + featureEvent.data.activity_group + "</h5>" + "<br/><h4>Activity</h4>"+ "<h5>" + featureEvent.data.activity + "</h5>" + "<br/><h4>Dates</h4>" + "<h5>"+ featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string + "</h5><br>");
       popup.openOn(map);
       //console.log("click")
     });
