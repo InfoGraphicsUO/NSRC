@@ -98,7 +98,7 @@ h5 {
   max-width: 150px;
 }
 
-#numActivityWidget, #showRegionsWidget, #ActivityTypeWidget {
+#numActivityWidget, #showRegionsWidget, #ActivityTypeWidget, #RegionsWidget {
   border-radius: 8px;
 }
 

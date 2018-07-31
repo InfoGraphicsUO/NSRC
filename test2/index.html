@@ -196,7 +196,8 @@
         type: 'bar',
         height: 280,
         spacingBottom: 0,
-        fontFamily: 'Lato'
+        fontFamily: 'Lato',
+        spacingLeft: 0,
       },
       title: {
         text: null
@@ -226,8 +227,19 @@
           allowPointSelect: true,
           dataLabels: {
             enabled: true
+          },
+        },
+
+        // another attempt, also not functional
+
+        series: {
+          states: {
+            select: {
+              select: "white",
+            }
           }
-        }
+        },
+
       },
       credits: {
         enabled: false
@@ -243,6 +255,20 @@
           events: {
             click: function() {
               appendLayerQuery(activityDataset, sqlActivities, "WHERE region = '" + this.name + "'");
+              // no change to the color of the bar on click
+
+              // if (previousPoint) {
+              //     previousPoint.update({ color: '#7cb5ec' });
+              // }
+              // previousPoint = this;
+              // this.update({ color: '#fe5800' });
+
+              // highlights one bar with the same #808080 grey and changes the color of the rest- not reading the #f00 properly
+              
+              // for (var i = 0; i < this.series.data.length; i++) {
+              //   this.series.data[i].update({ color: regionsColors }, true, false);
+              // }
+              // this.update({ colors: regionsColors }, true, false)
             }
           }
         },
