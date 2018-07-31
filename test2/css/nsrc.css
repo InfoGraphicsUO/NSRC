@@ -32,8 +32,8 @@ p {
 }
 
 h5 {
-  margin-bottom: -.5em;
-  font-size: 1em;
+  margin-bottom: -.7em;
+  font-size: 1.1em;
   font-family: Lato;
 }
 
@@ -113,6 +113,22 @@ h5 {
 .popup h4 {
   font-family: Lato;
   font-size: 1em;
+}
+
+#regions_c {
+  vertical-align: middle;
+  margin-top: .6em;
+  padding-bottom: 1em;
+  float: right;
+  font-size: .75em;
+}
+
+#showRegions {
+  vertical-align: middle;
+}
+
+#regionsChart {
+  margin-bottom:0;
 }
 
 /*stlye for selected bar on chart*/
