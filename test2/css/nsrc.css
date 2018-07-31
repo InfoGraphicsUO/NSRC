@@ -103,7 +103,11 @@ h5 {
 }
 
 #numActivityWidget {
-  max-height: 2.5em;
+  max-height: 4em;
+}
+
+#numActivityWidget p {
+  margin-top: -.5em;
 }
 
 .popup h4 {
