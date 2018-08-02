@@ -445,6 +445,12 @@
       //console.log("click")
     });
 
+    activityLayer.on('featureOut', function(featureEvent) {
+      if (popup && map) {
+        map.closePopup(popup);
+      }
+    });
+
     var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'activity_group', {
        limit: 100
     });
