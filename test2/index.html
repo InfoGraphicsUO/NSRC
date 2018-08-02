@@ -438,13 +438,21 @@
     // console.log("here 8");
 
     var popup = L.popup();
+    //open popup - note featureover is a carto.js function, not a leaflet function.
     activityLayer.on('featureOver', function(featureEvent) {
       popup.setLatLng(featureEvent.latLng);
-      popup.setContent("<h4>Activity Type</h4>" + "<h5 class = 'acttype'>" + featureEvent.data.activity_group + "</h5>" + "<br/><h4>Activity</h4>"+ "<h5>" + featureEvent.data.activity + "</h5>" + "<br/><h4>Dates</h4>" + "<h5>"+ featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string + "</h5><br>");
-      popup.openOn(map);
-      //console.log("click")
+      
+    //date formatting conditional on if start and end dates are the same
+      if (featureEvent.data.start_date_string == featureEvent.data.end_date_string){
+        popup.setContent("<h4>Activity Type</h4>" + "<h5 class = 'acttype'>" + featureEvent.data.activity_group + "</h5>" + "<br/><h4>Activity</h4>"+ "<h5>" + featureEvent.data.activity + "</h5>" + "<br/><h4>Date</h4>" + "<h5>"+ featureEvent.data.start_date_string + "</h5><br>");
+        popup.openOn(map);
+      } else {
+        popup.setContent("<h4>Activity Type</h4>" + "<h5 class = 'acttype'>" + featureEvent.data.activity_group + "</h5>" + "<br/><h4>Activity</h4>"+ "<h5>" + featureEvent.data.activity + "</h5>" + "<br/><h4>Dates</h4>" + "<h5>"+ featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string + "</h5><br>");
+        popup.openOn(map);
+      }
     });
 
+    // close popup. Note, using this method, you can't roll over the popup because it closes
     activityLayer.on('featureOut', function(featureEvent) {
       if (popup && map) {
         map.closePopup(popup);
