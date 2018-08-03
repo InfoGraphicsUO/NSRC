@@ -292,41 +292,101 @@
     var regionsDatasetForWidget = new carto.source.SQL(sqlActivities);
     var regionsStyle = new  carto.style.CartoCSS(`
         #layer {
-          polygon-fill: #e2e1c4;
-          polygon-opacity: 0;
-        }
-        #layer::outline {
-          line-width: 2;
-          line-color: ramp([region], (#C3ACBA, #F9CCA8, #B0BBC0, #F4BDAF, #EFD492, #EFD492, #B0BBC0, #8AC9C1, #A06177, #8C785D, #467378, #7C7C7C), ("Africa", "Europe", "Asia", "Middle East", "Central america and carribean", "South America", "Oceania", "North America", "Antarctica"), "=");
-          line-opacity: 1;
           line-join: round;
-          line-cap: round;
+          line-cap: round;  // these don't seem to be smothing? see: https://carto.com/docs/carto-engine/cartocss/properties/#line-cap-keyword and images at http://tilemill-project.github.io/tilemill/docs/guides/styling-lines/ 
+        }
+          
+        
+        // #layer::glow[zoom>=3]{ 
+        //   line-color: #fff3dc;
+        //   line-width: 10;
+        //   line-opacity: 0.5;
+        //   image-filters: agg-stack-blur(20,20);
+
+        // line-color: ramp([region], (#C3ACBA, #F9CCA8, #B0BBC0, #F4BDAF, #EFD492, #EFD492, #B0BBC0, #8AC9C1, #A06177, #8C785D, #467378, #7C7C7C), ("Africa", "Europe", "Asia", "Middle East", "Central america and carribean", "South America", "Oceania", "North America", "Antarctica"), "=");
+        // }
+
+
+        #layer::glow{ 
+          //polygon-fill: #fce2af;
+          polygon-opacity:0.2;
+          line-color: #fce2af; // white glow on polyons
+          line-width: 10;
+          line-opacity: 1;
+          image-filters: agg-stack-blur(5,5);
         }
 
-        #layer[zoom>=3] {
-          text-name: [country];
-          text-face-name: "Lato Bold";
-          text-size: 9;
-          text-fill: #2b2b2b;
-          text-halo-radius: 1;
-          text-allow-overlap: false;
-          text-character-spacing: 1.5;
-          text-transform: uppercase;
-          text-wrap-width:10;
-          text-placement-type: simple;
-          text-avoid-edges: true;
-              [zoom>=5]{
-                text-size: 12;
-                text-halo-radius: 2;
-                text-character-spacing: 3;
-              }
+        #layer::glow[region="Africa"] {
+            line-color: #C3ACBA;
+            polygon-fill: #C3ACBA;
+        }
+        #layer::glow[region="Europe"] {
+            line-color: #F9CCA8;
+            polygon-fill: #F9CCA8;
+        }
+        #layer::glow[region="Asia"] {
+            line-color: #B0BBC0;
+            polygon-fill: #B0BBC0;
+        }
+        #layer::glow[region="Middle East"] {
+            line-color: #F4BDAF;
+            polygon-fill: #F4BDAF;
+        }
+        #layer::glow[region="Central america and carribean"] {
+            line-color: #EFD492;
+            polygon-fill: #EFD492;
+        }
+        #layer::glow[region="South America"] {
+            line-color: #EFD492;
+            polygon-fill: #EFD492;
+        }
+        #layer::glow[region="Oceania"] {
+            line-color: #B0BBC0;
+            polygon-fill: #B0BBC0;
+        }
+        #layer::glow[region="North America"] {
+            line-color: #8AC9C1;
+            polygon-fill: #8AC9C1;
+        }
+        #layer::glow[region="Antarctica"] {
+            line-color: #FFFFFF;
+            polygon-fill: #FFFFFF;
+        }
 
-              [zoom>=6]{
-                text-size: 20;
-                text-character-spacing: 8;
-              }
+        #layer::outline {
+          line-width: 0.5;
+          line-color: dimgray;    
+        }
 
-            }
+        #layer::crop{
+          polygon-opacity: 1;
+          comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+        }
+
+       #layer::text[zoom>=3] {
+                text-name: [country];
+                text-face-name: "Lato Bold";
+                text-size: 9;
+                text-fill: #2b2b2b;
+                text-halo-radius: 1;
+                text-halo-opacity: 0.7;
+                text-allow-overlap: false;
+                text-character-spacing: 1.5;
+                text-transform: uppercase;
+                text-wrap-width:10;
+                text-placement-type: simple;
+                text-avoid-edges: true;
+                    [zoom>=5]{
+                      text-size: 12;
+                      text-halo-radius: 2;
+                      text-character-spacing: 3;
+                    }
+
+                    [zoom>=6]{
+                      text-size: 20;
+                      text-character-spacing: 8;
+                    }
+              }
       `);
     //bg regions
     var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
@@ -417,7 +477,7 @@
           marker-allow-overlap: true;
           marker-line-width: 0.5;
           marker-line-color: #FFFFFF;
-          marker-line-opacity: 1;
+          marker-line-opacity: 0.5;
           [zoom > 4] {
             marker-width: 12;
           }
