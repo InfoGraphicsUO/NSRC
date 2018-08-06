@@ -77,7 +77,18 @@ h5 {
   color: #222222;
 }
 
+#TimeSeriesWidget h1 {
+  margin-bottom: .1em;
+  font-weight: 700;
+  color: #222222;
+}
+
 #ActivityTypeWidget h6 {
+  font-size: .8em;
+  margin-bottom: .25em;
+}
+
+#TimeSeriesWidget h6 {
   font-size: .8em;
   margin-bottom: .25em;
 }

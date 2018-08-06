@@ -80,6 +80,25 @@
 
       </div>
 
+      <div id="TimeSeriesWidget" class="widget">
+        <h1>Activities by Year</h1>
+        
+        <h6>Click and drag to zoom in on the time series.</h6>
+        
+          <div id="timeChart">
+          
+
+          <!-- chart goes here -->
+
+        </div>
+
+
+        <a href="javascript:resetLayerQueryR(activityDataset, sqlActivities);">
+              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset zoom</button>
+            </a>
+
+      </div>
+
     </div>
   </div>
   <script>
@@ -278,10 +297,78 @@
       exporting: {
         enabled: false
       }
-    });    
+    });  
+
+
+    // var timeChart = new Highcharts.chart({
+    //         chart: {
+    //           renderTo: 'timeChart',
+    //           zoomType: 'x'
+    //         },
+    //         title: {
+    //             text: null,
+    //         },
+    //         subtitle: {
+    //             text: null,
+    //         },
+    //         xAxis: {
+    //             type: 'datetime',
+    //         },
+    //         yAxis: {
+    //             title: {
+    //                 text: null
+    //             }
+    //         },
+    //         legend: {
+    //             enabled: false
+    //         },
+    //         plotOptions: {
+    //             area: {
+    //                 fillColor: {
+    //                     linearGradient: {
+    //                         x1: 0,
+    //                         y1: 0,
+    //                         x2: 0,
+    //                         y2: 1
+    //                     },
+    //                     stops: [
+    //                         [0, Highcharts.getOptions().colors[0]],
+    //                         [1, Highcharts.Color(Highcharts.getOptions().colors[0]).setOpacity(0).get('rgba')]
+    //                     ]
+    //                 },
+    //                 marker: {
+    //                     radius: 2
+    //                 },
+    //                 lineWidth: 1,
+    //                 states: {
+    //                     hover: {
+    //                         lineWidth: 1
+    //                     }
+    //                 },
+    //                 threshold: null
+    //             }
+    //         },
+    //         credits: {
+    //           enabled: false
+    //          },
+    //         series: [{
+    //             type: 'area',
+    //             name: 'USD to EUR',
+    //             point: {
+    //               events: {
+    //               click: function() {
+    //                 appendLayerQuery(activityDataset, sqlActivities, "WHERE start_date = '" + this.name + "'");
+    //               }
+    //               }
+    //     }
+    //   }]
+
+    // });
+      
 
     //bg regions
-    var sqlRegions = "SELECT * FROM nsrcregions";
+    var sqlRegions = "SELECT * FROM regions_dissolved";
+    var sqlCountries = "SELECT * FROM nsrcregions";
     //var sqlRegionsWidget = "SELECT * FROM nsrc_activities_jan23_geocoded";
 
     var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
@@ -494,7 +581,7 @@
     });
 
 
-   //client.addLayers([nsrcRegions, activity_g]);
+   //client.addLayers([regions_dissolved, activity_g]);
     client.addLayer(activityLayer);
     client.getLeafletLayer().addTo(map);
     // console.log("here 8");
