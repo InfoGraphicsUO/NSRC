@@ -1,0 +1,2986 @@
+[
+  {
+    "start_date": "2002-05-05",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2005-06-19",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2008-09-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-06-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-06-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2005-12-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-09-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-04-08",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2012-05-06",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-10-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-11-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-04-22",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-02-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-05-22",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2008-02-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-08-03",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-11-05",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-02-19",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-10-18",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "1990-01-01",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "1990-01-01",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-06-21",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "1995-07-01",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "1996-12-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "1997-06-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2000-04-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2000-04-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2000-04-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2001-05-05",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2006-01-15",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2006-05-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2006-05-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2006-06-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2006-12-12",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2007-01-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2007-11-05",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2007-11-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2008-10-13",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2008-10-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2008-11-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2008-11-11",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2008-11-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-02-03",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2009-04-06",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2009-04-13",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-05-04",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-05-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-05-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-05-11",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-06-15",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2009-06-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-09-21",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-01-31",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2010-02-23",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-06-27",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-06-28",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2010-09-27",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-09-27",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-10-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-11-22",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-11-22",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-11-23",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-04-18",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2011-05-03",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-05-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-05-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-08-05",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-08-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-10-27",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-10-27",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-10-31",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-11-09",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2011-12-05",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-12-05",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-12-05",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2011-12-05",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-12-12",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-01-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-02-13",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2012-02-21",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-02-21",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-02-24",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-02-27",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2012-03-19",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-04-22",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2012-05-06",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-07-23",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-08-04",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-08-06",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-08-08",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-08-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-09-30",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2013-01-30",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2013-01-31",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-08-09",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-02-19",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-04-08",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-04-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-07-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-07-26",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2013-07-28",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-07-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-10-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-10-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-01-17",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-03-23",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2014-03-23",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-04-09",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2014-05-19",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2014-05-25",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-05-24",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-07-28",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-08-03",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-08-03",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-08-03",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-08-03",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-08-11",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-08-11",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-08-11",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2014-08-25",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-09-02",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2014-09-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-10-03",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-10-12",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2014-11-13",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2014-11-17",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-11-26",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-12-01",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-01-26",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2015-01-27",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2015-02-11",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2015-02-24",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-02-24",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-04-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-06-01",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2015-06-02",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2015-06-16",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2015-07-13",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2015-07-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-07-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-07-19",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2015-08-26",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2015-08-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-11-28",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-08-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-11-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-11-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-11-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-11-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-01-25",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2016-01-28",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-02-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-02-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-02-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-04-26",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2016-07-11",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-09-05",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-09-13",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2016-09-25",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-09-28",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-10-03",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-10-03",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-10-10",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2003-06-08",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2003-10-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2003-12-10",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2006-05-13",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2017-01-23",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-01-26",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-02-09",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2017-02-12",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2017-04-24",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2017-04-24",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2017-04-25",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2017-05-11",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2017-07-16",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2017-07-24",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-08-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2006-06-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2003-05-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-01-28",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-01-27",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-08-04",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "1998-11-13",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2000-07-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2001-05-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2001-05-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2002-05-05",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-08-17",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2006-07-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-03-19",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2006-06-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2002-05-06",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2004-02-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2004-05-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2004-05-17",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2004-05-23",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2004-06-19",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2004-07-26",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2004-07-28",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2004-10-04",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2004-10-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2004-12-17",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2005-01-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2005-04-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2005-04-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2005-07-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2005-07-25",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2005-09-12",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2006-05-08",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2006-07-24",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2006-10-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2006-10-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2006-11-14",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2006-11-15",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2006-11-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2007-02-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2007-03-12",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2007-04-22",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2007-04-23",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2007-04-30",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2007-05-01",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2007-05-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2007-06-03",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2007-06-17",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2007-06-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2007-06-25",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2007-08-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2007-08-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2007-10-27",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2007-11-26",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2007-12-04",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2008-01-08",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2008-02-28",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2008-03-11",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2008-04-16",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2008-05-24",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2008-05-26",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2008-06-01",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2008-06-01",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2008-06-02",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2008-06-09",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2008-06-22",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2008-08-11",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2009-02-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-02-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-02-25",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-02-26",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2009-06-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-05-17",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2009-05-18",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2009-05-18",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2009-05-25",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2009-06-08",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-06-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-10-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-06-22",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-07-19",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-07-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-07-27",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-08-24",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-09-02",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-09-03",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-09-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-02-22",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-09-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-09-21",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-09-21",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-09-21",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-09-28",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-10-05",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-10-12",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-11-02",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2009-11-02",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-11-08",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-11-09",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-05-31",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2009-11-14",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2009-11-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-11-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-11-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2009-12-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-06-21",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-03-01",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2011-02-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-03-08",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-03-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-04-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-04-29",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2010-05-21",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2010-05-23",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-05-23",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-05-24",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-11-17",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-05-30",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2010-06-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-06-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-06-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-07-02",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2010-07-11",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2010-07-11",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2010-07-12",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-07-13",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2010-07-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-07-19",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-07-19",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-08-02",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-09-13",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-09-13",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-10-11",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-10-11",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-10-11",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-10-11",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-10-13",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2010-10-18",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2010-10-19",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2010-10-25",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-10-28",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2010-11-01",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2010-11-22",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2010-12-13",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2010-12-13",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-01-11",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-01-26",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-02-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-02-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-02-28",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-03-13",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2011-03-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-03-21",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2011-04-05",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-10-23",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-05-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-05-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-06-05",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2012-09-22",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-06-05",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2011-06-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-06-27",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2011-06-28",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-07-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-08-29",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2011-09-08",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-09-14",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2011-09-17",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-10-02",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2011-10-02",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2011-10-06",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2011-10-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-10-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-10-14",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2011-10-14",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2011-10-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-11-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-11-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-11-21",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2011-11-21",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2011-11-21",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2011-11-21",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2011-11-28",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-07-01",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-01-09",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-01-22",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2012-01-22",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2012-01-23",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-02-06",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-03-21",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-03-26",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-04-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-04-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-04-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-05-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-05-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-05-21",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-05-23",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2012-05-25",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2012-05-28",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2012-06-19",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-06-25",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-07-01",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-07-02",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-07-03",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-07-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-07-15",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2012-08-21",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-08-27",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2012-09-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-09-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-09-19",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-01-22",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2012-10-03",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2012-10-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-08-08",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2012-10-20",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2012-11-05",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-11-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-11-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-11-19",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-11-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-12-03",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2012-12-17",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-01-13",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2013-01-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-01-21",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-02-19",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-02-25",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2013-02-27",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2013-03-04",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-06-16",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2013-03-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-03-11",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-03-19",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-03-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-03-25",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-04-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-04-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-04-21",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2013-04-22",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-05-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-06-03",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2013-06-06",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-06-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-06-09",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-06-09",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-06-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-06-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-07-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-07-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-08-12",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-08-19",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2013-08-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-08-22",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2013-09-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-10-02",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2013-10-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-10-20",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2013-10-21",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-10-24",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2013-10-28",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-10-29",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2013-11-09",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-11-14",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2013-11-18",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2013-11-25",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-12-03",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-12-03",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2013-12-09",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-01-13",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-01-17",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-01-20",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2014-01-26",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2014-01-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-02-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-02-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-02-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-02-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-02-20",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2014-02-24",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2014-02-24",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-03-03",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-03-06",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2014-03-14",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2014-03-19",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-04-21",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-05-26",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-04-21",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-04-22",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2014-04-28",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-05-08",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2014-05-12",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-05-13",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2014-05-13",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2014-05-19",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-05-25",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-05-25",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-05-25",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-05-26",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-05-26",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-05-26",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-05-26",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-05-26",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-06-02",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2014-07-08",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-07-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-07-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-08-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-10-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-10-27",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-10-27",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-10-27",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2017-06-06",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-11-08",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-11-10",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-12-01",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-12-02",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2014-12-04",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2014-12-15",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2014-12-20",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2015-01-16",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2015-01-19",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2015-01-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-01-21",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2015-02-24",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-03-09",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-03-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-03-17",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2015-03-23",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-03-28",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-04-07",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2015-04-10",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2015-04-26",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-04-26",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2015-05-04",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-05-04",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-05-06",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2015-05-19",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2015-05-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-05-21",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2015-05-21",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-05-24",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2015-05-25",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-05-25",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-05-25",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-08-10",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2015-08-17",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2015-11-01",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2015-09-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-09-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-09-07",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-09-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-09-17",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-09-28",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-10-04",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2015-10-12",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-11-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-11-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2015-12-08",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2016-01-18",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2016-01-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-01-25",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2016-01-25",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2006-05-13",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-03-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-03-14",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2016-03-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-04-13",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2016-04-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-04-18",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-05-09",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2016-05-11",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-05-14",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2016-05-15",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2016-05-28",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-05-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-04-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-05-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-05-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-05-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-05-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-05-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-06-06",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-06-12",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2016-10-16",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-10-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-10-31",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-11-03",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2016-11-14",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2016-11-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-11-14",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-11-28",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2016-11-28",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2016-11-30",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2016-12-05",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-01-15",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2017-01-23",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-02-14",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2017-02-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-02-17",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2017-02-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-02-20",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-03-11",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2017-03-30",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2017-04-23",
+    "activity_group": "Presentation"
+  },
+  {
+    "start_date": "2017-05-17",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-05-19",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-05-21",
+    "activity_group": "Tutorial"
+  },
+  {
+    "start_date": "2017-05-22",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-05-23",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2017-05-29",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2017-05-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-06-05",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2017-08-21",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2017-08-23",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-09-17",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2017-10-04",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2017-10-29",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-10-30",
+    "activity_group": "Workshop"
+  },
+  {
+    "start_date": "2017-11-02",
+    "activity_group": "Attend technical conference"
+  },
+  {
+    "start_date": "2016-07-06",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "1991-11-12",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "1991-12-01",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "1993-10-31",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "1994-03-01",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "1994-07-04",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "1994-08-12",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "1994-09-12",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "1995-01-23",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "1995-05-11",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "1995-09-21",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "1995-10-24",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "1996-01-01",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "1996-01-04",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "1996-08-26",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "1997-08-05",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "1998-09-03",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2006-01-01",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2006-01-10",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2007-01-01",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2007-04-28",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2008-01-30",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2008-05-31",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2009-01-01",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2009-01-18",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2009-01-25",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2009-01-25",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2009-01-28",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2009-03-01",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2009-04-27",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2009-05-04",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2009-05-16",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2009-06-08",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2009-09-01",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2009-09-01",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2009-11-02",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2010-03-08",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2010-04-26",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2010-08-13",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2010-09-13",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2010-09-16",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2010-11-01",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2011-03-21",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2011-04-02",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2011-04-02",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2011-04-11",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2011-04-18",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2011-07-08",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2011-07-09",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2011-11-17",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2011-10-10",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2011-10-23",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2011-11-01",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2011-11-14",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2011-11-16",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2011-12-02",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2012-01-01",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2012-01-13",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2012-01-18",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2012-01-20",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2012-02-13",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2012-03-20",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2012-04-01",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2012-04-12",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2012-04-16",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2012-06-25",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2012-07-20",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2012-08-02",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2012-08-22",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2012-09-05",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2012-09-20",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2012-09-20",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2012-12-08",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2013-02-07",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2013-02-11",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2013-02-28",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2013-05-13",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2013-06-18",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2013-07-08",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2013-09-11",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2013-10-02",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2013-11-25",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-01-13",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-04-21",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-04-28",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-05-01",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-06-03",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-07-14",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-07-20",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-07-29",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-08-01",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-08-08",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-08-10",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-08-11",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-08-13",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-09-20",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-09-22",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-10-26",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-11-09",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-12-03",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-12-08",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2014-12-12",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-01-14",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-02-04",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-02-09",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-02-10",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-03-28",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-04-06",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-05-03",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-07-18",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-07-20",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-07-21",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-08-03",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-08-03",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-08-17",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-08-17",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-09-14",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-09-19",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-10-02",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-11-23",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2015-12-17",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-01-25",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-01-25",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-03-05",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-03-18",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-03-19",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-04-03",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-05-30",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-06-12",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-06-14",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-07-17",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-08-22",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-08-22",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-09-24",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-10-05",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-10-10",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-11-13",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2016-11-28",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2017-02-16",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2017-03-26",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2017-04-23",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2017-04-25",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2017-05-15",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2017-05-31",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2017-06-12",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2017-07-24",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2017-07-31",
+    "activity_group": "Assist with infrastructure"
+  },
+  {
+    "start_date": "2017-08-29",
+    "activity_group": "Assist with infrastructure"
+  }
+]

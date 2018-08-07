@@ -241,7 +241,7 @@
         enabled: false,
         valueSuffix: ' millions'
       },
-      plotOptions: {
+      plotOptions: { 
         bar: {
           colorByPoint: true, // allows bars to be unique colors
           allowPointSelect: true,
@@ -259,14 +259,16 @@
             }
           }
         },
-
       },
+      
       credits: {
         enabled: false
       },
+      
       legend: {
         enabled: false
       },
+      
       series: [{
         name: 's1',
         data: null,
@@ -299,71 +301,70 @@
       }
     });  
 
+// Time Series chart script
 
-    // var timeChart = new Highcharts.chart({
-    //         chart: {
-    //           renderTo: 'timeChart',
-    //           zoomType: 'x'
-    //         },
-    //         title: {
-    //             text: null,
-    //         },
-    //         subtitle: {
-    //             text: null,
-    //         },
-    //         xAxis: {
-    //             type: 'datetime',
-    //         },
-    //         yAxis: {
-    //             title: {
-    //                 text: null
-    //             }
-    //         },
-    //         legend: {
-    //             enabled: false
-    //         },
-    //         plotOptions: {
-    //             area: {
-    //                 fillColor: {
-    //                     linearGradient: {
-    //                         x1: 0,
-    //                         y1: 0,
-    //                         x2: 0,
-    //                         y2: 1
-    //                     },
-    //                     stops: [
-    //                         [0, Highcharts.getOptions().colors[0]],
-    //                         [1, Highcharts.Color(Highcharts.getOptions().colors[0]).setOpacity(0).get('rgba')]
-    //                     ]
-    //                 },
-    //                 marker: {
-    //                     radius: 2
-    //                 },
-    //                 lineWidth: 1,
-    //                 states: {
-    //                     hover: {
-    //                         lineWidth: 1
-    //                     }
-    //                 },
-    //                 threshold: null
-    //             }
-    //         },
-    //         credits: {
-    //           enabled: false
-    //          },
-    //         series: [{
-    //             type: 'area',
-    //             name: 'USD to EUR',
-    //             point: {
-    //               events: {
-    //               click: function() {
-    //                 appendLayerQuery(activityDataset, sqlActivities, "WHERE start_date = '" + this.name + "'");
-    //               }
-    //               }
-    //     }
-    //   }]
-
-    // });
+var timeChart = new Highcharts.chart({
+  chart: {
+    type: 'bar',
+    zoomType: 'x',
+    renderTo: 'timeChart'
+  },
+  title: {
+      text: null
+  },
+  subtitle: {
+      text: null
+  },
+  xAxis: {
+      type: 'datetime'
+  },
+  yAxis: {
+      title: {
+          text: 'Number of Activities'
+      }
+  },
+  legend: {
+      enabled: false
+  },
+  plotOptions: {
+    area: {
+        fillColor: {
+            linearGradient: {
+                x1: 0,
+                y1: 0,
+                x2: 0,
+                y2: 1
+            },
+            stops: [
+                [0, Highcharts.getOptions().colors[0]],
+                [1, Highcharts.Color(Highcharts.getOptions().colors[0]).setOpacity(0).get('rgba')]
+            ]
+        },
+        marker: {
+            radius: 2
+        },
+        lineWidth: 1,
+        states: {
+            hover: {
+                lineWidth: 1
+            }
+        },
+        threshold: null
+    }
+  },
+    
+    series: [{
+      type: 'area',
+      name: 'USD to EUR',
+      point: {
+        events: {
+          click: function() {
+            appendLayerQuery(activityDataset, sqlActivities, "WHERE start_date > '" + this.name + "'");
+          }
+        }
+      }
+    }]
+});
       
 
     //bg regions
@@ -663,6 +664,22 @@
       activityTypesChart.redraw();
     };
 
+    var timeseriesDataview = new carto.dataview.TimeSeries(activitiesDatasetForWidget, 'start_date', {
+       aggregation: carto.dataview.timeAggregation.YEAR, // resolved: https://carto.com/developers/carto-js/reference/#cartodataviewtimeaggregation
+       offset: 0 // resolved: https://carto.com/developers/carto-js/reference/#cartodataviewtimeseries
+    });
+
+    // not necessary because we're setting the parameters
+    // function applyDataviewChanges() {
+    //   var column = 'date';
+    //   var aggregation = 'Year';
+    //   var offest = 0;
+
+    //   timeseriesDataview.setColumn(column);
+    //   timeseriesDataview.setAggregation(aggregation);
+    //   timeseriesDataview.setOffset(parseInt(offset));
+    // }
+
 
 
 
@@ -670,6 +687,7 @@
     client.addDataview(numberOfActivities);
     client.addDataview(regionsDataview);
     client.addDataview(numberOfRegions);
+    client.addDataview(timeseriesDataview);
     //console.log("here 1"  );
 
   
