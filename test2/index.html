@@ -305,9 +305,13 @@
 
 var timeChart = new Highcharts.chart({
   chart: {
-    type: 'bar',
+    type: 'line',
     zoomType: 'x',
-    renderTo: 'timeChart'
+    renderTo: 'timeChart',
+    height: 280,
+    spacingBottom: 15,
+    fontFamily: 'Lato',
+    spacingLeft: 0,
   },
   title: {
       text: null
@@ -354,6 +358,7 @@ var timeChart = new Highcharts.chart({
   },
     
     series: [{
+      data: sqlActivities,
       type: 'area',
       name: 'USD to EUR',
       point: {
@@ -363,7 +368,13 @@ var timeChart = new Highcharts.chart({
           }
         }
       }
-    }]
+    }],
+  exporting: {
+    enabled: false
+  },
+  credits: {
+    enabled: false
+  },
 });
       
 
@@ -679,9 +690,6 @@ var timeChart = new Highcharts.chart({
     //   timeseriesDataview.setAggregation(aggregation);
     //   timeseriesDataview.setOffset(parseInt(offset));
     // }
-
-
-
 
     client.addDataview(activityTypesDataview);
     client.addDataview(numberOfActivities);
