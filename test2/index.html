@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <link rel="shortcut icon" href="https://nsrc.org/sites/default/files/favicon_2.ico" type="image/vnd.microsoft.icon"/>
   <title>NSRC Worlwide Activities</title>
 
 <!--   Include Leaflet 1.2.0 Library -->
@@ -187,11 +188,11 @@
     }).addTo(map);
 
     // Adding Voyager Labels
-    //L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}.png', {
-      //maxZoom: 18,
-      //attribution: '&copy;<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy;<a href="https://carto.com/attribution">CARTO</a>',
-      //zIndex: 100
-    //}).addTo(map);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy;<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy;<a href="https://carto.com/attribution">CARTO</a>',
+      zIndex: 100
+    }).addTo(map);
 
     L.control.scale().addTo(map);
 
@@ -381,10 +382,38 @@ var timeChart = new Highcharts.chart({
     //bg regions
     var sqlRegions = "SELECT * FROM regions_dissolved";
     var sqlCountries = "SELECT * FROM nsrcregions";
+    var sqlCountryBound = "SELECT * FROM country_bound";
     //var sqlRegionsWidget = "SELECT * FROM nsrc_activities_jan23_geocoded";
 
     var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
-    
+    var countryStyle = new  carto.style.CartoCSS(`
+      #layer::text[zoom>=3] {
+                text-name: none;
+                text-face-name: "Lato Bold";
+                text-size: 9;
+                text-opacity: 0;
+                text-fill: #2b2b2b;
+                text-halo-radius: 1;
+                text-halo-opacity: 0;
+                text-allow-overlap: false;
+                text-character-spacing: 1.5;
+                text-transform: uppercase;
+                text-wrap-width:10;
+                text-placement-type: simple;
+                text-avoid-edges: true;
+                    [zoom>=5]{
+                      text-size: 12;
+                      text-halo-radius: 2;
+                      text-character-spacing: 3;
+                    }
+
+                    [zoom>=6]{
+                      text-size: 20;
+                      text-character-spacing: 8;
+                    }
+              }`
+      );
+    var countryBoundDataset = new carto.source.SQL(sqlCountryBound);
 
     //regions filter
     var regionsDataset = new carto.source.SQL(sqlActivities);
@@ -462,8 +491,8 @@ var timeChart = new Highcharts.chart({
           comp-op: dst-in; // only show destination layer parts that intersect with this source layer
         }
 
-       #layer::text[zoom>=3] {
-                text-name: [country];
+        #layer::text[zoom>=3] {
+                text-name: [region];
                 text-face-name: "Lato Bold";
                 text-size: 9;
                 text-fill: #2b2b2b;
@@ -486,6 +515,9 @@ var timeChart = new Highcharts.chart({
                       text-character-spacing: 8;
                     }
               }
+        // trying to get region labels to disappear to make space for country labels
+        // #layer::text[zoom>=4] { 
+        //         text-name: [none];
       `);
     //bg regions
     var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
@@ -619,6 +651,28 @@ var timeChart = new Highcharts.chart({
         map.closePopup(popup);
       }
     });
+
+    /////////////////////////////////////////////////////
+
+    var countryBoundLayer = new carto.layer.Layer(countryBoundDataset, countryStyle, {
+      featureClickColumns: ['iso_a2','country','url','region']
+    });
+    
+    client.addLayer(countryBoundLayer);
+    client.getLeafletLayer().addTo(map);
+
+    // pop up for country values 
+    var popup = L.popup();
+    //open popup - note featureover is a carto.js function, not a leaflet function.
+    countryBoundLayer.on('featureClick', function(featureEvent) {
+      popup.setLatLng(featureEvent.latLng);
+      
+        popup.setContent("<h4>" + "Country: " + "</h4>" + "<a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + ' target="_blank"' + featureEvent.data.country + "</a>" + "<br><br>" + "<h4>" + "Region: " + "</h4>" + "<a href='https://nsrc.org//" + featureEvent.data.url + ' target="_blank"' + featureEvent.data.region + "</a>");
+        popup.openOn(map);
+      
+    });
+
+    ///////////////////////////////////////////////////
 
     var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'activity_group', {
        limit: 100
