@@ -109,6 +109,10 @@
     var activityColors = ['#194B91', '#3A9F1D', '#F1A400', '#D62222', '#2C292A'];
     //var regionColors = ['#C3ACBA', '#B0BBC0', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
 
+    var typeSelectionBool = false;
+    var regionSelectionBool = false;
+    var currentActivitySelection ='';
+
     var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded";
     var activityDataset = new carto.source.SQL(sqlActivities);
     var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
@@ -165,7 +169,7 @@
         point: {
           events: {
             click: function() {
-              appendLayerQuery(activityDataset, sqlActivities, "WHERE activity_group = '" + this.name + "'");
+              appendLayerQuery(activityDataset, "type", sqlActivities, "activity_group = '" + this.name + "'");
             }
           }
         },
@@ -277,7 +281,7 @@
         point: {
           events: {
             click: function() {
-              appendLayerQuery(activityDataset, sqlActivities, "WHERE region = '" + this.name + "'");
+              appendLayerQuery(activityDataset, "region", sqlActivities, "region = '" + this.name + "'");
               // no change to the color of the bar on click
 
               // if (previousPoint) {
@@ -365,7 +369,7 @@ var timeChart = new Highcharts.chart({
       point: {
         events: {
           click: function() {
-            appendLayerQuery(activityDataset, sqlActivities, "WHERE start_date > '" + this.name + "'");
+            appendLayerQuery(activityDataset, sqlActivities, "start_date > '" + this.name + "'");
           }
         }
       }
@@ -574,6 +578,8 @@ var timeChart = new Highcharts.chart({
     function resetLayerQueryR(dataset, sqlBase) {
       //console.log("resetting");
       console.log(sqlBase);
+      regionSelectionBool = false;
+      currentActivitySelection =''
 
       dataset.setQuery(sqlBase);
       var selectedPoints = regionsChart.getSelectedPoints();
@@ -689,37 +695,63 @@ var timeChart = new Highcharts.chart({
       }).sort(function(a, b) {
         return b[1] - a[1]
       });
-      console.log(activityTypes);
+      //console.log(activityTypes);
       refreshActivityTypesWidget(activityTypes);
     });
 
     numberOfActivities.on('dataChanged', function(newData) {
       refreshNumberOfActivitiesWidget(newData.result);
-      //console.log("here 5");
     });
 
     var refreshNumberOfActivitiesWidget = function(numActivities) {
-      //console.log("here 4");
       var widget = document.querySelector('#numActivityWidget');
       var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
       //console.log("Number = " + numActivities);
     };
 
     function refreshActivityTypesWidget(activityTypes) {
-      console.log(activityTypes);
+      //console.log(activityTypes);
       activityTypesChart.series[0].setData(activityTypes, true);
      
     };
 
-    function appendLayerQuery(dataset, sqlBase, appendText) {
-      var sql = sqlBase + ' ' + appendText;
-      dataset.setQuery(sql);
-     // console.log("here 2");
+    // function appendLayerQuery(dataset, sqlBase, appendText) {
+    //   if (currentSelectionBool == false){
+    //   	currentActivitySelection = sqlBase + ' WHERE ' + appendText;
+    //   } else{
+    //   	currentActivitySelection = currentActivitySelection + ' OR ' + appendText;
+    //   }
+
+    //   dataset.setQuery(currentActivitySelection);
+    //   currentSelectionBool = true;
+    //  // console.log("here 2");
+    // };
+
+     function appendLayerQuery(dataset, attribute, sqlBase, appendText) {
+      if (typeSelectionBool == false && regionSelectionBool == false){
+      	currentActivitySelection = sqlBase + ' WHERE ' + appendText;
+      } else if (typeSelectionBool == false && regionSelectionBool == true){
+      	currentActivitySelection = currentActivitySelection + ' AND ' + appendText;
+      } else if (typeSelectionBool == true && regionSelectionBool == false){
+      	currentActivitySelection = currentActivitySelection + ' AND ' + appendText;
+      } else if (typeSelectionBool == true && regionSelectionBool == true){
+      	currentActivitySelection = currentActivitySelection + ' OR ' + appendText;
+      }
+
+      dataset.setQuery(currentActivitySelection);
+      if (attribute == "region"){ regionSelectionBool = true; }
+      else if (attribute == "type"){ typeSelectionBool = true; }
+
+      console.log(currentActivitySelection);
     };
+
+
 
     function resetLayerQueryA(dataset, sqlBase) {
       //console.log("resetting");
       console.log(sqlBase);
+      typeSelectionBool = false;
+      currentActivitySelection =''
 
       dataset.setQuery(sqlBase);
       var selectedPoints = activityTypesChart.getSelectedPoints();
