@@ -168,18 +168,38 @@
         cursor: 'pointer',
         point: {
           events: {
-            click: function(e) {
-            	if (e.shiftKey) {//Shift-Click
-            		typeSelectionList.push(this.name);
+    //         click: function(e) {
+    //         	if (e.shiftKey) {//Shift-Click
+    //         		typeSelectionList.push(this.name);
 				    
-				} else {
-					typeSelectionList=[this.name];
-				}
+				// } else {
+				// 	typeSelectionList=[this.name];
+				// }
+				// //console.log(typeSelectionList);
+				// runLayerQuery();
+    //           //appendLayerQuery(activityDataset, sqlActivities, "type", this.name );
+    //         },
 
-				console.log(typeSelectionList);
-				runLayerQuery();
-              //appendLayerQuery(activityDataset, sqlActivities, "type", this.name );
-            }
+            select: function(e) {
+	            	console.log("select " + this.name)
+	            	if (e.shiftKey) {//Shift-Click
+	            		typeSelectionList.push(this.name);
+					    
+					} else {
+						typeSelectionList=[this.name]; // regular click
+					}
+
+					console.log(typeSelectionList);
+					runLayerQuery();
+	        },
+	        unselect: function (e) {
+	        		//console.log("unselect " + this.name)
+	        		//remove the selected item from the list
+					var index = typeSelectionList.indexOf(this.name);
+					if (index !== -1)typeSelectionList.splice(index, 1);
+	        		console.log(typeSelectionList);
+	        		runLayerQuery();
+	        }
           }
         },
         colors: activityColors //colors for bar chart
@@ -289,35 +309,47 @@
         cursor: 'pointer',
         point: {
           events: {
-            click: function(e) {
-            	if (e.shiftKey) {//Shift-Click
-            		regionSelectionList.push(this.name);
-				    
-				} else {
-					regionSelectionList=[this.name];
-				}
+	            select: function(e) {
+	            	console.log("select " + this.name)
+	            	if (e.shiftKey) {//Shift-Click
+	            		regionSelectionList.push(this.name);
+					    
+					} else {
+						regionSelectionList=[this.name]; // regular click
+					}
 
-				console.log(regionSelectionList);
-				runLayerQuery();
-              //appendLayerQuery(activityDataset, sqlActivities, "region", this.name);
-              //regionSelectionList=newItem;
+					console.log(regionSelectionList);
+					runLayerQuery();
+	              //appendLayerQuery(activityDataset, sqlActivities, "region", this.name);
+	              //regionSelectionList=newItem;
 
-              // no change to the color of the bar on click
+	              // no change to the color of the bar on click
 
-              // if (previousPoint) {
-              //     previousPoint.update({ color: '#7cb5ec' });
-              // }
-              // previousPoint = this;
-              // this.update({ color: '#fe5800' });
+	              // if (previousPoint) {
+	              //     previousPoint.update({ color: '#7cb5ec' });
+	              // }
+	              // previousPoint = this;
+	              // this.update({ color: '#fe5800' });
 
-              // highlights one bar with the same #808080 grey and changes the color of the rest- not reading the #f00 properly
-              
-              // for (var i = 0; i < this.series.data.length; i++) {
-              //   this.series.data[i].update({ color: regionsColors }, true, false);
-              // }
-              // this.update({ colors: regionsColors }, true, false)
-            }
-          }
+	              // highlights one bar with the same #808080 grey and changes the color of the rest- not reading the #f00 properly
+	              
+	              // for (var i = 0; i < this.series.data.length; i++) {
+	              //   this.series.data[i].update({ color: regionsColors }, true, false);
+	              // }
+	              // this.update({ colors: regionsColors }, true, false)
+	            },
+        	
+	        	unselect: function (e) {
+	        		//console.log("unselect " + this.name)
+	        		//remove the selected item from the list
+					var index = regionSelectionList.indexOf(this.name);
+					if (index !== -1)regionSelectionList.splice(index, 1);
+	        		console.log(regionSelectionList);
+	        		runLayerQuery();
+
+	        	}
+	          }
+
         },
         colors: regionsColors //colors for bar chart
       }],
@@ -614,11 +646,11 @@ var timeChart = new Highcharts.chart({
     }; 
 
     // regions toggle
-    document.getElementById('showRegions').checked = false;
+    document.getElementById('showRegions').checked = true;
           showRegions();
 
     function showRegions() {
-            if (document.getElementById('showRegions').checked) 
+            if (document.getElementById('showRegions')) 
             {
               regionsLayer.show();
             } else {
@@ -750,16 +782,20 @@ var timeChart = new Highcharts.chart({
 
     function runLayerQuery() {
 		// build the various SQL statements joined by "AND"s
-     	var sql =  sqlActivities + ' WHERE ';
-      	if (regionSelectionList.length > 0 && typeSelectionList.length == 0){
-      		sql = sql + buildRegionQuery();
-      		sql = sql + ")" ; 
-      	} else if (regionSelectionList.length == 0 && typeSelectionList.length > 0){
-      		sql = sql + buildTypeQuery();
-      		sql = sql + ")" ; 
-      	} else if (regionSelectionList.length > 0 && typeSelectionList.length > 0){
-      		sql = sql + buildRegionQuery()+  ") AND " + buildTypeQuery() +")";
-       	}
+     	if (regionSelectionList.length == 0 && typeSelectionList.length == 0){
+     		var sql =  sqlActivities;
+     	} else { 
+			var sql =  sqlActivities + ' WHERE ';
+	     	if (regionSelectionList.length > 0 && typeSelectionList.length == 0){
+	      		sql = sql + buildRegionQuery();
+	      		sql = sql + ")" ; 
+	      	} else if (regionSelectionList.length == 0 && typeSelectionList.length > 0){
+	      		sql = sql + buildTypeQuery();
+	      		sql = sql + ")" ; 
+	      	} else if (regionSelectionList.length > 0 && typeSelectionList.length > 0){
+	      		sql = sql + buildRegionQuery()+  ") AND " + buildTypeQuery() +")";
+	       	}
+	    }
 
        activityDataset.setQuery(sql);
 
