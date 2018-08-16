@@ -551,7 +551,12 @@ var timeChart = new Highcharts.chart({
     var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
     client.addLayer(regionsLayer);
     client.getLeafletLayer().addTo(map);
-    map.setMaxBounds(map.getBounds());
+    map.setMaxBounds([
+         [-90, -Infinity],
+        [90, Infinity]
+        ]);
+
+    map.setMinZoom(2);
 
     
     // regions chart Dataview
