@@ -52,6 +52,7 @@ h5 {
 #widgets {
   width: 300px;
   margin: 10px 10px 10px 0;
+  overflow: auto;
 }
     
 .widget {
