@@ -53,6 +53,7 @@ h5 {
   overflow: auto;
   width: 300px;
   margin: 10px 10px 10px 0;
+  overflow: auto;
 }
     
 .widget {
