@@ -411,6 +411,10 @@ var timeChart = new Highcharts.chart({
 
     var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
     var countryStyle = new  carto.style.CartoCSS(`
+      #layer::polygon {
+        polygon-fill: red;
+         polygon-opacity:0;
+      }
       #layer::text[zoom>=3] {
                 text-name: none;
                 text-face-name: "Lato Bold";
@@ -688,14 +692,16 @@ var timeChart = new Highcharts.chart({
     client.getLeafletLayer().addTo(map);
 
     // pop up for country values 
-    var popup = L.popup();
+    var popupCountry = L.popup(countryBoundLayer);
     //open popup - note featureover is a carto.js function, not a leaflet function.
-    countryBoundLayer.on('featureClick', function(featureEvent) {
-      popup.setLatLng(featureEvent.latLng);
+    countryBoundLayer.on('featureClicked', function(featureEvent) {
+      popupCountry.setLatLng(featureEvent.latLng);
       
-        popup.setContent("<h4>" + "Country: " + "</h4>" + "<a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + ' target="_blank"' + featureEvent.data.country + "</a>" + "<br><br>" + "<h4>" + "Region: " + "</h4>" + "<a href='https://nsrc.org//" + featureEvent.data.url + ' target="_blank"' + featureEvent.data.region + "</a>");
-        popup.openOn(map);
-      
+      if(!popupCountry.isOpen()) {
+        popupCountry.setContent("<h4> Country: </h4> <a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + "' target='_blank'>" + featureEvent.data.country + "</a><br><br>" + "<h4>Region:</h4><a href='https://nsrc.org//" + featureEvent.data.url + "' target='_blank'>" + featureEvent.data.region + "</a>"
+          );
+        popupCountry.openOn(map);
+      }
     });
 
     ///////////////////////////////////////////////////
