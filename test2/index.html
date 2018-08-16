@@ -551,6 +551,7 @@ var timeChart = new Highcharts.chart({
     var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
     client.addLayer(regionsLayer);
     client.getLeafletLayer().addTo(map);
+    map.setMaxBounds(map.getBounds());
 
     
     // regions chart Dataview
@@ -614,7 +615,7 @@ var timeChart = new Highcharts.chart({
     }; 
 
     // regions toggle
-    document.getElementById('showRegions').checked = false;
+    document.getElementById('showRegions').checked = true;
           showRegions();
 
     function showRegions() {
