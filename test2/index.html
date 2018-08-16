@@ -168,38 +168,52 @@
         cursor: 'pointer',
         point: {
           events: {
-    //         click: function(e) {
-    //         	if (e.shiftKey) {//Shift-Click
-    //         		typeSelectionList.push(this.name);
-				    
-				// } else {
-				// 	typeSelectionList=[this.name];
-				// }
-				// //console.log(typeSelectionList);
-				// runLayerQuery();
-    //           //appendLayerQuery(activityDataset, sqlActivities, "type", this.name );
-    //         },
-
-            select: function(e) {
-	            	console.log("select " + this.name)
-	            	if (e.shiftKey) {//Shift-Click
-	            		typeSelectionList.push(this.name);
-					    
-					} else {
-						typeSelectionList=[this.name]; // regular click
-					}
-
-					console.log(typeSelectionList);
-					runLayerQuery();
-	        },
-	        unselect: function (e) {
-	        		//console.log("unselect " + this.name)
-	        		//remove the selected item from the list
+            click: function(e) {
+            	if (e.shiftKey) {//Shift-Click
+            		// check if it was already selected.
 					var index = typeSelectionList.indexOf(this.name);
-					if (index !== -1)typeSelectionList.splice(index, 1);
-	        		console.log(typeSelectionList);
-	        		runLayerQuery();
-	        }
+					if (index !== -1){
+						// if it was already selected, remove it from the selection
+						typeSelectionList.splice(index, 1);
+					} else // otherwise add to list
+            		typeSelectionList.push(this.name);
+				} else {
+					// if it's a regular click, check if it was already selected.
+					var index = typeSelectionList.indexOf(this.name);
+					if (index !== -1){
+						// if it was already selected, remove it from the selection
+						typeSelectionList.splice(index, 1);
+					} else {
+						// if it wasn't, it is the new selection
+						typeSelectionList=[this.name];
+					}
+				}
+				//console.log(typeSelectionList);
+				runLayerQuery();
+              //appendLayerQuery(activityDataset, sqlActivities, "type", this.name );
+          }
+     //        },
+
+     //        select: function(e) {
+	    //         	console.log("select " + this.name)
+	    //         	if (e.shiftKey) {//Shift-Click
+	    //         		typeSelectionList.push(this.name);
+					    
+					// } else {
+					// 	typeSelectionList=[this.name]; // regular click
+					// }
+
+					// console.log(typeSelectionList);
+					// runLayerQuery();
+	    //     },
+	    //     unselect: function (e) {
+	    //     		//console.log("unselect " + this.name)
+	    //     		//remove the selected item from the list
+					// var index = typeSelectionList.indexOf(this.name);
+					// if (index !== -1)typeSelectionList.splice(index, 1);
+	    //     		console.log(typeSelectionList);
+	    //     		runLayerQuery();
+	    //     }
           }
         },
         colors: activityColors //colors for bar chart
