@@ -52,7 +52,7 @@
 
             <!-- chart goes here -->
           </div> 
-            <a href="javascript:resetLayerQueryA(activityDataset, sqlActivities);">
+            <a href="javascript:resetLayerQueryA();">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset filter</button>
             </a> <!-- to do refresh both charts? -->
           
@@ -71,7 +71,7 @@
         </div>
 
 
-        <a href="javascript:resetLayerQueryR(activityDataset, sqlActivities);">
+        <a href="javascript:resetLayerQueryR();">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset filter</button>
             </a>
 
@@ -169,8 +169,10 @@
         point: {
           events: {
             click: function(e) {
-            	if (e.shiftKey) {//Shift-Click   		
-            		// check if it was already selected.
+            /*!! NOTE this whole section of if/else may be able to be replaced by 
+            activityTypesChart.getSelectedPoints(); as is used in the reset. !! */
+              if (e.shiftKey) {//Shift-Click   		
+             		// check if it was already selected.
 					var index = typeSelectionList.indexOf(this.name);
 					if (index !== -1){
 						// if it was already selected, remove it from the selection
@@ -619,17 +621,18 @@ var timeChart = new Highcharts.chart({
     };
 
 */
-    function resetLayerQueryR(dataset, sqlBase) {
+    function resetLayerQueryR() {
       //console.log("resetting");
-      console.log(sqlBase);
-      regionSelectionList = [];
+      regionSelectionList = []; //clear selected list 
+      runLayerQuery(); // rerun the query with this list cleared
 
-      dataset.setQuery(sqlBase);
-      var selectedPoints = regionsChart.getSelectedPoints();
-      $.each(selectedPoints, function(i, p) {
-        p.select(); //Set the selected points to unselected
-      });
-      regionsChart.redraw();
+       var selectedPoints = regionsChart.getSelectedPoints(); // find what currently selected in the chart 
+       $.each(selectedPoints, function(i, p) {
+       		console.log("selected point" + p.name);
+         	p.select(false); //Set the selection state of the unidentified points to "false"
+       });
+       //console.log(selectedPoints);
+       regionsChart.redraw(); // redraw the chart now that is has no selection
     }; 
 
     // regions toggle
@@ -812,17 +815,17 @@ var timeChart = new Highcharts.chart({
     }
 
 
-    function resetLayerQueryA(dataset, sqlBase) {
+    function resetLayerQueryA() {
       //console.log("resetting");
-      console.log(sqlBase);
-      typeSelectionList = [];
-      currentActivitySelection ='';
+      typeSelectionList = [];//clear selected list 
+      runLayerQuery(); // rerun the query with this list cleared
 
-      dataset.setQuery(sqlBase);
-      var selectedPoints = activityTypesChart.getSelectedPoints();
-      $.each(selectedPoints, function(i, p) {
-        p.select(); //Set the selected points to unselected
-      });
+
+       var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
+      console.log(selectedPoints)
+       $.each(selectedPoints, function(i, p) {
+         p.select(false); //Set the selection state of the unidentified points to "false"
+       });
       activityTypesChart.redraw();
     };
 
