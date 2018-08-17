@@ -169,51 +169,35 @@
         point: {
           events: {
             click: function(e) {
-            	if (e.shiftKey) {//Shift-Click
+            	if (e.shiftKey) {//Shift-Click   		
             		// check if it was already selected.
 					var index = typeSelectionList.indexOf(this.name);
 					if (index !== -1){
 						// if it was already selected, remove it from the selection
 						typeSelectionList.splice(index, 1);
-					} else // otherwise add to list
-            		typeSelectionList.push(this.name);
-				} else {
-					// if it's a regular click, check if it was already selected.
-					var index = typeSelectionList.indexOf(this.name);
-					if (index !== -1){
-						// if it was already selected, remove it from the selection
-						typeSelectionList.splice(index, 1);
+					} else {// otherwise add to list
+            			typeSelectionList.push(this.name);
+            		}
+				} else {//  regular click
+					//check if any are already selected
+					if (typeSelectionList.length > 1){
+						//if more than on, high charts treats this as a clear/reset
+						typeSelectionList=[];
 					} else {
-						// if it wasn't, it is the new selection
-						typeSelectionList=[this.name];
+						// one or none are selected
+						var index = typeSelectionList.indexOf(this.name);
+						if (index !== -1){
+							// if it was already selected, remove it from the selection
+							typeSelectionList.splice(index, 1);
+						} else {
+							// if it wasn't, it is the new selection
+							typeSelectionList=[this.name];
+						}
 					}
 				}
 				//console.log(typeSelectionList);
 				runLayerQuery();
-              //appendLayerQuery(activityDataset, sqlActivities, "type", this.name );
-          }
-     //        },
-
-     //        select: function(e) {
-	    //         	console.log("select " + this.name)
-	    //         	if (e.shiftKey) {//Shift-Click
-	    //         		typeSelectionList.push(this.name);
-					    
-					// } else {
-					// 	typeSelectionList=[this.name]; // regular click
-					// }
-
-					// console.log(typeSelectionList);
-					// runLayerQuery();
-	    //     },
-	    //     unselect: function (e) {
-	    //     		//console.log("unselect " + this.name)
-	    //     		//remove the selected item from the list
-					// var index = typeSelectionList.indexOf(this.name);
-					// if (index !== -1)typeSelectionList.splice(index, 1);
-	    //     		console.log(typeSelectionList);
-	    //     		runLayerQuery();
-	    //     }
+          	}
           }
         },
         colors: activityColors //colors for bar chart
@@ -323,47 +307,37 @@
         cursor: 'pointer',
         point: {
           events: {
-	            select: function(e) {
-	            	console.log("select " + this.name)
-	            	if (e.shiftKey) {//Shift-Click
-	            		regionSelectionList.push(this.name);
-					    
-					} else {
-						regionSelectionList=[this.name]; // regular click
-					}
-
-					console.log(regionSelectionList);
-					runLayerQuery();
-	              //appendLayerQuery(activityDataset, sqlActivities, "region", this.name);
-	              //regionSelectionList=newItem;
-
-	              // no change to the color of the bar on click
-
-	              // if (previousPoint) {
-	              //     previousPoint.update({ color: '#7cb5ec' });
-	              // }
-	              // previousPoint = this;
-	              // this.update({ color: '#fe5800' });
-
-	              // highlights one bar with the same #808080 grey and changes the color of the rest- not reading the #f00 properly
-	              
-	              // for (var i = 0; i < this.series.data.length; i++) {
-	              //   this.series.data[i].update({ color: regionsColors }, true, false);
-	              // }
-	              // this.update({ colors: regionsColors }, true, false)
-	            },
-        	
-	        	unselect: function (e) {
-	        		//console.log("unselect " + this.name)
-	        		//remove the selected item from the list
+	        click: function(e) {
+            	if (e.shiftKey) {//Shift-Click   		
+            		// check if it was already selected.
 					var index = regionSelectionList.indexOf(this.name);
-					if (index !== -1)regionSelectionList.splice(index, 1);
-	        		console.log(regionSelectionList);
-	        		runLayerQuery();
-
-	        	}
-	          }
-
+					if (index !== -1){
+						// if it was already selected, remove it from the selection
+						regionSelectionList.splice(index, 1);
+					} else {// otherwise add to list
+            			regionSelectionList.push(this.name);
+            		}
+				} else {//  regular click
+					//check if any are already selected
+					if (regionSelectionList.length > 1){
+						//if more than on, high charts treats this as a clear/reset
+						regionSelectionList=[];
+					} else {
+						// one or none are selected
+						var index = regionSelectionList.indexOf(this.name);
+						if (index !== -1){
+							// if it was already selected, remove it from the selection
+							regionSelectionList.splice(index, 1);
+						} else {
+							// if it wasn't, it is the new selection
+							regionSelectionList=[this.name];
+						}
+					}
+				}
+				//console.log(typeSelectionList);
+				runLayerQuery();
+          	}
+          }
         },
         colors: regionsColors //colors for bar chart
       }],
@@ -649,7 +623,6 @@ var timeChart = new Highcharts.chart({
       //console.log("resetting");
       console.log(sqlBase);
       regionSelectionList = [];
-      currentActivitySelection ='';
 
       dataset.setQuery(sqlBase);
       var selectedPoints = regionsChart.getSelectedPoints();
