@@ -75,21 +75,42 @@
 
       </div>
 
+
+            <a href="javascript:dateQuery();">
+              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">FILTER FOR 2002 OKAY</button>
+            </a> <!-- to do refresh both charts? -->
+
+            
+              
+             <!-- to do refresh both charts? -->
+          
+
+
       <div id="TimeSeriesWidget" class="widget">
         <h1>Activities by Year</h1>
         
-        <h6>Click and drag to zoom in on the time series.</h6>
-        
-          <div id="timeChart">
-          
+        <h6>Pick start and end year to filter data on the map.</h6>
 
+          <div class="dropdown">
+            <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-toggle="dropdown">Start Year
+              <span class="caret"></span></button>
+                <ul class="dropdown-menu">
+                  <li>2000</li>
+                  <li>2004</li>
+                  <li>2008</li>
+                  <li>2016</li>
+                </ul>
+          </div>
+        
+          <!-- <div id="timeChart"> -->
+          
           <!-- chart goes here -->
 
-        </div>
+      </div>
 
 
         <a href="javascript:resetLayerQueryR(activityDataset, sqlActivities);">
-              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset zoom</button>
+              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset time filter</button>
             </a>
 
       </div>
@@ -346,82 +367,7 @@
       }
     });  
 
-// Time Series chart script
-
-var timeChart = new Highcharts.chart({
-  chart: {
-    type: 'line',
-    zoomType: 'x',
-    renderTo: 'timeChart',
-    height: 250,
-    spacingBottom: 15,
-    fontFamily: 'Lato',
-    spacingLeft: 0,
-  },
-  title: {
-      text: null
-  },
-  subtitle: {
-      text: null
-  },
-  xAxis: {
-      type: 'datetime'
-  },
-  yAxis: {
-      title: {
-          text: 'Number of Activities'
-      }
-  },
-  legend: {
-      enabled: false
-  },
-  plotOptions: {
-    area: {
-        fillColor: {
-            linearGradient: {
-                x1: 0,
-                y1: 0,
-                x2: 0,
-                y2: 1
-            },
-            stops: [
-                [0, Highcharts.getOptions().colors[0]],
-                [1, Highcharts.Color(Highcharts.getOptions().colors[0]).setOpacity(0).get('rgba')]
-            ]
-        },
-        marker: {
-            radius: 2
-        },
-        lineWidth: 1,
-        states: {
-            hover: {
-                lineWidth: 1
-            }
-        },
-        threshold: null
-    }
-  },
-    
-    series: [{
-      data: sqlActivities,
-      type: 'area',
-      name: 'USD to EUR',
-      point: {
-        events: {
-          click: function() {
-            appendLayerQuery(activityDataset, sqlActivities, "start_date > '" + this.name + "'");
-          }
-        }
-      }
-    }],
-  exporting: {
-    enabled: false
-  },
-  credits: {
-    enabled: false
-  },
-});
-      
+   
 
     //bg regions
     var sqlRegions = "SELECT * FROM regions_dissolved";
@@ -717,6 +663,12 @@ var timeChart = new Highcharts.chart({
     client.addLayer(countryBoundLayer);
     client.getLeafletLayer().addTo(map);
 
+    var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
+      operation: carto.operation.COUNT
+    });
+
+    console.log(typeof activityBycountry);
+
     // pop up for country values 
     var popupCountry = L.popup(countryBoundLayer);
     //open popup - note featureover is a carto.js function, not a leaflet function.
@@ -724,7 +676,7 @@ var timeChart = new Highcharts.chart({
       popupCountry.setLatLng(featureEvent.latLng);
       
       if(!popupCountry.isOpen()) {
-        popupCountry.setContent("<h4> Country: </h4> <a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + "' target='_blank'>" + featureEvent.data.country + "</a><br><br>" + "<h4>Region:</h4><a href='https://nsrc.org//" + featureEvent.data.url + "' target='_blank'>" + featureEvent.data.region + "</a>"
+        popupCountry.setContent("<h4> Country: </h4> <a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + "' target='_blank'>" + featureEvent.data.country + "</a><br><br>" + "<h4>Region:</h4><a href='https://nsrc.org//" + featureEvent.data.url + "' target='_blank'>" + featureEvent.data.region
           );
         popupCountry.openOn(map);
       }
@@ -832,6 +784,13 @@ var timeChart = new Highcharts.chart({
        });
       activityTypesChart.redraw();
     };
+  
+  var calStartDate = "DATE'2016-01-01'"
+  
+  function dateQuery() {
+    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date >" + calStartDate;
+    activityDataset.setQuery(sqlActivities);
+  };
 
     var timeseriesDataview = new carto.dataview.TimeSeries(activitiesDatasetForWidget, 'start_date', {
        aggregation: carto.dataview.timeAggregation.YEAR, // resolved: https://carto.com/developers/carto-js/reference/#cartodataviewtimeaggregation
@@ -851,6 +810,7 @@ var timeChart = new Highcharts.chart({
 
     client.addDataview(activityTypesDataview);
     client.addDataview(numberOfActivities);
+    client.addDataview(activityBycountry);
     client.addDataview(regionsDataview);
     client.addDataview(numberOfRegions);
     client.addDataview(timeseriesDataview);
