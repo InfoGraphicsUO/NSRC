@@ -40,29 +40,23 @@
         <p>
           <span class="js-activity-count" id="activity-count-result">xxx</span> visible activities
         </p>
+        <h6>Click the bars below to filter the map</h6>
       </div>
 
       <div id="ActivityTypeWidget" class="widget">
         <h1>Activities by Type</h1>
-        
-        <h6>Click the bars below to filter the map</h6>
-          
           <div id="activityTypesChart">
-
-
             <!-- chart goes here -->
-          </div> 
+          </div>
+          <div class = "buttonDiv"> 
             <a href="javascript:resetLayerQueryA();">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset filter</button>
             </a> <!-- to do refresh both charts? -->
-          
+          </div> <!-- button div -->
       </div>
 
       <div id="RegionsWidget" class="widget">
-        <h1>Activities by Region</h1>
-        
-        <h6>Click the bars below to filter the map</h6>
-        
+        <h1>Activities by Region</h1>     
           <div id="regionsChart">
           
 
@@ -121,8 +115,9 @@
       chart: {
         renderTo:'activityTypesChart',
         type: 'bar',
-        height: 280,
+        height: 225,
         spacingBottom: 0,
+        // spacingTop: 0,
         fontFamily: 'Lato'
       },
       title: {
@@ -153,7 +148,9 @@
           allowPointSelect: true,
           dataLabels: {
             enabled: true
-          }
+          },
+          pointPadding: 0 //wider bars
+          //groupPadding: 0 //widest bard touch
         }
       },
       credits: {
@@ -248,7 +245,7 @@
       chart: {
         renderTo:'regionsChart',
         type: 'bar',
-        height: 280,
+        height: 250,
         spacingBottom: 0,
         fontFamily: 'Lato',
         spacingLeft: 0,
@@ -282,6 +279,7 @@
           dataLabels: {
             enabled: true
           },
+          pointPadding: 0 //wider bars
         },
 
         // another attempt, also not functional
@@ -355,7 +353,7 @@ var timeChart = new Highcharts.chart({
     type: 'line',
     zoomType: 'x',
     renderTo: 'timeChart',
-    height: 280,
+    height: 250,
     spacingBottom: 15,
     fontFamily: 'Lato',
     spacingLeft: 0,

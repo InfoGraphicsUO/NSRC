@@ -20,7 +20,7 @@ h1 {
     
 h4 {
   color: #222;
-  font-family: Lato;
+  /*font-family: Lato;*/
   font-size: 1.2em;
   font-weight: 700;
   margin-bottom: 0;
@@ -34,7 +34,11 @@ p {
 h5 {
   margin-bottom: -.7em;
   font-size: 1.1em;
-  font-family: Lato;
+}
+
+h6 {
+  margin-top: -.4em;
+  font-size: 0.8em;
 }
 
 #container {
@@ -66,12 +70,6 @@ h5 {
   color: #222222;
 }
 
-#ActivityTypeWidget h1 {
-  margin-bottom: .1em;
-  font-weight: 700;
-  color: #222222;
-}
-
 #RegionsWidget h1 {
   margin-bottom: .1em;
   font-weight: 700;
@@ -84,17 +82,7 @@ h5 {
   color: #222222;
 }
 
-#ActivityTypeWidget h6 {
-  font-size: .8em;
-  margin-bottom: .25em;
-}
-
 #TimeSeriesWidget h6 {
-  font-size: .8em;
-  margin-bottom: .25em;
-}
-
-#RegionsWidget h6 {
   font-size: .8em;
   margin-bottom: .25em;
 }
@@ -108,14 +96,41 @@ h5 {
   margin: auto auto;
   text-align: center;
   max-width: 150px;
+    /*float: left;*/
 }
+
+.buttonDiv{
+/*  z-index: 9999; /*stack
+  position:absolute; /*stack
+  top: 0;
+  left: 0;*/
+  float: left;
+}
+  
 
 #numActivityWidget, #showRegionsWidget, #ActivityTypeWidget, #RegionsWidget {
   border-radius: 8px;
 }
 
+#ActivityTypeWidget h1 {
+  margin-bottom: .1em;
+  font-weight: 700;
+  color: #222222;
+}
+
+#ActivityTypeWidget h6 {
+  font-size: .8em;
+  margin-bottom: .25em;
+}
+
+#RegionsWidget h6 {
+  font-size: .8em;
+  margin-bottom: .25em;
+}
+
 #numActivityWidget {
-  max-height: 4em;
+  /*max-height: 4.4em;*/
+  padding-bottom: 0.2em;
 }
 
 #numActivityWidget p {
