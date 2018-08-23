@@ -110,7 +110,7 @@ h5 {
   max-width: 150px;
 }
 
-#numActivityWidget, #showRegionsWidget, #ActivityTypeWidget, #RegionsWidget {
+#numActivityWidget, #showRegionsWidget, #ActivityTypeWidget, #RegionsWidget, #TimeSeriesWidget {
   border-radius: 8px;
 }
 
