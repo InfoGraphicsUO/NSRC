@@ -100,16 +100,16 @@ h6 {
 }
 
 .buttonDiv{
-/*  z-index: 9999; /*stack
-  position:absolute; /*stack
-  top: 0;
-  left: 0;*/
-  float: left;
+  position:absolute; 
+  bottom:10px;
 }
   
 
 #numActivityWidget, #showRegionsWidget, #ActivityTypeWidget, #RegionsWidget, #TimeSeriesWidget {
   border-radius: 8px;
+
+#ActivityTypeWidget{
+  position: relative;
 }
 
 #ActivityTypeWidget h1 {
