@@ -51,40 +51,26 @@
           <div class = "buttonDiv"> 
             <a href="javascript:resetLayerQueryA();">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset filter</button>
-            </a> <!-- to do refresh both charts? -->
-          </div> <!-- button div -->
-      </div>
+            </a> 
+          </div> <!-- end button div -->
+      </div> <!-- end ActivityTypeWidget -->
 
       <div id="RegionsWidget" class="widget">
         <h1>Activities by Region</h1>     
-          <div id="regionsChart">
-          
-
+        <div id="regionsChart">
           <!-- chart goes here -->
-
         </div>
 
 
         <a href="javascript:resetLayerQueryR();">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset filter</button>
-            </a>
+        </a>
 
         <div id="regions_c">
           <input type="checkbox" id="showRegions" name="showRegions" onclick="showRegions();"/> Show Regions
         </div>
 
       </div>
-
-
-            <a href="javascript:dateQuery();">
-              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">FILTER FOR 2002 OKAY</button>
-            </a> <!-- to do refresh both charts? -->
-
-            
-              
-             <!-- to do refresh both charts? -->
-          
-
 
       <div id="TimeSeriesWidget" class="widget">
         <h1>Activities by Year</h1>
@@ -101,17 +87,15 @@
                   <li>2016</li>
                 </ul>
           </div>
-        
-          <!-- <div id="timeChart"> -->
-          
-          <!-- chart goes here -->
-
-      </div>
-
-
-        <a href="javascript:resetLayerQueryR(activityDataset, sqlActivities);">
+          <a href="javascript:dateQuery();">
+              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">FILTER FOR 2002 OKAY</button>
+           </a>
+           <a href="javascript:resetLayerQueryR(activityDataset, sqlActivities);">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset time filter</button>
-            </a>
+           </a>
+      </div> <!-- End Time Series Widget -->
+
+
 
       </div>
 

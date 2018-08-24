@@ -37,7 +37,6 @@ h5 {
 }
 
 h6 {
-  margin-top: -.4em;
   font-size: 0.8em;
 }
 
@@ -67,19 +66,16 @@ h6 {
     
 .widget h1 {
   font-size: 1.2em;
-  color: #222222;
 }
 
 #RegionsWidget h1 {
   margin-bottom: .1em;
   font-weight: 700;
-  color: #222222;
 }
 
 #TimeSeriesWidget h1 {
   margin-bottom: .1em;
   font-weight: 700;
-  color: #222222;
 }
 
 #TimeSeriesWidget h6 {
@@ -91,12 +87,12 @@ h6 {
   font-size: 2em;
 }
 
-.btn .btn-secondary .btn-sm {
+.btn .btn-secondary .btn-sm{
   padding: auto auto;
   margin: auto auto;
   text-align: center;
   max-width: 150px;
-    /*float: left;*/
+/*  float: left;*/
 }
 
 .buttonDiv{
@@ -107,6 +103,8 @@ h6 {
 
 #numActivityWidget, #showRegionsWidget, #ActivityTypeWidget, #RegionsWidget, #TimeSeriesWidget {
   border-radius: 8px;
+  color: #222222;
+}
 
 #ActivityTypeWidget{
   position: relative;
@@ -115,8 +113,9 @@ h6 {
 #ActivityTypeWidget h1 {
   margin-bottom: .1em;
   font-weight: 700;
-  color: #222222;
 }
+
+
 
 #ActivityTypeWidget h6 {
   font-size: .8em;
@@ -124,6 +123,11 @@ h6 {
 }
 
 #RegionsWidget h6 {
+  font-size: .8em;
+  margin-bottom: .25em;
+}
+
+#activity-count-result{
   font-size: .8em;
   margin-bottom: .25em;
 }
