@@ -88,10 +88,18 @@
                   <li><a href="#">2016</a></li>
                 </ul>
           </span>
-         
-          <a href="javascript:dateQuery();">
+          to
+          <span class="dropdown" >
+            <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-toggle="dropdown">End Year
+              <span class="caret"></span></button>
+                <ul id="EndYearBtn" class="dropdown-menu">
+                  <li><a href="#">2000</a></li>
+                  <li><a href="#">2018</a></li>
+                </ul>
+          </span>
+<!--           <a href="javascript:dateQuery();">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">FILTER FOR 2002 OKAY</button>
-           </a>
+           </a> -->
            <a href="javascript:resetLayerQueryR(activityDataset, sqlActivities);">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset time filter</button>
            </a>
@@ -783,15 +791,31 @@
 	    //var selText = $(this).text();
 	    //$("#StartYearBtn").text(selText); // set the text to the current selection
 	    var thisYear = $(this).text();
-	    var calStartDate = "DATE'"+thisYear+"-01-01'";
-	    dateQuery(calStartDate);
+	    var calDate = "DATE'"+thisYear+"-01-01'";
+	    dateSQuery(calDate);
+
+	});
+
+	$("#EndYearBtn a").click(function(e){
+	    e.preventDefault(); // cancel the link behaviour
+	    //var selText = $(this).text();
+	    //$("#StartYearBtn").text(selText); // set the text to the current selection
+	    var thisYear = $(this).text();
+	    var calDate = "DATE'"+thisYear+"-01-01'";
+	    dateEQuery(calDate);
 
 	});
 
 
 
-	function dateQuery(thisStartDate) {
-	    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date >" + thisStartDate;
+	function dateSQuery(thisDate) {
+	    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date >" + thisDate;
+	    activityDataset.setQuery(sqlActivities);
+	    console.log(sqlActivities);
+	  };
+
+	  function dateEQuery(thisDate) {
+	    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date <" + thisDate;
 	    activityDataset.setQuery(sqlActivities);
 	    console.log(sqlActivities);
 	  };
