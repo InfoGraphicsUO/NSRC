@@ -100,7 +100,7 @@
 <!--           <a href="javascript:dateQuery();">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">FILTER FOR 2002 OKAY</button>
            </a> -->
-           <a href="javascript:resetLayerQueryR(activityDataset, sqlActivities);">
+           <a href="javascript:resetLayerQueryT(activityDataset, sqlActivities);">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset time filter</button>
            </a>
       </div> <!-- End Time Series Widget -->
@@ -577,6 +577,14 @@
        });
        //console.log(selectedPoints);
        regionsChart.redraw(); // redraw the chart now that is has no selection
+    }; 
+
+
+    function resetLayerQueryT() {
+      //console.log("resetting");
+      runLayerQuery(); // run the layer query (no time involved)
+      $("#StartYearlabel").text( "Start Year"); //reset dropdown label
+      $("#EndYearlabel").text( "End Year"); //reset dropdown label
     }; 
 
     // regions toggle
