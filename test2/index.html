@@ -67,7 +67,7 @@
         </a>
 
         <div id="regions_c">
-          <input type="checkbox" id="showRegions" name="showRegions" onclick="showRegions();"/> Show Regions
+          <input type="checkbox" checked= "true" id="showRegions" name="showRegions" onclick="showRegionsF();"/> Show Regions
         </div>
 
       </div>
@@ -570,11 +570,11 @@
     }; 
 
     // regions toggle
-    document.getElementById('showRegions').checked = true;
-          showRegions();
+    //document.getElementById('showRegions');
+    // .showRegions();
 
-    function showRegions() {
-            if (document.getElementById('showRegions')) 
+    function showRegionsF() {
+            if (document.getElementById('showRegions').checked == true) 
             {
               regionsLayer.show();
             } else {
