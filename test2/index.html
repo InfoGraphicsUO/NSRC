@@ -539,17 +539,20 @@
       //console.log("here 6");
     });
 
-    //when region data count changes, call refreshNumberOfActivitiesByRegionWidget() 
-    numberOfRegions.on('dataChanged', function(newData) {
-      refreshNumberOfActivitiesByRegionWidget(newData.result);
-      //console.log("here 5");
-    });
+
+ // don't need this. The activity count relies on the number ofAcitivies watching for a data changed.  see:  numberOfActivities.on('dataChanged'...
+    //when region data count changes, call 
+    //refreshNumberOfActivitiesByRegionWidget() 
+    // numberOfRegions.on('dataChanged', function(newData) {
+    //   refreshNumberOfActivitiesByRegionWidget(newData.result);
+    // });  
+
 
     //changes label value
     var refreshNumberOfActivitiesByRegionWidget = function(numActivities) {
       //console.log("here 4");
       var widget = document.querySelector('#numActivityWidget');
-      var labelActivities = $("#regions-count-result").text(Math.floor(numActivities));
+      //var labelActivities = $("#regions-count-result").text(Math.floor(numActivities));
       //console.log("Number = " + numActivities);
     };
 
@@ -706,9 +709,9 @@
     });
 
     var refreshNumberOfActivitiesWidget = function(numActivities) {
-      var widget = document.querySelector('#numActivityWidget');
-      var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
-      //console.log("Number = " + numActivities);
+      //var widget = document.querySelector('#numActivityWidget');
+      $("#activity-count-result").text(Math.floor(numActivities));
+      console.log("Number = " + numActivities);
     };
 
     function refreshActivityTypesWidget(activityTypes) {
@@ -794,37 +797,37 @@
 	//   //calStartDate = 
 	// });	
 
-	$("#StartYearBtn a").click(function(e){
-	    e.preventDefault(); // cancel the link behaviour
-	    var thisYear = $(this).text();
-	    $("#StartYearlabel").text(thisYear); // set the text to the current selection
-	    var calDate = "DATE'"+thisYear+"-01-01'";
-	    dateSQuery(calDate);
+  	$("#StartYearBtn a").click(function(e){
+  	    e.preventDefault(); // cancel the link behaviour
+  	    var thisYear = $(this).text();
+  	    $("#StartYearlabel").text(thisYear); // set the text to the current selection
+  	    var calDate = "DATE'"+thisYear+"-01-01'";
+  	    dateSQuery(calDate);
 
-	});
+  	});
 
-	$("#EndYearBtn a").click(function(e){
-	    e.preventDefault(); // cancel the link behaviour
-	    var thisYear = $(this).text();
-	    $("#EndYearlabel").text(thisYear); // set the text to the current selection
-	    var calDate = "DATE'"+thisYear+"-01-01'";
-	    dateEQuery(calDate);
+  	$("#EndYearBtn a").click(function(e){
+  	    e.preventDefault(); // cancel the link behaviour
+  	    var thisYear = $(this).text();
+  	    $("#EndYearlabel").text(thisYear); // set the text to the current selection
+  	    var calDate = "DATE'"+thisYear+"-01-01'";
+  	    dateEQuery(calDate);
 
-	});
+  	});
 
 
 
-	function dateSQuery(thisDate) {
-	    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date >" + thisDate;
-	    activityDataset.setQuery(sqlActivities);
-      var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
-	    console.log(sqlActivities);
-	  };
+  	function dateSQuery(thisDate) {
+  	    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date >" + thisDate;
+  	    activityDataset.setQuery(sqlActivities);
+        //var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
+  	    console.log(sqlActivities);
+  	};
 
 	  function dateEQuery(thisDate) {
 	    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date <" + thisDate;
 	    activityDataset.setQuery(sqlActivities);
-      var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
+      //var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
 	    console.log(sqlActivities);
 	  };
 
