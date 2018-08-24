@@ -77,16 +77,18 @@
         
         <h6>Pick start and end year to filter data on the map.</h6>
 
-          <div class="dropdown">
+          <!-- Note: these dropdowns use bootstrap. To use plain HTML use <select> -->
+          <span class="dropdown" >
             <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-toggle="dropdown">Start Year
               <span class="caret"></span></button>
-                <ul class="dropdown-menu">
-                  <li>2000</li>
-                  <li>2004</li>
-                  <li>2008</li>
-                  <li>2016</li>
+                <ul id="StartYearBtn" class="dropdown-menu">
+                  <li><a href="#">2000</a></li>
+                  <li><a href="#">2004</a></li>
+                  <li><a href="#">2008</a></li>
+                  <li><a href="#">2016</a></li>
                 </ul>
-          </div>
+          </span>
+         
           <a href="javascript:dateQuery();">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">FILTER FOR 2002 OKAY</button>
            </a>
@@ -638,8 +640,6 @@
       }
     });
 
-    /////////////////////////////////////////////////////
-
     var countryBoundLayer = new carto.layer.Layer(countryBoundDataset, countryStyle, {
       featureClickColumns: ['iso_a2','country','url','region']
     });
@@ -665,8 +665,6 @@
         popupCountry.openOn(map);
       }
     });
-
-    ///////////////////////////////////////////////////
 
     var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'activity_group', {
        limit: 100
@@ -769,12 +767,35 @@
       activityTypesChart.redraw();
     };
   
-  var calStartDate = "DATE'2016-01-01'"
+  	//var calStartDate = "DATE'2016-01-01'";
   
-  function dateQuery() {
-    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date >" + calStartDate;
-    activityDataset.setQuery(sqlActivities);
-  };
+  
+
+
+ //  // TIME handlers //
+	// $('#StartYearBtn').on('show.bs.dropdown', function () {
+	// 	console.log(start button);
+	//   //calStartDate = 
+	// });	
+
+	$("#StartYearBtn a").click(function(e){
+	    e.preventDefault(); // cancel the link behaviour
+	    //var selText = $(this).text();
+	    //$("#StartYearBtn").text(selText); // set the text to the current selection
+	    var thisYear = $(this).text();
+	    var calStartDate = "DATE'"+thisYear+"-01-01'";
+	    dateQuery(calStartDate);
+
+	});
+
+
+
+	function dateQuery(thisStartDate) {
+	    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date >" + thisStartDate;
+	    activityDataset.setQuery(sqlActivities);
+	    console.log(sqlActivities);
+	  };
+
 
     var timeseriesDataview = new carto.dataview.TimeSeries(activitiesDatasetForWidget, 'start_date', {
        aggregation: carto.dataview.timeAggregation.YEAR, // resolved: https://carto.com/developers/carto-js/reference/#cartodataviewtimeaggregation
