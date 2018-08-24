@@ -79,7 +79,7 @@
 
           <!-- Note: these dropdowns use bootstrap. To use plain HTML use <select> -->
           <span class="dropdown" >
-            <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-toggle="dropdown">Start Year
+            <button class="btn btn-secondary btn-sm dropdown-toggle" id="StartYearlabel" type="button" data-toggle="dropdown">Start Year
               <span class="caret"></span></button>
                 <ul id="StartYearBtn" class="dropdown-menu">
                   <li><a href="#">2000</a></li>
@@ -90,7 +90,7 @@
           </span>
           to
           <span class="dropdown" >
-            <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-toggle="dropdown">End Year
+            <button class="btn btn-secondary btn-sm dropdown-toggle" id="EndYearlabel" type="button" data-toggle="dropdown">End Year
               <span class="caret"></span></button>
                 <ul id="EndYearBtn" class="dropdown-menu">
                   <li><a href="#">2000</a></li>
@@ -788,9 +788,8 @@
 
 	$("#StartYearBtn a").click(function(e){
 	    e.preventDefault(); // cancel the link behaviour
-	    //var selText = $(this).text();
-	    //$("#StartYearBtn").text(selText); // set the text to the current selection
 	    var thisYear = $(this).text();
+	    $("#StartYearlabel").text(thisYear); // set the text to the current selection
 	    var calDate = "DATE'"+thisYear+"-01-01'";
 	    dateSQuery(calDate);
 
@@ -798,9 +797,8 @@
 
 	$("#EndYearBtn a").click(function(e){
 	    e.preventDefault(); // cancel the link behaviour
-	    //var selText = $(this).text();
-	    //$("#StartYearBtn").text(selText); // set the text to the current selection
 	    var thisYear = $(this).text();
+	    $("#EndYearlabel").text(thisYear); // set the text to the current selection
 	    var calDate = "DATE'"+thisYear+"-01-01'";
 	    dateEQuery(calDate);
 
