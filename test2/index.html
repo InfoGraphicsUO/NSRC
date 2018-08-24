@@ -811,12 +811,14 @@
 	function dateSQuery(thisDate) {
 	    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date >" + thisDate;
 	    activityDataset.setQuery(sqlActivities);
+      var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
 	    console.log(sqlActivities);
 	  };
 
 	  function dateEQuery(thisDate) {
 	    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date <" + thisDate;
 	    activityDataset.setQuery(sqlActivities);
+      var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
 	    console.log(sqlActivities);
 	  };
 
