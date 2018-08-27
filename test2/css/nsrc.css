@@ -141,6 +141,17 @@ h6 {
   margin-top: -.5em;
 }
 
+.custom-popup, .leaflet-popup-content-wrapper {
+    background:FloralWhite;
+    opacity: 0.86;
+    margin: 0;
+}
+
+.leaflet-popup-tip {
+    background:FloralWhite;
+    opacity: 0.86;
+}
+
 .popup h4 {
   font-family: Lato;
   font-size: 1em;
@@ -161,6 +172,7 @@ h6 {
 #regionsChart {
   margin-bottom:0;
 }
+
 
 /*stlye for selected bar on chart*/
 .highcharts-point-select {

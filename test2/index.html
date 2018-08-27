@@ -121,12 +121,22 @@
     </div>
   </div>
   <script>
-    // Highcharts code
+    
 
-    //activity colors. used by both the chart and the map.
-    var activityColors = ['#194B91', '#3A9F1D', '#F1A400', '#D62222', '#2C292A'];
+    // activity colors lookup function used for the popups
+    const  getActivityColor = {
+      "Workshop": '#194B91',
+      "Assist with infrastructure" : '#3A9F1D',
+      "Attend technical conference" : '#F1A400' ,
+      "Presentation": '#D62222' ,
+      "Tutorial" : '#2C292A' 
+    };
+    //activity colors array. used by both the chart and the map.
+    var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Attend technical conference"], getActivityColor["Presentation"], getActivityColor["Tutorial"]];
     //var regionColors = ['#C3ACBA', '#B0BBC0', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
 
+    
+    // Highcharts code
     var typeSelectionList = [];
     var regionSelectionList = [];
     var currentActivitySelection ='';
@@ -671,12 +681,14 @@
     activityLayer.on('featureOver', function(featureEvent) {
       popup.setLatLng(featureEvent.latLng);
       
+      var thisColor= getActivityColor[featureEvent.data.activity_group]
+
     //date formatting conditional on if start and end dates are the same
       if (featureEvent.data.start_date_string == featureEvent.data.end_date_string){
-        popup.setContent("<div style='background: #35AAE5';<h4>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<br/><h4>Date</h4>" + "<h5>"+ featureEvent.data.start_date_string + "</h5><br></div>");
+        popup.setContent("<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<br/><h4 style='color:"+thisColor+";'>Date</h4>" + "<h5>"+ featureEvent.data.start_date_string + "</h5><br>");
         popup.openOn(map);
       } else {
-        popup.setContent("<div style='background: #35AAE5';<h4>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>"  + "<br/><h4>Dates</h4>" + "<h5>"+ featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string + "</h5><br></div>");
+        popup.setContent("<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>"  + "<br/><h4 style='color:"+thisColor+";'>Dates</h4>" + "<h5>"+ featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string + "</h5><br>");
         popup.openOn(map);
       }
     });
