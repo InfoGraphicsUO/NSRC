@@ -85,6 +85,7 @@
                   <li><a href="#">2000</a></li>
                   <li><a href="#">2004</a></li>
                   <li><a href="#">2008</a></li>
+                  <li><a href="#">2014</a></li>
                   <li><a href="#">2016</a></li>
                 </ul>
           </span>
@@ -94,8 +95,16 @@
               <span class="caret"></span></button>
                 <ul id="EndYearBtn" class="dropdown-menu">
                   <li><a href="#">2000</a></li>
+                  <li><a href="#">2004</a></li>
+                  <li><a href="#">2008</a></li>
+                  <li><a href="#">2014</a></li>
                   <li><a href="#">2018</a></li>
                 </ul>
+          </span>
+          <span> 
+            <a href="javascript:setQueryT();">
+                <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Go</button>
+            </a>
           </span>
 <!--           <a href="javascript:dateQuery();">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">FILTER FOR 2002 OKAY</button>
@@ -178,50 +187,49 @@
         name: 's1',
         data: null,
         cursor: 'pointer',
+        allowPointSelect: true, 
+        colors: activityColors, //colors for bar chart
         point: {
-          events: {
+           events: {
             click: function(e) {
             /*!! NOTE this whole section of if/else may be able to be replaced by 
             activityTypesChart.getSelectedPoints(); as is used in the reset. !! */
               if (e.shiftKey) {//Shift-Click   		
-             		// check if it was already selected.
-					var index = typeSelectionList.indexOf(this.name);
-					if (index !== -1){
-						// if it was already selected, remove it from the selection
-						typeSelectionList.splice(index, 1);
-					} else {// otherwise add to list
-            			typeSelectionList.push(this.name);
-            		}
-				} else {//  regular click
-					//check if any are already selected
-					if (typeSelectionList.length > 1){
-						//if more than on, high charts treats this as a clear/reset
-						typeSelectionList=[];
-					} else {
-						// one or none are selected
-						var index = typeSelectionList.indexOf(this.name);
-						if (index !== -1){
-							// if it was already selected, remove it from the selection
-							typeSelectionList.splice(index, 1);
-						} else {
-							// if it wasn't, it is the new selection
-							typeSelectionList=[this.name];
-						}
-					}
-				}
-				//console.log(typeSelectionList);
-				runLayerQuery();
-          	}
+             		  // check if it was already selected.
+    					    var index = typeSelectionList.indexOf(this.name);
+        					if (index !== -1){
+        						// if it was already selected, remove it from the selection
+        						typeSelectionList.splice(index, 1);
+        					} else {// otherwise add to list
+                    			typeSelectionList.push(this.name);
+                    }
+        			} else {//  regular click
+        					//check if any are already selected
+        					if (typeSelectionList.length > 1){
+          						//if more than one was selected, high charts treats this click as a clear/reset
+          						typeSelectionList=[];
+      					  } else {
+          						// one or none were selected, add the new one to the list
+          						var index = typeSelectionList.indexOf(this.name);
+          						if (index !== -1){
+          							// if it was already selected, remove it from the selection
+          							typeSelectionList.splice(index, 1);
+          						} else {
+          							// if it wasn't, it is the new selection
+          							typeSelectionList=[this.name];
+          						}
+      				 	  }
+    				  }
+    				console.log(typeSelectionList); // print the full list
+    				runLayerQuery();
           }
-        },
-        colors: activityColors //colors for bar chart
+        }
+      }
       }],
       exporting: {
         enabled: false
       }
-    });
-
-    
+    });  
 
     //  CARTO.js code
     var map = L.map('map').setView([25.270478, -15.595276], 2);
@@ -585,6 +593,8 @@
 
     function resetLayerQueryT() {
       //console.log("resetting");
+      calStartDate = null;
+      calEndDate = null;
       runLayerQuery(); // run the layer query (no time involved)
       $("#StartYearlabel").text( "Start Year"); //reset dropdown label
       $("#EndYearlabel").text( "End Year"); //reset dropdown label
@@ -786,23 +796,41 @@
       activityTypesChart.redraw();
     };
   
-  	//var calStartDate = "DATE'2016-01-01'";
+  	var calStartDate = null;
+    var calEndDate = null;
   
-  
-
-
- //  // TIME handlers //
+  //  // TIME handlers //
 	// $('#StartYearBtn').on('show.bs.dropdown', function () {
 	// 	console.log(start button);
 	//   //calStartDate = 
-	// });	
+	// });
+
+    function setQueryT(){
+        if (calStartDate != null && calEndDate != null){
+          var thisStartDate = "DATE'"+calStartDate+"-01-01'";
+          var thisEndDate = "DATE'"+calEndDate+"-12-31'";
+          var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date >" + thisStartDate + "AND start_date < " + thisEndDate;
+          activityDataset.setQuery(sqlActivities);
+        } else if (calStartDate != null){
+          var thisStartDate = "DATE'"+calStartDate+"-01-01'";
+          var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date >" + thisStartDate;
+        } else if (calEndDate != null){
+          var thisEndDate = "DATE'"+calEndDate+"-01-01'";
+          var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date <" + thisEndDate;
+        }
+        // run the query
+        activityDataset.setQuery(sqlActivities);
+        console.log(sqlActivities);
+
+    };
 
   	$("#StartYearBtn a").click(function(e){
   	    e.preventDefault(); // cancel the link behaviour
   	    var thisYear = $(this).text();
   	    $("#StartYearlabel").text(thisYear); // set the text to the current selection
-  	    var calDate = "DATE'"+thisYear+"-01-01'";
-  	    dateSQuery(calDate);
+  	    calStartDate = thisYear; //set the global variable
+        // var calDate = "DATE'"+thisYear+"-01-01'";
+  	    // dateSQuery(calDate);
 
   	});
 
@@ -810,27 +838,25 @@
   	    e.preventDefault(); // cancel the link behaviour
   	    var thisYear = $(this).text();
   	    $("#EndYearlabel").text(thisYear); // set the text to the current selection
-  	    var calDate = "DATE'"+thisYear+"-01-01'";
-  	    dateEQuery(calDate);
-
+        calEndDate = thisYear; //set the global variable
+  	    // var calDate = "DATE'"+thisYear+"-01-01'";
+  	    // dateEQuery(calDate);
   	});
 
 
+  	// function dateSQuery(thisDate) {
+  	//     var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date >" + thisDate;
+  	//     activityDataset.setQuery(sqlActivities);
+   //      //var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
+  	//     console.log(sqlActivities);
+  	// };
 
-  	function dateSQuery(thisDate) {
-  	    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date >" + thisDate;
-  	    activityDataset.setQuery(sqlActivities);
-        //var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
-  	    console.log(sqlActivities);
-  	};
-
-	  function dateEQuery(thisDate) {
-	    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date <" + thisDate;
-	    activityDataset.setQuery(sqlActivities);
-      //var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
-	    console.log(sqlActivities);
-	  };
-
+	  // function dateEQuery(thisDate) {
+	  //   var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date <" + thisDate;
+	  //   activityDataset.setQuery(sqlActivities);
+   //    //var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
+	  //   console.log(sqlActivities);
+	  // };
 
     var timeseriesDataview = new carto.dataview.TimeSeries(activitiesDatasetForWidget, 'start_date', {
        aggregation: carto.dataview.timeAggregation.YEAR, // resolved: https://carto.com/developers/carto-js/reference/#cartodataviewtimeaggregation
