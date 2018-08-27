@@ -102,7 +102,7 @@
                 </ul>
           </span>
           <span> 
-            <a href="javascript:setQueryT();">
+            <a href="javascript:runLayerQuery();">
                 <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Go</button>
             </a>
           </span>
@@ -191,6 +191,24 @@
         colors: activityColors, //colors for bar chart
         point: {
            events: {
+            // select: function() {                        
+            //                 var chart = $('#container').highcharts();
+
+            //                 var selectedPointsStr = [];
+
+            //                 // when is the chart object updated? after this function finshes?
+            //                 var selectedPoints = activityTypesChart.getSelectedPoints()
+            //                 selectedPoints.push(this.name);
+            //                 console.log(selectedPoints.length)
+            //                 $.each(selectedPoints, function(i, value) {
+            //                   //selectedPointsStr += "<br>"+value;
+            //                   console.log(value)
+
+            //                  });
+            //                 //console.log(selectedPointsStr);
+            // }
+          //     }
+          // }
             click: function(e) {
             /*!! NOTE this whole section of if/else may be able to be replaced by 
             activityTypesChart.getSelectedPoints(); as is used in the reset. !! */
@@ -598,6 +616,7 @@
       runLayerQuery(); // run the layer query (no time involved)
       $("#StartYearlabel").text( "Start Year"); //reset dropdown label
       $("#EndYearlabel").text( "End Year"); //reset dropdown label
+      runLayerQuery(); // rerun the query with the dates cleared
     }; 
 
     // regions toggle
@@ -745,18 +764,27 @@
 			var sql =  sqlActivities + ' WHERE ';
 	     	if (regionSelectionList.length > 0 && typeSelectionList.length == 0){
 	      		sql = sql + buildRegionQuery();
-	      		sql = sql + ")" ; 
-	      	} else if (regionSelectionList.length == 0 && typeSelectionList.length > 0){
+	      		sql = sql; 
+	      } else if (regionSelectionList.length == 0 && typeSelectionList.length > 0){
 	      		sql = sql + buildTypeQuery();
-	      		sql = sql + ")" ; 
-	      	} else if (regionSelectionList.length > 0 && typeSelectionList.length > 0){
-	      		sql = sql + buildRegionQuery()+  ") AND " + buildTypeQuery() +")";
-	       	}
-	    }
+	      		sql = sql; 
+	      } else if (regionSelectionList.length > 0 && typeSelectionList.length > 0){
+	      		sql = sql + buildRegionQuery()+  " AND " + buildTypeQuery();
+	      }
+      }
 
-       activityDataset.setQuery(sql);
+      // if there are start and end dates to date into account:
+      if (calStartDate != null || calEndDate != null){
+          if (regionSelectionList.length == 0 && typeSelectionList.length == 0){
+            sql = sql + " WHERE " // Ifthere are only date filters add a WHERE
+          } else {
+            sql = sql + " AND " + buildTimeQuery(); // if there region or type filters, add an AND
+          }
+      }
 
-       console.log(sql);
+      console.log(sql);
+      activityDataset.setQuery(sql);
+      
     };
 
     function buildRegionQuery(){
@@ -767,7 +795,7 @@
 	      			sql = sql + " OR region = '" + regionSelectionList[i] + "'";
 	      		}
       		}
-      	return sql;
+      	return sql+")";
     }
 
     function buildTypeQuery(){
@@ -778,7 +806,7 @@
 	      			sql = sql + " OR activity_group = '" + typeSelectionList[i] + "'";
 	      		}
 	      	}
-	    return sql;
+	    return sql+")";
     }
 
 
@@ -805,24 +833,45 @@
 	//   //calStartDate = 
 	// });
 
-    function setQueryT(){
+
+    function buildTimeQuery(){
+        var sql="";
         if (calStartDate != null && calEndDate != null){
           var thisStartDate = "DATE'"+calStartDate+"-01-01'";
           var thisEndDate = "DATE'"+calEndDate+"-12-31'";
-          var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date >" + thisStartDate + "AND start_date < " + thisEndDate;
+          var sql = " start_date >" + thisStartDate + "AND start_date < " + thisEndDate;
           activityDataset.setQuery(sqlActivities);
         } else if (calStartDate != null){
           var thisStartDate = "DATE'"+calStartDate+"-01-01'";
-          var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date >" + thisStartDate;
+          var sql = " start_date >" + thisStartDate;
         } else if (calEndDate != null){
           var thisEndDate = "DATE'"+calEndDate+"-01-01'";
-          var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date <" + thisEndDate;
+          var sql = " start_date <" + thisEndDate;
         }
         // run the query
-        activityDataset.setQuery(sqlActivities);
-        console.log(sqlActivities);
+        return sql;
 
     };
+
+    // integrated into runLayerQuery(); 
+    // function setQueryT(){
+    //     if (calStartDate != null && calEndDate != null){
+    //       var thisStartDate = "DATE'"+calStartDate+"-01-01'";
+    //       var thisEndDate = "DATE'"+calEndDate+"-12-31'";
+    //       var sql = sqlActivities + " WHERE start_date >" + thisStartDate + "AND start_date < " + thisEndDate;
+    //       activityDataset.setQuery(sqlActivities);
+    //     } else if (calStartDate != null){
+    //       var thisStartDate = "DATE'"+calStartDate+"-01-01'";
+    //       var sql = sqlActivities + " WHERE start_date >" + thisStartDate;
+    //     } else if (calEndDate != null){
+    //       var thisEndDate = "DATE'"+calEndDate+"-01-01'";
+    //       var sql = sqlActivities + " WHERE start_date <" + thisEndDate;
+    //     }
+    //     // run the query
+    //     activityDataset.setQuery(sql);
+    //     console.log(sql);
+
+    // };
 
   	$("#StartYearBtn a").click(function(e){
   	    e.preventDefault(); // cancel the link behaviour
