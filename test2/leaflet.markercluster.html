@@ -67,7 +67,7 @@
         });
   // MarkerCluster layer and options
   var markers = L.markerClusterGroup({
-    showCoverageOnHover:false,
+    showCoverageOnHover:true,
     spiderfyOnMaxZoom:true, 
     spiderLegPolylineOptions:{
       weight:1, color:'#999', opacity:0.5
@@ -76,12 +76,45 @@
     removeOutsideVisibleBounds:true
   });
 
+
+
   // CartoDB SQL API Call
-  $.getJSON("https://ernestomb.cartodb.com/api/v2/sql?format=GeoJSON&q=SELECT * FROM ne_10m_populated_places_simple_7_copy", function(data) {
+  // $.getJSON("https://ernestomb.cartodb.com/api/v2/sql?format=GeoJSON&q=SELECT * FROM ne_10m_populated_places_simple_7_copy", function(data) {
+  //   var geojson = L.geoJson(data, {
+  //     onEachFeature: function (feature, layer) {
+  //       // Add a popup or any other layer-related action
+  //       layer.bindPopup("<h2>" + feature.properties.name + "</h2><hr><p>Population: " + feature.properties.pop_max + "</p>");
+  //     }
+  //   });
+  //   markers.addLayer(geojson);
+
+
+
+// var activityStyle = new  carto.style.CartoCSS(`
+//         #layer {
+//           marker-width: 9;
+//           marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Attend technical conference", "Presentation", "Tutorial"), "=");
+//           marker-fill-opacity: 1;
+//           marker-allow-overlap: true;
+//           marker-line-width: 0.5;
+//           marker-line-color: #FFFFFF;
+//           marker-line-opacity: 0.5;
+//           [zoom > 4] {
+//             marker-width: 12;
+//           }
+//           [zoom = 10] {
+//             marker-width: 25;
+//           }
+//         }
+//       `);
+
+
+
+    $.getJSON("https://infographics.cartodb.com/api/v2/sql?format=GeoJSON&q=SELECT * FROM nsrc_activities_jan23_geocoded", function(data) {
     var geojson = L.geoJson(data, {
       onEachFeature: function (feature, layer) {
         // Add a popup or any other layer-related action
-        layer.bindPopup("<h2>" + feature.properties.name + "</h2><hr><p>Population: " + feature.properties.pop_max + "</p>");
+        layer.bindPopup("<h2>" + feature.properties.activity + "</h2><hr><p>Population: " + feature.properties.activity_group + "</p>");
       }
     });
     markers.addLayer(geojson);
