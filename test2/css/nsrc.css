@@ -46,22 +46,23 @@ h6 {
   height: 100%;
 }
     
-#map {
-  flex: 1;
-  margin: 10px;
-  border-radius: 8px;
-}
+
     
 #widgets {
   overflow: auto;
   width: 300px;
-  margin: 10px 10px 10px 0;
+  margin: 15px 10px 10px 0;
+  position: absolute;
+  top: 0px;
 }
     
 .widget {
-  background: white;
+  background: rgba(255, 255, 255, .9);
   padding: 10px;
   margin-bottom: 10px;
+  margin-left: 10px;
+  border: 1px solid #aaa;
+  position: relative;
 }
     
 .widget h1 {
@@ -81,6 +82,8 @@ h6 {
 #TimeSeriesWidget h6 {
   font-size: .8em;
   margin-bottom: .25em;
+  padding-top: .25em;
+  padding-bottom: .25em;
 }
 
 .widget-formula .result {
@@ -95,6 +98,14 @@ h6 {
 /*  float: left;*/
 }
 
+#TimeSeriesWidget .btn {
+  margin-top: .5em
+}
+
+.connector {
+  margin-top: .9em;
+}
+
 .buttonDiv{
   position:absolute; 
   bottom:10px;
@@ -104,6 +115,10 @@ h6 {
 #numActivityWidget, #showRegionsWidget, #ActivityTypeWidget, #RegionsWidget, #TimeSeriesWidget {
   border-radius: 8px;
   color: #222222;
+}
+
+#numActivityWidget {
+  float: none;
 }
 
 #ActivityTypeWidget{
@@ -134,7 +149,8 @@ h6 {
 
 #numActivityWidget {
   /*max-height: 4.4em;*/
-  padding-bottom: 0.2em;
+  padding: 10px 10px;
+  z-index: 1000!important;
 }
 
 #numActivityWidget p {
@@ -180,4 +196,41 @@ h6 {
   stroke-width: 4;
   /*fill: initial; goal - keep to bar's original color, this currently doesn't work.*/
   fill: grey;
+}
+
+.leaflet-control {
+  float: left;
+  clear: both;
+}
+
+#map {
+  flex: 1;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 0;
+}
+
+.leaflet-bar a {
+  display: inline-block!important;
+  border-bottom: 0px!important;
+}
+
+.col-lg h1 {
+  font-size: 16px;
+  font-family: Lato;
+  padding: 0 0;
+  margin: 0 0;
+  font-weight: 900;
+  font-size: 1.5em;
+}
+
+.col-lg {
+  background-color: rgba(255, 255, 255, .9);
+  border-radius: 8px;
+  margin: 15px 15px;
+  padding: 15px 15px;
+  text-align: center;
+  border: 1px solid #aaa;
 }

@@ -32,16 +32,122 @@
 </head>
 
 <body>
+
+  <div class="container" style="z-index: 999999">
+  <div class="row">
+    <div class="col-sm">
+
+    </div>
+    <div class="col-lg">
+      <h1>Worldwide NSRC Activities</h1>
+    </div>
+    <div class="col-sm">
+      
+    </div>
+  </div>
+</div>
+
   <div id="container">
     <div id="map"></div>
     <div id="widgets">
       <div id="numActivityWidget" class="widget widget-formula">
-        <h1 style="font-weight: 900">Worldwide NSRC Activities</h1>
-        <p>
-          <span class="js-activity-count" id="activity-count-result">xxx</span> visible activities
+        
+        <p style="font-size: 1.1em">
+          <span class="js-activity-count" id="activity-count-result" style="font-size: 1.1em">xxx</span> visible activities
         </p>
-        <h6>Click the bars below to filter the map</h6>
+        <h6>Filter the map by interacting with the widgets. Use conventional <em>'control'</em> and <em>'shift'</em> methods to add and remove categories.</h6>
       </div>
+
+      
+      <div id="TimeSeriesWidget" class="widget">
+        <h1>Activities by Year</h1>
+        
+        <h6>Pick start and end year to filter data on the map.</h6>
+
+          <!-- Note: these dropdowns use bootstrap. To use plain HTML use <select> -->
+          <span class="dropdown" >
+            <button class="btn btn-secondary btn-sm dropdown-toggle" id="StartYearlabel" type="button" data-toggle="dropdown">Start Year
+              <span class="caret"></span></button>
+                <ul id="StartYearBtn" class="dropdown-menu">
+                  <li><a href="#">1990</a></li>
+                  <li><a href="#">1991</a></li>
+                  <li><a href="#">1992</a></li>
+                  <li><a href="#">1993</a></li>
+                  <li><a href="#">1994</a></li>
+                  <li><a href="#">1995</a></li>
+                  <li><a href="#">1996</a></li>
+                  <li><a href="#">1997</a></li>
+                  <li><a href="#">1998</a></li>
+                  <li><a href="#">1999</a></li>
+                  <li><a href="#">2000</a></li>
+                  <li><a href="#">2001</a></li>
+                  <li><a href="#">2002</a></li>
+                  <li><a href="#">2003</a></li>
+                  <li><a href="#">2004</a></li>
+                  <li><a href="#">2005</a></li>
+                  <li><a href="#">2006</a></li>
+                  <li><a href="#">2007</a></li>
+                  <li><a href="#">2008</a></li>
+                  <li><a href="#">2009</a></li>
+                  <li><a href="#">2010</a></li>
+                  <li><a href="#">2011</a></li>
+                  <li><a href="#">2012</a></li>
+                  <li><a href="#">2013</a></li>
+                  <li><a href="#">2014</a></li>
+                  <li><a href="#">2015</a></li>
+                  <li><a href="#">2016</a></li>
+                  <li><a href="#">2017</a></li>
+                  <li><a href="#">2018</a></li>
+                </ul>
+          </span>
+<!--           <span class="connector">to</span> -->
+          <span class="dropdown" >
+            <button class="btn btn-secondary btn-sm dropdown-toggle" id="EndYearlabel" type="button" data-toggle="dropdown">End Year
+              <span class="caret"></span></button>
+                <ul id="EndYearBtn" class="dropdown-menu">
+                  <li><a href="#">1990</a></li>
+                  <li><a href="#">1991</a></li>
+                  <li><a href="#">1992</a></li>
+                  <li><a href="#">1993</a></li>
+                  <li><a href="#">1994</a></li>
+                  <li><a href="#">1995</a></li>
+                  <li><a href="#">1996</a></li>
+                  <li><a href="#">1997</a></li>
+                  <li><a href="#">1998</a></li>
+                  <li><a href="#">1999</a></li>
+                  <li><a href="#">2000</a></li>
+                  <li><a href="#">2001</a></li>
+                  <li><a href="#">2002</a></li>
+                  <li><a href="#">2003</a></li>
+                  <li><a href="#">2004</a></li>
+                  <li><a href="#">2005</a></li>
+                  <li><a href="#">2006</a></li>
+                  <li><a href="#">2007</a></li>
+                  <li><a href="#">2008</a></li>
+                  <li><a href="#">2009</a></li>
+                  <li><a href="#">2010</a></li>
+                  <li><a href="#">2011</a></li>
+                  <li><a href="#">2012</a></li>
+                  <li><a href="#">2013</a></li>
+                  <li><a href="#">2014</a></li>
+                  <li><a href="#">2015</a></li>
+                  <li><a href="#">2016</a></li>
+                  <li><a href="#">2017</a></li>
+                  <li><a href="#">2018</a></li>
+                </ul>
+          </span>
+          <span> 
+            <a href="javascript:runLayerQuery();">
+                <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Go</button>
+            </a>
+          </span>
+<!--           <a href="javascript:dateQuery();">
+              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">FILTER FOR 2002 OKAY</button>
+           </a> -->
+           <a href="javascript:resetLayerQueryT(activityDataset, sqlActivities);">
+              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset time filter</button>
+           </a>
+      </div> <!-- End Time Series Widget -->
 
       <div id="ActivityTypeWidget" class="widget">
         <h1>Activities by Type</h1>
@@ -72,47 +178,7 @@
 
       </div>
 
-      <div id="TimeSeriesWidget" class="widget">
-        <h1>Activities by Year</h1>
-        
-        <h6>Pick start and end year to filter data on the map.</h6>
 
-          <!-- Note: these dropdowns use bootstrap. To use plain HTML use <select> -->
-          <span class="dropdown" >
-            <button class="btn btn-secondary btn-sm dropdown-toggle" id="StartYearlabel" type="button" data-toggle="dropdown">Start Year
-              <span class="caret"></span></button>
-                <ul id="StartYearBtn" class="dropdown-menu">
-                  <li><a href="#">2000</a></li>
-                  <li><a href="#">2004</a></li>
-                  <li><a href="#">2008</a></li>
-                  <li><a href="#">2014</a></li>
-                  <li><a href="#">2016</a></li>
-                </ul>
-          </span>
-          to
-          <span class="dropdown" >
-            <button class="btn btn-secondary btn-sm dropdown-toggle" id="EndYearlabel" type="button" data-toggle="dropdown">End Year
-              <span class="caret"></span></button>
-                <ul id="EndYearBtn" class="dropdown-menu">
-                  <li><a href="#">2000</a></li>
-                  <li><a href="#">2004</a></li>
-                  <li><a href="#">2008</a></li>
-                  <li><a href="#">2014</a></li>
-                  <li><a href="#">2018</a></li>
-                </ul>
-          </span>
-          <span> 
-            <a href="javascript:runLayerQuery();">
-                <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Go</button>
-            </a>
-          </span>
-<!--           <a href="javascript:dateQuery();">
-              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">FILTER FOR 2002 OKAY</button>
-           </a> -->
-           <a href="javascript:resetLayerQueryT(activityDataset, sqlActivities);">
-              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset time filter</button>
-           </a>
-      </div> <!-- End Time Series Widget -->
 
 
 
@@ -152,7 +218,8 @@
         height: 225,
         spacingBottom: 0,
         // spacingTop: 0,
-        fontFamily: 'Lato'
+        fontFamily: 'Lato',
+        backgroundColor: 'rgba(255, 255, 255, 0)',
       },
       title: {
         text: null
@@ -260,7 +327,7 @@
     });  
 
     //  CARTO.js code
-    var map = L.map('map').setView([25.270478, -15.595276], 2);
+    var map = L.map('map', {zoomControl: false}).setView([25.270478, -15.595276], 2);
 
     // Adding Voyager Basemap
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
@@ -275,7 +342,10 @@
       zIndex: 100
     }).addTo(map);
 
-    L.control.scale().addTo(map);
+    L.control.scale({position: 'topright'}).addTo(map);
+    L.control.zoom({
+      position: 'topright' 
+    }).addTo(map);
 
 
     var client = new carto.Client({
@@ -300,6 +370,7 @@
         spacingBottom: 0,
         fontFamily: 'Lato',
         spacingLeft: 0,
+        backgroundColor: 'rgba(255, 255, 255, 0)',
       },
       title: {
         text: null
@@ -788,7 +859,7 @@
       // if there are start and end dates to date into account:
       if (calStartDate != null || calEndDate != null){
           if (regionSelectionList.length == 0 && typeSelectionList.length == 0){
-            sql = sql + " WHERE " + buildTimeQuery();// Ifthere are only date filters add a WHERE
+            sql = sql + " WHERE " + buildTimeQuery();// If there are only date filters add a WHERE
           } else {
             sql = sql + " AND " + buildTimeQuery(); // if there region or type filters, add an AND
           }
