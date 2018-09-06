@@ -61,7 +61,7 @@ h6 {
   padding: 10px;
   margin-bottom: 10px;
   margin-left: 10px;
-  border: 1px solid #aaa;
+  border: 1px solid #ddd;
   position: relative;
 }
     
@@ -150,6 +150,7 @@ h6 {
 #numActivityWidget {
   /*max-height: 4.4em;*/
   padding: 10px 10px;
+  padding-top: 15px;
   z-index: 1000!important;
 }
 
@@ -232,5 +233,5 @@ h6 {
   margin: 15px 15px;
   padding: 15px 15px;
   text-align: center;
-  border: 1px solid #aaa;
+  border: 1px solid #ddd;
 }
