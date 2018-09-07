@@ -15,6 +15,14 @@
 
   <!-- Include cartodb.js Library -->
   <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.28/carto.js"></script>
+  <!-- Include cartodb.js and CSS Library -->
+  <!-- <link rel="stylesheet" href="https://cartodb-libs.global.ssl.fastly.net/cartodb.js/v3/3.15/themes/css/cartodb.css"/> -->
+  <!-- <link href="https://carto.com/developers/carto-js/examples/maps/public/style.css" rel="stylesheet"> -->
+
+  <!-- Includeleaflet markercluster.js and css Library -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/0.4.0/MarkerCluster.Default.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/0.4.0/leaflet.markercluster.js"></script>
+
 
   <!-- dropping jquery integrity  --> 
    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script> 
@@ -24,6 +32,7 @@
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ" crossorigin="anonymous">
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js" integrity="sha384-vBWWzlZJ8ea9aCX4pEW3rVHjgjt7zpkNpZk+02D9phzyeVkE+jo0ieGizqPLForn" crossorigin="anonymous"></script>
 
+  <!-- High Charts JS -->
   <script src="https://code.highcharts.com/highcharts.js"></script>
   <script src="https://code.highcharts.com/modules/exporting.js"></script>
 
@@ -711,8 +720,6 @@
       operation: carto.operation.COUNT
     });
 
-    console.log(typeof activityBycountry);
-
     // pop up for country values 
     var popupCountry = L.popup(countryBoundLayer);
     //open popup - note featureover is a carto.js function, not a leaflet function.
@@ -761,12 +768,12 @@
      
     };
 
-	function appendLayerQuery(sqlBase, attribute, newItem) {
-	 	
-	 	//add new item to the selection lists
-	  	if (attribute == "region"){ regionSelectionList.push(newItem);}
-	  	else if (attribute == "type"){ typeSelectionList.push(newItem);}
-	};
+  	function appendLayerQuery(sqlBase, attribute, newItem) {
+  	 	
+  	 	//add new item to the selection lists
+  	  	if (attribute == "region"){ regionSelectionList.push(newItem);}
+  	  	else if (attribute == "type"){ typeSelectionList.push(newItem);}
+  	};
 
     function runLayerQuery() {
 		// build the various SQL statements joined by "AND"s
@@ -919,10 +926,10 @@
 	  //   console.log(sqlActivities);
 	  // };
 
-    var timeseriesDataview = new carto.dataview.TimeSeries(activitiesDatasetForWidget, 'start_date', {
-       aggregation: carto.dataview.timeAggregation.YEAR, // resolved: https://carto.com/developers/carto-js/reference/#cartodataviewtimeaggregation
-       offset: 0 // resolved: https://carto.com/developers/carto-js/reference/#cartodataviewtimeseries
-    });
+    // var timeseriesDataview = new carto.dataview.TimeSeries(activitiesDatasetForWidget, 'start_date', {
+    //    aggregation: carto.dataview.timeAggregation.YEAR, // resolved: https://carto.com/developers/carto-js/reference/#cartodataviewtimeaggregation
+    //    offset: 0 // resolved: https://carto.com/developers/carto-js/reference/#cartodataviewtimeseries
+    // });
 
     // not necessary because we're setting the parameters
     // function applyDataviewChanges() {
@@ -934,6 +941,32 @@
     //   timeseriesDataview.setAggregation(aggregation);
     //   timeseriesDataview.setOffset(parseInt(offset));
     // }
+
+    // // CLUSTER CODE
+    //   var markers = new L.markerClusterGroup({
+    //     showCoverageOnHover:true,
+    //     spiderfyOnMaxZoom:true, 
+    //     spiderLegPolylineOptions:{
+    //       weight:1, color:'#999', opacity:0.5
+    //     },
+    //     zoomToBoundsOnClick:true,
+    //     removeOutsideVisibleBounds:true
+    //   });
+
+      // $.getJSON("https://infographics.cartodb.com/api/v2/sql?format=GeoJSON&q=SELECT * FROM nsrc_activities_jan23_geocoded", function(data) {
+      //     var geojson = L.geoJson(data, {
+      //       onEachFeature: function (feature, layer) {
+      //         // Add a popup or any other layer-related action
+      //         layer.bindPopup("<h2>" + feature.properties.activity + "</h2><hr><p>Population: " + feature.properties.activity_group + "</p>");
+      //     }
+      //   });
+      //   markers.addLayer(geojson);
+      // });
+
+
+    // END CLUSTER CODE
+
+
 
     client.addDataview(activityTypesDataview);
     client.addDataview(numberOfActivities);

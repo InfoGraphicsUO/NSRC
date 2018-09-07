@@ -111,18 +111,18 @@
 
 
     $.getJSON("https://infographics.cartodb.com/api/v2/sql?format=GeoJSON&q=SELECT * FROM nsrc_activities_jan23_geocoded", function(data) {
-    var geojson = L.geoJson(data, {
-      onEachFeature: function (feature, layer) {
-        // Add a popup or any other layer-related action
-        layer.bindPopup("<h2>" + feature.properties.activity + "</h2><hr><p>Population: " + feature.properties.activity_group + "</p>");
-      }
-    });
-    markers.addLayer(geojson);
+      var geojson = L.geoJson(data, {
+        onEachFeature: function (feature, layer) {
+          // Add a popup or any other layer-related action
+          layer.bindPopup("<h2>" + feature.properties.activity + "</h2><hr><p>Population: " + feature.properties.activity_group + "</p>");
+        }
+      });
+      markers.addLayer(geojson);
 
-    // Build the map
-    var map = L.map('map', {maxZoom: 9}).fitBounds(markers.getBounds());
-    baseLayer.addTo(map);
-    markers.addTo(map);
-  });
+      // Build the map
+      var map = L.map('map', {maxZoom: 9}).fitBounds(markers.getBounds());
+      baseLayer.addTo(map);
+      markers.addTo(map);
+    });
   </script>
 </body>
