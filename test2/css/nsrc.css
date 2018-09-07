@@ -271,6 +271,10 @@ h6 {
   background-color: rgba(255, 250, 250, 0)
 }
 
+.fa-search {
+  color: #2fadc6;
+}
+
 @media(max-width: 992px){
   #widgets {
     overflow: auto;
