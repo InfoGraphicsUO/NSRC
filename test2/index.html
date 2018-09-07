@@ -68,8 +68,8 @@
         <h1>Activities by Region</h1>     
         <div id="regionsChart">
           <!-- chart goes here -->
-        </div>
-
+    </div>
+      
 
         <a href="javascript:resetLayerQueryR();">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset filter</button>
@@ -77,7 +77,7 @@
 
         <div id="regions_c">
           <input type="checkbox" checked= "true" id="showRegions" name="showRegions" onclick="showRegionsF();"/> Show Regions
-        </div>
+</div>
 
       </div>
 
@@ -113,7 +113,7 @@
           <span> 
             <a href="javascript:runLayerQuery();">
                 <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Go</button>
-            </a>
+           </a>
           </span>
 <!--           <a href="javascript:dateQuery();">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">FILTER FOR 2002 OKAY</button>
@@ -421,19 +421,19 @@
          polygon-opacity:0;
       }
       #layer::text[zoom>=3] {
-                text-name: none;
-                text-face-name: "Lato Bold";
-                text-size: 9;
-                text-opacity: 0;
-                text-fill: #2b2b2b;
-                text-halo-radius: 1;
-                text-halo-opacity: 0;
-                text-allow-overlap: false;
-                text-character-spacing: 1.5;
+                      text-name: none;
+                      text-face-name: "Lato Bold";
+                      text-size: 9;
+                      text-opacity: 0;
+                      text-fill: #2b2b2b;
+                      text-halo-radius: 1;
+                      text-halo-opacity: 0;
+                      text-allow-overlap: false;
+                      text-character-spacing: 1.5;
                 text-transform: uppercase;
-                text-wrap-width:10;
-                text-placement-type: simple;
-                text-avoid-edges: true;
+                      text-wrap-width:10;
+                      text-placement-type: simple;
+                      text-avoid-edges: true;
                     [zoom>=5]{
                       text-size: 12;
                       text-halo-radius: 2;
@@ -795,7 +795,7 @@
       // if there are start and end dates to date into account:
       if (calStartDate != null || calEndDate != null){
           if (regionSelectionList.length == 0 && typeSelectionList.length == 0){
-            sql = sql + " WHERE " + buildTimeQuery();// Ifthere are only date filters add a WHERE
+            sql = sql + " WHERE " + buildTimeQuery();// If there are only date filters add a WHERE
           } else {
             sql = sql + " AND " + buildTimeQuery(); // if there region or type filters, add an AND
           }
