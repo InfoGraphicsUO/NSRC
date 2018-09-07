@@ -12,6 +12,7 @@
   <!-- Fonts -->
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
   <link href="https://fonts.googleapis.com/css?family=Lato:400,700,900" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
 
   <!-- Include cartodb.js Library -->
   <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.28/carto.js"></script>
@@ -58,9 +59,8 @@
         <h6>Hint: Filter the map by clicking on the graphs. Use <small><b>SHIFT</b></small> to select more than one.</h6>
       </div>
 
-      
       <div id="TimeSeriesWidget" class="widget">
-        <h1>Activities by Year</h1>
+        <h1>Activities by year</h1>
         
         <h6>Pick start and end year to filter data on the map.</h6>
 
@@ -151,19 +151,19 @@
       </div> <!-- End Time Series Widget -->
 
       <div id="ActivityTypeWidget" class="widget">
-        <h1>Activities by Type</h1>
+        <h1>Activities by type</h1>
           <div id="activityTypesChart">
             <!-- chart goes here -->
           </div>
           <div class = "buttonDiv"> 
             <a href="javascript:resetLayerQueryA();">
-              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset</button>
+              <button type="button" class="btn btn-secondary btn-sm topright2" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset</button>
             </a> 
           </div> <!-- end button div -->
       </div> <!-- end ActivityTypeWidget -->
 
       <div id="RegionsWidget" class="widget">
-        <h1>Activities by Region</h1>     
+        <h1>Activities by region</h1>     
         <div id="regionsChart">
           <!-- chart goes here -->
         </div>
@@ -174,8 +174,13 @@
         </a>
 
         <div id="regions_c" class="bottomleft">
-          <input type="checkbox" checked= "true" id="showRegions" name="showRegions" onclick="showRegionsF();"/> Show Regions
+          <input type="checkbox" checked= "true" id="showRegions" name="showRegions" onclick="showRegionsF();"/> Toggle regions
         </div>
+
+      </div>
+
+      <div id="search" class="widget">
+        <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search events...">&nbsp;<button type="button" class="btn btn-secondary btn-sm"><i class="fas fa-search"></i></button>
 
       </div>
 
@@ -220,7 +225,7 @@
         spacingBottom: 0,
         // spacingTop: 0,
         fontFamily: 'Lato',
-        backgroundColor: 'rgba(255, 255, 255, 0)',
+        backgroundColor: 'rgba(255, 250, 240, 0)',
       },
       title: {
         text: null
@@ -288,9 +293,10 @@
           //     }
           // }
             click: function(e) {
+              $('#keyword').val(''); //replace string in search box
             /*!! NOTE this whole section of if/else may be able to be replaced by 
             activityTypesChart.getSelectedPoints(); as is used in the reset. !! */
-              if (e.shiftKey) {//Shift-Click   		
+              if (e.shiftKey || e.ctrlKey) {//Shift-Click   		
              		  // check if it was already selected.
     					    var index = typeSelectionList.indexOf(this.name);
         					if (index !== -1){
@@ -333,13 +339,13 @@
     // Adding Voyager Basemap
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
       maxZoom: 18,
-      attribution: '&copy;<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy;<a href="https://carto.com/attribution">CARTO</a> | <a href="https://www.highcharts.com/">Highcharts</a>'
+      attribution: '<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> | <a href="https://carto.com/attribution">CARTO</a> | <a href="https://www.highcharts.com/">Highcharts</a>'
     }).addTo(map);
 
     // Adding Voyager Labels
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}.png', {
       maxZoom: 18,
-      attribution: '&copy;<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy;<a href="https://carto.com/attribution">CARTO</a>',
+      attribution: '',
       zIndex: 100
     }).addTo(map);
 
@@ -431,7 +437,8 @@
         point: {
           events: {
 	        click: function(e) {
-            	if (e.shiftKey) {//Shift-Click   		
+            $('#keyword').val(''); //replace string in search box
+            	if (e.shiftKey || e.ctrlKey) {//Shift-Click   		
             		// check if it was already selected.
 					var index = regionSelectionList.indexOf(this.name);
 					if (index !== -1){
@@ -520,10 +527,7 @@
     var regionsDataset = new carto.source.SQL(sqlActivities);
     var regionsDatasetForWidget = new carto.source.SQL(sqlActivities);
     var regionsStyle = new  carto.style.CartoCSS(`
-        #layer {
-          line-join: round;
-          line-cap: round;  // these don't seem to be smothing? see: https://carto.com/docs/carto-engine/cartocss/properties/#line-cap-keyword and images at http://tilemill-project.github.io/tilemill/docs/guides/styling-lines/ 
-        }
+
           
         
         // #layer::glow[zoom>=3]{ 
@@ -543,6 +547,8 @@
           line-width: 10;
           line-opacity: 1;
           image-filters: agg-stack-blur(5,5);
+          line-join: round;
+          line-cap: round;
         }
 
         #layer::glow[region="Africa"] {
@@ -588,6 +594,8 @@
         }
 
         #layer::crop{
+          line-join: round;
+          line-cap: round;
           polygon-opacity: 1;
           comp-op: dst-in; // only show destination layer parts that intersect with this source layer
         }
@@ -658,6 +666,7 @@
 
 */
     function resetLayerQueryR() {
+      $('#keyword').val(''); //replace string in search box
       //console.log("resetting");
       regionSelectionList = []; //clear selected list 
       runLayerQuery(); // rerun the query with this list cleared
@@ -674,6 +683,7 @@
 
     function resetLayerQueryT() {
       //console.log("resetting");
+      $('#keyword').val(''); //replace string in search box
       calStartDate = null;
       calEndDate = null;
       runLayerQuery(); // run the layer query (no time involved)
@@ -773,6 +783,7 @@
       popupCountry.setLatLng(featureEvent.latLng);
       
       if(!popupCountry.isOpen()) {
+
         popupCountry.setContent("<h4> Country: </h4> <a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + "' target='_blank'>" + featureEvent.data.country + "</a><br><br>" + "<h4>Region:</h4><a href='https://nsrc.org//" + featureEvent.data.url + "' target='_blank'>" + featureEvent.data.region
           );
         popupCountry.openOn(map);
@@ -822,6 +833,7 @@
 	};
 
     function runLayerQuery() {
+      $('#keyword').val(''); //replace string in search box
 		// build the various SQL statements joined by "AND"s
      	if (regionSelectionList.length == 0 && typeSelectionList.length == 0){
      		var sql =  sqlActivities;
@@ -876,6 +888,7 @@
 
 
     function resetLayerQueryA() {
+      $('#keyword').val(''); //replace string in search box
       //console.log("resetting");
       typeSelectionList = [];//clear selected list 
       runLayerQuery(); // rerun the query with this list cleared
@@ -987,6 +1000,25 @@
     //   timeseriesDataview.setAggregation(aggregation);
     //   timeseriesDataview.setOffset(parseInt(offset));
     // }
+
+    function setKeyword(keyword) {
+      if ( keyword == "" ) {
+          keyword = keyword_default;
+        }
+        var sql_tmpl = "SELECT * FROM nsrc_activities_jan23_geocoded ";
+        sql_tmpl  += "WHERE to_tsvector('english', activity) ";
+        // THIS IS POSTGRESQL THE @@ PART 
+        sql_tmpl  += "@@ plainto_tsquery('english', '{{keyword}}') "; 
+        sql_tmpl  += "ORDER BY Random() LIMIT 10000";
+          
+        var keyword_clean = keyword.replace(/[;:\"!@#$%^&\*\(\)\[\]\{\}\?\+\/\\=]/g, "");
+        var keyword_clean_sql = keyword_clean.replace(/\'/g, "''")
+        var keyword_sql = sql_tmpl.replace("{{keyword}}", keyword_clean_sql); //replaces in search string
+        //console.log(keyword_sql);
+        console.log(sql_tmpl);
+        activityDataset.setQuery(keyword_sql); // runs search on data
+        document.getElementById('keyword').value = keyword_clean; //replace string in search box
+  }
 
     client.addDataview(activityTypesDataview);
     client.addDataview(numberOfActivities);

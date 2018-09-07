@@ -57,7 +57,7 @@ h6 {
 }
     
 .widget {
-  background: rgba(255, 255, 255, .9);
+  background: rgba(255, 250, 250, .85);
   padding: 10px;
   margin-bottom: 10px;
   margin-left: 10px;
@@ -75,6 +75,11 @@ h6 {
 }
 
 #TimeSeriesWidget h1 {
+  margin-bottom: .1em;
+  font-weight: 700;
+}
+
+#search h1 {
   margin-bottom: .1em;
   font-weight: 700;
 }
@@ -229,7 +234,7 @@ h6 {
 }
 
 .col-lg {
-  background-color: rgba(255, 255, 255, .9);
+  background-color: rgba(255, 250, 250, .85);
   border-radius: 8px;
   margin: 15px 15px;
   padding: 15px 15px;
@@ -251,7 +256,20 @@ h6 {
   right: 10px;
 }
 
+#search {
+  border-radius: 8px;
+}
 
+#search input[type=keyword] {
+  border: 1px solid #ddd;
+  padding: 2px;
+  background: rgba(255, 250, 205, 0);
+  width: 231px;
+}
+
+.btn {
+  background-color: rgba(255, 250, 250, 0)
+}
 
 @media(max-width: 992px){
   #widgets {
