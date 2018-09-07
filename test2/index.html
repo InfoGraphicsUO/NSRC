@@ -342,7 +342,7 @@
       zIndex: 100
     }).addTo(map);
 
-    L.control.scale({position: 'topright'}).addTo(map);
+    L.control.scale({position: 'bottomright'}).addTo(map);
     L.control.zoom({
       position: 'topright' 
     }).addTo(map);
@@ -486,19 +486,19 @@
       //   text-name: none;
       // }
       #layer::text[zoom>=3] {
-                text-name: none;
-                text-face-name: "Lato Bold";
-                text-size: 9;
-                text-opacity: 0;
-                text-fill: #2b2b2b;
-                text-halo-radius: 1;
-                text-halo-opacity: 0;
-                text-allow-overlap: false;
-                text-character-spacing: 1.5;
-                text-transform: uppercase;
-                text-wrap-width:10;
-                text-placement-type: simple;
-                text-avoid-edges: true;
+                      text-name: none;
+                      text-face-name: "Lato Bold";
+                      text-size: 9;
+                      text-opacity: 0;
+                      text-fill: #2b2b2b;
+                      text-halo-radius: 1;
+                      text-halo-opacity: 0;
+                      text-allow-overlap: false;
+                      text-character-spacing: 1.5;
+                      text-transform: lowercase;
+                      text-wrap-width:10;
+                      text-placement-type: simple;
+                      text-avoid-edges: true;
                     [zoom>=5]{
                       text-name: none;
                       text-size: 12;
@@ -591,30 +591,6 @@
           comp-op: dst-in; // only show destination layer parts that intersect with this source layer
         }
 
-        #layer::text[zoom>=3] {
-                text-name: [region];
-                text-face-name: "Lato Bold";
-                text-size: 9;
-                text-fill: #2b2b2b;
-                text-halo-radius: 1;
-                text-halo-opacity: 0.7;
-                text-allow-overlap: false;
-                text-character-spacing: 1.5;
-                text-transform: uppercase;
-                text-wrap-width:10;
-                text-placement-type: simple;
-                text-avoid-edges: true;
-                    [zoom>=5]{
-                      text-size: 12;
-                      text-halo-radius: 2;
-                      text-character-spacing: 3;
-                    }
-
-                    [zoom>=6]{
-                      text-size: 20;
-                      text-character-spacing: 8;
-                    }
-              }
         // trying to get region labels to disappear to make space for country labels
         // #layer::text[zoom>=4] { 
         //         text-name: [none];
