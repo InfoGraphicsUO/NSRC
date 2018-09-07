@@ -55,7 +55,7 @@
         <p style="font-size: 1.1em">
           <span class="js-activity-count" id="activity-count-result" style="font-size: 1.1em">xxx</span> visible activities
         </p>
-        <h6>Filter the map by interacting with the widgets. Use conventional <em>'control'</em> and <em>'shift'</em> methods to add and remove categories.</h6>
+        <h6>Hint: Filter the map by clicking on the graphs. Use <small><b>SHIFT</b></small> to select more than one.</h6>
       </div>
 
       
@@ -66,7 +66,7 @@
 
           <!-- Note: these dropdowns use bootstrap. To use plain HTML use <select> -->
           <span class="dropdown" >
-            <button class="btn btn-secondary btn-sm dropdown-toggle" id="StartYearlabel" type="button" data-toggle="dropdown">Start Year
+            <button class="btn btn-secondary btn-sm dropdown-toggle" id="StartYearlabel" type="button" data-toggle="dropdown">Start
               <span class="caret"></span></button>
                 <ul id="StartYearBtn" class="dropdown-menu">
                   <li><a href="#">1990</a></li>
@@ -99,10 +99,10 @@
                   <li><a href="#">2017</a></li>
                   <li><a href="#">2018</a></li>
                 </ul>
-          </span>
+          </span>&nbsp;
 <!--           <span class="connector">to</span> -->
           <span class="dropdown" >
-            <button class="btn btn-secondary btn-sm dropdown-toggle" id="EndYearlabel" type="button" data-toggle="dropdown">End Year
+            <button class="btn btn-secondary btn-sm dropdown-toggle" id="EndYearlabel" type="button" data-toggle="dropdown">End
               <span class="caret"></span></button>
                 <ul id="EndYearBtn" class="dropdown-menu">
                   <li><a href="#">1990</a></li>
@@ -135,18 +135,19 @@
                   <li><a href="#">2017</a></li>
                   <li><a href="#">2018</a></li>
                 </ul>
-          </span>
+          </span>&nbsp;
           <span> 
             <a href="javascript:runLayerQuery();">
                 <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Go</button>
-            </a>
+            </a>&nbsp;
+            <a href="javascript:resetLayerQueryT(activityDataset, sqlActivities);">
+              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset</button>
+           </a>
           </span>
 <!--           <a href="javascript:dateQuery();">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">FILTER FOR 2002 OKAY</button>
            </a> -->
-           <a href="javascript:resetLayerQueryT(activityDataset, sqlActivities);">
-              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset time filter</button>
-           </a>
+
       </div> <!-- End Time Series Widget -->
 
       <div id="ActivityTypeWidget" class="widget">
@@ -156,7 +157,7 @@
           </div>
           <div class = "buttonDiv"> 
             <a href="javascript:resetLayerQueryA();">
-              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset filter</button>
+              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset</button>
             </a> 
           </div> <!-- end button div -->
       </div> <!-- end ActivityTypeWidget -->
@@ -169,10 +170,10 @@
 
 
         <a href="javascript:resetLayerQueryR();">
-              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset filter</button>
+              <button type="button" class="btn btn-secondary btn-sm topright" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset</button>
         </a>
 
-        <div id="regions_c">
+        <div id="regions_c" class="bottomleft">
           <input type="checkbox" checked= "true" id="showRegions" name="showRegions" onclick="showRegionsF();"/> Show Regions
         </div>
 
@@ -676,8 +677,8 @@
       calStartDate = null;
       calEndDate = null;
       runLayerQuery(); // run the layer query (no time involved)
-      $("#StartYearlabel").text( "Start Year"); //reset dropdown label
-      $("#EndYearlabel").text( "End Year"); //reset dropdown label
+      $("#StartYearlabel").text( "Start"); //reset dropdown label
+      $("#EndYearlabel").text( "End"); //reset dropdown label
       runLayerQuery(); // rerun the query with the dates cleared
     }; 
 

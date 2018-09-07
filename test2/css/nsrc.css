@@ -108,7 +108,8 @@ h6 {
 
 .buttonDiv{
   position:absolute; 
-  bottom:10px;
+  top: 10px;
+  right: 10px;
 }
   
 
@@ -234,4 +235,30 @@ h6 {
   padding: 15px 15px;
   text-align: center;
   border: 1px solid #ddd;
+  max-width: 369.328px;
+  min-width: 309.328px;
+}
+
+.bottomleft {
+  position: absolute;
+  bottom: 0px;
+  left: 15px;
+}
+
+.topright {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+
+
+@media(max-width: 992px){
+  #widgets {
+    overflow: auto;
+    width: 300px;
+    margin: 84px 10px 10px 0;
+    position: absolute;
+    top: 0px;
+  }
 }
