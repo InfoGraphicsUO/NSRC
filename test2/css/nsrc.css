@@ -165,13 +165,13 @@ h6 {
 }
 
 .custom-popup, .leaflet-popup-content-wrapper {
-    background:FloralWhite;
+    background:rgba(255, 250, 250, 1);
     opacity: 0.86;
     margin: 0;
 }
 
 .leaflet-popup-tip {
-    background:FloralWhite;
+    background: rgba(255, 250, 250, 1);
     opacity: 0.86;
 }
 
