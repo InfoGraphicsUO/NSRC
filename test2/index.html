@@ -37,24 +37,14 @@
   <div id="title" class="row" style="width:100%;">
       <h1>Worldwide NSRC Activities</h1>
       <div id="search" class="widget">
-        <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search events...">&nbsp;<button type="button" class="btn btn-secondary btn-sm"><i class="fas fa-search"></i></button>
+        <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search events...">&nbsp;<button type="button" class="btn btn-secondary btn-sm"><i class="fas fa-search"></i></button><a href="javascript:resetLayerQueryT(activityDataset, sqlActivities);">
+              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset</button>
+
+           </a>
 
       </div>
     </div>
 
-  <div class="container" style="z-index: 999999">
-  <div class="row">
-    <div class="col-sm">
-
-    </div>
-    <div class="col-lg" style="display: none">
-      <h1 style="display: none">Worldwide NSRC Activities</h1>
-    </div>
-    <div class="col-sm">
-      
-    </div>
-  </div>
-</div>
 
   <div id="container">
 
