@@ -13,6 +13,7 @@
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
   <link href="https://fonts.googleapis.com/css?family=Lato:400,700,900" rel="stylesheet">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css?family=Oswald:400,500,600,700" rel="stylesheet">
 
   <!-- Include cartodb.js Library -->
   <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.28/carto.js"></script>
@@ -33,6 +34,13 @@
 </head>
 
 <body>
+  <div id="title" class="row" style="width:100%;">
+      <h1>Worldwide NSRC Activities</h1>
+      <div id="search" class="widget">
+        <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search events...">&nbsp;<button type="button" class="btn btn-secondary btn-sm"><i class="fas fa-search"></i></button>
+
+      </div>
+    </div>
 
   <div class="container" style="z-index: 999999">
   <div class="row">
@@ -49,6 +57,8 @@
 </div>
 
   <div id="container">
+
+
     <div id="map"></div>
     <div id="widgets">
       <div id="numActivityWidget" class="widget widget-formula">
@@ -179,10 +189,7 @@
 
       </div>
 
-      <div id="search" class="widget">
-        <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search events...">&nbsp;<button type="button" class="btn btn-secondary btn-sm"><i class="fas fa-search"></i></button>
-
-      </div>
+      
 
 
 
@@ -334,7 +341,7 @@
     });  
 
     //  CARTO.js code
-    var map = L.map('map', {zoomControl: false}).setView([25.270478, -15.595276], 2);
+    var map = L.map('map', {zoomControl: false}).setView([60.270478, -65.595276], 2);
 
     // Adding Voyager Basemap
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {

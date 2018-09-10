@@ -9,7 +9,7 @@ html {
 }    
     
 body {
-  background: #f2f6f9;
+  background: #fff;
   height: 100%;
   font-family: Lato, "Open sans", Helvetica, Arial, sans-serif;
 }
@@ -44,6 +44,8 @@ h6 {
   display: flex;
   width: 100%;
   height: 100%;
+  position: absolute;
+  top: 5em;
 }
     
 
@@ -200,9 +202,9 @@ h6 {
 /*stlye for selected bar on chart*/
 .highcharts-point-select {
   stroke: black;
-  stroke-width: 4;
+  stroke-width: 2;
+  fill: rgba(180,180,180,1);
   /*fill: initial; goal - keep to bar's original color, this currently doesn't work.*/
-  fill: grey;
 }
 
 .leaflet-control {
@@ -217,6 +219,8 @@ h6 {
   bottom: 0;
   width: 100%;
   z-index: 0;
+  border-radius: 8px;
+  height: 810px;
 }
 
 .leaflet-bar a {
@@ -258,6 +262,12 @@ h6 {
 
 #search {
   border-radius: 8px;
+  float: right;
+  margin-bottom: 0;
+  margin-left: 0;
+  position: absolute;
+  right: 0;
+  top: 0px;
 }
 
 #search input[type=keyword] {
@@ -283,4 +293,15 @@ h6 {
     position: absolute;
     top: 0px;
   }
+}
+
+.row {
+  margin-left: 0!important;
+  margin-right: 0!important;
+}
+
+.row h1 {
+  font-family: Oswald;
+  font-weight: 800;
+
 }
