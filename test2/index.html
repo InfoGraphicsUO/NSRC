@@ -982,10 +982,10 @@
 	  //   console.log(sqlActivities);
 	  // };
 
-    var timeseriesDataview = new carto.dataview.TimeSeries(activitiesDatasetForWidget, 'start_date', {
-       aggregation: carto.dataview.timeAggregation.YEAR, // resolved: https://carto.com/developers/carto-js/reference/#cartodataviewtimeaggregation
-       offset: 0 // resolved: https://carto.com/developers/carto-js/reference/#cartodataviewtimeseries
-    });
+    // var timeseriesDataview = new carto.dataview.TimeSeries(activitiesDatasetForWidget, 'start_date', {
+    //    aggregation: carto.dataview.timeAggregation.YEAR, // resolved: https://carto.com/developers/carto-js/reference/#cartodataviewtimeaggregation
+    //    offset: 0 // resolved: https://carto.com/developers/carto-js/reference/#cartodataviewtimeseries
+    // });
 
     // not necessary because we're setting the parameters
     // function applyDataviewChanges() {
@@ -1013,7 +1013,19 @@
         var keyword_sql = sql_tmpl.replace("{{keyword}}", keyword_clean_sql); //replaces in search string
         //console.log(keyword_sql);
         console.log(sql_tmpl);
-        activityDataset.setQuery(keyword_sql); // runs search on data
+
+
+        
+
+
+
+         activityDataset.setQuery(keyword_sql); // runs search on data
+
+        // keyword_sql.getBounds('select * from table').done(function(bounds) {
+        //   map.setBounds(bounds);
+        //   console.log(bounds);
+        
+        
         document.getElementById('keyword').value = keyword_clean; //replace string in search box
   }
 
@@ -1022,7 +1034,7 @@
     client.addDataview(activityBycountry);
     client.addDataview(regionsDataview);
     client.addDataview(numberOfRegions);
-    client.addDataview(timeseriesDataview);
+  //  client.addDataview(timeseriesDataview);
     //console.log("here 1"  );
 
   
