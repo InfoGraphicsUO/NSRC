@@ -5,8 +5,8 @@
   <link rel="shortcut icon" href="https://nsrc.org/sites/default/files/favicon_2.ico" type="image/vnd.microsoft.icon"/>
   <title>NSRC Worlwide Activities</title>
 
-<!--   Include Leaflet 1.2.0 Library --> 
-<!--   Include Leaflet 1.3.4 Library --> 
+  <!--   Include Leaflet 1.2.0 Library --> 
+  <!--   Include Leaflet 1.3.4 Library --> 
    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
    integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
    crossorigin=""/>
@@ -14,15 +14,16 @@
    integrity="sha512-nMMmRyTVoLYqjP9hrbed9S+FzjZHW5gY1TWCHA5ckwXZBadntCNs8kEqAWdrb9O7rxbCaA4lKTIWjDXZxflOcA=="
    crossorigin=""></script>
 
+  <!-- Include cartodb.js Library -->
+  <!-- <script src="https://libs.cartocdn.com/carto.js/v4.1.5/carto.min.js"></script> -->
+  <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.28/carto.js"></script>
+
   <!-- Fonts -->
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
   <link href="https://fonts.googleapis.com/css?family=Lato:400,700,900" rel="stylesheet">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
   <link href="https://fonts.googleapis.com/css?family=Oswald:400,500,600,700" rel="stylesheet">
 
-  <!-- Include cartodb.js Library -->
-  <!-- <script src="https://libs.cartocdn.com/carto.js/v4.1.5/carto.min.js"></script> -->
-  <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.28/carto.js"></script>
 
   <!-- dropping jquery integrity  --> 
    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script> 
@@ -51,12 +52,10 @@
            </a>
 
       </div>
-    </div>
+  </div>
 
 
   <div id="container">
-
-
     <div id="map"></div>
     <div id="widgets">
       <div id="numActivityWidget" class="widget widget-formula">
@@ -172,31 +171,21 @@
 
       <div id="RegionsWidget" class="widget">
         <h1>Activities by region</h1>     
-        <div id="regionsChart">
+        <div id="regionsChart"> 
           <!-- chart goes here -->
         </div>
-
 
         <a href="javascript:resetLayerQueryR();">
               <button type="button" class="btn btn-secondary btn-sm topright" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset</button>
         </a>
-
         <div id="regions_c" class="bottomleft">
           <input type="checkbox" checked= "true" id="showRegions" name="showRegions" onclick="showRegionsF();"/> Toggle regions
         </div>
+      </div> <!-- End RegionsWidget -->
+    </div> <!-- End Widgets -->
+  </div> <!-- End Container -->
 
-      </div>
-
-      
-
-
-
-
-
-      </div>
-
-    </div>
-  </div>
+<!--   </div> extra div?  remove-->
   <script>
     
 
@@ -279,28 +268,9 @@
         colors: activityColors, //colors for bar chart
         point: {
            events: {
-            // select: function() {                        
-            //                 var chart = $('#container').highcharts();
-
-            //                 var selectedPointsStr = [];
-
-            //                 // when is the chart object updated? after this function finshes?
-            //                 var selectedPoints = activityTypesChart.getSelectedPoints()
-            //                 selectedPoints.push(this.name);
-            //                 console.log(selectedPoints.length)
-            //                 $.each(selectedPoints, function(i, value) {
-            //                   //selectedPointsStr += "<br>"+value;
-            //                   console.log(value)
-
-            //                  });
-            //                 //console.log(selectedPointsStr);
-            // }
-          //     }
-          // }
             click: function(e) {
               $('#keyword').val(''); //replace string in search box
-            /*!! NOTE this whole section of if/else may be able to be replaced by 
-            activityTypesChart.getSelectedPoints(); as is used in the reset. !! */
+
               if (e.shiftKey || e.ctrlKey) {//Shift-Click   		
              		  // check if it was already selected.
     					    var index = typeSelectionList.indexOf(this.name);
@@ -415,8 +385,6 @@
           },
           pointPadding: 0 //wider bars
         },
-
-        // another attempt, also not functional
 
         series: {
           states: {
@@ -642,14 +610,6 @@
     });
 
 
- // don't need this. The activity count relies on the number ofAcitivies watching for a data changed.  see:  numberOfActivities.on('dataChanged'...
-    //when region data count changes, call 
-    //refreshNumberOfActivitiesByRegionWidget() 
-    // numberOfRegions.on('dataChanged', function(newData) {
-    //   refreshNumberOfActivitiesByRegionWidget(newData.result);
-    // });  
-
-
     //changes label value
     var refreshNumberOfActivitiesByRegionWidget = function(numActivities) {
       //console.log("here 4");
@@ -663,13 +623,6 @@
      // console.log("here 3");
     };
 
-  /*  function appendLayerQuery(dataset, sqlBase, appendText) {
-      var sql = sqlBase + ' ' + appendText;
-      dataset.setQuery(sql);
-     // console.log("here 2");
-    };
-
-*/
     function resetLayerQueryR() {
       $('#keyword').val(''); //replace string in search box
       //console.log("resetting");
@@ -697,9 +650,6 @@
       runLayerQuery(); // rerun the query with the dates cleared
     }; 
 
-    // regions toggle
-    //document.getElementById('showRegions');
-    // .showRegions();
 
     function showRegionsF() {
             if (document.getElementById('showRegions').checked == true) 
@@ -709,10 +659,6 @@
               regionsLayer.hide();
             }
           }
-
-
-  //  var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded";
-
 
     var activityStyle = new  carto.style.CartoCSS(`
         #layer {
@@ -910,12 +856,7 @@
   	var calStartDate = null;
     var calEndDate = null;
   
-  //  // TIME handlers //
-	// $('#StartYearBtn').on('show.bs.dropdown', function () {
-	// 	console.log(start button);
-	//   //calStartDate = 
-	// });
-
+  // TIME handlers //
 
     function buildTimeQuery(){
         var sql="";
@@ -935,26 +876,6 @@
         return sql;
 
     };
-
-    // integrated into runLayerQuery(); 
-    // function setQueryT(){
-    //     if (calStartDate != null && calEndDate != null){
-    //       var thisStartDate = "DATE'"+calStartDate+"-01-01'";
-    //       var thisEndDate = "DATE'"+calEndDate+"-12-31'";
-    //       var sql = sqlActivities + " WHERE start_date >" + thisStartDate + "AND start_date < " + thisEndDate;
-    //       activityDataset.setQuery(sqlActivities);
-    //     } else if (calStartDate != null){
-    //       var thisStartDate = "DATE'"+calStartDate+"-01-01'";
-    //       var sql = sqlActivities + " WHERE start_date >" + thisStartDate;
-    //     } else if (calEndDate != null){
-    //       var thisEndDate = "DATE'"+calEndDate+"-01-01'";
-    //       var sql = sqlActivities + " WHERE start_date <" + thisEndDate;
-    //     }
-    //     // run the query
-    //     activityDataset.setQuery(sql);
-    //     console.log(sql);
-
-    // };
 
   	$("#StartYearBtn a").click(function(e){
   	    e.preventDefault(); // cancel the link behaviour
@@ -976,36 +897,7 @@
   	});
 
 
-  	// function dateSQuery(thisDate) {
-  	//     var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date >" + thisDate;
-  	//     activityDataset.setQuery(sqlActivities);
-   //      //var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
-  	//     console.log(sqlActivities);
-  	// };
-
-	  // function dateEQuery(thisDate) {
-	  //   var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded WHERE start_date <" + thisDate;
-	  //   activityDataset.setQuery(sqlActivities);
-   //    //var labelActivities = $("#activity-count-result").text(Math.floor(numActivities));
-	  //   console.log(sqlActivities);
-	  // };
-
-    // var timeseriesDataview = new carto.dataview.TimeSeries(activitiesDatasetForWidget, 'start_date', {
-    //    aggregation: carto.dataview.timeAggregation.YEAR, // resolved: https://carto.com/developers/carto-js/reference/#cartodataviewtimeaggregation
-    //    offset: 0 // resolved: https://carto.com/developers/carto-js/reference/#cartodataviewtimeseries
-    // });
-
-    // not necessary because we're setting the parameters
-    // function applyDataviewChanges() {
-    //   var column = 'date';
-    //   var aggregation = 'Year';
-    //   var offest = 0;
-
-    //   timeseriesDataview.setColumn(column);
-    //   timeseriesDataview.setAggregation(aggregation);
-    //   timeseriesDataview.setOffset(parseInt(offset));
-    // }
-
+    // SEARCH HANDLERS
     function setKeyword(keyword) {
       if ( keyword == "" ) {
           keyword = keyword_default;
@@ -1023,15 +915,12 @@
         console.log(sql_tmpl);
 
 
-        
-
-
 
          activityDataset.setQuery(keyword_sql); // runs search on data
 
         // keyword_sql.getBounds('select * from table').done(function(bounds) {
-        //   map.setBounds(bounds);
-        //   console.log(bounds);
+        // map.setBounds(bounds);
+        // console.log(bounds);
         
         
         document.getElementById('keyword').value = keyword_clean; //replace string in search box
@@ -1042,7 +931,6 @@
     client.addDataview(activityBycountry);
     client.addDataview(regionsDataview);
     client.addDataview(numberOfRegions);
-  //  client.addDataview(timeseriesDataview);
     //console.log("here 1"  );
 
   
