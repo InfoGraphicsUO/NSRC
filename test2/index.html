@@ -5,9 +5,14 @@
   <link rel="shortcut icon" href="https://nsrc.org/sites/default/files/favicon_2.ico" type="image/vnd.microsoft.icon"/>
   <title>NSRC Worlwide Activities</title>
 
-<!--   Include Leaflet 1.2.0 Library -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.2.0/dist/leaflet.js"></script>
+<!--   Include Leaflet 1.2.0 Library --> 
+<!--   Include Leaflet 1.3.4 Library --> 
+   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
+   integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
+   crossorigin=""/>
+   <script src="https://unpkg.com/leaflet@1.3.4/dist/leaflet.js"
+   integrity="sha512-nMMmRyTVoLYqjP9hrbed9S+FzjZHW5gY1TWCHA5ckwXZBadntCNs8kEqAWdrb9O7rxbCaA4lKTIWjDXZxflOcA=="
+   crossorigin=""></script>
 
   <!-- Fonts -->
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
@@ -16,6 +21,7 @@
   <link href="https://fonts.googleapis.com/css?family=Oswald:400,500,600,700" rel="stylesheet">
 
   <!-- Include cartodb.js Library -->
+  <!-- <script src="https://libs.cartocdn.com/carto.js/v4.1.5/carto.min.js"></script> -->
   <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.28/carto.js"></script>
 
   <!-- dropping jquery integrity  --> 
@@ -773,7 +779,7 @@
       operation: carto.operation.COUNT
     });
 
-    console.log(typeof activityBycountry);
+    //console.log(typeof activityBycountry);
 
     // pop up for country values 
     var popupCountry = L.popup(countryBoundLayer);
