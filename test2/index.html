@@ -25,19 +25,29 @@
   <link href="https://fonts.googleapis.com/css?family=Oswald:400,500,600,700" rel="stylesheet">
 
 
-  <!-- dropping jquery integrity  --> 
+  <!--  jquery   --> 
    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script> 
+   <!-- <script src="https://code.jquery.com/ui/1.10.2/jquery-ui.min.js"></script> for slider --> 
+
 
   <!-- boostrap css + js -->
   <script src="https://npmcdn.com/tether@1.2.4/dist/js/tether.min.js"></script> <!-- added teather to remove teather error. see https://stackoverflow.com/questions/34567939/how-to-fix-the-error-error-bootstrap-tooltips-require-tether-http-github-h -->
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ" crossorigin="anonymous">
+
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js" integrity="sha384-vBWWzlZJ8ea9aCX4pEW3rVHjgjt7zpkNpZk+02D9phzyeVkE+jo0ieGizqPLForn" crossorigin="anonymous"></script>
 
+  <!-- High Charts for graphs -->
   <script src="https://code.highcharts.com/highcharts.js"></script>
   <script src="https://code.highcharts.com/modules/exporting.js"></script>
 
-  <!-- NSRC CSS -->
+  
+ <!-- slider src -->
+  <link href="src/noUiSlider-12.0.0/distribute/nouislider.css" rel="stylesheet">
+  <script src="src/noUiSlider-12.0.0/distribute/nouislider.js"></script>
+
+  <!-- NSRC custom CSS -->
   <link rel="stylesheet" href="css/nsrc.css">
+  
 </head>
 
 <body>
@@ -59,7 +69,7 @@
     <div id="map"></div>
     <div id="widgets">
       <div id="numActivityWidget" class="widget widget-formula">
-        
+   
         <p style="font-size: 1.1em">
           <span class="js-activity-count" id="activity-count-result" style="font-size: 1.1em">xxx</span> visible activities
         </p>
@@ -68,93 +78,10 @@
 
       <div id="TimeSeriesWidget" class="widget">
         <h1>Activities by year</h1>
-        
-        <h6>Pick start and end year to filter data on the map.</h6>
-
-          <!-- Note: these dropdowns use bootstrap. To use plain HTML use <select> -->
-          <span class="dropdown" >
-            <button class="btn btn-secondary btn-sm dropdown-toggle" id="StartYearlabel" type="button" data-toggle="dropdown">Start
-              <span class="caret"></span></button>
-                <ul id="StartYearBtn" class="dropdown-menu">
-                  <li><a href="#">1990</a></li>
-                  <li><a href="#">1991</a></li>
-                  <li><a href="#">1992</a></li>
-                  <li><a href="#">1993</a></li>
-                  <li><a href="#">1994</a></li>
-                  <li><a href="#">1995</a></li>
-                  <li><a href="#">1996</a></li>
-                  <li><a href="#">1997</a></li>
-                  <li><a href="#">1998</a></li>
-                  <li><a href="#">1999</a></li>
-                  <li><a href="#">2000</a></li>
-                  <li><a href="#">2001</a></li>
-                  <li><a href="#">2002</a></li>
-                  <li><a href="#">2003</a></li>
-                  <li><a href="#">2004</a></li>
-                  <li><a href="#">2005</a></li>
-                  <li><a href="#">2006</a></li>
-                  <li><a href="#">2007</a></li>
-                  <li><a href="#">2008</a></li>
-                  <li><a href="#">2009</a></li>
-                  <li><a href="#">2010</a></li>
-                  <li><a href="#">2011</a></li>
-                  <li><a href="#">2012</a></li>
-                  <li><a href="#">2013</a></li>
-                  <li><a href="#">2014</a></li>
-                  <li><a href="#">2015</a></li>
-                  <li><a href="#">2016</a></li>
-                  <li><a href="#">2017</a></li>
-                  <li><a href="#">2018</a></li>
-                </ul>
-          </span>
-<!--           <span class="connector">to</span> -->
-          <span class="dropdown" >
-            <button class="btn btn-secondary btn-sm dropdown-toggle" id="EndYearlabel" type="button" data-toggle="dropdown">End
-              <span class="caret"></span></button>
-                <ul id="EndYearBtn" class="dropdown-menu">
-                  <li><a href="#">1990</a></li>
-                  <li><a href="#">1991</a></li>
-                  <li><a href="#">1992</a></li>
-                  <li><a href="#">1993</a></li>
-                  <li><a href="#">1994</a></li>
-                  <li><a href="#">1995</a></li>
-                  <li><a href="#">1996</a></li>
-                  <li><a href="#">1997</a></li>
-                  <li><a href="#">1998</a></li>
-                  <li><a href="#">1999</a></li>
-                  <li><a href="#">2000</a></li>
-                  <li><a href="#">2001</a></li>
-                  <li><a href="#">2002</a></li>
-                  <li><a href="#">2003</a></li>
-                  <li><a href="#">2004</a></li>
-                  <li><a href="#">2005</a></li>
-                  <li><a href="#">2006</a></li>
-                  <li><a href="#">2007</a></li>
-                  <li><a href="#">2008</a></li>
-                  <li><a href="#">2009</a></li>
-                  <li><a href="#">2010</a></li>
-                  <li><a href="#">2011</a></li>
-                  <li><a href="#">2012</a></li>
-                  <li><a href="#">2013</a></li>
-                  <li><a href="#">2014</a></li>
-                  <li><a href="#">2015</a></li>
-                  <li><a href="#">2016</a></li>
-                  <li><a href="#">2017</a></li>
-                  <li><a href="#">2018</a></li>
-                </ul>
-          </span>
-          <span> 
-            <a href="javascript:runLayerQuery();">
-                <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Go</button>
-            </a>
-            <a href="javascript:resetLayerQueryT(activityDataset, sqlActivities);">
-              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset</button>
-           </a>
-          </span>
-<!--           <a href="javascript:dateQuery();">
-              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">FILTER FOR 2002 OKAY</button>
-           </a> -->
-
+        <h6>Set years to filter activities on the map.</h6>
+        <div id="timeSliderWidget"> 
+               <div id="slider"><!--Slider goes here --></div>
+        </div>
       </div> <!-- End Time Series Widget -->
 
       <div id="ActivityTypeWidget" class="widget">
@@ -449,7 +376,7 @@
       }
     });  
 
-   
+
 
     //bg regions
     var sqlRegions = "SELECT * FROM regions_dissolved";
@@ -852,10 +779,10 @@
        });
       activityTypesChart.redraw();
     };
-  
+
   	var calStartDate = null;
     var calEndDate = null;
-  
+
   // TIME handlers //
 
     function buildTimeQuery(){
@@ -884,7 +811,7 @@
   	    calStartDate = thisYear; //set the global variable
         // var calDate = "DATE'"+thisYear+"-01-01'";
   	    // dateSQuery(calDate);
-
+  
   	});
 
   	$("#EndYearBtn a").click(function(e){
@@ -895,6 +822,34 @@
   	    // var calDate = "DATE'"+thisYear+"-01-01'";
   	    // dateEQuery(calDate);
   	});
+
+
+    var slider = document.getElementById('slider');
+    noUiSlider.create(slider, {
+        start: [1990, 2018],
+        connect: true,
+        tooltips: [true, true],
+        range: {
+            'min': 1990,
+            'max': 2018
+        },
+        format: { //integer values only
+          from: function(value) {
+            return parseInt(value);
+        },
+          to: function(value) {
+            return parseInt(value);
+        }
+    }
+    });
+
+    slider.noUiSlider.on('end', function(values, handle){ 
+      calStartDate = values[0];
+      calEndDate = values[1];
+      runLayerQuery();
+    });
+
+
 
 
     // SEARCH HANDLERS
