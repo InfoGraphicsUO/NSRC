@@ -78,7 +78,7 @@
 
       <div id="TimeSeriesWidget" class="widget">
         <h1>Activities by year</h1>
-        <h6>Set years to filter activities on the map.</h6>
+        <h6>Drag years to filter activities on the map.</h6>
         <div id="timeSliderWidget"> 
                <div id="slider"><!--Slider goes here --></div>
         </div>
@@ -241,7 +241,7 @@
     // Adding Voyager Basemap
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
       maxZoom: 18,
-      attribution: '<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> | <a href="https://carto.com/attribution">CARTO</a> | <a href="https://www.highcharts.com/">Highcharts</a>'
+      attribution: '<a href="https://infographics.uoregon.edu/">InfoGraphics</a> |<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> | <a href="https://carto.com/attribution">CARTO</a> | <a href="https://www.highcharts.com/">Highcharts</a>'
     }).addTo(map);
 
     // Adding Voyager Labels
@@ -350,7 +350,7 @@
 				} else {//  regular click
 					//check if any are already selected
 					if (regionSelectionList.length > 1){
-						//if more than on, high charts treats this as a clear/reset
+						//if more than one, high charts treats this as a clear/reset
 						regionSelectionList=[];
 					} else {
 						// one or none are selected

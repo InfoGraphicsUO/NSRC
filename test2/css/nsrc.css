@@ -61,7 +61,8 @@ h6 {
 .widget {
   background: rgba(255, 250, 250, .85);
   padding: 10px;
-  margin-bottom: 10px;
+  padding-bottom: 5px;
+  margin-bottom: 8px;
   margin-left: 10px;
   border: 1px solid #ddd;
   position: relative;
@@ -90,7 +91,7 @@ h6 {
   font-size: .8em;
   margin-bottom: .25em;
   padding-top: .25em;
-  padding-bottom: .25em;
+  padding-bottom: 0em;
 }
 
 .widget-formula .result {
@@ -192,14 +193,17 @@ h6 {
 
 
 .custom-popup, .leaflet-popup-content-wrapper {
-    background:rgba(255, 250, 250, 1);
-    opacity: 0.86;
-    margin: 0;
+  background:rgba(255, 250, 250, 1);
+  opacity: 0.86;
+  margin: 0;
+  z-index: 99999!important;
+
 }
 
 .leaflet-popup-tip {
-    background: rgba(255, 250, 250, 1);
-    opacity: 0.86;
+  background: rgba(255, 250, 250, 1);
+  opacity: 0.86;
+  z-index: 99999!important;
 }
 
 .popup h4 {
@@ -349,9 +353,3 @@ h6 {
 a {
   text-decoration: none;
 }
-
-#TimeSeriesWidget .btn {
-  height: 30px;
-  margin-top: -3px;
-}
-
