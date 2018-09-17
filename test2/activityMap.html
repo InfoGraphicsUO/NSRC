@@ -127,7 +127,6 @@
     // Highcharts code
     var typeSelectionList = [];
     var regionSelectionList = [];
-    var currentActivitySelection ='';
 
     var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded";
     var activityDataset = new carto.source.SQL(sqlActivities);
@@ -927,6 +926,11 @@
       if ( keyword == "" ) {
           keyword = keyword_default;
         }
+
+        //reset the selection graphs
+        resetLayerQueryR();
+        resetLayerQueryA();
+
         var sql_tmpl = "SELECT * FROM nsrc_activities_jan23_geocoded ";
         sql_tmpl  += "WHERE to_tsvector('english', activity) ";
         // THIS IS POSTGRESQL THE @@ PART 
