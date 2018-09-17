@@ -52,33 +52,32 @@
 
 <body>
   <div id="title" class="row" style="width:100%;">
-      <h1>Worldwide NSRC Activities</h1>
+      <h1>NSRC Internet Development and Deployment Activities</h1>
       <div id="search" class="widget">
         <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search events...">&nbsp;<button type="button" class="btn btn-secondary btn-sm"><i class="fas fa-search"></i></button>
 
         <a href="javascript:resetLayerQueryT(activityDataset, sqlActivities);">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset</button>
-
            </a>
-
       </div>
   </div>
-
-
   <div id="container">
     <div id="map"></div>
     <div id="widgets">
       <div id="numActivityWidget" class="widget widget-formula">
-   
-        <p style="font-size: 1.1em">
-          <span class="js-activity-count" id="activity-count-result" style="font-size: 1.1em">xxx</span> visible activities
+
+        <p>
+           <span class="js-activity-count" id="activity-count-result" style="font-size: 1.1em">xxx</span> visible activities 
         </p>
-        <h6>Hint: Filter the map by clicking on the graphs. Use <small><b>SHIFT</b></small> to select more than one.</h6>
+		<h6><i class="fa fa-exclamation-circle" style="color:darkgrey; "></i> Hint:&nbsp; Filter the map by clicking on the graphs. 
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        Use <small><b>SHIFT</b></small> to select multiple attributes.
+        </h6>
       </div>
 
       <div id="TimeSeriesWidget" class="widget">
         <h1>Activities by year</h1>
-        <h6>Drag years to filter activities on the map.</h6>
+        <h6>Move slider to filter activities on the map.</h6>
         <div id="timeSliderWidget"> 
                <div id="slider"><!--Slider goes here --></div>
         </div>
@@ -111,11 +110,7 @@
       </div> <!-- End RegionsWidget -->
     </div> <!-- End Widgets -->
   </div> <!-- End Container -->
-
-<!--   </div> extra div?  remove-->
   <script>
-    
-
     // activity colors lookup function used for the popups
     const  getActivityColor = {
       "Workshop": '#194B91',
@@ -241,7 +236,7 @@
     // Adding Voyager Basemap
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
       maxZoom: 18,
-      attribution: '<a href="https://infographics.uoregon.edu/">InfoGraphics</a> |<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> | <a href="https://carto.com/attribution">CARTO</a> | <a href="https://www.highcharts.com/">Highcharts</a>'
+      attribution: '<a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab</a> |<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> | <a href="https://carto.com/attribution">CARTO</a> | <a href="https://www.highcharts.com/">Highcharts</a>'
     }).addTo(map);
 
     // Adding Voyager Labels
@@ -388,7 +383,7 @@
     var countryStyle = new  carto.style.CartoCSS(`
       #layer::polygon {
         polygon-fill: red;
-         polygon-opacity:0;
+        polygon-opacity:0;
       }
       // #layer::text[zoom>=0] {
       //   text-name: none;
@@ -428,77 +423,152 @@
     var regionsDatasetForWidget = new carto.source.SQL(sqlActivities);
     var regionsStyle = new  carto.style.CartoCSS(`
 
-          
-        
         // #layer::glow[zoom>=3]{ 
         //   line-color: #fff3dc;
         //   line-width: 10;
         //   line-opacity: 0.5;
         //   image-filters: agg-stack-blur(20,20);
 
-        // line-color: ramp([region], (#C3ACBA, #F9CCA8, #B0BBC0, #F4BDAF, #EFD492, #EFD492, #B0BBC0, #8AC9C1, #A06177, #8C785D, #467378, #7C7C7C), ("Africa", "Europe", "Asia", "Middle East", "Central america and carribean", "South America", "Oceania", "North America", "Antarctica"), "=");
-        // }
-
-
         #layer::glow{ 
-          //polygon-fill: #fce2af;
-          polygon-opacity:0.2;
-          line-color: #fce2af; // white glow on polyons
-          line-width: 10;
-          line-opacity: 1;
-          image-filters: agg-stack-blur(5,5);
           line-join: round;
           line-cap: round;
+          // polygon-opacity:0.2;
+		  // line-width: 5;
         }
 
         #layer::glow[region="Africa"] {
+			::crop{
+		  		line-opacity: 1;
+		  		polygon-opacity:0.2;
+		  		line-width: 5;
+		        image-filters: agg-stack-blur(10,10);
+        		line-join: round;
+        		line-cap: round;
+          		comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+        	}
             line-color: #C3ACBA;
             polygon-fill: #C3ACBA;
         }
         #layer::glow[region="Europe"] {
+        ::crop{
+        		polygon-opacity:0.2;
+		        line-width: 5;
+		        line-opacity: 0.8;
+		        image-filters: agg-stack-blur(3,3);
+        		line-join: round;
+        		line-cap: round;
+          		comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+        	}
             line-color: #F9CCA8;
             polygon-fill: #F9CCA8;
         }
-        #layer::glow[region="Asia"] {
-            line-color: #B0BBC0;
-            polygon-fill: #B0BBC0;
-        }
         #layer::glow[region="Middle East"] {
+        	::crop{
+        		polygon-opacity:0.2;
+		        line-width: 5;
+		        line-opacity: 0.8;
+		        image-filters: agg-stack-blur(3,3);
+        		line-join: round;
+        		line-cap: round;
+          		comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+        	}
             line-color: #F4BDAF;
             polygon-fill: #F4BDAF;
         }
         #layer::glow[region="Central america and carribean"] {
+        	::crop{
+        		polygon-opacity:0.2;
+		        line-width: 5;
+		        line-opacity: 0.8;
+		        image-filters: agg-stack-blur(3,3);
+        		line-join: round;
+        		line-cap: round;
+          		comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+        	}        	
             line-color: #EFD492;
             polygon-fill: #EFD492;
         }
         #layer::glow[region="South America"] {
+        	::crop{
+        		polygon-opacity:0.2;
+		        line-width: 5;
+		        line-opacity: 0.8;
+		        image-filters: agg-stack-blur(3,3);
+        		line-join: round;
+        		line-cap: round;
+          		comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+        	}        	
             line-color: #EFD492;
             polygon-fill: #EFD492;
         }
         #layer::glow[region="Oceania"] {
+        	::crop{
+        		polygon-opacity:0.2;
+		        line-width: 5;
+		        line-opacity: 0.8;
+		        image-filters: agg-stack-blur(3,3);
+        		line-join: round;
+        		line-cap: round;
+          		comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+        	}        	
             line-color: #B0BBC0;
             polygon-fill: #B0BBC0;
         }
         #layer::glow[region="North America"] {
+        	::crop{
+        		polygon-opacity:0.2;
+		        line-width:5;
+		        line-opacity: 0.8;
+		        image-filters: agg-stack-blur(3,3);
+        		line-join: round;
+        		line-cap: round;
+          		comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+        	}        	
             line-color: #8AC9C1;
             polygon-fill: #8AC9C1;
         }
+        #layer::glow[region="Asia"] {
+        	::crop{
+        		polygon-opacity:0.2;
+		        line-width: 5;
+		        line-opacity: 0.8;
+		        image-filters: agg-stack-blur(3,3);
+        		line-join: round;
+        		line-cap: round;
+          		comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+        	}
+            line-color: #B0BBC0;
+            polygon-fill: #B0BBC0;
+        }
         #layer::glow[region="Antarctica"] {
+        	::crop{
+        		polygon-opacity:0.2;
+		        line-width: 5;
+		        line-opacity: 0.8;
+		        image-filters: agg-stack-blur(3,3);
+        		line-join: round;
+        		line-cap: round;
+          		comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+        	}        	
             line-color: #FFFFFF;
             polygon-fill: #FFFFFF;
         }
 
-        #layer::outline {
-          line-width: 0.5;
-          line-color: dimgray;    
-        }
+       //  #layer::outline {
+       //    line-width: 5;
+       //    line-color: white;   
+       //    line-opacity: 0.5;
+       //    line-join: round;
+	      // line-cap: round;
+       //    comp-op: value; 
 
-        #layer::crop{
-          line-join: round;
-          line-cap: round;
-          polygon-opacity: 1;
-          comp-op: dst-in; // only show destination layer parts that intersect with this source layer
-        }
+	      //  ::crop{
+	      //     line-join: round;
+	      //     line-cap: round;
+	      //     polygon-opacity: 1;
+	      //     comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+	      //   }
+	      //  }
 
         // trying to get region labels to disappear to make space for country labels
         // #layer::text[zoom>=4] { 
@@ -887,9 +957,6 @@
     client.addDataview(regionsDataview);
     client.addDataview(numberOfRegions);
     //console.log("here 1"  );
-
-  
-
   </script>
 </body>
 
