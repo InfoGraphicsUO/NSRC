@@ -54,9 +54,9 @@
   <div id="title" class="row" style="width:100%;">
       <h1>NSRC Internet Development and Deployment</h1>
       <div id="search" class="widget">
-        <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search events...">&nbsp;<button type="button" class="btn btn-secondary btn-sm"><i class="fas fa-search"></i></button>
+        <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search all events...">&nbsp;<button type="button" class="btn btn-secondary btn-sm"><i class="fas fa-search"></i></button>
 
-        <a href="javascript:resetLayerQueryT(activityDataset, sqlActivities);">
+        <a href="javascript:resetLayerQueryS();">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset</button>
            </a>
       </div>
@@ -606,14 +606,6 @@
     });
 
 
-    //changes label value
-    var refreshNumberOfActivitiesByRegionWidget = function(numActivities) {
-      //console.log("here 4");
-      var widget = document.querySelector('#numActivityWidget');
-      //var labelActivities = $("#regions-count-result").text(Math.floor(numActivities));
-      //console.log("Number = " + numActivities);
-    };
-
     function refreshRegionsWidget(regionsVar) {
       regionsChart.series[0].setData(regionsVar, true);
      // console.log("here 3");
@@ -634,16 +626,19 @@
        regionsChart.redraw(); // redraw the chart now that is has no selection
     }; 
 
+    function resetLayerQueryS() {
+      //console.log("resetting");
+      $('#keyword').val(''); //replace string in search box
+
+    }; 
 
     function resetLayerQueryT() {
       //console.log("resetting");
-      $('#keyword').val(''); //replace string in search box
+      //$('#keyword').val(''); //replace string in search box
+      slider.noUiSlider.set([1990, 2018]); // reset the slider values
       calStartDate = null;
       calEndDate = null;
       runLayerQuery(); // run the layer query (no time involved)
-      $("#StartYearlabel").text( "Start"); //reset dropdown label
-      $("#EndYearlabel").text( "End"); //reset dropdown label
-      runLayerQuery(); // rerun the query with the dates cleared
     }; 
 
 
@@ -873,26 +868,6 @@
 
     };
 
-  	$("#StartYearBtn a").click(function(e){
-  	    e.preventDefault(); // cancel the link behaviour
-  	    var thisYear = $(this).text();
-  	    $("#StartYearlabel").text(thisYear); // set the text to the current selection
-  	    calStartDate = thisYear; //set the global variable
-        // var calDate = "DATE'"+thisYear+"-01-01'";
-  	    // dateSQuery(calDate);
-  
-  	});
-
-  	$("#EndYearBtn a").click(function(e){
-  	    e.preventDefault(); // cancel the link behaviour
-  	    var thisYear = $(this).text();
-  	    $("#EndYearlabel").text(thisYear); // set the text to the current selection
-        calEndDate = thisYear; //set the global variable
-  	    // var calDate = "DATE'"+thisYear+"-01-01'";
-  	    // dateEQuery(calDate);
-  	});
-
-
     var slider = document.getElementById('slider');
     noUiSlider.create(slider, {
         start: [1990, 2018],
@@ -912,6 +887,7 @@
     }
     });
 
+    //on the "end" of a slider move (mouseup), set the date values
     slider.noUiSlider.on('end', function(values, handle){ 
       calStartDate = values[0];
       calEndDate = values[1];
@@ -930,6 +906,7 @@
         //reset the selection graphs
         resetLayerQueryR();
         resetLayerQueryA();
+        resetLayerQueryT();
 
         var sql_tmpl = "SELECT * FROM nsrc_activities_jan23_geocoded ";
         sql_tmpl  += "WHERE to_tsvector('english', activity) ";
