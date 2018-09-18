@@ -52,7 +52,7 @@
 
 <body>
   <div id="title" class="row" style="width:100%;">
-      <h1>NSRC Internet Development and Deployment Activities</h1>
+      <h1>NSRC Internet Development and Deployment</h1>
       <div id="search" class="widget">
         <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search events...">&nbsp;<button type="button" class="btn btn-secondary btn-sm"><i class="fas fa-search"></i></button>
 
@@ -666,10 +666,10 @@
           marker-line-color: #FFFFFF;
           marker-line-opacity: 0.5;
           [zoom > 4] {
-            marker-width: 12;
+            marker-width: 15;
           }
-          [zoom = 10] {
-            marker-width: 25;
+          [zoom > 6] {
+            marker-width: 20;
           }
         }
       `);
