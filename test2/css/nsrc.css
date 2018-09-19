@@ -367,6 +367,7 @@ a {
 /*  color: #fff;
   display: table;*/
   font-size: 15px;
+/*circle height*/
   height: 20px;
 /*  left: 0;*/
 /*  margin-left: 0px;*/
@@ -375,6 +376,7 @@ a {
 /*  position: absolute;*/
   text-align: center;
 /*  top: 0;*/
+/*circle width*/
   width: 20px;
   z-index: 2;
 }
