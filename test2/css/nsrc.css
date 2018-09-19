@@ -354,26 +354,23 @@ a {
   text-decoration: none;
 }
 
-.noUi-background {
-  height: 50px;
-}
-
 /* height of the gutter */
 .noUi-horizontal {
   height: 10px;
+  padding-right: 15px;
 }
 
 .noUi-base .noUi-handle {
   border: 1px #ddd solid;
   border-radius: 12px;
   box-shadow: none;
-  color: #fff;
-  display: table;
+/*  color: #fff;
+  display: table;*/
   font-size: 15px;
   height: 20px;
 /*  left: 0;*/
-/*  margin-left: -22px;
-  margin-top: -13px;*/
+/*  margin-left: 0px;*/
+/*  margin-top: -13px;*/
   padding: 0;
 /*  position: absolute;*/
   text-align: center;
@@ -381,29 +378,24 @@ a {
   width: 20px;
   z-index: 2;
 }
-.noUi-horizontal .noUi-base .noUi-handle {
+/*.noUi-horizontal .noUi-base .noUi-handle {
   cursor: ew-resize;
-}
-.noUi-vertical .noUi-base .noUi-handle {
-  cursor: ns-resize;
-  /*margin-left: -32px;*/
-}
+}*/
+
 .noUi-base .noUi-handle:hover {
   background-color: lightgrey;
 }
+
+.noUi-base .noUi-handle:focus {
+  outline: none;
+}
+
 .noUi-base .noUi-handle.noUi-active {
   background-color: darkgrey;
   z-index: 3;
 }
 .noUi-base .noUi-handle::before {
-  background: transparent;
-  content: attr(data-value);
-  display: table-cell;
-  font-size: 18px;
-  font-weight: 100;
-/*  position: static;*/
-  width: 100%;
-  vertical-align: middle;
+  display: none;
 }
 .noUi-base .noUi-handle::after {
   display: none;
