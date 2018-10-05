@@ -32,10 +32,10 @@
 
   <!-- boostrap css + js -->
   <script src="https://npmcdn.com/tether@1.2.4/dist/js/tether.min.js"></script> <!-- added teather to remove teather error. see https://stackoverflow.com/questions/34567939/how-to-fix-the-error-error-bootstrap-tooltips-require-tether-http-github-h -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ" crossorigin="anonymous">
-
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js" integrity="sha384-vBWWzlZJ8ea9aCX4pEW3rVHjgjt7zpkNpZk+02D9phzyeVkE+jo0ieGizqPLForn" crossorigin="anonymous"></script>
-
+ 
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+ 
   <!-- High Charts for graphs -->
   <script src="https://code.highcharts.com/highcharts.js"></script>
   <script src="https://code.highcharts.com/modules/exporting.js"></script>
@@ -51,21 +51,31 @@
 </head>
 
 <body>
-  <div id="title" class="row" style="width:100%;">
-      <h1>NSRC Internet Development and Deployment</h1>
-      <div id="search" class="widget">
+  <div class="wrapper">
+    <!-- top navbar -->
+    <div class="navbar navbar-default navbar-fixed-top" role="navigation">
+       <div class="container">
+      <div class="navbar-header">
+           <a class="navbar-brand" href="#">NSRC Internet Development and Deployment</a>
+           <div id="search" class="widget">
         <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search all events...">&nbsp;<button type="button" class="btn btn-secondary btn-sm"><i class="fas fa-search"></i></button>
 
         <a href="javascript:resetLayerQueryS();">
               <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset</button>
            </a>
       </div>
+      </div>
+      
   </div>
-  <div id="container">
+       </div>
+    </div>
+ 
+  <div id="content">
     <div id="map"></div>
+    <!-- sidebar -->
+    <nav id="sidebar">
     <div id="widgets">
       <div id="numActivityWidget" class="widget widget-formula">
-
         <p>
            <span class="js-activity-count" id="activity-count-result" style="font-size: 1.1em">xxx</span> visible activities 
         </p>
@@ -109,7 +119,9 @@
         </div>
       </div> <!-- End RegionsWidget -->
     </div> <!-- End Widgets -->
+  </nav>
   </div> <!-- End Container -->
+</div>
   <script>
     // activity colors lookup function used for the popups
     const  getActivityColor = {
@@ -235,7 +247,7 @@
     // Adding Voyager Basemap
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
       maxZoom: 18,
-      attribution: '<a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab</a> |<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> | <a href="https://carto.com/attribution">CARTO</a> | <a href="https://www.highcharts.com/">Highcharts</a>'
+      attribution: '|<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> | <a href="https://carto.com/attribution">CARTO</a> | <a href="https://www.highcharts.com/">Highcharts</a>'
     }).addTo(map);
 
     // Adding Voyager Labels
@@ -256,9 +268,16 @@
       username: 'infographics'
     });
 
+  var attr = L.control({position: 'bottomleft'});
+  attr.onAdd = function (map) {
+    var div = L.DomUtil.create('attr', 'attr');
 
-    
-   
+    div.innerHTML = 'Interactive map created by <a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab, Department of Geography</a>'
+
+    return div;
+};
+
+attr.addTo(map);
 
 // Regions HighChart
 
@@ -685,6 +704,8 @@
     var popup = L.popup();
     //open popup - note featureover is a carto.js function, not a leaflet function.
     activityLayer.on('featureOver', function(featureEvent) {
+      $("#sidebar").css( "opacity", 0);
+
       popup.setLatLng(featureEvent.latLng);
       
       var thisColor= getActivityColor[featureEvent.data.activity_group]
@@ -701,6 +722,7 @@
 
     // close popup. Note, using this method, you can't roll over the popup because it closes
     activityLayer.on('featureOut', function(featureEvent) {
+      $("#sidebar").css( "opacity", 1);
       if (popup && map) {
         map.closePopup(popup);
       }
