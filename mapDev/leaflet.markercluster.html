@@ -3,6 +3,7 @@
 <head>
   <link rel="stylesheet" href="https://cartodb-libs.global.ssl.fastly.net/cartodb.js/v3/3.15/themes/css/cartodb.css"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/0.4.0/MarkerCluster.Default.css"/>
+
   <!--[if lte IE 8]>
      <link rel="stylesheet" href="http://cdn.leafletjs.com/leaflet-0.6.4/leaflet.ie.css" />
      <link rel="stylesheet" href="http://asset.geosprocket.com/leaflet/cluster/MarkerCluster.Default.ie.css" />
@@ -16,29 +17,31 @@
     html, body, #map {
       height: 100%;
     }
+
+    /*note: cluster bins 10 and 100 */
     .marker-cluster-small {
-      background-color: rgba(181, 226, 140, 0.6);
+      background-color: rgba(220, 220, 220, 0.4);
     }
     .marker-cluster-small div {
-     background-color: rgba(110, 204, 57, 0.6);
+     background-color: rgba(220, 220, 220, 0.6);
     }
 
     .marker-cluster-medium {
-      background-color: rgba(241, 211, 87, 0.6);
+      background-color: rgba(175, 175, 175, 0.4);
     }
     .marker-cluster-medium div {
-      background-color: rgba(240, 194, 12, 0.6);
+      background-color: rgba(175, 175, 175, 0.6);
     }
 
     .marker-cluster-large {
-      background-color: rgba(253, 156, 115, 0.6);
+      background-color: rgba(110, 110, 110, 0.4);
     }
     .marker-cluster-large div {
-      background-color: rgba(241, 128, 23, 0.6);
+      background-color: rgba(110, 110, 110, 0.6);
     }
     .marker-cluster {
       background-clip: padding-box;
-      border-radius: 20px;
+      border-radius: 30px;
     }
     .marker-cluster div {
       width: 30px;
@@ -54,6 +57,22 @@
       line-height: 30px;
     }
 
+    h4 {
+      color: #222;
+      /*font-family: Lato;*/
+      font-size: 1.2em;
+      font-weight: 700;
+      margin-bottom: 0;
+      margin-top: 0;
+    }
+
+    h5 {
+      margin-bottom: -.7em;
+      margin-top: 0;
+      font-size: 1.1em;
+      font-weight: normal;
+    }
+
   </style>
 
   <script src="https://cartodb-libs.global.ssl.fastly.net/cartodb.js/v3/3.15/cartodb.js"></script>
@@ -61,10 +80,22 @@
 <body>
   <div id="map"></div>
   <script>
+
   // Base layer
-  var baseLayer =   L.tileLayer('http://{s}.tile.stamen.com/toner/{z}/{x}/{y}.png', {
-          attribution:'Stamen and CartoDB attribution'
-        });
+  // var baseLayer =   L.tileLayer('http://{s}.tile.stamen.com/toner/{z}/{x}/{y}.png', {
+  //       });
+  var baseLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '|<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> | <a href="https://carto.com/attribution">CARTO</a> | <a href="https://www.highcharts.com/">Highcharts</a>'
+    });
+
+      // Adding Voyager Labels
+   var lableLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '',
+      zIndex: 100
+    });
+
   // MarkerCluster layer and options
   var markers = L.markerClusterGroup({
     showCoverageOnHover:true,
@@ -73,7 +104,8 @@
       weight:1, color:'#999', opacity:0.5
     },
     zoomToBoundsOnClick:true,
-    removeOutsideVisibleBounds:true
+    removeOutsideVisibleBounds:true,
+    maxClusterRadius: 25
   });
 
 
@@ -107,22 +139,77 @@
 //           }
 //         }
 //       `);
+   // activity colors lookup function used for the popups
+    const  getActivityColor = {
+      "Workshop": '#194B91',
+      "Assist with infrastructure" : '#3A9F1D',
+      "Attend technical conference" : '#F1A400' ,
+      "Presentation": '#D62222' ,
+      "Tutorial" : '#2C292A' 
+    };
+
+    var workshopIcon = L.icon({
+        iconUrl: 'icons/workshop.png',
+        iconSize: [10,10],
+    });
+
+    var AssistIcon = L.icon({
+        iconUrl: 'icons/assist.png',
+        iconSize: [10,10],
+    });
+
+    var AttendIcon = L.icon({
+        iconUrl: 'icons/attend.png',
+        iconSize: [10,10],
+    });
+
+    var PresentationIcon = L.icon({
+        iconUrl: 'icons/presentation.png',
+        iconSize: [10,10],
+    });
+
+    var TutorialIcon = L.icon({
+        iconUrl: 'icons/tutorial.png',
+        iconSize: [10,10],
+    });
 
 
 
     $.getJSON("https://infographics.cartodb.com/api/v2/sql?format=GeoJSON&q=SELECT * FROM nsrc_activities_jan23_geocoded", function(data) {
       var geojson = L.geoJson(data, {
         onEachFeature: function (feature, layer) {
+          var thisColor= getActivityColor[feature.properties.activity_group] // get color for this feature
           // Add a popup or any other layer-related action
-          layer.bindPopup("<h2>" + feature.properties.activity + "</h2><hr><p>Population: " + feature.properties.activity_group + "</p>");
+          layer.bindPopup("<h4 style='color:"+thisColor+";'>" + feature.properties.activity_group + "</h4>" + "<h5>" + feature.properties.activity + "</h5>" + "<br/><h4 style='color:"+thisColor+";'>Date</h4>" + "<h5>"+ feature.properties.start_date_string + "</h5><br>");
+
+          switch (feature.properties.activity_group) {
+              case "Workshop":
+                  layer.setIcon(workshopIcon);
+                  break;
+              case "Assist with infrastructure":
+                  layer.setIcon(AssistIcon);
+                  break;
+              case "Attend technical conference":
+                  layer.setIcon(AttendIcon);
+                  break;
+              case "Presentation":
+                  layer.setIcon(PresentationIcon);
+                  break;
+              case "Tutorial":
+                  layer.setIcon(TutorialIcon);
+                  break;
+          }
         }
       });
+     
       markers.addLayer(geojson);
 
       // Build the map
       var map = L.map('map', {maxZoom: 9}).fitBounds(markers.getBounds());
       baseLayer.addTo(map);
+      lableLayer.addTo(map);
       markers.addTo(map);
+
     });
   </script>
 </body>
