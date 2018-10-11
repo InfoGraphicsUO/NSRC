@@ -58,10 +58,10 @@
     
            <h1>NSRC Internet Development and Deployment</h1>
            <div id="search" class="widget">
-        <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search all events...">&nbsp;<button type="button" class="btn btn-secondary btn-sm"><i class="fas fa-search"></i></button>
+        <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search all events...">&nbsp;<button type="button" class="btn btn-default btn-sm"><i class="fas fa-search"></i></button>
 
         <a href="javascript:resetLayerQueryS();">
-              <button type="button" class="btn btn-secondary btn-sm" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset</button>
+              <button type="button" class="btn btn-default btn-sm" style="font-size: .75em; color: 'white';">Reset</button>
            </a>
       </div>
   </div>
@@ -98,7 +98,7 @@
           </div>
           <div class = "buttonDiv"> 
             <a href="javascript:resetLayerQueryA();">
-              <button type="button" class="btn btn-secondary btn-sm topright2" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset</button>
+              <button type="button" class="btn btn-default btn-sm topright2" style="font-size: .75em;">Reset</button>
             </a> 
           </div> <!-- end button div -->
       </div> <!-- end ActivityTypeWidget -->
@@ -108,10 +108,11 @@
         <div id="regionsChart"> 
           <!-- chart goes here -->
         </div>
-
+        <div class = "buttonDiv"> 
         <a href="javascript:resetLayerQueryR();">
-              <button type="button" class="btn btn-secondary btn-sm topright" style="text-decoration: none; font-size: .75em; color: #2fadc6">Reset</button>
+              <button type="button" class="btn btn-default btn-sm topright2" style="font-size: .75em;">Reset</button>
         </a>
+      </div>
         <div id="regions_c" class="bottomleft">
           <input type="checkbox" checked= "true" id="showRegions" name="showRegions" onclick="showRegionsF();"/> Toggle regions
         </div>
@@ -770,7 +771,7 @@ attr.addTo(map);
     var popup = L.popup();
     //open popup - note featureover is a carto.js function, not a leaflet function.
     activityLayer.on('featureOver', function(featureEvent) {
-      $("#sidebar").css( "opacity", 0);
+      //$("#sidebar").css( "opacity", 0);
 
       popup.setLatLng(featureEvent.latLng);
       
@@ -788,7 +789,7 @@ attr.addTo(map);
 
     // close popup. Note, using this method, you can't roll over the popup because it closes
     activityLayer.on('featureOut', function(featureEvent) {
-      $("#sidebar").css( "opacity", 1);
+      //$("#sidebar").css( "opacity", 1);
       if (popup && map) {
         map.closePopup(popup);
       }
