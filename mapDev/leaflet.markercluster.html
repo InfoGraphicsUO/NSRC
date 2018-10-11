@@ -2,7 +2,7 @@
 <html>
 <head>
   <link rel="stylesheet" href="https://cartodb-libs.global.ssl.fastly.net/cartodb.js/v3/3.15/themes/css/cartodb.css"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/0.4.0/MarkerCluster.Default.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.4.1/MarkerCluster.Default.css"/>
 
   <!--[if lte IE 8]>
      <link rel="stylesheet" href="http://cdn.leafletjs.com/leaflet-0.6.4/leaflet.ie.css" />
@@ -20,41 +20,41 @@
 
     /*note: cluster bins 10 and 100 */
     .marker-cluster-small {
-      background-color: rgba(220, 220, 220, 0.4);
+/*      background-color: rgba(195, 174, 174, 0.4);*/
+        background-color: rgba(233,227,227, 0.4);
     }
     .marker-cluster-small div {
-     background-color: rgba(220, 220, 220, 0.6);
+     background-color: rgba(233,227,227, 0.7);
     }
 
     .marker-cluster-medium {
-      background-color: rgba(175, 175, 175, 0.4);
+      background-color: rgba(196,179,179, 0.4);
     }
     .marker-cluster-medium div {
-      background-color: rgba(175, 175, 175, 0.6);
+      background-color: rgba(196,179,179, 0.7);
     }
 
     .marker-cluster-large {
-      background-color: rgba(110, 110, 110, 0.4);
+      background-color: rgba(159,131,131, 0.4);
     }
     .marker-cluster-large div {
-      background-color: rgba(110, 110, 110, 0.6);
+      background-color: rgba(159,131,131, 0.7);
     }
     .marker-cluster {
       background-clip: padding-box;
-      border-radius: 30px;
+      border-radius: 20px;
     }
     .marker-cluster div {
-      width: 30px;
-      height: 30px;
+      width: 20px;
+      height: 20px;
       margin-left: 5px;
       margin-top: 5px;
-
       text-align: center;
-      border-radius: 15px;
-      font: 12px "Helvetica Neue", Arial, Helvetica, sans-serif;
+      border-radius: 30px;
+      font: 11px "Helvetica Neue", Arial, Helvetica, sans-serif;
     }
     .marker-cluster span {
-      line-height: 30px;
+      line-height: 20px;
     }
 
     h4 {
@@ -80,65 +80,58 @@
 <body>
   <div id="map"></div>
   <script>
+      
 
   // Base layer
-  // var baseLayer =   L.tileLayer('http://{s}.tile.stamen.com/toner/{z}/{x}/{y}.png', {
-  //       });
   var baseLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
-      maxZoom: 18,
       attribution: '|<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> | <a href="https://carto.com/attribution">CARTO</a> | <a href="https://www.highcharts.com/">Highcharts</a>'
     });
+      
 
-      // Adding Voyager Labels
+   // Voyager Labels
    var lableLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}.png', {
       maxZoom: 18,
       attribution: '',
       zIndex: 100
     });
+      
+
+
 
   // MarkerCluster layer and options
   var markers = L.markerClusterGroup({
-    showCoverageOnHover:true,
-    spiderfyOnMaxZoom:true, 
-    spiderLegPolylineOptions:{
-      weight:1, color:'#999', opacity:0.5
-    },
-    zoomToBoundsOnClick:true,
-    removeOutsideVisibleBounds:true,
-    maxClusterRadius: 25
+      // custom marker cluster icon
+      iconCreateFunction: function (cluster) {
+                var childCount = cluster.getChildCount();
+                var c = ' marker-cluster-';
+                if (childCount < 10) {
+                    c += 'small';
+                } else if (childCount < 50) {
+                    c += 'medium';
+                } else {
+                    c += 'large';
+                }
+                return new L.DivIcon({ html: '<div><span><b>' + childCount + '</b></span></div>', className: 'marker-cluster' + c, iconSize: new L.Point(30, 30) });
+      },
+      showCoverageOnHover:true,
+      spiderfyOnMaxZoom:true, 
+      spiderLegPolylineOptions:{
+        weight:1, color:'#999', opacity:0.5
+      },
+      zoomToBoundsOnClick:true,
+      removeOutsideVisibleBounds:true,
+      maxClusterRadius: 25,
+      spiderLegPolylineOptions: {
+           color: 'red'
+      }
   });
+      
+    markers.on('hover', function (a) {
+	   a.spiderfy();
+    });
 
 
 
-  // CartoDB SQL API Call
-  // $.getJSON("https://ernestomb.cartodb.com/api/v2/sql?format=GeoJSON&q=SELECT * FROM ne_10m_populated_places_simple_7_copy", function(data) {
-  //   var geojson = L.geoJson(data, {
-  //     onEachFeature: function (feature, layer) {
-  //       // Add a popup or any other layer-related action
-  //       layer.bindPopup("<h2>" + feature.properties.name + "</h2><hr><p>Population: " + feature.properties.pop_max + "</p>");
-  //     }
-  //   });
-  //   markers.addLayer(geojson);
-
-
-
-// var activityStyle = new  carto.style.CartoCSS(`
-//         #layer {
-//           marker-width: 9;
-//           marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Attend technical conference", "Presentation", "Tutorial"), "=");
-//           marker-fill-opacity: 1;
-//           marker-allow-overlap: true;
-//           marker-line-width: 0.5;
-//           marker-line-color: #FFFFFF;
-//           marker-line-opacity: 0.5;
-//           [zoom > 4] {
-//             marker-width: 12;
-//           }
-//           [zoom = 10] {
-//             marker-width: 25;
-//           }
-//         }
-//       `);
    // activity colors lookup function used for the popups
     const  getActivityColor = {
       "Workshop": '#194B91',
@@ -173,7 +166,7 @@
         iconSize: [10,10],
     });
 
-
+      
 
     $.getJSON("https://infographics.cartodb.com/api/v2/sql?format=GeoJSON&q=SELECT * FROM nsrc_activities_jan23_geocoded", function(data) {
       var geojson = L.geoJson(data, {
