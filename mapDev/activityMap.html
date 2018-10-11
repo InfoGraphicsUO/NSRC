@@ -206,27 +206,41 @@
                   if (typeSelectionList.length > 1) {
                       //if more than one was selected, high charts treats this click as a clear/reset
                       typeSelectionList=[];
+                      var series = this.series;
+                      for (var i=0; i < series.data.length; i++) {
+                        var point = series.data[i];
+                        point.update({color: getActivityColor[point.name]}); // else get color                        
+                      }
                   } else {
                       // one or none were selected, add the new one to the list
                       var index = typeSelectionList.indexOf(this.name);
                       if (index !== -1){
                         // if it was already selected, remove it from the selection
                         typeSelectionList.splice(index, 1);
+                        var series = this.series;
+                        for (var i=0; i < series.data.length; i++) {
+                          var point = series.data[i];
+                          point.update({color: getActivityColor[point.name]}); // else get color                        
+                        }
                       } else {
                         // if it wasn't, it is the new selection
                         typeSelectionList=[this.name];
                       }
                   }
               }
+
+              if (typeSelectionList.length > 0) {
+              //GREY OUT COLORS OF NON SELECTED BARS
               var series = this.series;
-              for (var i=0; i < series.data.length; i++){
+              for (var i=0; i < series.data.length; i++) {
                 var point = series.data[i];
-                if (!typeSelectionList.includes(point.name)) {
-                  point.update({color: '#CCCCCC'});
+                if (!typeSelectionList.includes(point.name)) { // if not selected
+                  point.update({color: '#CCCCCC'}); // make grey
                 }else{
-                  point.update({color: getActivityColor[point.name]});
+                  point.update({color: getActivityColor[point.name]}); // else get color
                 }
               }
+          }
             console.log(typeSelectionList); // print the full list
             runLayerQuery();
           }
@@ -371,25 +385,39 @@ attr.addTo(map);
           if (regionSelectionList.length > 1){
             //if more than one, high charts treats this as a clear/reset
             regionSelectionList=[];
+            var series = this.series;
+            for (var i=0; i < series.data.length; i++) {
+              var point = series.data[i];
+              point.update({color: getRegionColor[point.name]}); // other get color
+            }
           } else {
             // one or none are selected
             var index = regionSelectionList.indexOf(this.name);
             if (index !== -1){
               // if it was already selected, remove it from the selection
               regionSelectionList.splice(index, 1);
+              var series = this.series;
+              for (var i=0; i < series.data.length; i++) {
+                var point = series.data[i];
+                point.update({color: getRegionColor[point.name]}); // other get color
+              }
             } else {
               // if it wasn't, it is the new selection
               regionSelectionList=[this.name];
             }
           }
         }
-        var series = this.series;
-        for (var i=0; i < series.data.length; i++){
-          var point = series.data[i];
-          if (!regionSelectionList.includes(point.name)) {
-            point.update({color: '#CCCCCC'});
-          }else{
-            point.update({color: getRegionColor[point.name]});
+
+        // FOR GREYING OUT NON SELECTED BARs
+        if (regionSelectionList.length > 0) {
+          var series = this.series;
+          for (var i=0; i < series.data.length; i++) {
+            var point = series.data[i];
+            if (!regionSelectionList.includes(point.name)) { // if not selected
+              point.update({color: '#CCCCCC'}); // make grey
+            }else{
+              point.update({color: getRegionColor[point.name]}); // other get color
+            }
           }
         }
         //console.log(typeSelectionList);
@@ -673,7 +701,9 @@ attr.addTo(map);
          	p.select(false); //Set the selection state of the unidentified points to "false"
        });
        //console.log(selectedPoints);
-       var series = regionsChart.series[0];
+
+      // RESET COLORS 
+      var series = regionsChart.series[0];
       for (var i=0; i < series.data.length; i++){
         var point = series.data[i];
           point.update({color: getRegionColor[point.name]});
@@ -901,6 +931,7 @@ attr.addTo(map);
          p.select(false); //Set the selection state of the unidentified points to "false"
        });
 
+      //RESET COLORS
       var series = activityTypesChart.series[0];
       for (var i=0; i < series.data.length; i++){
         var point = series.data[i];
