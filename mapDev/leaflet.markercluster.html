@@ -3,11 +3,18 @@
 <head>
   <link rel="stylesheet" href="https://cartodb-libs.global.ssl.fastly.net/cartodb.js/v3/3.15/themes/css/cartodb.css"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.4.1/MarkerCluster.Default.css"/>
+<!-- <link rel="stylesheet" href="http://cdn.leafletjs.com/leaflet-0.6.4/leaflet.ie.css" />-->
+    
+  <script src="https://cartodb-libs.global.ssl.fastly.net/cartodb.js/v3/3.15/cartodb.js"></script>
+<!--  <script src="https://libs.cartocdn.com/carto.js/v4.0.8/carto.js"></script>-->
+<!--    <script src="jquery-3.3.1.min.js"></script>-->
+    <script src="https://unpkg.com/leaflet@1.3.4/dist/leaflet.js"
+   integrity="sha512-nMMmRyTVoLYqjP9hrbed9S+FzjZHW5gY1TWCHA5ckwXZBadntCNs8kEqAWdrb9O7rxbCaA4lKTIWjDXZxflOcA=="
+   crossorigin=""></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.4.1/leaflet.markercluster.js"></script>
 
-  <!--[if lte IE 8]>
-     <link rel="stylesheet" href="http://cdn.leafletjs.com/leaflet-0.6.4/leaflet.ie.css" />
      <link rel="stylesheet" href="http://asset.geosprocket.com/leaflet/cluster/MarkerCluster.Default.ie.css" />
-  <![endif]-->
+
   <style type="text/css">
     body {
       padding: 0;
@@ -75,8 +82,7 @@
 
   </style>
 
-  <script src="https://cartodb-libs.global.ssl.fastly.net/cartodb.js/v3/3.15/cartodb.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/0.4.0/leaflet.markercluster.js"></script>
+
 <body>
   <div id="map"></div>
   <script>
@@ -99,7 +105,7 @@
 
 
   // MarkerCluster layer and options
-  var markers = L.markerClusterGroup({
+    var markers = L.markerClusterGroup({
       // custom marker cluster icon
       iconCreateFunction: function (cluster) {
                 var childCount = cluster.getChildCount();
@@ -111,26 +117,45 @@
                 } else {
                     c += 'large';
                 }
+          
+//                if (childCount < 10){
+//                    cluster.spiderfy();
+//                }
                 return new L.DivIcon({ html: '<div><span><b>' + childCount + '</b></span></div>', className: 'marker-cluster' + c, iconSize: new L.Point(30, 30) });
       },
+      // over ride spider distance - not working
+      spiderfyShapePositions: function(count, centerPt) {
+            var distanceFromCenter = 25,
+                markerDistance = 25,
+                lineLength = markerDistance * (count - 1),
+                lineStart = centerPt.y - lineLength / 2,
+                res = [],
+                i;
+
+            res.length = count;
+
+            for (i = count - 1; i >= 0; i--) {
+                res[i] = new Point(centerPt.x + distanceFromCenter, lineStart + markerDistance * i);
+            }
+
+            return res;
+        },
       showCoverageOnHover:true,
       spiderfyOnMaxZoom:true, 
       spiderLegPolylineOptions:{
-        weight:1, color:'#999', opacity:0.5
-      },
+        weight:0.8, color:'black', opacity:0.8
+      }, // requires leaflet JS to be added (carto was used)
       zoomToBoundsOnClick:true,
       removeOutsideVisibleBounds:true,
-      maxClusterRadius: 25,
-      spiderLegPolylineOptions: {
-           color: 'red'
-      }
+      maxClusterRadius: 22,
+      annimate: false, //no effect 
+      spiderfyDistanceMultiplier: 0.5 // no effect
   });
       
-    markers.on('hover', function (a) {
-	   a.spiderfy();
-    });
-
-
+//      markers.on('clusterclick', function (a) {
+//			a.layer.spiderfy();
+//		});
+      
 
    // activity colors lookup function used for the popups
     const  getActivityColor = {
@@ -198,10 +223,22 @@
       markers.addLayer(geojson);
 
       // Build the map
-      var map = L.map('map', {maxZoom: 9}).fitBounds(markers.getBounds());
+      var map = L.map('map', {maxZoom: 8}).fitBounds(markers.getBounds());
       baseLayer.addTo(map);
       lableLayer.addTo(map);
       markers.addTo(map);
+    
+      //map.setView([49.2827,-123.1207],6);
+        
+//      map.eachLayer(function(layer){     //iterate over map rather than clusters
+//         if (layer.getChildCount){         // if layer is markerCluster
+//                if (layer._childCount < 5){
+//                    layer.spiderfy();
+//                    console.log(layer._childCount);  // return count of points within each cluster
+//                }
+//          }
+//          
+//        });  
 
     });
   </script>
