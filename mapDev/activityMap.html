@@ -1007,7 +1007,7 @@ attr.addTo(map);
         resetLayerQueryT();
 
         var sql_tmpl = "SELECT * FROM nsrc_activities_jan23_geocoded ";
-        sql_tmpl  += "WHERE to_tsvector('english', activity) ";
+        sql_tmpl  += "WHERE to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city)";
         // THIS IS POSTGRESQL THE @@ PART 
         sql_tmpl  += "@@ plainto_tsquery('english', '{{keyword}}') "; 
         sql_tmpl  += "ORDER BY Random() LIMIT 10000";
