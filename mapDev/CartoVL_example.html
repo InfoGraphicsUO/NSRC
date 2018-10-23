@@ -22,6 +22,8 @@
         <!-- create map div-->
         <div id="map"></div>
         <script>
+
+            
             //add basemap
             const map = new mapboxgl.Map({
               container: 'map',
@@ -33,27 +35,44 @@
             
             // define user
             carto.setDefaultAuth({
-                username: 'cartovl',
-                apiKey: 'default_public'
+                username: 'infographics',
+                apiKey:  '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
             });
             
             // define source
-            const source = new carto.source.Dataset('populated_places');
+            const source = new carto.source.Dataset('nsrc_activities_jan23_geocoded');
+            
             
             //define viz object
             // plain
             // const viz = new carto.Viz(); 
-            // with CartoCSS
-            const viz = new carto.Viz(`
-                color: red
-                width: 10
-            `);
+            // with style (See: https://carto.com/developers/carto-vl/reference/#cartoexpressionsramp)
+            const s = carto.expressions;
+            // Using a default color pallette. See pallettes at: https://carto.com/carto-colors/
+//            const viz = new carto.Viz({
+//                width: 10,
+//                color: s.ramp(s.buckets(s.prop('activity_group'), ['Workshop', 'Assist with infrastructure', 'Attend technical conference','Presentation','Tutorial']), s.palettes.PRISM)
+//            });
+            
+//            // Using named colors
+//            const viz = new carto.Viz({
+//                width: 10,
+//                strokeWidth:0, 
+//                color: s.ramp(s.buckets(s.prop('activity_group'), ['Workshop', 'Assist with infrastructure', 'Attend technical conference','Presentation','Tutorial']),  [s.namedColor('blue'), s.namedColor('green'), s.namedColor('yellow'),s.namedColor('red'), s.namedColor('black')])
+//            });
+            
+            // Using hex colors
+            const viz = new carto.Viz({
+                width: 10,
+                strokeWidth:0, 
+                color: s.ramp(s.buckets(s.prop('activity_group'), ['Workshop', 'Assist with infrastructure', 'Attend technical conference','Presentation','Tutorial']),  [s.hex('#194B91'), s.hex('#3A9F1D'), s.hex('#F1A400'),s.hex('#D62222'), s.hex('#2C292A')])
+            });
+            
             
             // define map layer
             const layer = new carto.Layer('layer', source, viz);
             layer.addTo(map);
             
-            // set viz symbology
 
 
 
