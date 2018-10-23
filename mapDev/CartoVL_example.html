@@ -39,40 +39,43 @@
                 apiKey:  '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
             });
             
-            // define source
-            const source = new carto.source.Dataset('nsrc_activities_jan23_geocoded');
             
             
-            //define viz object
+            // define sources
+            const activitySource = new carto.source.Dataset('nsrc_activities_jan23_geocoded');
+            var regionsSource = new carto.source.Dataset('regions_dissolved');
+            
+            
+            
+            //define viz objects
             // plain
             // const viz = new carto.Viz(); 
             // with style (See: https://carto.com/developers/carto-vl/reference/#cartoexpressionsramp)
             const s = carto.expressions;
-            // Using a default color pallette. See pallettes at: https://carto.com/carto-colors/
-//            const viz = new carto.Viz({
-//                width: 10,
-//                color: s.ramp(s.buckets(s.prop('activity_group'), ['Workshop', 'Assist with infrastructure', 'Attend technical conference','Presentation','Tutorial']), s.palettes.PRISM)
-//            });
             
-//            // Using named colors
-//            const viz = new carto.Viz({
-//                width: 10,
-//                strokeWidth:0, 
-//                color: s.ramp(s.buckets(s.prop('activity_group'), ['Workshop', 'Assist with infrastructure', 'Attend technical conference','Presentation','Tutorial']),  [s.namedColor('blue'), s.namedColor('green'), s.namedColor('yellow'),s.namedColor('red'), s.namedColor('black')])
-//            });
-            
-            // Using hex colors
-            const viz = new carto.Viz({
-                width: 10,
+            const activityViz = new carto.Viz({
+                width: 8,
                 strokeWidth:0, 
                 color: s.ramp(s.buckets(s.prop('activity_group'), ['Workshop', 'Assist with infrastructure', 'Attend technical conference','Presentation','Tutorial']),  [s.hex('#194B91'), s.hex('#3A9F1D'), s.hex('#F1A400'),s.hex('#D62222'), s.hex('#2C292A')])
             });
             
+            const regionViz = new carto.Viz({
+                strokeWidth:0,
+                color: s.ramp(s.buckets(s.prop('region'), ['Africa', 'Asia/Australia/Pacific', 'North America','Latin America/Caribbean islands','Europe','Middle East','Antarctica']),  [s.hex('#C3ACBA'), s.hex('#B0BBC0'), s.hex('#8AC9C1'),s.hex('#EFD492'), s.hex('#F9CCA8'),s.hex('#F4BDAF'), s.hex('#68855C'),s.hex('#B5CB9E'),s.hex('#FFFFFF')])
+            }); 
             
-            // define map layer
-            const layer = new carto.Layer('layer', source, viz);
-            layer.addTo(map);
+            // define map layers and add to map
+            const regionLayer = new carto.Layer('regions', regionsSource, regionViz).addTo(map);
+            const activityLayer = new carto.Layer('activities', activitySource, activityViz).addTo(map);
+
             
+        
+            
+            
+            
+            // Add nav control
+            const nav = new mapboxgl.NavigationControl();
+            map.addControl(nav, 'top-right');
 
 
 
