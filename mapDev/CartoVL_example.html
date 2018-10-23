@@ -1,0 +1,63 @@
+<!--Example from: https://carto.com/developers/carto-vl/guides/getting-started/-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- Include CARTO VL JS -->
+        <script src="https://libs.cartocdn.com/carto-vl/v0.9.1/carto-vl.js"></script>
+        <!-- Include Mapbox GL JS -->
+        <script src="https://libs.cartocdn.com/mapbox-gl/v0.48.0-carto1/mapbox-gl.js"></script>
+        <!-- Include Mapbox GL CSS -->
+        <link href="https://libs.cartocdn.com/mapbox-gl/v0.48.0-carto1/mapbox-gl.css" rel="stylesheet" />
+        
+        <style>
+                #map {
+                    position: absolute;
+                    height: 100%;
+                    width: 100%;
+                }
+        </style>
+
+    </head>
+    <body>
+        <!-- create map div-->
+        <div id="map"></div>
+        <script>
+            //add basemap
+            const map = new mapboxgl.Map({
+              container: 'map',
+              style: carto.basemaps.voyager,
+              center: [0, 30],
+              zoom: 2,
+
+            });
+            
+            // define user
+            carto.setDefaultAuth({
+                username: 'cartovl',
+                apiKey: 'default_public'
+            });
+            
+            // define source
+            const source = new carto.source.Dataset('populated_places');
+            
+            //define viz object
+            // plain
+            // const viz = new carto.Viz(); 
+            // with CartoCSS
+            const viz = new carto.Viz(`
+                color: red
+                width: 10
+            `);
+            
+            // define map layer
+            const layer = new carto.Layer('layer', source, viz);
+            layer.addTo(map);
+            
+            // set viz symbology
+
+
+
+            
+        </script>
+    </body>
+</html>
