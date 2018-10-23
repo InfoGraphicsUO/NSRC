@@ -1,0 +1,941 @@
+var data = {
+  "type" : "FeatureCollection",
+  "crs" : {
+    "type" : "name",
+    "properties" : {
+      "name" : "EPSG:4326"
+    }
+  },
+  "features" : [
+    {
+      "type" : "Feature",
+      "id" : 0,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -122.201639922,
+          47.615090000000002
+        ]
+      },
+      "properties" : {
+        "FID" : 0,
+        "OBJECTID" : 84,
+        "activity" : "Workshops Planning: NANOG 40",
+        "start_date" : 1180828800000,
+        "end_date" : 1181088000000,
+        "city" : "Bellevue",
+        "state" : "WA",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Attend technical conference",
+        "code" : "C",
+        "Geocod_X" : -122.201639922,
+        "Geocod_Y" : 47.615090000000002,
+        "Geocod_cit" : "Bellevue",
+        "Type" : "Capacity Building",
+        "activity_group" : "Attend technical conference"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 1,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -118.257449956,
+          34.037999933899997
+        ]
+      },
+      "properties" : {
+        "FID" : 1,
+        "OBJECTID" : 90,
+        "activity" : "ccTLD and Future workshop planning: ICANN 30",
+        "start_date" : 1193443200000,
+        "end_date" : 1194048000000,
+        "city" : "Los Angeles",
+        "state" : "CA",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Attend technical conference",
+        "code" : "C",
+        "Geocod_X" : -118.257449956,
+        "Geocod_Y" : 34.037999933899997,
+        "Geocod_cit" : "Los Angeles",
+        "Type" : "Capacity Building",
+        "activity_group" : "Attend technical conference"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 2,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -158.083223651,
+          21.303809064300001
+        ]
+      },
+      "properties" : {
+        "FID" : 2,
+        "OBJECTID" : 117,
+        "activity" : "PTC'09",
+        "start_date" : 1232236800000,
+        "end_date" : 1232496000000,
+        "city" : "Honolulu",
+        "state" : "Hawaii",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Assist with Research and Education Internet connectivity",
+        "code" : "R",
+        "Geocod_X" : -158.083223651,
+        "Geocod_Y" : 21.303809064300001,
+        "Geocod_cit" : "Honolulu",
+        "Type" : "Capacity Building",
+        "activity_group" : "Assist with infrastructure"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 3,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -122.70026,
+          45.577160030000002
+        ]
+      },
+      "properties" : {
+        "FID" : 3,
+        "OBJECTID" : 172,
+        "activity" : "Supercomputing 2009",
+        "start_date" : 1258156800000,
+        "end_date" : 1258675200000,
+        "city" : "Portland",
+        "state" : "Oregon",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Attend technical conference",
+        "code" : "C",
+        "Geocod_X" : -122.70026,
+        "Geocod_Y" : 45.577160030000002,
+        "Geocod_cit" : "Portland",
+        "Type" : "Capacity Building",
+        "activity_group" : "Attend technical conference"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 4,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -111.888189981,
+          40.760019999999997
+        ]
+      },
+      "properties" : {
+        "FID" : 4,
+        "OBJECTID" : 177,
+        "activity" : "Winter 2010 ESCC/Internet2 Joint Techs",
+        "start_date" : 1264896000000,
+        "end_date" : 1265241600000,
+        "city" : "Salt Lake City",
+        "state" : "Utah",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Presentation",
+        "code" : "P",
+        "Geocod_X" : -111.888189981,
+        "Geocod_Y" : 40.760019999999997,
+        "Geocod_cit" : "Salt Lake City",
+        "Type" : "Capacity Building",
+        "activity_group" : "Presentation"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 5,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -122.411452944,
+          37.779600909199999
+        ]
+      },
+      "properties" : {
+        "FID" : 5,
+        "OBJECTID" : 239,
+        "activity" : "ICANN 40",
+        "start_date" : 1299974400000,
+        "end_date" : 1300406400000,
+        "city" : "San Francisco",
+        "state" : " ",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Attend technical conference",
+        "code" : "C",
+        "Geocod_X" : -122.411452944,
+        "Geocod_Y" : 37.779600909199999,
+        "Geocod_cit" : "San Francisco",
+        "Type" : "Capacity Building",
+        "activity_group" : "Attend technical conference"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 6,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -105.27924,
+          40.015740000000001
+        ]
+      },
+      "properties" : {
+        "FID" : 6,
+        "OBJECTID" : 263,
+        "activity" : "Science and Cyberinfrastructure in Africa Workshop",
+        "start_date" : 1312502400000,
+        "end_date" : 1312588800000,
+        "city" : "Boulder",
+        "state" : " ",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Workshop",
+        "code" : "W",
+        "Geocod_X" : -105.27924,
+        "Geocod_Y" : 40.015740000000001,
+        "Geocod_cit" : "Boulder",
+        "Type" : "Capacity Building",
+        "activity_group" : "Workshop"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 7,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -122.70026,
+          45.577160030000002
+        ]
+      },
+      "properties" : {
+        "FID" : 7,
+        "OBJECTID" : 285,
+        "activity" : "Grace Hopper 2011: Technical Conference",
+        "start_date" : 1320796800000,
+        "end_date" : 1321056000000,
+        "city" : "Portland",
+        "state" : "Oregon",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Attend technical conference",
+        "code" : "C",
+        "Geocod_X" : -122.70026,
+        "Geocod_Y" : 45.577160030000002,
+        "Geocod_cit" : "Portland",
+        "Type" : "Capacity Building",
+        "activity_group" : "Attend technical conference"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 8,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -158.083223651,
+          21.303809064300001
+        ]
+      },
+      "properties" : {
+        "FID" : 8,
+        "OBJECTID" : 305,
+        "activity" : "PTC'12: Planning Sessions",
+        "start_date" : 1326412800000,
+        "end_date" : 1326758400000,
+        "city" : "Honolulu",
+        "state" : "Hawaii",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Assist with Research and Education Internet connectivity",
+        "code" : "R",
+        "Geocod_X" : -158.083223651,
+        "Geocod_Y" : 21.303809064300001,
+        "Geocod_cit" : "Honolulu",
+        "Type" : "Capacity Building",
+        "activity_group" : "Assist with infrastructure"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 9,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -122.16892,
+          37.431370000000001
+        ]
+      },
+      "properties" : {
+        "FID" : 9,
+        "OBJECTID" : 345,
+        "activity" : "Summer 2012 ESCC/Internet2 Joint Techs",
+        "start_date" : 1342310400000,
+        "end_date" : 1342656000000,
+        "city" : "Stanford",
+        "state" : " ",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Attend technical conference",
+        "code" : "C",
+        "Geocod_X" : -122.16892,
+        "Geocod_Y" : 37.431370000000001,
+        "Geocod_cit" : "Stanford",
+        "Type" : "Capacity Building",
+        "activity_group" : "Attend technical conference"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 10,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -122.32944999999999,
+          47.603569999999998
+        ]
+      },
+      "properties" : {
+        "FID" : 10,
+        "OBJECTID" : 368,
+        "activity" : "2012 IEEE Global Humanitarian Technology Conference: Tutorial",
+        "start_date" : 1350691200000,
+        "end_date" : 1350777600000,
+        "city" : "Seattle",
+        "state" : "Washington",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Tutorial",
+        "code" : "T",
+        "Geocod_X" : -122.32944999999999,
+        "Geocod_Y" : 47.603569999999998,
+        "Geocod_cit" : "Seattle",
+        "Type" : "Capacity Building",
+        "activity_group" : "Tutorial"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 11,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -158.083223651,
+          21.303809064300001
+        ]
+      },
+      "properties" : {
+        "FID" : 11,
+        "OBJECTID" : 379,
+        "activity" : "TIP2013: Pacific Islands Research & Education Networking Workshop",
+        "start_date" : 1358467200000,
+        "end_date" : 1358467200000,
+        "city" : "Honolulu",
+        "state" : "Hawaii",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Workshop",
+        "code" : "W",
+        "Geocod_X" : -158.083223651,
+        "Geocod_Y" : 21.303809064300001,
+        "Geocod_cit" : "Honolulu",
+        "Type" : "Capacity Building",
+        "activity_group" : "Workshop"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 12,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -158.083223651,
+          21.303809064300001
+        ]
+      },
+      "properties" : {
+        "FID" : 12,
+        "OBJECTID" : 381,
+        "activity" : "PTC´13: Presentation",
+        "start_date" : 1358812800000,
+        "end_date" : 1358812800000,
+        "city" : "Honolulu",
+        "state" : "Hawaii",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Presentation",
+        "code" : "P",
+        "Geocod_X" : -158.083223651,
+        "Geocod_Y" : 21.303809064300001,
+        "Geocod_cit" : "Honolulu",
+        "Type" : "Capacity Building",
+        "activity_group" : "Presentation"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 13,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -121.88542,
+          37.338650000000001
+        ]
+      },
+      "properties" : {
+        "FID" : 13,
+        "OBJECTID" : 437,
+        "activity" : "2013 IEEE Global Humanitarian Technology Conference (GHTC): Building Affordable Community Network Tutorial",
+        "start_date" : 1382227200000,
+        "end_date" : 1382486400000,
+        "city" : "San Jose",
+        "state" : "California",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Tutorial",
+        "code" : "T",
+        "Geocod_X" : -121.88542,
+        "Geocod_Y" : 37.338650000000001,
+        "Geocod_cit" : "San Jose",
+        "Type" : "Capacity Building",
+        "activity_group" : "Tutorial"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 14,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -112.0758,
+          33.448250000000002
+        ]
+      },
+      "properties" : {
+        "FID" : 14,
+        "OBJECTID" : 455,
+        "activity" : "Visit to Limelight Networks",
+        "start_date" : 1390694400000,
+        "end_date" : 1390780800000,
+        "city" : "Phoenix",
+        "state" : "Arizona",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Attend technical conference",
+        "code" : "C",
+        "Geocod_X" : -112.0758,
+        "Geocod_Y" : 33.448250000000002,
+        "Geocod_cit" : "Phoenix",
+        "Type" : "Capacity Building",
+        "activity_group" : "Attend technical conference"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 15,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -104.940579941,
+          39.727980000000002
+        ]
+      },
+      "properties" : {
+        "FID" : 15,
+        "OBJECTID" : 470,
+        "activity" : "2014 Internet2 Global Summit: Special Projects in Support of Global NREN Development",
+        "start_date" : 1397001600000,
+        "end_date" : 1397001600000,
+        "city" : "Denver",
+        "state" : "Colorado",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Attend technical conference",
+        "code" : "C",
+        "Geocod_X" : -104.940579941,
+        "Geocod_Y" : 39.727980000000002,
+        "Geocod_cit" : "Denver",
+        "Type" : "Capacity Building",
+        "activity_group" : "Attend technical conference"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 16,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -118.257449956,
+          34.037999933899997
+        ]
+      },
+      "properties" : {
+        "FID" : 16,
+        "OBJECTID" : 523,
+        "activity" : "ICANN 51: Meeting",
+        "start_date" : 1413072000000,
+        "end_date" : 1413417600000,
+        "city" : "Los Angeles",
+        "state" : "CA",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Attend technical conference",
+        "code" : "C",
+        "Geocod_X" : -118.257449956,
+        "Geocod_Y" : 34.037999933899997,
+        "Geocod_cit" : "Los Angeles",
+        "Type" : "Capacity Building",
+        "activity_group" : "Attend technical conference"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 17,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -158.083223651,
+          21.303809064300001
+        ]
+      },
+      "properties" : {
+        "FID" : 17,
+        "OBJECTID" : 530,
+        "activity" : "IETF 91: NSRC technical support",
+        "start_date" : 1415491200000,
+        "end_date" : 1415923200000,
+        "city" : "Honolulu",
+        "state" : "Hawaii",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Assist with Research and Education Internet connectivity",
+        "code" : "R",
+        "Geocod_X" : -158.083223651,
+        "Geocod_Y" : 21.303809064300001,
+        "Geocod_cit" : "Honolulu",
+        "Type" : "Capacity Building",
+        "activity_group" : "Assist with infrastructure"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 18,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -122.27054,
+          37.869880000000002
+        ]
+      },
+      "properties" : {
+        "FID" : 18,
+        "OBJECTID" : 538,
+        "activity" : "Go Local! Workshop",
+        "start_date" : 1417478400000,
+        "end_date" : 1417564800000,
+        "city" : "Berkeley",
+        "state" : "CA",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Attend technical conference",
+        "code" : "C",
+        "Geocod_X" : -122.27054,
+        "Geocod_Y" : 37.869880000000002,
+        "Geocod_cit" : "Berkeley",
+        "Type" : "Capacity Building",
+        "activity_group" : "Attend technical conference"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 19,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -121.88542,
+          37.338650000000001
+        ]
+      },
+      "properties" : {
+        "FID" : 19,
+        "OBJECTID" : 540,
+        "activity" : "GAIA 3: Meeting",
+        "start_date" : 1417651200000,
+        "end_date" : 1417651200000,
+        "city" : "San Jose",
+        "state" : "California",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Attend technical conference",
+        "code" : "C",
+        "Geocod_X" : -121.88542,
+        "Geocod_Y" : 37.338650000000001,
+        "Geocod_cit" : "San Jose",
+        "Type" : "Capacity Building",
+        "activity_group" : "Attend technical conference"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 20,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -158.083223651,
+          21.303809064300001
+        ]
+      },
+      "properties" : {
+        "FID" : 20,
+        "OBJECTID" : 627,
+        "activity" : "PTC'16",
+        "start_date" : 1453075200000,
+        "end_date" : 1453075200000,
+        "city" : "Honolulu",
+        "state" : "Hawaii",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Presentation",
+        "code" : "P",
+        "Geocod_X" : -158.083223651,
+        "Geocod_Y" : 21.303809064300001,
+        "Geocod_cit" : "Honolulu",
+        "Type" : "Capacity Building",
+        "activity_group" : "Presentation"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 21,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -108.15311,
+          35.677799999999998
+        ]
+      },
+      "properties" : {
+        "FID" : 21,
+        "OBJECTID" : 666,
+        "activity" : "Support for campus network buildout for Navajo Technical University, New Mexico, USA, 2016",
+        "start_date" : 1465862400000,
+        "end_date" : 1465862400000,
+        "city" : "Crownpoint",
+        "state" : "New Mexico",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Assist with Research and Education Internet connectivity",
+        "code" : "R",
+        "Geocod_X" : -108.15311,
+        "Geocod_Y" : 35.677799999999998,
+        "Geocod_cit" : "Crownpoint",
+        "Type" : "Infrastructure Development",
+        "activity_group" : "Assist with infrastructure"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 22,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -111.888189981,
+          40.760019999999997
+        ]
+      },
+      "properties" : {
+        "FID" : 22,
+        "OBJECTID" : 688,
+        "activity" : "SC16: NSF IRNC Meeting",
+        "start_date" : 1479081600000,
+        "end_date" : 1479254400000,
+        "city" : "Salt Lake City",
+        "state" : "Utah",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Attend technical conference",
+        "code" : "C",
+        "Geocod_X" : -111.888189981,
+        "Geocod_Y" : 40.760019999999997,
+        "Geocod_cit" : "Salt Lake City",
+        "Type" : "Capacity Building",
+        "activity_group" : "Attend technical conference"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 23,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -158.083223651,
+          21.303809064300001
+        ]
+      },
+      "properties" : {
+        "FID" : 23,
+        "OBJECTID" : 697,
+        "activity" : "PTC",
+        "start_date" : 1484438400000,
+        "end_date" : 1484697600000,
+        "city" : "Honolulu",
+        "state" : "Hawaii",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Attend technical conference",
+        "code" : "C",
+        "Geocod_X" : -158.083223651,
+        "Geocod_Y" : 21.303809064300001,
+        "Geocod_cit" : "Honolulu",
+        "Type" : "Capacity Building",
+        "activity_group" : "Attend technical conference"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 24,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -117.16171,
+          32.715679999999999
+        ]
+      },
+      "properties" : {
+        "FID" : 24,
+        "OBJECTID" : 710,
+        "activity" : "CENIC 2.0",
+        "start_date" : 1489881600000,
+        "end_date" : 1490140800000,
+        "city" : "San Diego",
+        "state" : "California",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Workshop",
+        "code" : "W",
+        "Geocod_X" : -117.16171,
+        "Geocod_Y" : 32.715679999999999,
+        "Geocod_cit" : "San Diego",
+        "Type" : "Capacity Building",
+        "activity_group" : "Workshop"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 25,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -119.8135,
+          39.527560000000001
+        ]
+      },
+      "properties" : {
+        "FID" : 25,
+        "OBJECTID" : 727,
+        "activity" : "UNR Visit: Fire Detection System hands-on review and planning",
+        "start_date" : 1495497600000,
+        "end_date" : 1495584000000,
+        "city" : "Reno",
+        "state" : "Nevada",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Attend technical conference",
+        "code" : "C",
+        "Geocod_X" : -119.8135,
+        "Geocod_Y" : 39.527560000000001,
+        "Geocod_cit" : "Reno",
+        "Type" : "Capacity Building",
+        "activity_group" : "Attend technical conference"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 26,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -104.940579941,
+          39.727980000000002
+        ]
+      },
+      "properties" : {
+        "FID" : 26,
+        "OBJECTID" : 731,
+        "activity" : "SC17 - SCinet Meeting",
+        "start_date" : 1496620800000,
+        "end_date" : 1496707200000,
+        "city" : "Denver",
+        "state" : "Colorado",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Attend technical conference",
+        "code" : "C",
+        "Geocod_X" : -104.940579941,
+        "Geocod_Y" : 39.727980000000002,
+        "Geocod_cit" : "Denver",
+        "Type" : "Capacity Building",
+        "activity_group" : "Attend technical conference"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 27,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -111.03222,
+          45.679340000000003
+        ]
+      },
+      "properties" : {
+        "FID" : 27,
+        "OBJECTID" : 738,
+        "activity" : "National Research Platform Workshop",
+        "start_date" : 1502064000000,
+        "end_date" : 1502150400000,
+        "city" : "Bozeman",
+        "state" : "Montana",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Workshop",
+        "code" : "W",
+        "Geocod_X" : -111.03222,
+        "Geocod_Y" : 45.679340000000003,
+        "Geocod_cit" : "Bozeman",
+        "Type" : "Capacity Building",
+        "activity_group" : "Workshop"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 28,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -118.257449956,
+          34.037999933899997
+        ]
+      },
+      "properties" : {
+        "FID" : 28,
+        "OBJECTID" : 742,
+        "activity" : "ISOC 25",
+        "start_date" : 1505606400000,
+        "end_date" : 1505779200000,
+        "city" : "Los Angeles",
+        "state" : "CA",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Attend technical conference",
+        "code" : "C",
+        "Geocod_X" : -118.257449956,
+        "Geocod_Y" : 34.037999933899997,
+        "Geocod_cit" : "Los Angeles",
+        "Type" : "Capacity Building",
+        "activity_group" : "Attend technical conference"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 29,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -104.940579941,
+          39.727980000000002
+        ]
+      },
+      "properties" : {
+        "FID" : 29,
+        "OBJECTID" : 747,
+        "activity" : "Supercomputing 2017",
+        "start_date" : 1509926400000,
+        "end_date" : 1510876800000,
+        "city" : "Denver",
+        "state" : "Colorado",
+        "country" : "United States",
+        "country_co" : "us",
+        "region_nam" : "North America",
+        "region_cod" : "NA",
+        "activity_c" : "Assist with Improving Internet connectivity",
+        "code" : "I",
+        "Geocod_X" : -104.940579941,
+        "Geocod_Y" : 39.727980000000002,
+        "Geocod_cit" : "Denver",
+        "Type" : "Capacity Building",
+        "activity_group" : "Assist with infrastructure"
+      }
+    }
+  ]
+};

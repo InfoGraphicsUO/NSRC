@@ -1,0 +1,242 @@
+<!doctype html>
+<html>
+<head>
+  <link rel="stylesheet" href="https://cartodb-libs.global.ssl.fastly.net/cartodb.js/v3/3.15/themes/css/cartodb.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.4.1/MarkerCluster.Default.css"/>
+<!-- <link rel="stylesheet" href="http://cdn.leafletjs.com/leaflet-0.6.4/leaflet.ie.css" />-->
+    
+  <script src="https://cartodb-libs.global.ssl.fastly.net/cartodb.js/v3/3.15/cartodb.js"></script>
+<!--  <script src="https://libs.cartocdn.com/carto.js/v4.0.8/carto.js"></script>-->
+<!--    <script src="jquery-3.3.1.min.js"></script>-->
+    <script src="https://unpkg.com/leaflet@1.3.4/dist/leaflet.js"
+   integrity="sha512-nMMmRyTVoLYqjP9hrbed9S+FzjZHW5gY1TWCHA5ckwXZBadntCNs8kEqAWdrb9O7rxbCaA4lKTIWjDXZxflOcA=="
+   crossorigin=""></script>
+<!--  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.4.1/leaflet.markercluster.js"></script>-->
+  <script src="src/markerCluster/leaflet.markercluster-src.js"></script>
+    
+
+     <link rel="stylesheet" href="http://asset.geosprocket.com/leaflet/cluster/MarkerCluster.Default.ie.css" />
+
+  <style type="text/css">
+    body {
+      padding: 0;
+      margin: 0;
+    }
+
+    html, body, #map {
+      height: 100%;
+    }
+
+    /*note: cluster bins 10 and 100 */
+    .marker-cluster-small {
+/*      background-color: rgba(195, 174, 174, 0.4);*/
+        background-color: rgba(233,227,227, 0.4);
+    }
+    .marker-cluster-small div {
+     background-color: rgba(233,227,227, 0.7);
+    }
+
+    .marker-cluster-medium {
+      background-color: rgba(196,179,179, 0.4);
+    }
+    .marker-cluster-medium div {
+      background-color: rgba(196,179,179, 0.7);
+    }
+
+    .marker-cluster-large {
+      background-color: rgba(159,131,131, 0.4);
+    }
+    .marker-cluster-large div {
+      background-color: rgba(159,131,131, 0.7);
+    }
+    .marker-cluster {
+      background-clip: padding-box;
+      border-radius: 20px;
+    }
+    .marker-cluster div {
+      width: 20px;
+      height: 20px;
+      margin-left: 5px;
+      margin-top: 5px;
+      text-align: center;
+      border-radius: 30px;
+      font: 11px "Helvetica Neue", Arial, Helvetica, sans-serif;
+    }
+    .marker-cluster span {
+      line-height: 20px;
+    }
+
+    h4 {
+      color: #222;
+      /*font-family: Lato;*/
+      font-size: 1.2em;
+      font-weight: 700;
+      margin-bottom: 0;
+      margin-top: 0;
+    }
+
+    h5 {
+      margin-bottom: -.7em;
+      margin-top: 0;
+      font-size: 1.1em;
+      font-weight: normal;
+    }
+
+  </style>
+    </head>
+
+<body>
+  <div id="map"></div>
+  <script>
+      
+
+  // Base layer
+  var baseLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
+      attribution: '|<a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> | <a href="https://carto.com/attribution">CARTO</a> | <a href="https://www.highcharts.com/">Highcharts</a>'
+    });
+
+   // Voyager Labels
+   var lableLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '',
+      zIndex: 100
+    });
+
+  // MarkerCluster layer and options
+    var markers = L.markerClusterGroup({
+      // custom marker cluster icon
+      iconCreateFunction: function (cluster) {
+                var childCount = cluster.getChildCount();
+                var c = ' marker-cluster-';
+                if (childCount < 10) {
+                    c += 'small';
+                } else if (childCount < 50) {
+                    c += 'medium';
+                } else {
+                    c += 'large';
+                }
+          
+                return new L.DivIcon({ html: '<div><span><b>' + childCount + '</b></span></div>', className: 'marker-cluster' + c, iconSize: new L.Point(30, 30) });
+      },
+      // over ride spider distance - not working
+//      spiderfyShapePositions: function(count, centerPt) {
+//            var distanceFromCenter = 10,
+//                markerDistance = 10,
+//                lineLength = markerDistance * (count - 1),
+//                lineStart = centerPt.y - lineLength / 2,
+//                res = [],
+//                i;
+//
+//            res.length = count;
+//
+//            for (i = count - 1; i >= 0; i--) {
+//                res[i] = new Point(centerPt.x + distanceFromCenter, lineStart + markerDistance * i);
+//            }
+//
+//            return res;
+//        },
+      spiderfyOnMaxZoom: false,
+      showCoverageOnHover: false,
+      zoomToBoundsOnClick: false,
+      spiderLegPolylineOptions:{
+        weight:0.8, color:'red', opacity:0.8
+      }, // requires leaflet JS to be added (carto was used)
+      removeOutsideVisibleBounds:true,
+      maxClusterRadius: 22,
+      animate: true, 
+      spiderfyDistanceMultiplier: 0.25 // works for large numbers
+  });
+      
+//      markers.on('clusterclick', function (a) {
+//			a.layer.spiderfy();
+//		});
+      
+
+   // activity colors lookup function used for the popups
+    const  getActivityColor = {
+      "Workshop": '#194B91',
+      "Assist with infrastructure" : '#3A9F1D',
+      "Attend technical conference" : '#F1A400' ,
+      "Presentation": '#D62222' ,
+      "Tutorial" : '#2C292A' 
+    };
+
+    var workshopIcon = L.icon({
+        iconUrl: 'icons/workshop.png',
+        iconSize: [10,10],
+    });
+
+    var AssistIcon = L.icon({
+        iconUrl: 'icons/assist.png',
+        iconSize: [10,10],
+    });
+
+    var AttendIcon = L.icon({
+        iconUrl: 'icons/attend.png',
+        iconSize: [10,10],
+    });
+
+    var PresentationIcon = L.icon({
+        iconUrl: 'icons/presentation.png',
+        iconSize: [10,10],
+    });
+
+    var TutorialIcon = L.icon({
+        iconUrl: 'icons/tutorial.png',
+        iconSize: [10,10],
+    });
+
+      
+
+    $.getJSON("https://infographics.cartodb.com/api/v2/sql?format=GeoJSON&q=SELECT * FROM nsrc_activities_jan23_geocoded", function(data) {
+      var geojson = L.geoJson(data, {
+        onEachFeature: function (feature, layer) {
+          var thisColor= getActivityColor[feature.properties.activity_group] // get color for this feature
+          // Add a popup or any other layer-related action
+          layer.bindPopup("<h4 style='color:"+thisColor+";'>" + feature.properties.activity_group + "</h4>" + "<h5>" + feature.properties.activity + "</h5>" + "<br/><h4 style='color:"+thisColor+";'>Date</h4>" + "<h5>"+ feature.properties.start_date_string + "</h5><br>");
+
+          switch (feature.properties.activity_group) {
+              case "Workshop":
+                  layer.setIcon(workshopIcon);
+                  break;
+              case "Assist with infrastructure":
+                  layer.setIcon(AssistIcon);
+                  break;
+              case "Attend technical conference":
+                  layer.setIcon(AttendIcon);
+                  break;
+              case "Presentation":
+                  layer.setIcon(PresentationIcon);
+                  break;
+              case "Tutorial":
+                  layer.setIcon(TutorialIcon);
+                  break;
+          }
+        }
+      });
+     
+      markers.addLayer(geojson);
+
+      // Build the map
+      var map = L.map('map', {maxZoom: 7}).fitBounds(markers.getBounds());
+      baseLayer.addTo(map);
+      lableLayer.addTo(map);
+      markers.addTo(map);
+        
+        
+    
+      //map.setView([49.2827,-123.1207],6);
+        
+//      markers.eachLayer(function(layer){     //iterate over map rather than clusters
+//         if (layer.getChildCount){         // if layer is markerCluster
+//                if (layer._childCount < 5){
+//                    layer.spiderfy();
+//                    console.log(layer._childCount);  // return count of points within each cluster
+//                }
+//          }
+//          
+//        });  
+
+    });
+  </script>
+</body>
