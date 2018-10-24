@@ -61,8 +61,12 @@
             
             const regionViz = new carto.Viz({
                 strokeWidth:0,
-                color: s.ramp(s.buckets(s.prop('region'), ['Africa', 'Asia/Australia/Pacific', 'North America','Latin America/Caribbean islands','Europe','Middle East','Antarctica']),  [s.hex('#C3ACBA'), s.hex('#B0BBC0'), s.hex('#8AC9C1'),s.hex('#EFD492'), s.hex('#F9CCA8'),s.hex('#F4BDAF'), s.hex('#68855C'),s.hex('#B5CB9E'),s.hex('#FFFFFF')])
+                color: s.ramp(s.buckets(s.prop('region'), ['Africa', 'Asia','Central america and carribean', 'North America','South America','Europe', 'Oceania','Middle East','Antarctica']),  [s.rgba(195,172,186,0.4), s.rgba(176,187,192,0.4), s.rgba(138,201,193,0.4), s.rgba(138,201,193,0.4), s.rgba(239,212,146,0.4), s.rgba(104,133,92,0.4), s.rgba(244,189,175,0.4), s.rgba(255,255,255,0.9)])
             }); 
+            
+            
+            
+            
             
             // define map layers and add to map
             const regionLayer = new carto.Layer('regions', regionsSource, regionViz).addTo(map);
