@@ -409,7 +409,11 @@ a {
 
 @media (max-width: 768px) {
     #sidebar {
-        margin-left: -500px;
+        display: none;
+    }
+   
+    #nsrc {
+      display: none;
     }
 }
 
@@ -427,4 +431,32 @@ a {
 
 .navbar {
   background-color: white;
+}
+
+
+.toggle-side{
+  display: none;  
+  
+  padding: 9px;  
+  /*position: relative;*/
+  width: 42px;
+  margin: 5px;
+  position: fixed;
+
+}
+
+.toggle-side:hover{
+  cursor: pointer;
+}
+
+.toggle-side .icon-bar {
+  border-radius: 1px;
+  display: block;
+  height: 2px;
+  width: 22px;
+  margin-top: 3px;
+}
+
+.toggle-side .icon-bar {
+  background-color: #000;
 }

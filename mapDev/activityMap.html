@@ -53,10 +53,12 @@
 <body>
   <div class="wrapper">
     <!-- top navbar -->
-    <div class="navbar navbar-default navbar-fixed-top" role="navigation">
-       <div class="container">
     
-           <h1>NSRC Internet Development and Deployment</h1>
+       <div class="container">
+    <div class="navbar navbar-default navbar-fixed-top" role="navigation">
+    		<div id="nsrc">
+           		<h1>NSRC Internet Development and Deployment</h1>
+       		</div>
            <div id="search" class="widget">
         <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search event name or location...">&nbsp;<button type="button" class="btn btn-default btn-sm"><i class="fas fa-search"></i></button>
 
@@ -65,12 +67,18 @@
            </a>
       </div>
   </div>
-       </div>
+  </div>
+       
     </div>
- 
   <div id="content">
     <div id="map"></div>
     <!-- sidebar -->
+    <div class="btn btn-default btn-sm toggle-side ">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+    </div>    
+
     <nav id="sidebar">
     <div id="widgets">
       <div id="numActivityWidget" class="widget widget-formula">
@@ -121,6 +129,21 @@
   </nav>
   </div> <!-- End Container -->
   <script>
+
+  	$(function(){
+  		if ($(window).width() <= 769) { $('.toggle-side').show(); $('#sidebar').hide();}
+		$('.toggle-side').on('click',function(){		
+	        $('#sidebar').show();
+	        $('.toggle-side').hide();
+		})
+	})
+
+	$(window).on('resize', function(){
+      var win = $(this); //this = window
+      if (win.height() >= 768) { $('.toggle-side').hide(); $('#sidebar').show(); }
+      if (win.width() <= 769) { $('.toggle-side').show(); $('#sidebar').hide();}
+	});
+
     // activity colors lookup function used for the popups
     const  getActivityColor = {
       "Workshop": '#194B91',
