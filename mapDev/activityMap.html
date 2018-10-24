@@ -120,7 +120,6 @@
     </div> <!-- End Widgets -->
   </nav>
   </div> <!-- End Container -->
-</div>
   <script>
     // activity colors lookup function used for the popups
     const  getActivityColor = {
@@ -311,8 +310,7 @@
 
 attr.addTo(map);
 
-// Regions HighChart
-
+    // Regions colors for HighChart
     var regionsColors = ['#C3ACBA', '#B0BBC0', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
 
     const  getRegionColor = {
@@ -323,8 +321,7 @@ attr.addTo(map);
       "Europe" : '#F9CCA8',
       "Middle East" : '#F4BDAF'
     };
-    var regionsColors = ['#C3ACBA', '#B0BBC0', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
-    // var regionsChart = new Highcharts.chart('regionsChart', {
+
     var regionsChart = new Highcharts.chart({
       chart: {
         renderTo:'regionsChart',
@@ -463,9 +460,7 @@ attr.addTo(map);
         polygon-fill: red;
         polygon-opacity:0;
       }
-      // #layer::text[zoom>=0] {
-      //   text-name: none;
-      // }
+
       #layer::text[zoom>=3] {
                       text-name: none;
                       text-face-name: "Lato Bold";
@@ -501,17 +496,9 @@ attr.addTo(map);
     var regionsDatasetForWidget = new carto.source.SQL(sqlActivities);
     var regionsStyle = new  carto.style.CartoCSS(`
 
-        // #layer::glow[zoom>=3]{ 
-        //   line-color: #fff3dc;
-        //   line-width: 10;
-        //   line-opacity: 0.5;
-        //   image-filters: agg-stack-blur(20,20);
-
         #layer::glow{ 
           line-join: round;
           line-cap: round;
-          // polygon-opacity:0.2;
-		  // line-width: 5;
         }
 
         #layer::glow[region="Africa"] {
@@ -631,26 +618,6 @@ attr.addTo(map);
             line-color: #FFFFFF;
             polygon-fill: #FFFFFF;
         }
-
-       //  #layer::outline {
-       //    line-width: 5;
-       //    line-color: white;   
-       //    line-opacity: 0.5;
-       //    line-join: round;
-	      // line-cap: round;
-       //    comp-op: value; 
-
-	      //  ::crop{
-	      //     line-join: round;
-	      //     line-cap: round;
-	      //     polygon-opacity: 1;
-	      //     comp-op: dst-in; // only show destination layer parts that intersect with this source layer
-	      //   }
-	      //  }
-
-        // trying to get region labels to disappear to make space for country labels
-        // #layer::text[zoom>=4] { 
-        //         text-name: [none];
       `);
     //bg regions
     var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
