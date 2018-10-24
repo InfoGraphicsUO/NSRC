@@ -436,7 +436,6 @@ a {
 
 .toggle-side{
   display: none;  
-  
   padding: 9px;  
   /*position: relative;*/
   width: 42px;
@@ -459,4 +458,18 @@ a {
 
 .toggle-side .icon-bar {
   background-color: #000;
+}
+
+.close-side{
+  position: fixed;
+  margin: 7px;
+  z-index: 9999;
+  padding: 4px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+
+}
+
+.fa-close {
+  font-weight: lighter;
 }

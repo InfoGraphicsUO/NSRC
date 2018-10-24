@@ -29,7 +29,7 @@
    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script> 
    <!-- <script src="https://code.jquery.com/ui/1.10.2/jquery-ui.min.js"></script> for slider --> 
 
-
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <!-- boostrap css + js -->
   <script src="https://npmcdn.com/tether@1.2.4/dist/js/tether.min.js"></script> <!-- added teather to remove teather error. see https://stackoverflow.com/questions/34567939/how-to-fix-the-error-error-bootstrap-tooltips-require-tether-http-github-h -->
  
@@ -73,13 +73,16 @@
   <div id="content">
     <div id="map"></div>
     <!-- sidebar -->
-    <div class="btn btn-default btn-sm toggle-side ">
+    <div class="btn btn-default btn-sm toggle-side">
         <span class="icon-bar"></span>
         <span class="icon-bar"></span>
         <span class="icon-bar"></span>
-    </div>    
-
+    </div>
+         
     <nav id="sidebar">
+    	<!-- <button class="btn btn-default btn-sm close-side"> <i class="fa fa-close"></i></button> -->
+    	<button class="btn btn-default btn-sm close-side"><strong>X</strong></button>
+
     <div id="widgets">
       <div id="numActivityWidget" class="widget widget-formula">
         <p>
@@ -132,9 +135,14 @@
 
   	$(function(){
   		if ($(window).width() <= 769) { $('.toggle-side').show(); $('#sidebar').hide();}
+		
 		$('.toggle-side').on('click',function(){		
 	        $('#sidebar').show();
 	        $('.toggle-side').hide();
+		})
+		$('.close-side').on('click',function(){		
+	        $('#sidebar').hide();
+	        $('.toggle-side').show();
 		})
 	})
 
