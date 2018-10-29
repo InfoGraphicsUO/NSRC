@@ -47,7 +47,8 @@
 
   <!-- screen capture -->
   <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.5.0-beta4/html2canvas.js"></script>
+
 
   <!-- NSRC custom CSS -->
   <link rel="stylesheet" href="css/nsrc.css">
@@ -143,11 +144,11 @@
   </div> <!-- End Container -->
   <script>
     var takeScreenShot = function() {
-    html2canvas(document.getElementById("content"), {
-        allowTaint:true,
-        onrendered: function (canvas) {
+    html2canvas(document.getElementById("map"), {
+        useCORS: true,
+        onrendered: function (canvas) { 
             var tempcanvas=document.createElement('canvas');
-            tempcanvas.width=1000;
+            tempcanvas.width=1800;
             tempcanvas.height=1000;
             var context=tempcanvas.getContext('2d');
             context.drawImage(canvas, 0,0);
@@ -157,7 +158,7 @@
             link.click();
         }
     });
-}
+  }
   	$(function(){
   		if ($(window).width() <= 769) { $('.toggle-side').show(); $('#sidebar').hide();}
 		
