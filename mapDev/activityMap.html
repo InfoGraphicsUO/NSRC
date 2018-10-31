@@ -49,7 +49,6 @@
   <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.5.0-beta4/html2canvas.js"></script>
 
-
   <!-- NSRC custom CSS -->
   <link rel="stylesheet" href="css/nsrc.css">
   
@@ -58,9 +57,9 @@
 <body>
   <div class="wrapper">
     <!-- top navbar -->
-    
+    <br><br><br><br>
        <div class="container">
-    <div class="navbar navbar-default navbar-fixed-top" role="navigation">
+
     		<div id="nsrc">
            		<h1>NSRC Internet Development and Deployment</h1>
        		</div>
@@ -71,10 +70,12 @@
         <a href="javascript:resetLayerQueryS();">
               <button type="button" class="btn btn-default btn-sm" style="font-size: .75em; color: 'white';">Reset</button>
            </a>  
-           <button class="btn btn-default btn-sm" onclick="takeScreenShot()">Snapshot</button>   
+           <button class="btn btn-default btn-sm" onclick="takeScreenShot()">Save Map</button>
+           <br>
+            <input type="checkbox" id="check"> Clear Widget Selections<br>
       </div>
       
-  </div>
+
   </div>
        
     </div>
@@ -144,20 +145,22 @@
   </div> <!-- End Container -->
   <script>
     var takeScreenShot = function() {
-    html2canvas(document.getElementById("map"), {
-        useCORS: true,
-        onrendered: function (canvas) { 
-            var tempcanvas=document.createElement('canvas');
-            tempcanvas.width=1800;
-            tempcanvas.height=1000;
-            var context=tempcanvas.getContext('2d');
-            context.drawImage(canvas, 0,0);
-            var link=document.createElement("a");
-            link.href=tempcanvas.toDataURL('image/jpg');   //function blocks CORS
-            link.download = 'screenshot.jpg';
-            link.click();
-        }
-    });
+      $('.legend').show();
+      html2canvas(document.getElementById("map"), {
+          useCORS: true,
+          onrendered: function (canvas) { 
+              var tempcanvas=document.createElement('canvas');
+              tempcanvas.width=1800;
+              tempcanvas.height=1000;
+              var context=tempcanvas.getContext('2d');
+              context.drawImage(canvas, 0,0);
+              var link=document.createElement("a");
+              link.href=tempcanvas.toDataURL('image/jpg');   //function blocks CORS
+              link.download = 'NSRCmap.jpg';
+              link.click();
+          }
+      });
+      $('.legend').hide();
   }
   	$(function(){
   		if ($(window).width() <= 769) { $('.toggle-side').show(); $('#sidebar').hide();}
@@ -174,8 +177,8 @@
 
 	$(window).on('resize', function(){
       var win = $(this); //this = window
-      if (win.height() >= 768) { $('.toggle-side').hide(); $('#sidebar').show(); }
-      if (win.width() <= 769) { $('.toggle-side').show(); $('#sidebar').hide();}
+      if (win.width() >= 769) { $('.toggle-side').hide(); $('#sidebar').show(); }
+      if (win.width() <= 768) { $('.toggle-side').show(); $('#sidebar').hide(); }
 	});
 
     // activity colors lookup function used for the popups
@@ -194,8 +197,8 @@
     // Highcharts code
     var typeSelectionList = [];
     var regionSelectionList = [];
+    var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,nsrc_act_2,nsrc_act_3,nsrc_act_4,start_date,end_date,nsrc_act_7,nsrc_act_8,nsrc_act_9,nsrc_ac_10,nsrc_ac_11,nsrc_ac_12,nsrc_ac_13,nsrc_ac_14,region,nsrc_ac_16,activity_type,nsrc_ac_18,geocodeuni,geocodeu_1,geocodeu_2,country,city,geocodeu_5,geocodeu_6,type,activity_group,start_date_string,end_date_string,year FROM nsrc_activities_jan23_geocoded';
 
-    var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded";
     var activityDataset = new carto.source.SQL(sqlActivities);
     var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
 
@@ -327,11 +330,16 @@
               borderColor: 'gray'
           }
         },
-    });  
+    });
+  
+    //var crs = new L.Proj.CRS('ESRI:54030', '+proj=robin +lon_0=0 +x_0=0 +y_0=0 +ellps=WGS84 +datum=WGS84 +units=m +no_defs', {
+        //    resolutions: [65536, 32768, 16384, 8192, 4096, 2048] 
+        //});
 
     //  CARTO.js code
-    var map = L.map('map', {zoomControl: false}).setView([60.270478, -65.595276], 2);
+    var map = L.map('map', {zoomControl: false}).setView([10, -22], 2);
 
+/*
     // Adding Voyager Basemap
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
       maxZoom: 18,
@@ -344,7 +352,7 @@
       attribution: '',
       zIndex: 100
     }).addTo(map);
-
+*/
     L.control.scale({position: 'bottomright'}).addTo(map);
     L.control.zoom({
       position: 'topright' 
@@ -504,11 +512,14 @@ attr.addTo(map);
     });  
 
 
+          
+    var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM regions_dissolved`
+    var sqlCountries =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM nsrcregions`
+    var sqlCountryBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM country_bound`
+
 
     //bg regions
-    var sqlRegions = "SELECT * FROM regions_dissolved";
-    var sqlCountries = "SELECT * FROM nsrcregions";
-    var sqlCountryBound = "SELECT * FROM country_bound";
+
     //var sqlRegionsWidget = "SELECT * FROM nsrc_activities_jan23_geocoded";
 
     var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
@@ -1060,6 +1071,24 @@ attr.addTo(map);
     client.addDataview(regionsDataview);
     client.addDataview(numberOfRegions);
     //console.log("here 1"  );
+
+
+    var legend = L.control({position: 'bottomleft'});
+
+    legend.onAdd = function (map) {
+
+      var div = L.DomUtil.create('div', 'info legend');
+
+      // loop through our density intervals and generate a label with a colored square for each interval
+      for (a in getActivityColor) {
+          div.innerHTML +=
+              '<i style="background:' + getActivityColor[a] + '"></i> ' + a+'<br>';
+      }
+
+      return div;
+    };
+
+legend.addTo(map);
   </script>
 </body>
 
