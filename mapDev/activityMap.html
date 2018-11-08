@@ -143,6 +143,65 @@
     </div> <!-- End Widgets -->
   </nav>
   </div> <!-- End Container -->
+  <script type="sql/html" id="sql_template2">
+    WITH 
+     data as (
+       SELECT 
+        cartodb_id, 
+        ST_SnapToGrid(the_geom,.5) as the_geom
+       FROM nsrc_activities_jan23_geocoded
+      ),
+      m AS (
+        SELECT array_agg(cartodb_id) id_list, the_geom, ST_Y(the_geom) y 
+        FROM data 
+        GROUP BY the_geom
+        ORDER BY y DESC
+      ),
+      f AS (
+        SELECT  generate_series(1, array_length(id_list,1)) p, unnest(id_list) cartodb_id, the_geom 
+        FROM m
+      )
+    SELECT    
+      ST_Transform(ST_Translate(
+          f.the_geom,
+          0,
+          f.p*.22
+        ),54030) the_geom_webmercator, 
+        f.cartodb_id, 
+      n.nsrc_activ,
+      n.activity,
+      n.nsrc_act_2,
+      n.nsrc_act_3,
+      n.nsrc_act_4,
+      n.start_date,
+      n.end_date,
+      n.nsrc_act_7,
+      n.nsrc_act_8,
+      n.nsrc_act_9,
+      n.nsrc_ac_10,
+      n.nsrc_ac_11,
+      n.nsrc_ac_12,
+      n.nsrc_ac_13,
+      n.nsrc_ac_14,
+      n.region,
+      n.nsrc_ac_16,
+      n.activity_type,
+      n.nsrc_ac_18,
+      n.geocodeuni,
+      n.geocodeu_1,
+      n.geocodeu_2,
+      n.country,
+      n.city,
+      n.geocodeu_5,
+      n.geocodeu_6,
+      n.type,
+      n.activity_group,
+      n.start_date_string,
+      n.end_date_string,
+      n.year
+    FROM f, nsrc_activities_jan23_geocoded n
+    WHERE f.cartodb_id = n.cartodb_id 
+  </script>
   <script>
     var takeScreenShot = function() {
       $('.legend').show();
@@ -197,7 +256,9 @@
     // Highcharts code
     var typeSelectionList = [];
     var regionSelectionList = [];
-    var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,nsrc_act_2,nsrc_act_3,nsrc_act_4,start_date,end_date,nsrc_act_7,nsrc_act_8,nsrc_act_9,nsrc_ac_10,nsrc_ac_11,nsrc_ac_12,nsrc_ac_13,nsrc_ac_14,region,nsrc_ac_16,activity_type,nsrc_ac_18,geocodeuni,geocodeu_1,geocodeu_2,country,city,geocodeu_5,geocodeu_6,type,activity_group,start_date_string,end_date_string,year FROM nsrc_activities_jan23_geocoded';
+    //var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,nsrc_act_2,nsrc_act_3,nsrc_act_4,start_date,end_date,nsrc_act_7,nsrc_act_8,nsrc_act_9,nsrc_ac_10,nsrc_ac_11,nsrc_ac_12,nsrc_ac_13,nsrc_ac_14,region,nsrc_ac_16,activity_type,nsrc_ac_18,geocodeuni,geocodeu_1,geocodeu_2,country,city,geocodeu_5,geocodeu_6,type,activity_group,start_date_string,end_date_string,year FROM nsrc_activities_jan23_geocoded';
+
+    var sqlActivities = $('#sql_template2').html();
 
     var activityDataset = new carto.source.SQL(sqlActivities);
     var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
