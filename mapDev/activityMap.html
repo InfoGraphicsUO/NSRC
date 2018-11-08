@@ -72,7 +72,7 @@
            </a>  
            <button class="btn btn-default btn-sm" onclick="takeScreenShot()">Save Map</button>
            <br>
-            <input type="checkbox" id="check"> Clear Widget Selections<br>
+            <input type="checkbox" id="resetWidgets"> Clear Widget Selections<br>
       </div>
       
 
@@ -301,7 +301,7 @@
                 }
               }
           }
-            console.log(typeSelectionList); // print the full list
+            //console.log(typeSelectionList); // print the full list
             runLayerQuery();
           }
         }
@@ -883,7 +883,7 @@ attr.addTo(map);
     var refreshNumberOfActivitiesWidget = function(numActivities) {
       //var widget = document.querySelector('#numActivityWidget');
       $("#activity-count-result").text(Math.floor(numActivities));
-      console.log("Number = " + numActivities);
+      //console.log("Number = " + numActivities);
     };
 
     function refreshActivityTypesWidget(activityTypes) {
@@ -899,9 +899,11 @@ attr.addTo(map);
 	  	else if (attribute == "type"){ typeSelectionList.push(newItem);}
 	};
 
-    function runLayerQuery() {
+    function runLayerQuery(search=null) {
+
       $('#keyword').val(''); //replace string in search box
-		// build the various SQL statements joined by "AND"s
+      
+		  // build the various SQL statements joined by "AND"s
      	if (regionSelectionList.length == 0 && typeSelectionList.length == 0){
      		var sql =  sqlActivities;
      	} else { 
@@ -926,7 +928,25 @@ attr.addTo(map);
           }
       }
 
-      console.log(sql);
+      if (search != null) {
+        keyword = search;
+        if ((calStartDate == null || calEndDate == null) && (regionSelectionList.length == 0 && typeSelectionList.length == 0)){
+            var sql_tmpl = sql + " WHERE to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city)";
+        } else {
+            var sql_tmpl = sql + " AND to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city)";
+        }
+        // THIS IS POSTGRESQL THE @@ PART 
+        sql_tmpl  += " @@ plainto_tsquery('english', '{{keyword}}') "; 
+        sql_tmpl  += " ORDER BY Random() LIMIT 10000";
+
+        var keyword_clean = keyword.replace(/[;:\"!@#$%^&\*\(\)\[\]\{\}\?\+\/\\=]/g, "");
+        var keyword_clean_sql = keyword_clean.replace(/\'/g, "''")
+        var keyword_sql = sql_tmpl.replace("{{keyword}}", keyword_clean_sql); //replaces in search string
+        document.getElementById('keyword').value = keyword_clean; //replace string in search box
+        sql = keyword_sql
+      }
+
+      //console.log(sql);
       activityDataset.setQuery(sql);
       
     };
@@ -962,7 +982,7 @@ attr.addTo(map);
 
 
        var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
-      console.log(selectedPoints)
+      //console.log(selectedPoints)
        $.each(selectedPoints, function(i, p) {
          p.select(false); //Set the selection state of the unidentified points to "false"
        });
@@ -1033,37 +1053,18 @@ attr.addTo(map);
     // SEARCH HANDLERS
     function setKeyword(keyword) {
       if ( keyword == "" ) {
-          keyword = keyword_default;
+          return;
         }
 
         //reset the selection graphs
-        resetLayerQueryR();
-        resetLayerQueryA();
-        resetLayerQueryT();
-
-        var sql_tmpl = "SELECT * FROM nsrc_activities_jan23_geocoded ";
-        sql_tmpl  += "WHERE to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city)";
-        // THIS IS POSTGRESQL THE @@ PART 
-        sql_tmpl  += "@@ plainto_tsquery('english', '{{keyword}}') "; 
-        sql_tmpl  += "ORDER BY Random() LIMIT 10000";
-          
-        var keyword_clean = keyword.replace(/[;:\"!@#$%^&\*\(\)\[\]\{\}\?\+\/\\=]/g, "");
-        var keyword_clean_sql = keyword_clean.replace(/\'/g, "''")
-        var keyword_sql = sql_tmpl.replace("{{keyword}}", keyword_clean_sql); //replaces in search string
-        //console.log(keyword_sql);
-        console.log(sql_tmpl);
-
-
-
-         activityDataset.setQuery(keyword_sql); // runs search on data
-
-        // keyword_sql.getBounds('select * from table').done(function(bounds) {
-        // map.setBounds(bounds);
-        // console.log(bounds);
-        
-        
-        document.getElementById('keyword').value = keyword_clean; //replace string in search box
-  }
+        if (document.getElementById("resetWidgets").checked) {
+          resetLayerQueryR();
+          resetLayerQueryA();
+          resetLayerQueryT();
+        }
+        // true means search
+        runLayerQuery(keyword)
+    }
 
     client.addDataview(activityTypesDataview);
     client.addDataview(numberOfActivities);
