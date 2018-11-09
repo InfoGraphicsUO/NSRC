@@ -12,7 +12,7 @@
    integrity="sha512-nMMmRyTVoLYqjP9hrbed9S+FzjZHW5gY1TWCHA5ckwXZBadntCNs8kEqAWdrb9O7rxbCaA4lKTIWjDXZxflOcA=="
    crossorigin=""></script>
 <!--  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.4.1/leaflet.markercluster.js"></script>-->
-  <script src="src/markerCluster/leaflet.markercluster-src.js"></script>
+  <script src="src/markerCluster/dist/leaflet.markercluster-src.js"></script>
     
 
      <link rel="stylesheet" href="http://asset.geosprocket.com/leaflet/cluster/MarkerCluster.Default.ie.css" />
@@ -144,12 +144,12 @@
       removeOutsideVisibleBounds:true,
       maxClusterRadius: 22,
       animate: true, 
-      spiderfyDistanceMultiplier: 0.25 // works for large numbers
+      spiderfyDistanceMultiplier: 0.75 // works for large numbers
   });
       
-//      markers.on('clusterclick', function (a) {
-//			a.layer.spiderfy();
-//		});
+      markers.on('clusterclick', function (a) {
+			a.layer.spiderfy();
+		});
       
 
    // activity colors lookup function used for the popups
