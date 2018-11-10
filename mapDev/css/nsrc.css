@@ -55,7 +55,7 @@ h6 {
   background: rgba(255, 250, 250, .85);
   padding: 2px;
   margin-bottom: 5px;
-  margin-left: 25px;
+/*  margin-left: 25px;*/
   border: 1px solid #ddd;
   position: relative;
 }
@@ -261,6 +261,7 @@ h6 {
   margin: 0 0;
   font-weight: 900;
   font-size: 1.5em;
+    colr:red;
 }
 
 .col-lg {
@@ -399,7 +400,7 @@ a {
     max-width: 310px;
     margin-left:5px;
     position: fixed;
-    overflow-y: scroll;
+    overflow-y: auto;
     overflow-x: hidden;
     direction: rtl;
     top: 6em;
@@ -407,14 +408,16 @@ a {
 }
 
 
-
 @media (max-width: 768px) {
     #sidebar {
         display: none;
+        overflow-y: scroll;
+        padding-left: 50px;
     }
    
     #nsrc {
      display: none;
+     padding-left: 0;
     }
 }
 

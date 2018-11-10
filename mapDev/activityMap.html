@@ -57,27 +57,20 @@
 <body>
   <div class="wrapper">
     <!-- top navbar -->
-    <br><br><br><br>
-       <div class="container">
+             		
+    <div class="fixed-left">
+        <span id=nsrc> <h1>NSRC Internet Development and Deployment</h1></span>
+               <div id="search" class="widget">
+                <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search event name or location...">&nbsp;<button type="button" class="btn btn-default btn-sm"><i class="fas fa-search"></i></button>
 
-    		<div id="nsrc">
-           		<h1>NSRC Internet Development and Deployment</h1>
-       		</div>
-          
-           <div id="search" class="widget">
-        <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search event name or location...">&nbsp;<button type="button" class="btn btn-default btn-sm"><i class="fas fa-search"></i></button>
-
-        <a href="javascript:resetLayerQueryS();">
-              <button type="button" class="btn btn-default btn-sm" style="font-size: .75em; color: 'white';">Reset</button>
-           </a>  
-           <button class="btn btn-default btn-sm" onclick="takeScreenShot()">Save Map</button>
-           <br>
-            <input type="checkbox" id="resetWidgets"> Clear Widget Selections<br>
+                <a href="javascript:resetLayerQueryS();">
+                      <button type="button" class="btn btn-default btn-sm" style="font-size: .75em; color: 'white';">Reset</button>
+                   </a>  
+                   <button class="btn btn-default btn-sm" onclick="takeScreenShot()">Save Map</button>
+                   <br>
+                    <input type="checkbox" id="resetWidgets"> Text search clears filters<br>
+               </div>
       </div>
-      
-
-  </div>
-       
     </div>
     
   <div id="content">
@@ -401,7 +394,7 @@
     //  CARTO.js code
       
     // map initialization  
-    var map = L.map('map', {zoomControl: false}).setView([10, -22], 2);
+    var map = L.map('map', {zoomControl: false}).setView([-10, -26], 2);
     map.setMaxBounds([
          [-90, -Infinity],
         [90, Infinity]
@@ -659,9 +652,9 @@
       popupCountry.setLatLng(featureEvent.latLng);
       
       if(!popupCountry.isOpen()) {
+          
+       popupCountry.setContent("View <a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + "' target='_blank'> NSRC Connectivity Providers Database for <b>" + featureEvent.data.country + "</b></a>.<br><br>View <a href='https://nsrc.org//" + featureEvent.data.url + "' target='_blank'> list of countries in the <b>" + featureEvent.data.region + "</b> region</a>.");
 
-        popupCountry.setContent("<h4> Country: </h4> <a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + "' target='_blank'>" + featureEvent.data.country + "</a><br><br>" + "<h4>Region:</h4><a href='https://nsrc.org//" + featureEvent.data.url + "' target='_blank'>" + featureEvent.data.region
-          );
         popupCountry.openOn(map);
       }
     });
