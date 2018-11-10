@@ -584,7 +584,7 @@
 
           
     var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM regions_dissolved`
-    var sqlCountries =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM nsrcregions`
+//    var sqlCountries =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM nsrcregions`  // PRETTY SURE THIS IS NEVER USED? DELTE?
     var sqlCountryBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM country_bound`
     var sqlOcean =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_ocean`
     
@@ -600,46 +600,75 @@
     var oceanLayer = new carto.layer.Layer(oceansData, oceanStyle);
     // end ocean layer  
 
-
-    //background regions
-    var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
+    // country layer
+    var countryBoundDataset = new carto.source.SQL(sqlCountryBound);
     var countryStyle = new  carto.style.CartoCSS(`
-      #layer::polygon {
-        polygon-fill: red;
-        polygon-opacity:0;
-        line-color: white;
-      }
+        #layer::polygon {
+            polygon-fill: transparent;
+            line-color: white;
+            line-opacity: 0.8;
+            [zoom>=4]{
+                line-width: 3;
 
-      #layer::text[zoom>=3] {
-                      text-name: none;
-                      text-face-name: "Lato Bold";
-                      text-size: 9;
-                      text-opacity: 0;
-                      text-fill: #2b2b2b;
-                      text-halo-radius: 1;
-                      text-halo-opacity: 0;
-                      text-allow-overlap: false;
-                      text-character-spacing: 1.5;
-                      text-transform: lowercase;
-                      text-wrap-width:10;
-                      text-placement-type: simple;
-                      text-avoid-edges: true;
-                    [zoom>=5]{
-                      text-name: none;
-                      text-size: 12;
+            }
+        }
+
+        #layer::labels[zoom>=2]{
+            text-name: [name];
+            text-face-name: "Lato Bold";
+            text-size: 9;
+            text-fill: black;
+            text-opacity: 0.6;
+            text-halo-radius: 1;
+            text-halo-opacity: 0.8;
+            text-allow-overlap: false;
+            text-character-spacing: 1.5;
+            text-wrap-width:10;
+            text-placement-type: simple;
+            text-avoid-edges: false;
+          
+            [zoom>=4]{
+                      text-size: 14;
                       text-halo-radius: 2;
                       text-character-spacing: 3;
                     }
-
-                    [zoom>=6]{
-                      text-name: none;
-                      text-size: 20;
+            [zoom>=6]{
+                      text-size: 19;
                       text-character-spacing: 8;
                     }
-              }
-    `);
-    var countryBoundDataset = new carto.source.SQL(sqlCountryBound);
+        }
+     `);
+    var countryBoundLayer = new carto.layer.Layer(countryBoundDataset, countryStyle, {
+      featureClickColumns: ['iso_a2','country','url','region']
+    });
+    
 
+    var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
+      operation: carto.operation.COUNT
+    });
+
+    //console.log(typeof activityBycountry);
+
+    // pop up for country values 
+    var popupCountry = L.popup(countryBoundLayer);
+    //open popup - note featureover is a carto.js function, not a leaflet function.
+    countryBoundLayer.on('featureClicked', function(featureEvent) {
+      popupCountry.setLatLng(featureEvent.latLng);
+      
+      if(!popupCountry.isOpen()) {
+
+        popupCountry.setContent("<h4> Country: </h4> <a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + "' target='_blank'>" + featureEvent.data.country + "</a><br><br>" + "<h4>Region:</h4><a href='https://nsrc.org//" + featureEvent.data.url + "' target='_blank'>" + featureEvent.data.region
+          );
+        popupCountry.openOn(map);
+      }
+    });
+      
+    // End country layer   
+
+
+    //background regions
+    var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);  
+      
     var regionsDataset = new carto.source.SQL(sqlActivities);
     var regionsDatasetForWidget = new carto.source.SQL(sqlActivities);
     var regionsStyle = new  carto.style.CartoCSS(`
@@ -897,30 +926,6 @@
       }
     });
 
-    var countryBoundLayer = new carto.layer.Layer(countryBoundDataset, countryStyle, {
-      featureClickColumns: ['iso_a2','country','url','region']
-    });
-    
-
-    var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
-      operation: carto.operation.COUNT
-    });
-
-    //console.log(typeof activityBycountry);
-
-    // pop up for country values 
-    var popupCountry = L.popup(countryBoundLayer);
-    //open popup - note featureover is a carto.js function, not a leaflet function.
-    countryBoundLayer.on('featureClicked', function(featureEvent) {
-      popupCountry.setLatLng(featureEvent.latLng);
-      
-      if(!popupCountry.isOpen()) {
-
-        popupCountry.setContent("<h4> Country: </h4> <a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + "' target='_blank'>" + featureEvent.data.country + "</a><br><br>" + "<h4>Region:</h4><a href='https://nsrc.org//" + featureEvent.data.url + "' target='_blank'>" + featureEvent.data.region
-          );
-        popupCountry.openOn(map);
-      }
-    });
 
     var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'activity_group', {
        limit: 100
@@ -1138,6 +1143,7 @@
 
     // Add all the layers to the client in the desired order
     client.addLayers([oceanLayer, regionsLayer, countryBoundLayer, activityLayer]);
+    //client.addLayers([oceanLayer, countryBoundLayer, activityLayer]); // note without regions layer, ocean is not a glow
     // Group all the layers on the client as tiles and add them to the map object.  
     client.getLeafletLayer().addTo(map);  
     
