@@ -250,7 +250,8 @@
     };
     //activity colors array. used by both the chart and the map.
     var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Attend technical conference"], getActivityColor["Presentation"], getActivityColor["Tutorial"]];
-    //var regionColors = ['#C3ACBA', '#B0BBC0', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
+    //region colors used for map labels  
+    var regionColors = ['#C3ACBA', '#F9CCA8', '#F4BDAF', 'transparent', '#EFD492', '#B0BBC0', '#8AC9C1', '#B0BBC0', 'transparent']
 
     
     // Highcharts code
@@ -583,7 +584,7 @@
     });  
 
           
-    var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM regions_dissolved`
+    var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, region, url FROM regions_dissolved`
 //    var sqlCountries =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM nsrcregions`  // PRETTY SURE THIS IS NEVER USED? DELTE?
     var sqlCountryBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM country_bound`
     var sqlOcean =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_ocean`
@@ -613,19 +614,21 @@
             }
         }
 
-        #layer::labels[zoom>=2]{
+        #layer::labels[zoom>=4]{
             text-name: [name];
             text-face-name: "Lato Bold";
             text-size: 9;
             text-fill: black;
-            text-opacity: 0.6;
+            text-opacity: 0.4;
             text-halo-radius: 1;
             text-halo-opacity: 0.8;
             text-allow-overlap: false;
             text-character-spacing: 1.5;
             text-wrap-width:10;
             text-placement-type: simple;
-            text-avoid-edges: false;
+            text-avoid-edges: true;
+            text-label-position-tolerance: 0;
+
           
             [zoom>=4]{
                       text-size: 14;
@@ -664,15 +667,32 @@
     });
       
     // End country layer   
+      
+    // regions lablels
+
+      
 
 
     //background regions
-    var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);  
-      
-    var regionsDataset = new carto.source.SQL(sqlActivities);
-    var regionsDatasetForWidget = new carto.source.SQL(sqlActivities);
+    var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
+    var regionsLabelStyle = new  carto.style.CartoCSS(`
+        #layer{
+            text-name: [region];
+            text-face-name: "Lato Bold";
+            text-size: 16;
+            text-fill: ramp([region], (`+regionColors+`), ("Africa", "Europe", "Middle East", "Central america and carribean", "South America","Oceania","North America","Asia","Antartica"), "=");
+            text-label-position-tolerance: 0;
+            text-allow-overlap: true;
+            text-wrap-width: 30;
+          [zoom > 4] {
+            text-size: 20;
+          }
+          [zoom > 6] {
+            text-size: 22;
+          }
+        }
+      `);
     var regionsStyle = new  carto.style.CartoCSS(`
-
         #layer::glow{ 
           line-join: round;
           line-cap: round;
@@ -795,13 +815,18 @@
             line-color: #FFFFFF;
             polygon-fill: #FFFFFF;
         }
+
+
+        
       `);
 
     var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
-    // end region layer  
+    var regionsLabelLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsLabelStyle);
+    // end region background layer  
     
     
-    // regions chart Dataview
+    // regions chart dataview
+    var regionsDatasetForWidget = new carto.source.SQL(sqlActivities);
     var regionsDataview = new carto.dataview.Category(regionsDatasetForWidget, 'region', {
       limit: 100
     });
@@ -1142,7 +1167,7 @@
     };
 
     // Add all the layers to the client in the desired order
-    client.addLayers([oceanLayer, regionsLayer, countryBoundLayer, activityLayer]);
+    client.addLayers([oceanLayer, regionsLayer, countryBoundLayer, regionsLabelLayer, activityLayer]);
     //client.addLayers([oceanLayer, countryBoundLayer, activityLayer]); // note without regions layer, ocean is not a glow
     // Group all the layers on the client as tiles and add them to the map object.  
     client.getLeafletLayer().addTo(map);  
