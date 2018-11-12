@@ -73,11 +73,22 @@
            <button class="btn btn-default btn-sm" onclick="takeScreenShot()">Save Map</button>
            <br>
             <input type="checkbox" id="resetWidgets"> Clear Widget Selections<br>
-      </div>
-      
+=======
+             		
+    <div class="fixed-left">
+        <span id=nsrc> <h1>NSRC Internet Development and Deployment</h1></span>
+               <div id="search" class="widget">
+                <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search event name or location...">&nbsp;<button type="button" class="btn btn-default btn-sm"><i class="fas fa-search"></i></button>
 
-  </div>
-       
+                <a href="javascript:resetLayerQueryS();">
+                      <button type="button" class="btn btn-default btn-sm" style="font-size: .75em; color: 'white';">Reset</button>
+                   </a>  
+                   <button class="btn btn-default btn-sm" onclick="takeScreenShot()">Save Map</button>
+                   <br>
+                    <input type="checkbox" id="resetWidgets"> Text search clears filters<br>
+               </div>
+>>>>>>> 88da119098f235920f035917bed6fe0aea2244e7
+      </div>
     </div>
     
   <div id="content">
@@ -250,7 +261,8 @@
     };
     //activity colors array. used by both the chart and the map.
     var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Attend technical conference"], getActivityColor["Presentation"], getActivityColor["Tutorial"]];
-    //var regionColors = ['#C3ACBA', '#B0BBC0', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
+    //region colors used for map labels  
+    var regionColors = ['#C3ACBA', '#F9CCA8', '#F4BDAF', 'transparent', '#EFD492', '#B0BBC0', '#8AC9C1', '#B0BBC0', 'transparent']
 
     
     // Highcharts code
@@ -398,10 +410,22 @@
         //});
 
     //  CARTO.js code
+<<<<<<< HEAD
     var lat = 10;
     var lng = -22;
     var zoom = 2;
     var map = L.map('map', {zoomControl: false}).setView([lat, lng], zoom);
+=======
+      
+    // map initialization  
+    var map = L.map('map', {zoomControl: false}).setView([-10, -26], 2);
+    map.setMaxBounds([
+         [-90, -Infinity],
+        [90, Infinity]
+        ]);
+    map.setMinZoom(2);
+
+>>>>>>> 88da119098f235920f035917bed6fe0aea2244e7
 
 /*
     // Adding Voyager Basemap
@@ -417,6 +441,7 @@
       zIndex: 100
     }).addTo(map);
 */
+<<<<<<< HEAD
     //L.control.scale({position: 'bottomright'}).addTo(map);
 
     // custom zoom bar control that includes a Zoom Home function
@@ -497,6 +522,14 @@ L.Control.zoomHome = L.Control.extend({
 // add the new control to the map
 var zoomHome = new L.Control.zoomHome();
 zoomHome.addTo(map);
+=======
+    
+      
+    L.control.scale({position: 'bottomright'}).addTo(map);
+    L.control.zoom({
+      position: 'topright' 
+    }).addTo(map);
+>>>>>>> 88da119098f235920f035917bed6fe0aea2244e7
 
 
     var client = new carto.Client({
@@ -504,16 +537,16 @@ zoomHome.addTo(map);
       username: 'infographics'
     });
 
-  var attr = L.control({position: 'bottomleft'});
-  attr.onAdd = function (map) {
-    var div = L.DomUtil.create('attr', 'attr');
+    var attr = L.control({position: 'bottomleft'});
+        attr.onAdd = function (map) {
+        var div = L.DomUtil.create('attr', 'attr');
 
-    div.innerHTML = 'Interactive map created by <a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab, Department of Geography</a>'
+        div.innerHTML = 'Interactive map created by <a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab, Department of Geography</a>'
 
-    return div;
-};
+        return div;
+    };
 
-attr.addTo(map);
+    attr.addTo(map);
 
     // Regions colors for HighChart
     var regionsColors = ['#C3ACBA', '#B0BBC0', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
@@ -651,59 +684,116 @@ attr.addTo(map);
       }
     });  
 
+          
+    var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, region, url FROM regions_dissolved`
+//    var sqlCountries =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM nsrcregions`  // PRETTY SURE THIS IS NEVER USED? DELTE?
+    var sqlCountryBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM country_bound`
+    var sqlOcean =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_ocean`
+    
+
+    // background ocean layer 
+    var oceansData = new carto.source.SQL(sqlOcean);
+    var oceanStyle = new  carto.style.CartoCSS(`
+        #layer{
+          polygon-fill: #4f8ed7;
+        }
+    `);
+      
+    var oceanLayer = new carto.layer.Layer(oceansData, oceanStyle);
+    // end ocean layer  
+
+    // country layer
+    var countryBoundDataset = new carto.source.SQL(sqlCountryBound);
+    var countryStyle = new  carto.style.CartoCSS(`
+        #layer::polygon {
+            polygon-fill: transparent;
+            line-color: white;
+            line-opacity: 0.8;
+            [zoom>=4]{
+                line-width: 3;
+
+            }
+        }
+
+        #layer::labels[zoom>=4]{
+            text-name: [name];
+            text-face-name: "Lato Bold";
+            text-size: 9;
+            text-fill: black;
+            text-opacity: 0.4;
+            text-halo-radius: 1;
+            text-halo-opacity: 0.8;
+            text-allow-overlap: false;
+            text-character-spacing: 1.5;
+            text-wrap-width:10;
+            text-placement-type: simple;
+            text-avoid-edges: true;
+            text-label-position-tolerance: 0;
 
           
-    var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM regions_dissolved`
-    var sqlCountries =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM nsrcregions`
-    var sqlCountryBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM country_bound`
-
-
-    //bg regions
-
-    //var sqlRegionsWidget = "SELECT * FROM nsrc_activities_jan23_geocoded";
-
-    var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
-    var countryStyle = new  carto.style.CartoCSS(`
-      #layer::polygon {
-        polygon-fill: red;
-        polygon-opacity:0;
-      }
-
-      #layer::text[zoom>=3] {
-                      text-name: none;
-                      text-face-name: "Lato Bold";
-                      text-size: 9;
-                      text-opacity: 0;
-                      text-fill: #2b2b2b;
-                      text-halo-radius: 1;
-                      text-halo-opacity: 0;
-                      text-allow-overlap: false;
-                      text-character-spacing: 1.5;
-                      text-transform: lowercase;
-                      text-wrap-width:10;
-                      text-placement-type: simple;
-                      text-avoid-edges: true;
-                    [zoom>=5]{
-                      text-name: none;
-                      text-size: 12;
+            [zoom>=4]{
+                      text-size: 14;
                       text-halo-radius: 2;
                       text-character-spacing: 3;
                     }
-
-                    [zoom>=6]{
-                      text-name: none;
-                      text-size: 20;
+            [zoom>=6]{
+                      text-size: 19;
                       text-character-spacing: 8;
                     }
-              }`
-      );
-    var countryBoundDataset = new carto.source.SQL(sqlCountryBound);
+        }
+     `);
+    var countryBoundLayer = new carto.layer.Layer(countryBoundDataset, countryStyle, {
+      featureClickColumns: ['iso_a2','country','url','region']
+    });
+    
 
-    //regions filter
-    var regionsDataset = new carto.source.SQL(sqlActivities);
-    var regionsDatasetForWidget = new carto.source.SQL(sqlActivities);
+    var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
+      operation: carto.operation.COUNT
+    });
+
+    //console.log(typeof activityBycountry);
+
+    // pop up for country values 
+    var popupCountry = L.popup(countryBoundLayer);
+    //open popup - note featureover is a carto.js function, not a leaflet function.
+    countryBoundLayer.on('featureClicked', function(featureEvent) {
+      popupCountry.setLatLng(featureEvent.latLng);
+      
+      if(!popupCountry.isOpen()) {
+          
+       popupCountry.setContent("View <a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + "' target='_blank'> NSRC Connectivity Providers Database for <b>" + featureEvent.data.country + "</b></a>.<br><br>View <a href='https://nsrc.org//" + featureEvent.data.url + "' target='_blank'> list of countries in the <b>" + featureEvent.data.region + "</b> region</a>.");
+
+        popupCountry.openOn(map);
+      }
+    });
+      
+    // End country layer   
+      
+    // regions lablels
+
+      
+
+
+    //background regions
+    var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
+    var regionsLabelStyle = new  carto.style.CartoCSS(`
+        #layer{
+            text-name: [region];
+            text-face-name: "Lato Bold";
+            text-size: 16;
+            text-fill: ramp([region], (`+regionColors+`), ("Africa", "Europe", "Middle East", "Central america and carribean", "South America","Oceania","North America","Asia","Antarctica"), "=");
+            text-label-position-tolerance: 0;
+            text-allow-overlap: true;
+            text-wrap-width: 30;
+          [zoom > 4] {
+            text-size: 20;
+          }
+          [zoom > 6] {
+            text-size: 22;
+          }
+        }
+      `);
     var regionsStyle = new  carto.style.CartoCSS(`
-
         #layer::glow{ 
           line-join: round;
           line-cap: round;
@@ -826,20 +916,18 @@ attr.addTo(map);
             line-color: #FFFFFF;
             polygon-fill: #FFFFFF;
         }
+
+
+        
       `);
-    //bg regions
+
     var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
-    client.addLayer(regionsLayer);
-    client.getLeafletLayer().addTo(map);
-    map.setMaxBounds([
-         [-90, -Infinity],
-        [90, Infinity]
-        ]);
-
-    map.setMinZoom(2);
-
+    var regionsLabelLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsLabelStyle);
+    // end region background layer  
     
-    // regions chart Dataview
+    
+    // regions chart dataview
+    var regionsDatasetForWidget = new carto.source.SQL(sqlActivities);
     var regionsDataview = new carto.dataview.Category(regionsDatasetForWidget, 'region', {
       limit: 100
     });
@@ -864,19 +952,28 @@ attr.addTo(map);
       regionsChart.series[0].setData(regionsVar, true);
      // console.log("here 3");
     };
-
+      
     function resetLayerQueryR() {
       $('#keyword').val(''); //replace string in search box
       //console.log("resetting");
       regionSelectionList = []; //clear selected list 
       runLayerQuery(); // rerun the query with this list cleared
 
+<<<<<<< HEAD
        var selectedPoints = regionsChart.getSelectedPoints(); // find what currently selected in the chart 
        $.each(selectedPoints, function(i, p) {
           console.log("selected point" + p.name);
           p.select(false); //Set the selection state of the unidentified points to "false"
        });
        //console.log(selectedPoints);
+=======
+    var selectedPoints = regionsChart.getSelectedPoints(); // find what currently selected in the chart 
+    $.each(selectedPoints, function(i, p) {
+       		console.log("selected point" + p.name);
+         	p.select(false); //Set the selection state of the unidentified points to "false"
+    });
+    //console.log(selectedPoints);
+>>>>>>> 88da119098f235920f035917bed6fe0aea2244e7
 
       // RESET COLORS 
       var series = regionsChart.series[0];
@@ -937,12 +1034,6 @@ attr.addTo(map);
           featureClickColumns: ['activity','activity_group','start_date_string','end_date_string', 'city', 'country']
     });
 
-
-   //client.addLayers([regions_dissolved, activity_g]);
-    client.addLayer(activityLayer);
-    client.getLeafletLayer().addTo(map);
-    // console.log("here 8");
-
     var popup = L.popup();
     //open popup - note featureover is a carto.js function, not a leaflet function.
     activityLayer.on('featureOver', function(featureEvent) {
@@ -970,32 +1061,6 @@ attr.addTo(map);
       }
     });
 
-    var countryBoundLayer = new carto.layer.Layer(countryBoundDataset, countryStyle, {
-      featureClickColumns: ['iso_a2','country','url','region']
-    });
-    
-    client.addLayer(countryBoundLayer);
-    client.getLeafletLayer().addTo(map);
-
-    var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
-      operation: carto.operation.COUNT
-    });
-
-    //console.log(typeof activityBycountry);
-
-    // pop up for country values 
-    var popupCountry = L.popup(countryBoundLayer);
-    //open popup - note featureover is a carto.js function, not a leaflet function.
-    countryBoundLayer.on('featureClicked', function(featureEvent) {
-      popupCountry.setLatLng(featureEvent.latLng);
-      
-      if(!popupCountry.isOpen()) {
-
-        popupCountry.setContent("<h4> Country: </h4> <a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + "' target='_blank'>" + featureEvent.data.country + "</a><br><br>" + "<h4>Region:</h4><a href='https://nsrc.org//" + featureEvent.data.url + "' target='_blank'>" + featureEvent.data.region
-          );
-        popupCountry.openOn(map);
-      }
-    });
 
     var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'activity_group', {
        limit: 100
@@ -1004,7 +1069,8 @@ attr.addTo(map);
     var numberOfActivities = new carto.dataview.Formula(activityDataset, 'activity_group', {
       operation: carto.operation.COUNT
     });
-
+      
+    // Activity listeners  // 
     activityTypesDataview.on('dataChanged', function(newData) {
       
       var activityTypes = newData.categories.map(function(category) {
@@ -1019,6 +1085,11 @@ attr.addTo(map);
     numberOfActivities.on('dataChanged', function(newData) {
       refreshNumberOfActivitiesWidget(newData.result);
     });
+      
+    // End Activity listeners //  
+      
+      
+    // Widget functions   
 
     var refreshNumberOfActivitiesWidget = function(numActivities) {
       //var widget = document.querySelector('#numActivityWidget');
@@ -1140,7 +1211,7 @@ attr.addTo(map);
     var calStartDate = null;
     var calEndDate = null;
 
-  // TIME handlers //
+    // TIME handlers //
 
     function buildTimeQuery(){
         var sql="";
@@ -1187,10 +1258,9 @@ attr.addTo(map);
       runLayerQuery();
     });
 
-
-
-
-    // SEARCH HANDLERS
+    // End time handlers //
+    
+    // TEXT SEARCH HANDLER
     function setKeyword(keyword) {
       if ( keyword == "" ) {
           return;
@@ -1204,16 +1274,23 @@ attr.addTo(map);
         }
         // true means search
         runLayerQuery(keyword)
-    }
+    };
 
+    // Add all the layers to the client in the desired order
+    client.addLayers([oceanLayer, regionsLayer, countryBoundLayer, regionsLabelLayer, activityLayer]);
+    //client.addLayers([oceanLayer, countryBoundLayer, activityLayer]); // note without regions layer, ocean is not a glow
+    // Group all the layers on the client as tiles and add them to the map object.  
+    client.getLeafletLayer().addTo(map);  
+    
+    // Data views for the widgets  
     client.addDataview(activityTypesDataview);
     client.addDataview(numberOfActivities);
     client.addDataview(activityBycountry);
     client.addDataview(regionsDataview);
     client.addDataview(numberOfRegions);
-    //console.log("here 1"  );
+    
 
-
+    // Lengend for save/print map functionality
     var legend = L.control({position: 'bottomleft'});
 
     legend.onAdd = function (map) {
@@ -1229,7 +1306,7 @@ attr.addTo(map);
       return div;
     };
 
-legend.addTo(map);
+    legend.addTo(map);
   </script>
 </body>
 
