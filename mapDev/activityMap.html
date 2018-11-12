@@ -60,9 +60,9 @@
     <br><br><br><br>
        <div class="container">
 
-    		<div id="nsrc">
-           		<h1>NSRC Internet Development and Deployment</h1>
-       		</div>
+        <div id="nsrc">
+              <h1>NSRC Internet Development and Deployment</h1>
+          </div>
           
            <div id="search" class="widget">
         <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search event name or location...">&nbsp;<button type="button" class="btn btn-default btn-sm"><i class="fas fa-search"></i></button>
@@ -92,15 +92,15 @@
     </div>
          
     <nav id="sidebar">
-    	<!-- <button class="btn btn-default btn-sm close-side"> <i class="fa fa-close"></i></button> -->
-    	<button class="btn btn-default btn-sm close-side"><strong>X</strong></button>
+      <!-- <button class="btn btn-default btn-sm close-side"> <i class="fa fa-close"></i></button> -->
+      <button class="btn btn-default btn-sm close-side"><strong>X</strong></button>
 
     <div id="widgets">
       <div id="numActivityWidget" class="widget widget-formula">
         <p>
            <span class="js-activity-count" id="activity-count-result" style="font-size: 1.1em">xxx</span> visible activities 
         </p>
-		<h6><i class="fa fa-exclamation-circle" style="color:darkgrey; "></i> Hint:&nbsp; Filter the map by clicking on the graphs. 
+    <h6><i class="fa fa-exclamation-circle" style="color:darkgrey; "></i> Hint:&nbsp; Filter the map by clicking on the graphs. 
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
         Use <small><b>SHIFT</b></small> to select multiple attributes.
         </h6>
@@ -221,24 +221,24 @@
       });
       $('.legend').hide();
   }
-  	$(function(){
-  		if ($(window).width() <= 769) { $('.toggle-side').show(); $('#sidebar').hide();}
-		
-		$('.toggle-side').on('click',function(){		
-	        $('#sidebar').show();
-	        $('.toggle-side').hide();
-		})
-		$('.close-side').on('click',function(){		
-	        $('#sidebar').hide();
-	        $('.toggle-side').show();
-		})
-	})
+    $(function(){
+      if ($(window).width() <= 769) { $('.toggle-side').show(); $('#sidebar').hide();}
+    
+    $('.toggle-side').on('click',function(){    
+          $('#sidebar').show();
+          $('.toggle-side').hide();
+    })
+    $('.close-side').on('click',function(){   
+          $('#sidebar').hide();
+          $('.toggle-side').show();
+    })
+  })
 
-	$(window).on('resize', function(){
+  $(window).on('resize', function(){
       var win = $(this); //this = window
       if (win.width() >= 769) { $('.toggle-side').hide(); $('#sidebar').show(); }
       if (win.width() <= 768) { $('.toggle-side').show(); $('#sidebar').hide(); }
-	});
+  });
 
     // activity colors lookup function used for the popups
     const  getActivityColor = {
@@ -256,9 +256,9 @@
     // Highcharts code
     var typeSelectionList = [];
     var regionSelectionList = [];
-    //var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,nsrc_act_2,nsrc_act_3,nsrc_act_4,start_date,end_date,nsrc_act_7,nsrc_act_8,nsrc_act_9,nsrc_ac_10,nsrc_ac_11,nsrc_ac_12,nsrc_ac_13,nsrc_ac_14,region,nsrc_ac_16,activity_type,nsrc_ac_18,geocodeuni,geocodeu_1,geocodeu_2,country,city,geocodeu_5,geocodeu_6,type,activity_group,start_date_string,end_date_string,year FROM nsrc_activities_jan23_geocoded';
+    var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,nsrc_act_2,nsrc_act_3,nsrc_act_4,start_date,end_date,nsrc_act_7,nsrc_act_8,nsrc_act_9,nsrc_ac_10,nsrc_ac_11,nsrc_ac_12,nsrc_ac_13,nsrc_ac_14,region,nsrc_ac_16,activity_type,nsrc_ac_18,geocodeuni,geocodeu_1,geocodeu_2,country,city,geocodeu_5,geocodeu_6,type,activity_group,start_date_string,end_date_string,year FROM nsrc_activities_jan23_geocoded';
 
-    var sqlActivities = $('#sql_template2').html();
+    //var sqlActivities = $('#sql_template2').html();
 
     var activityDataset = new carto.source.SQL(sqlActivities);
     var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
@@ -398,7 +398,10 @@
         //});
 
     //  CARTO.js code
-    var map = L.map('map', {zoomControl: false}).setView([10, -22], 2);
+    var lat = 10;
+    var lng = -22;
+    var zoom = 2;
+    var map = L.map('map', {zoomControl: false}).setView([lat, lng], zoom);
 
 /*
     // Adding Voyager Basemap
@@ -414,10 +417,86 @@
       zIndex: 100
     }).addTo(map);
 */
-    L.control.scale({position: 'bottomright'}).addTo(map);
-    L.control.zoom({
-      position: 'topright' 
-    }).addTo(map);
+    //L.control.scale({position: 'bottomright'}).addTo(map);
+
+    // custom zoom bar control that includes a Zoom Home function
+L.Control.zoomHome = L.Control.extend({
+    options: {
+        position: 'topright',
+        zoomInText: '<i class="fa fa-plus" style="line-height:1.65;"></i>',
+        zoomInTitle: 'Zoom in',
+        zoomOutText: '<i class="fa fa-minus" style="line-height:1.65;"></i>',
+        zoomOutTitle: 'Zoom out',
+        zoomHomeText: '<i class="fa fa-home" style="line-height:1.65;"></i>',
+        zoomHomeTitle: 'Zoom home'
+    },
+
+    onAdd: function (map) {
+        var controlName = 'gin-control-zoom',
+            container = L.DomUtil.create('div', controlName + ' leaflet-bar'),
+            options = this.options;
+
+        this._zoomInButton = this._createButton(options.zoomInText, options.zoomInTitle,
+        controlName + '-in', container, this._zoomIn);
+        this._zoomHomeButton = this._createButton(options.zoomHomeText, options.zoomHomeTitle,
+        controlName + '-home', container, this._zoomHome);
+        this._zoomOutButton = this._createButton(options.zoomOutText, options.zoomOutTitle,
+        controlName + '-out', container, this._zoomOut);
+
+        this._updateDisabled();
+        map.on('zoomend zoomlevelschange', this._updateDisabled, this);
+
+        return container;
+    },
+
+    onRemove: function (map) {
+        map.off('zoomend zoomlevelschange', this._updateDisabled, this);
+    },
+
+    _zoomIn: function (e) {
+        this._map.zoomIn(e.shiftKey ? 3 : 1);
+    },
+
+    _zoomOut: function (e) {
+        this._map.zoomOut(e.shiftKey ? 3 : 1);
+    },
+
+    _zoomHome: function (e) {
+        map.setView([lat, lng], zoom);
+    },
+
+    _createButton: function (html, title, className, container, fn) {
+        var link = L.DomUtil.create('a', 'className', container);
+        link.innerHTML = html;
+        link.href = '#';
+        link.title = title;
+
+        L.DomEvent.on(link, 'mousedown dblclick', L.DomEvent.stopPropagation)
+            .on(link, 'click', L.DomEvent.stop)
+            .on(link, 'click', fn, this)
+            .on(link, 'click', this._refocusOnMap, this);
+
+        return link;
+    },
+
+    _updateDisabled: function () {
+        var map = this._map,
+            className = 'leaflet-disabled';
+
+        L.DomUtil.removeClass(this._zoomInButton, className);
+        L.DomUtil.removeClass(this._zoomOutButton, className);
+
+        if (map._zoom === map.getMinZoom()) {
+            L.DomUtil.addClass(this._zoomOutButton, className);
+        }
+        if (map._zoom === map.getMaxZoom()) {
+            L.DomUtil.addClass(this._zoomInButton, className);
+        }
+    }
+});
+// add the new control to the map
+var zoomHome = new L.Control.zoomHome();
+zoomHome.addTo(map);
 
 
     var client = new carto.Client({
@@ -631,119 +710,119 @@ attr.addTo(map);
         }
 
         #layer::glow[region="Africa"] {
-			   ::crop{
-		  		  line-opacity: 1;
-		  		  polygon-opacity:0.2;
-		  		  line-width: 5;
-		        image-filters: agg-stack-blur(10,10);
-        		line-join: round;
-        		line-cap: round;
-          	comp-op: dst-in; // only show destination layer parts that intersect with this source layer
-        	}
+         ::crop{
+            line-opacity: 1;
+            polygon-opacity:0.2;
+            line-width: 5;
+            image-filters: agg-stack-blur(10,10);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }
             line-color: #C3ACBA;
             polygon-fill: #C3ACBA;
         }
         #layer::glow[region="Europe"] {
         ::crop{
-        		polygon-opacity:0.2;
-		        line-width: 5;
-		        line-opacity: 0.8;
-		        image-filters: agg-stack-blur(3,3);
-        		line-join: round;
-        		line-cap: round;
-          		comp-op: dst-in; // only show destination layer parts that intersect with this source layer
-        	}
+            polygon-opacity:0.2;
+            line-width: 5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+              comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }
             line-color: #F9CCA8;
             polygon-fill: #F9CCA8;
         }
         #layer::glow[region="Middle East"] {
-        	::crop{
-        		polygon-opacity:0.2;
-		        line-width: 5;
-		        line-opacity: 0.8;
-		        image-filters: agg-stack-blur(3,3);
-        		line-join: round;
-        		line-cap: round;
-          	comp-op: dst-in; // only show destination layer parts that intersect with this source layer
-        	}
+          ::crop{
+            polygon-opacity:0.2;
+            line-width: 5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }
             line-color: #F4BDAF;
             polygon-fill: #F4BDAF;
         }
         #layer::glow[region="Central america and carribean"] {
-        	::crop{
-        		polygon-opacity:0.2;
-		        line-width: 5;
-		        line-opacity: 0.8;
-		        image-filters: agg-stack-blur(3,3);
-        		line-join: round;
-        		line-cap: round;
-          	comp-op: dst-in; // only show destination layer parts that intersect with this source layer
-        	}        	
+          ::crop{
+            polygon-opacity:0.2;
+            line-width: 5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }         
             line-color: #EFD492;
             polygon-fill: #EFD492;
         }
         #layer::glow[region="South America"] {
-        	::crop{
-        		polygon-opacity:0.2;
-		        line-width: 5;
-		        line-opacity: 0.8;
-		        image-filters: agg-stack-blur(3,3);
-        		line-join: round;
-        		line-cap: round;
-          	comp-op: dst-in; // only show destination layer parts that intersect with this source layer
-        	}        	
+          ::crop{
+            polygon-opacity:0.2;
+            line-width: 5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }         
             line-color: #EFD492;
             polygon-fill: #EFD492;
         }
         #layer::glow[region="Oceania"] {
-        	::crop{
-        		polygon-opacity:0.2;
-		        line-width: 5;
-		        line-opacity: 0.8;
-		        image-filters: agg-stack-blur(3,3);
-        		line-join: round;
-        		line-cap: round;
-          	comp-op: dst-in; // only show destination layer parts that intersect with this source layer
-        	}        	
+          ::crop{
+            polygon-opacity:0.2;
+            line-width: 5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }         
             line-color: #B0BBC0;
             polygon-fill: #B0BBC0;
         }
         #layer::glow[region="North America"] {
-        	::crop{
-        		polygon-opacity:0.2;
-		        line-width:5;
-		        line-opacity: 0.8;
-		        image-filters: agg-stack-blur(3,3);
-        		line-join: round;
-        		line-cap: round;
-          	comp-op: dst-in; // only show destination layer parts that intersect with this source layer
-        	}        	
+          ::crop{
+            polygon-opacity:0.2;
+            line-width:5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }         
             line-color: #8AC9C1;
             polygon-fill: #8AC9C1;
         }
         #layer::glow[region="Asia"] {
-        	::crop{
-        		polygon-opacity:0.2;
-		        line-width: 5;
-		        line-opacity: 0.8;
-		        image-filters: agg-stack-blur(3,3);
-        		line-join: round;
-        		line-cap: round;
-          	comp-op: dst-in; // only show destination layer parts that intersect with this source layer
-        	}
+          ::crop{
+            polygon-opacity:0.2;
+            line-width: 5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }
             line-color: #B0BBC0;
             polygon-fill: #B0BBC0;
         }
         #layer::glow[region="Antarctica"] {
-        	::crop{
-        		polygon-opacity:0.2;
-		        line-width: 5;
-		        line-opacity: 0.8;
-		        image-filters: agg-stack-blur(3,3);
-        		line-join: round;
-        		line-cap: round;
-          	comp-op: dst-in; // only show destination layer parts that intersect with this source layer
-        	}        	
+          ::crop{
+            polygon-opacity:0.2;
+            line-width: 5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }         
             line-color: #FFFFFF;
             polygon-fill: #FFFFFF;
         }
@@ -794,8 +873,8 @@ attr.addTo(map);
 
        var selectedPoints = regionsChart.getSelectedPoints(); // find what currently selected in the chart 
        $.each(selectedPoints, function(i, p) {
-       		console.log("selected point" + p.name);
-         	p.select(false); //Set the selection state of the unidentified points to "false"
+          console.log("selected point" + p.name);
+          p.select(false); //Set the selection state of the unidentified points to "false"
        });
        //console.log(selectedPoints);
 
@@ -953,31 +1032,31 @@ attr.addTo(map);
      
     };
 
-	function appendLayerQuery(sqlBase, attribute, newItem) {
-	 	
-	 	//add new item to the selection lists
-	  	if (attribute == "region"){ regionSelectionList.push(newItem);}
-	  	else if (attribute == "type"){ typeSelectionList.push(newItem);}
-	};
+  function appendLayerQuery(sqlBase, attribute, newItem) {
+    
+    //add new item to the selection lists
+      if (attribute == "region"){ regionSelectionList.push(newItem);}
+      else if (attribute == "type"){ typeSelectionList.push(newItem);}
+  };
 
     function runLayerQuery(search=null) {
 
       $('#keyword').val(''); //replace string in search box
       
-		  // build the various SQL statements joined by "AND"s
-     	if (regionSelectionList.length == 0 && typeSelectionList.length == 0){
-     		var sql =  sqlActivities;
-     	} else { 
-			var sql =  sqlActivities + ' WHERE ';
-	     	if (regionSelectionList.length > 0 && typeSelectionList.length == 0){
-	      		sql = sql + buildRegionQuery();
-	      		sql = sql; 
-	      } else if (regionSelectionList.length == 0 && typeSelectionList.length > 0){
-	      		sql = sql + buildTypeQuery();
-	      		sql = sql; 
-	      } else if (regionSelectionList.length > 0 && typeSelectionList.length > 0){
-	      		sql = sql + buildRegionQuery()+  " AND " + buildTypeQuery();
-	      }
+      // build the various SQL statements joined by "AND"s
+      if (regionSelectionList.length == 0 && typeSelectionList.length == 0){
+        var sql =  sqlActivities;
+      } else { 
+      var sql =  sqlActivities + ' WHERE ';
+        if (regionSelectionList.length > 0 && typeSelectionList.length == 0){
+            sql = sql + buildRegionQuery();
+            sql = sql; 
+        } else if (regionSelectionList.length == 0 && typeSelectionList.length > 0){
+            sql = sql + buildTypeQuery();
+            sql = sql; 
+        } else if (regionSelectionList.length > 0 && typeSelectionList.length > 0){
+            sql = sql + buildRegionQuery()+  " AND " + buildTypeQuery();
+        }
       }
 
       // if there are start and end dates to date into account:
@@ -1013,25 +1092,25 @@ attr.addTo(map);
     };
 
     function buildRegionQuery(){
-    	// build the region SQL statements joined by "OR"s
-    	var sql = "(region = '" + regionSelectionList[0] + "'";
-      		if (regionSelectionList.length > 1){
-	      		 for (i=1; i < regionSelectionList.length; i++){
-	      			sql = sql + " OR region = '" + regionSelectionList[i] + "'";
-	      		}
-      		}
-      	return sql+")";
+      // build the region SQL statements joined by "OR"s
+      var sql = "(region = '" + regionSelectionList[0] + "'";
+          if (regionSelectionList.length > 1){
+             for (i=1; i < regionSelectionList.length; i++){
+              sql = sql + " OR region = '" + regionSelectionList[i] + "'";
+            }
+          }
+        return sql+")";
     }
 
     function buildTypeQuery(){
-    	// build the activity_group aka type SQL statements joined by "OR"s
-      	var sql = "(activity_group = '" + typeSelectionList[0] + "'" ;
-      		if (typeSelectionList.length > 1){
-	      		 for (i=1; i < typeSelectionList.length; i++){
-	      			sql = sql + " OR activity_group = '" + typeSelectionList[i] + "'";
-	      		}
-	      	}
-	    return sql+")";
+      // build the activity_group aka type SQL statements joined by "OR"s
+        var sql = "(activity_group = '" + typeSelectionList[0] + "'" ;
+          if (typeSelectionList.length > 1){
+             for (i=1; i < typeSelectionList.length; i++){
+              sql = sql + " OR activity_group = '" + typeSelectionList[i] + "'";
+            }
+          }
+      return sql+")";
     }
 
 
@@ -1058,7 +1137,7 @@ attr.addTo(map);
       activityTypesChart.redraw();
     };
 
-  	var calStartDate = null;
+    var calStartDate = null;
     var calEndDate = null;
 
   // TIME handlers //
