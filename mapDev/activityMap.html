@@ -56,9 +56,10 @@
 
 <body>
   <div class="wrapper">
+    <!-- top navbar -->         		
     <!-- top navbar -->
     <br><br><br><br>
-       <div class="container">
+       <div class="fixed-left">
 
         <div id="nsrc">
               <h1>NSRC Internet Development and Deployment</h1>
@@ -73,22 +74,11 @@
            <button class="btn btn-default btn-sm" onclick="takeScreenShot()">Save Map</button>
            <br>
             <input type="checkbox" id="resetWidgets"> Clear Widget Selections<br>
-=======
-             		
-    <div class="fixed-left">
-        <span id=nsrc> <h1>NSRC Internet Development and Deployment</h1></span>
-               <div id="search" class="widget">
-                <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search event name or location...">&nbsp;<button type="button" class="btn btn-default btn-sm"><i class="fas fa-search"></i></button>
-
-                <a href="javascript:resetLayerQueryS();">
-                      <button type="button" class="btn btn-default btn-sm" style="font-size: .75em; color: 'white';">Reset</button>
-                   </a>  
-                   <button class="btn btn-default btn-sm" onclick="takeScreenShot()">Save Map</button>
-                   <br>
-                    <input type="checkbox" id="resetWidgets"> Text search clears filters<br>
-               </div>
->>>>>>> 88da119098f235920f035917bed6fe0aea2244e7
       </div>
+      
+
+  </div>
+       
     </div>
     
   <div id="content">
@@ -268,9 +258,9 @@
     // Highcharts code
     var typeSelectionList = [];
     var regionSelectionList = [];
-    var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,nsrc_act_2,nsrc_act_3,nsrc_act_4,start_date,end_date,nsrc_act_7,nsrc_act_8,nsrc_act_9,nsrc_ac_10,nsrc_ac_11,nsrc_ac_12,nsrc_ac_13,nsrc_ac_14,region,nsrc_ac_16,activity_type,nsrc_ac_18,geocodeuni,geocodeu_1,geocodeu_2,country,city,geocodeu_5,geocodeu_6,type,activity_group,start_date_string,end_date_string,year FROM nsrc_activities_jan23_geocoded';
+    //var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,nsrc_act_2,nsrc_act_3,nsrc_act_4,start_date,end_date,nsrc_act_7,nsrc_act_8,nsrc_act_9,nsrc_ac_10,nsrc_ac_11,nsrc_ac_12,nsrc_ac_13,nsrc_ac_14,region,nsrc_ac_16,activity_type,nsrc_ac_18,geocodeuni,geocodeu_1,geocodeu_2,country,city,geocodeu_5,geocodeu_6,type,activity_group,start_date_string,end_date_string,year FROM nsrc_activities_jan23_geocoded';
 
-    //var sqlActivities = $('#sql_template2').html();
+    var sqlActivities = $('#sql_template2').html();
 
     var activityDataset = new carto.source.SQL(sqlActivities);
     var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
@@ -410,22 +400,18 @@
         //});
 
     //  CARTO.js code
-<<<<<<< HEAD
+
     var lat = 10;
     var lng = -22;
     var zoom = 2;
     var map = L.map('map', {zoomControl: false}).setView([lat, lng], zoom);
-=======
       
     // map initialization  
-    var map = L.map('map', {zoomControl: false}).setView([-10, -26], 2);
     map.setMaxBounds([
          [-90, -Infinity],
         [90, Infinity]
         ]);
     map.setMinZoom(2);
-
->>>>>>> 88da119098f235920f035917bed6fe0aea2244e7
 
 /*
     // Adding Voyager Basemap
@@ -441,7 +427,6 @@
       zIndex: 100
     }).addTo(map);
 */
-<<<<<<< HEAD
     //L.control.scale({position: 'bottomright'}).addTo(map);
 
     // custom zoom bar control that includes a Zoom Home function
@@ -522,14 +507,6 @@ L.Control.zoomHome = L.Control.extend({
 // add the new control to the map
 var zoomHome = new L.Control.zoomHome();
 zoomHome.addTo(map);
-=======
-    
-      
-    L.control.scale({position: 'bottomright'}).addTo(map);
-    L.control.zoom({
-      position: 'topright' 
-    }).addTo(map);
->>>>>>> 88da119098f235920f035917bed6fe0aea2244e7
 
 
     var client = new carto.Client({
@@ -959,21 +936,12 @@ zoomHome.addTo(map);
       regionSelectionList = []; //clear selected list 
       runLayerQuery(); // rerun the query with this list cleared
 
-<<<<<<< HEAD
        var selectedPoints = regionsChart.getSelectedPoints(); // find what currently selected in the chart 
        $.each(selectedPoints, function(i, p) {
           console.log("selected point" + p.name);
           p.select(false); //Set the selection state of the unidentified points to "false"
        });
        //console.log(selectedPoints);
-=======
-    var selectedPoints = regionsChart.getSelectedPoints(); // find what currently selected in the chart 
-    $.each(selectedPoints, function(i, p) {
-       		console.log("selected point" + p.name);
-         	p.select(false); //Set the selection state of the unidentified points to "false"
-    });
-    //console.log(selectedPoints);
->>>>>>> 88da119098f235920f035917bed6fe0aea2244e7
 
       // RESET COLORS 
       var series = regionsChart.series[0];
