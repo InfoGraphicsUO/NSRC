@@ -173,30 +173,11 @@
         f.cartodb_id, 
       n.nsrc_activ,
       n.activity,
-      n.nsrc_act_2,
-      n.nsrc_act_3,
-      n.nsrc_act_4,
-      n.start_date,
-      n.end_date,
-      n.nsrc_act_7,
-      n.nsrc_act_8,
-      n.nsrc_act_9,
-      n.nsrc_ac_10,
-      n.nsrc_ac_11,
-      n.nsrc_ac_12,
-      n.nsrc_ac_13,
-      n.nsrc_ac_14,
       n.region,
-      n.nsrc_ac_16,
       n.activity_type,
-      n.nsrc_ac_18,
       n.geocodeuni,
-      n.geocodeu_1,
-      n.geocodeu_2,
       n.country,
       n.city,
-      n.geocodeu_5,
-      n.geocodeu_6,
       n.type,
       n.activity_group,
       n.start_date_string,
@@ -1251,7 +1232,7 @@ zoomHome.addTo(map);
     };
 
     // Add all the layers to the client in the desired order
-    client.addLayers([oceanLayer, regionsLayer, countryBoundLayer, regionsLabelLayer, activityLayer]);
+    client.addLayers([regionsLayer, oceanLayer, countryBoundLayer, regionsLabelLayer, activityLayer]);
     //client.addLayers([oceanLayer, countryBoundLayer, activityLayer]); // note without regions layer, ocean is not a glow
     // Group all the layers on the client as tiles and add them to the map object.  
     client.getLeafletLayer().addTo(map);  
