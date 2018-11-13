@@ -677,8 +677,8 @@ zoomHome.addTo(map);
     // background ocean layer 
     var oceansData = new carto.source.SQL(sqlOcean);
     var oceanStyle = new  carto.style.CartoCSS(`
-        #layer{
-          polygon-fill: #e9edf2;
+       #layer {
+            polygon-fill: #F0F0F1;
         }
     `);
       
@@ -754,19 +754,19 @@ zoomHome.addTo(map);
       
     // regions lablels
 
-      
-
-
+    
     //background regions
     var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
     var regionsLabelStyle = new  carto.style.CartoCSS(`
         #layer{
             text-name: [region];
             text-face-name: "Lato Bold";
-            text-size: 16;
+            text-transform: uppercase;
+            text-character-spacing: 3;
+            text-size: 12;
             text-fill: ramp([region], (`+regionColors+`), ("Africa", "Europe", "Middle East", "Central america and carribean", "South America","Oceania","North America","Asia","Antarctica"), "=");
             text-label-position-tolerance: 0;
-            text-allow-overlap: true;
+            text-allow-overlap: false;
             text-wrap-width: 30;
           [zoom > 4] {
             text-size: 20;
@@ -896,8 +896,8 @@ zoomHome.addTo(map);
             line-cap: round;
             comp-op: dst-in; // only show destination layer parts that intersect with this source layer
           }         
-            line-color:   #F0F0F0;
-            polygon-fill: #F0F0F0;
+            line-color:   #FFF;
+            polygon-fill: #FFF;
         }
 
 
@@ -1257,7 +1257,7 @@ zoomHome.addTo(map);
     };
 
     // Add all the layers to the client in the desired order
-    client.addLayers([ regionsLayer, oceanLayer, countryBoundLayer, regionsLabelLayer, activityLayer]);
+    client.addLayers([regionsLayer, oceanLayer, countryBoundLayer, regionsLabelLayer, activityLayer]);
     //client.addLayers([oceanLayer, countryBoundLayer, activityLayer]); // note without regions layer, ocean is not a glow
     // Group all the layers on the client as tiles and add them to the map object.  
     client.getLeafletLayer().addTo(map);  
