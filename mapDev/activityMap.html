@@ -144,13 +144,15 @@
     </div> <!-- End Widgets -->
   </nav>
   </div> <!-- End Container -->
-  <script type="sql/html" id="sql_template2">
+  <script type="sql/html" id="sql_template1">
     WITH 
      data as (
        SELECT 
         cartodb_id, 
         ST_SnapToGrid(the_geom,.5) as the_geom
        FROM nsrc_activities_jan23_geocoded
+  </script>
+  <script type="sql/html" id="sql_template2">
       ),
       m AS (
         SELECT array_agg(cartodb_id) id_list, the_geom, ST_Y(the_geom) y 
@@ -260,7 +262,10 @@
     var regionSelectionList = [];
     //var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,nsrc_act_2,nsrc_act_3,nsrc_act_4,start_date,end_date,nsrc_act_7,nsrc_act_8,nsrc_act_9,nsrc_ac_10,nsrc_ac_11,nsrc_ac_12,nsrc_ac_13,nsrc_ac_14,region,nsrc_ac_16,activity_type,nsrc_ac_18,geocodeuni,geocodeu_1,geocodeu_2,country,city,geocodeu_5,geocodeu_6,type,activity_group,start_date_string,end_date_string,year FROM nsrc_activities_jan23_geocoded';
 
-    var sqlActivities = $('#sql_template2').html();
+    var sqlActivities1 = $('#sql_template1').html();
+    var sqlActivities2 = $('#sql_template2').html();
+    var sqlActivities = sqlActivities1 + sqlActivities2;
+
 
     var activityDataset = new carto.source.SQL(sqlActivities);
     var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
@@ -1085,9 +1090,9 @@ zoomHome.addTo(map);
       
       // build the various SQL statements joined by "AND"s
       if (regionSelectionList.length == 0 && typeSelectionList.length == 0){
-        var sql =  sqlActivities;
+        var sql =  sqlActivities1;
       } else { 
-      var sql =  sqlActivities + ' WHERE ';
+      var sql =  sqlActivities1 + ' WHERE ';
         if (regionSelectionList.length > 0 && typeSelectionList.length == 0){
             sql = sql + buildRegionQuery();
             sql = sql; 
@@ -1127,7 +1132,7 @@ zoomHome.addTo(map);
       }
 
       //console.log(sql);
-      activityDataset.setQuery(sql);
+      activityDataset.setQuery(sql+sqlActivities2);
       
     };
 
