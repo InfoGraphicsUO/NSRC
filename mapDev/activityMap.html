@@ -520,6 +520,11 @@ zoomHome.addTo(map);
       username: 'infographics'
     });
 
+    var fakeClient = new carto.Client({
+      apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
+      username: 'infographics'
+    });
+
     var attr = L.control({position: 'bottomleft'});
         attr.onAdd = function (map) {
         var div = L.DomUtil.create('attr', 'attr');
@@ -1256,13 +1261,19 @@ zoomHome.addTo(map);
         runLayerQuery(keyword)
     };
 
+    
     // Add all the layers to the client in the desired order
-    client.addLayers([regionsLayer, oceanLayer, countryBoundLayer, regionsLabelLayer, activityLayer]);
+    client.addLayers([regionsLayer, oceanLayer, countryBoundLayer, regionsLabelLayer]);
     //client.addLayers([oceanLayer, countryBoundLayer, activityLayer]); // note without regions layer, ocean is not a glow
     // Group all the layers on the client as tiles and add them to the map object.  
     client.getLeafletLayer().addTo(map);  
     
-    // Data views for the widgets  
+    fakeClient.addLayer(activityLayer);
+    var actLayer = fakeClient.getLeafletLayer();
+    
+    actLayer.addTo(map);
+    console.log(actLayer)
+    
     client.addDataview(activityTypesDataview);
     client.addDataview(numberOfActivities);
     client.addDataview(activityBycountry);
@@ -1272,7 +1283,7 @@ zoomHome.addTo(map);
 
     // Lengend for save/print map functionality
     var legend = L.control({position: 'bottomleft'});
-
+    
     legend.onAdd = function (map) {
 
       var div = L.DomUtil.create('div', 'info legend');
