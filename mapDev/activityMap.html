@@ -16,7 +16,7 @@
 
   <!-- Include cartodb.js Library -->
   <!-- <script src="https://libs.cartocdn.com/carto.js/v4.1.5/carto.min.js"></script> -->
-  <script src="https://cdn.rawgit.com/CartoDB/cartodb.js/@4.0.0-alpha.28/carto.js"></script>
+  <script src="src/carto.js"></script>
 
   <!-- Fonts -->
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
@@ -188,7 +188,7 @@
   </script>
   <script>
     
-    var takeScreenShot = function() {
+  var takeScreenShot = function() {
       var leg = $('.legend').html();
       if (calStartDate == null || calEndDate == null) {
         calStartDate = 1990;
