@@ -55,6 +55,7 @@ h6 {
   background: rgba(255, 250, 250, .85);
   padding: 2px;
   margin-bottom: 5px;
+  margin-left: 5px;
 /*  margin-left: 25px;*/
   border: 1px solid #ddd;
   position: relative;
@@ -513,4 +514,8 @@ html {
 /* optional: show position indicator in red */
 ::-webkit-scrollbar-thumb {
     background: #FF0000;
+}
+
+#topnav {
+  margin-bottom: 5px;
 }
