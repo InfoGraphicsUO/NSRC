@@ -268,7 +268,33 @@
 
     var activityDataset = new carto.source.SQL(sqlActivities);
     var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
+      
+     //** BOUNDS **// 
+     // boudns example: https://bl.ocks.org/ivanmalagon/4c6607df493cca652624e094568593ec  from https://bl.ocks.org/ivanmalagon/4c6607df493cca652624e094568593ec
+      
+     //note, need to hide credentials
+     var apiKey= '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9';
+     var username= 'infographics';
+      
+     var query = 'SELECT ST_Extent(the_geom) as extent' + sqlActivities;  // this will be the real query if we can get it to work
+    // var simplequery = 'SELECT ST_Extent(the_geom) FROM nsrc_activities_jan23_geocoded WHERE region = \'Europe\''; // this is a simple query to use for the bounds 
+     var simplequery = 'SELECT ST_Extent(the_geom) FROM nsrc_activities_jan23_geocoded WHERE region = \'Africa\''; // this is another simple query to use for the bounds 
+       
+     
+     // NOTE: this behemoth does not work  
+     var boundsUrl = 'https://'+username+'.carto.com/api/v2/sql?q='+simplequery+'&api_key='+apiKey;  
+     var boundsUrl = boundsUrl.replace(/(\r\n\t|\n|\r\t|\t|\s\s\s)/gm,"");
+      
+     // https://infographics.carto.com/api/v2/sql?q=SELECT ST_Extent(the_geom) as extent    WITH      data as (       SELECT         cartodb_id,         ST_SnapToGrid(the_geom,.5) as the_geom       FROM nsrc_activities_jan23_geocoded        ),      m AS (        SELECT array_agg(cartodb_id) id_list, the_geom, ST_Y(the_geom) y         FROM data         GROUP BY the_geom        ORDER BY y DESC      ),      f AS (        SELECT  generate_series(1, array_length(id_list,1)) p, unnest(id_list) cartodb_id, the_geom         FROM m      )    SELECT          ST_Transform(ST_Translate(          f.the_geom,          0,          f.p*.22        ),54030) the_geom_webmercator,         f.cartodb_id,       n.nsrc_activ,      n.activity,      n.region,      n.activity_type,      n.geocodeuni,      n.country,      n.city,      n.type,      n.activity_group,      n.start_date_string,      n.end_date_string,      n.year    FROM f, nsrc_activities_jan23_geocoded n    WHERE f.cartodb_id = n.cartodb_id   &api_key=43eda04c6cc5db688222b0aaa1f46f8dee6af2e9
+    
+      console.log(boundsUrl);
+     
+      
+     // END BOUNDS - NOTE: the bounds URL currently used in the "fetch" function at the end of this file. //
+      
 
+
+      
     var previousPoint = null;
     
     var activityTypesChart = new Highcharts.chart({
@@ -1267,11 +1293,16 @@ zoomHome.addTo(map);
     // Group all the layers on the client as tiles and add them to the map object.  
     client.getLeafletLayer().addTo(map);  
     
+    //add this layer to the client that is otherwise empty
     fakeClient.addLayer(activityLayer);
-    var actLayer = fakeClient.getLeafletLayer();
+    var actLayer = fakeClient.getLeafletLayer(); // get it as a leaflet layer
     
-    actLayer.addTo(map);
-    console.log(actLayer)
+    actLayer.addTo(map); // add it to the map
+    console.log(actLayer); //look at the content.
+    
+    //bounds =  actLayer.getbounds(); // try to get bounds from the layer, assuming it's a leaflet layer
+    //console.log(actLayer.getbounds()); // try to examine the bounds
+      
     
     client.addDataview(activityTypesDataview);
     client.addDataview(numberOfActivities);
@@ -1295,7 +1326,41 @@ zoomHome.addTo(map);
       return div;
     };
 
+
     legend.addTo(map);
+    
+    // DO THE zoom!  
+    fetch(boundsUrl)
+        .then(response => {
+          return response.json()
+        })
+        .then(json => {
+          console.log("json: "+ JSON.stringify(json));  //debug
+          const extent = json.rows[0].st_extent;
+          console.log("extent: "+JSON.stringify(extent));  //debug
+          
+          const bounds = parseExtent(extent);
+          console.log("bounds: "+JSON.stringify(bounds));
+          map.fitBounds(
+            [
+              [bounds.south, bounds.west],
+              [bounds.north, bounds.east]
+            ]
+          );
+        });
+
+      // From BOX(-179.5 -89.9,179.3 82.3) to bounds object
+     function parseExtent (extent) {
+        const floatRegex = /-?[0-9]\d*(\.\d+)?/g;
+        const matches = extent.match(floatRegex);
+        return {
+          west: Number.parseFloat(matches[0]),
+          south: Number.parseFloat(matches[1]),
+          east: Number.parseFloat(matches[2]),
+          north: Number.parseFloat(matches[3])
+        };
+      }  
+ 
   </script>
 </body>
 
