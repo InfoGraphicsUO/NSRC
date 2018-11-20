@@ -72,7 +72,7 @@
            </a>  
            <button class="btn btn-default btn-sm" onclick="takeScreenShot()">Save Map</button>
            <br>
-            <input type="checkbox" id="resetWidgets"> Text search clears filters<br>
+            <input type="checkbox" id="resetWidgets"> Maintain filters<br>
       </div>
       
 
@@ -252,8 +252,23 @@
     };
     //activity colors array. used by both the chart and the map.
     var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Attend technical conference"], getActivityColor["Presentation"], getActivityColor["Tutorial"]];
+    
     //region colors used for map labels  
-    var regionColors = ['#C3ACBA', '#F9CCA8', '#F4BDAF', 'transparent', '#EFD492', '#B0BBC0', '#8AC9C1', '#B0BBC0', 'transparent']
+    var regionLabelColors = ['#C3ACBA', '#f8c398', '#f0a491', 'transparent', '#edce83', '#a09c57', '#8AC9C1', '#a09c57', 'transparent']
+    
+    
+    // Regions colors for HighChart
+    var regionsColors = ['#C3ACBA', '#b3ae81', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
+
+    const  getRegionColor = {
+      "Africa": '#C3ACBA',
+      "Asia/Australia/Pacific" : '#bbb794',
+      "North America" : '#8AC9C1' ,
+      "Latin America/Caribbean islands": '#EFD492' ,
+      "Europe" : '#F9CCA8',
+      "Middle East" : '#f2b1a0'
+    };
+
 
     
     // Highcharts code
@@ -519,18 +534,6 @@ zoomHome.addTo(map);
 
     attr.addTo(map);
 
-    // Regions colors for HighChart
-    var regionsColors = ['#C3ACBA', '#B0BBC0', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
-
-    const  getRegionColor = {
-      "Africa": '#C3ACBA',
-      "Asia/Australia/Pacific" : '#B0BBC0',
-      "North America" : '#8AC9C1' ,
-      "Latin America/Caribbean islands": '#EFD492' ,
-      "Europe" : '#F9CCA8',
-      "Middle East" : '#F4BDAF'
-    };
-
     var regionsChart = new Highcharts.chart({
       chart: {
         renderTo:'regionsChart',
@@ -666,7 +669,8 @@ zoomHome.addTo(map);
     var oceansData = new carto.source.SQL(sqlOcean);
     var oceanStyle = new  carto.style.CartoCSS(`
        #layer {
-            polygon-fill: #F0F0F1;
+            polygon-fill: #d8dde2;
+            polygon-opacity:0.5;
         }
     `);
       
@@ -752,7 +756,7 @@ zoomHome.addTo(map);
             text-transform: uppercase;
             text-character-spacing: 3;
             text-size: 12;
-            text-fill: ramp([region], (`+regionColors+`), ("Africa", "Europe", "Middle East", "Central america and carribean", "South America","Oceania","North America","Asia","Antarctica"), "=");
+            text-fill: ramp([region], (`+regionLabelColors+`), ("Africa", "Europe", "Middle East", "Central america and carribean", "South America","Oceania","North America","Asia","Antarctica"), "=");
             text-label-position-tolerance: 0;
             text-allow-overlap: false;
             text-wrap-width: 30;
@@ -773,32 +777,19 @@ zoomHome.addTo(map);
         #layer::glow[region="Africa"] {
          ::crop{
             line-opacity: 1;
-            polygon-opacity:0.2;
+            polygon-opacity:0.3;
             line-width: 5;
             image-filters: agg-stack-blur(10,10);
             line-join: round;
             line-cap: round;
             comp-op: dst-in; // only show destination layer parts that intersect with this source layer
           }
-            line-color: #C3ACBA;
-            polygon-fill: #C3ACBA;
-        }
-        #layer::glow[region="Europe"] {
-        ::crop{
-            polygon-opacity:0.2;
-            line-width: 5;
-            line-opacity: 0.8;
-            image-filters: agg-stack-blur(3,3);
-            line-join: round;
-            line-cap: round;
-              comp-op: dst-in; // only show destination layer parts that intersect with this source layer
-          }
-            line-color: #F9CCA8;
-            polygon-fill: #F9CCA8;
+            line-color: `+getRegionColor["Africa"]+`;
+            polygon-fill: `+getRegionColor["Africa"]+`;
         }
         #layer::glow[region="Middle East"] {
           ::crop{
-            polygon-opacity:0.2;
+            polygon-opacity:0.3;
             line-width: 5;
             line-opacity: 0.8;
             image-filters: agg-stack-blur(3,3);
@@ -806,12 +797,12 @@ zoomHome.addTo(map);
             line-cap: round;
             comp-op: dst-in; // only show destination layer parts that intersect with this source layer
           }
-            line-color: #F4BDAF;
-            polygon-fill: #F4BDAF;
+            line-color: `+getRegionColor["Middle East"]+`;
+            polygon-fill: `+getRegionColor["Middle East"]+`;
         }
         #layer::glow[region="Central america and carribean"] {
           ::crop{
-            polygon-opacity:0.2;
+            polygon-opacity:0.3;
             line-width: 5;
             line-opacity: 0.8;
             image-filters: agg-stack-blur(3,3);
@@ -819,12 +810,12 @@ zoomHome.addTo(map);
             line-cap: round;
             comp-op: dst-in; // only show destination layer parts that intersect with this source layer
           }         
-            line-color: #EFD492;
-            polygon-fill: #EFD492;
+            line-color: `+getRegionColor["Latin America/Caribbean islands"]+`;
+            polygon-fill: `+getRegionColor["Latin America/Caribbean islands"]+`;
         }
         #layer::glow[region="South America"] {
           ::crop{
-            polygon-opacity:0.2;
+            polygon-opacity:0.3;
             line-width: 5;
             line-opacity: 0.8;
             image-filters: agg-stack-blur(3,3);
@@ -832,12 +823,12 @@ zoomHome.addTo(map);
             line-cap: round;
             comp-op: dst-in; // only show destination layer parts that intersect with this source layer
           }         
-            line-color: #EFD492;
-            polygon-fill: #EFD492;
+            line-color: `+getRegionColor["Latin America/Caribbean islands"]+`;
+            polygon-fill: `+getRegionColor["Latin America/Caribbean islands"]+`;
         }
         #layer::glow[region="Oceania"] {
           ::crop{
-            polygon-opacity:0.2;
+            polygon-opacity:0.3;
             line-width: 5;
             line-opacity: 0.8;
             image-filters: agg-stack-blur(3,3);
@@ -845,12 +836,12 @@ zoomHome.addTo(map);
             line-cap: round;
             comp-op: dst-in; // only show destination layer parts that intersect with this source layer
           }         
-            line-color: #B0BBC0;
-            polygon-fill: #B0BBC0;
+            line-color: `+getRegionColor["Asia/Australia/Pacific"]+`;
+            polygon-fill: `+getRegionColor["Asia/Australia/Pacific"]+`;
         }
         #layer::glow[region="North America"] {
           ::crop{
-            polygon-opacity:0.2;
+            polygon-opacity:0.3;
             line-width:5;
             line-opacity: 0.8;
             image-filters: agg-stack-blur(3,3);
@@ -858,12 +849,12 @@ zoomHome.addTo(map);
             line-cap: round;
             comp-op: dst-in; // only show destination layer parts that intersect with this source layer
           }         
-            line-color: #8AC9C1;
-            polygon-fill: #8AC9C1;
+            line-color: `+getRegionColor["North America"]+`;
+            polygon-fill: `+getRegionColor["North America"]+`;
         }
         #layer::glow[region="Asia"] {
           ::crop{
-            polygon-opacity:0.2;
+            polygon-opacity:0.3;
             line-width: 5;
             line-opacity: 0.8;
             image-filters: agg-stack-blur(3,3);
@@ -871,12 +862,25 @@ zoomHome.addTo(map);
             line-cap: round;
             comp-op: dst-in; // only show destination layer parts that intersect with this source layer
           }
-            line-color: #B0BBC0;
-            polygon-fill: #B0BBC0;
+            line-color: `+getRegionColor["Asia/Australia/Pacific"]+`;
+            polygon-fill: `+getRegionColor["Asia/Australia/Pacific"]+`;
+        }
+        #layer::glow[region="Europe"] {
+        ::crop{
+            polygon-opacity:0.3;
+            line-width: 5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+              comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }
+            line-color: `+getRegionColor["Europe"]+`;
+            polygon-fill: `+getRegionColor["Europe"]+`;
         }
         #layer::glow[region="Antarctica"] {
           ::crop{
-            polygon-opacity:0.2;
+            polygon-opacity:0.3;
             line-width: 5;
             line-opacity: 0.8;
             image-filters: agg-stack-blur(3,3);
@@ -887,7 +891,6 @@ zoomHome.addTo(map);
             line-color:   #FFF;
             polygon-fill: #FFF;
         }
-
 
         
       `);
@@ -1259,12 +1262,12 @@ zoomHome.addTo(map);
         }
 
         //reset the selection graphs
-        if (document.getElementById("resetWidgets").checked) {
+        if (! document.getElementById("resetWidgets").checked) {
           resetLayerQueryR();
           resetLayerQueryA();
           resetLayerQueryT();
         }
-        // true means search
+        // unchecked means search
         runLayerQuery(keyword)
     };
 
