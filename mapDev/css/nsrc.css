@@ -27,8 +27,9 @@ p {
   font-weight: 700;
 }
 
-h5 {
-  margin-bottom: -.7em;
+/* h5 used in popups*/
+h5 { 
+  margin-bottom: -.2em;
   font-size: 1.1em;
 }
 
@@ -193,7 +194,10 @@ h6 {
   opacity: 0.86;
   margin: 0;
   z-index: 99999!important;
+}
 
+.custom-popup, .leaflet-popup-content {
+  margin: 10px 10px;
 }
 
 .leaflet-popup-tip {
@@ -266,7 +270,6 @@ h6 {
   margin: 0 0;
   font-weight: 900;
   font-size: 1.5em;
-    colr:red;
 }
 
 .col-lg {
@@ -325,9 +328,14 @@ h6 {
   font-size:0.9em;
 }
 
+.fa {
+  color: 2c292a;
+}
+
 .checkboxes input {
   vertical-align: top;
   padding: 0px;
+
 }
 .checkboxes span {
   vertical-align: top;
