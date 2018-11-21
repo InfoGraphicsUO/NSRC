@@ -420,10 +420,10 @@
           }
         },
     });
-    var lat = 10;
+    var lat = -15;
     var lng = -22;
     var zoom = 2;
-    var map = L.map('map', {zoomControl: false}).setView([lat, lng], zoom);
+    var map = L.map('map', {zoomControl: false}).setView([lat, lng], zoom); // uses a custom zoom control
       
     // map initialization  
     map.setMaxBounds([
@@ -1274,7 +1274,7 @@ zoomHome.addTo(map);
     
     // Add all the layers to the client in the desired order
     client.addLayers([regionsLayer, oceanLayer, countryBoundLayer, regionsLabelLayer]);
-    //client.addLayers([oceanLayer, countryBoundLayer, activityLayer]); // note without regions layer, ocean is not a glow
+
     // Group all the layers on the client as tiles and add them to the map object.  
     client.getLeafletLayer().addTo(map);  
     
@@ -1285,10 +1285,7 @@ zoomHome.addTo(map);
     actLayer.addTo(map); // add it to the map
     console.log(actLayer); //look at the content.
     
-    //bounds =  actLayer.getbounds(); // try to get bounds from the layer, assuming it's a leaflet layer
-    //console.log(actLayer.getbounds()); // try to examine the bounds
-      
-    
+    // Add dataviews for highcharts queries to client
     client.addDataview(activityTypesDataview);
     client.addDataview(numberOfActivities);
     client.addDataview(activityBycountry);
