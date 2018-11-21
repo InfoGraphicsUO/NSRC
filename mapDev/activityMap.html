@@ -60,20 +60,21 @@
     <!-- top navbar -->
        <div class="fixed-left">
 
-        <div id="nsrc">
+          <div id="nsrc">
               <h1>NSRC Internet Development and Deployment</h1>
           </div>
           
-           <div id="search" class="widget">
-        <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search event name or location...">&nbsp;<button type="button" class="btn btn-default btn-sm"><i class="fas fa-search"></i></button>
+          <div id="search" class="widget">
+            <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search event name or location...">&nbsp;<button type="button" class="btn btn-default btn-sm"><i class="fas fa-search"></i></button>
 
-        <a href="javascript:resetLayerQueryS();">
-              <button type="button" class="btn btn-default btn-sm" style="font-size: .75em; color: 'white';">Reset</button>
-           </a>  
-           <button class="btn btn-default btn-sm" onclick="takeScreenShot()">Save Map</button>
-           <br>
-            <input type="checkbox" id="resetWidgets"> Maintain filters<br>
-      </div>
+            <a href="javascript:resetLayerQueryS();">
+                  <button type="button" class="btn btn-default btn-sm" style="color: 'white';">Reset</button>
+               </a>  
+               <button class="btn btn-default btn-sm" onclick="takeScreenShot()">Save Map</button>
+               <div class="checkboxes">
+                   <input type="checkbox" id="resetWidgets"><span> Maintain filters</span>
+              </div>
+           </div>
       
 
   </div>
@@ -92,15 +93,14 @@
     </div>
          
     <nav id="sidebar">
-      <!-- <button class="btn btn-default btn-sm close-side"> <i class="fa fa-close"></i></button> -->
-      <button class="btn btn-default btn-sm close-side"><strong>X</strong></button>
+        <button class="btn btn-default btn-sm close-side" ><i class="fas fa-arrow-left" ></i></button>
 
-    <div id="widgets">
+     <div id="widgets">
       <div id="numActivityWidget" class="widget widget-formula">
         <p>
            <span class="js-activity-count" id="activity-count-result" style="font-size: 1.1em">xxx</span> visible activities 
         </p>
-    <h6><i class="fa fa-exclamation-circle" style="color:darkgrey; "></i> Hint:&nbsp; Filter the map by clicking on the graphs. 
+        <h6><i class="fa fa-exclamation-circle" style="color:darkgrey; font-size:110%;"></i> Hint:&nbsp; Filter the map by clicking on the graphs. 
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
         Use <small><b>SHIFT</b></small> to select multiple attributes.
         </h6>
@@ -137,7 +137,7 @@
         </a>
       </div>
         <div id="regions_c" class="bottomleft">
-          <input type="checkbox" checked= "true" id="showRegions" name="showRegions" onclick="showRegionsF();"/> Toggle regions
+          <input type="checkbox" checked="true" id="showRegions" name="showRegions" onclick="showRegionsF();"/> Toggle regions
         </div>
       </div> <!-- End RegionsWidget -->
     </div> <!-- End Widgets -->
@@ -248,7 +248,7 @@
       "Assist with infrastructure" : '#3A9F1D',
       "Attend technical conference" : '#F1A400' ,
       "Presentation": '#D62222' ,
-      "Tutorial" : '#2C292A' 
+      "Tutorial" : '#3e393b' 
     };
     //activity colors array. used by both the chart and the map.
     var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Attend technical conference"], getActivityColor["Presentation"], getActivityColor["Tutorial"]];

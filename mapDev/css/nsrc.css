@@ -33,7 +33,7 @@ h5 {
 }
 
 h6 {
-  font-size: 0.8em;
+  font-size: 0.9em;
 }
 
 #content {
@@ -81,9 +81,10 @@ h6 {
 }
 
 #TimeSeriesWidget h6 {
-  font-size: .8em;
-  margin: 1em;
-  padding-bottom: 0em;
+  font-size: .9em;
+  margin: 0.5em;
+  margin-bottom: 0;
+  padding-bottom: 0;
 }
 
 .widget-formula .result {
@@ -91,7 +92,7 @@ h6 {
 }
 
 .btn .btn-default .btn-sm{
-  padding: auto auto;
+  padding: 3px 5px 3px 5px;
   margin: auto auto;
   text-align: center;
   max-width: 150px;
@@ -99,6 +100,7 @@ h6 {
 }
 .btn {
   color: 'black';
+  padding: 3px 5px 3px 5px;
 }
 #TimeSeriesWidget .btn {
   margin-top: .5em
@@ -310,20 +312,30 @@ h6 {
   background: rgba(255, 250, 205, 0);
   width: 200px;
   border-radius: 4px;
+  border-color: #ccc;
 }
 
 .btn {
   background-color: rgba(255, 250, 250, 0)
-  border-color:
 }
 
 
-.fa-times {
-  color: #2fadc6;
+.fa-arrow-left {
+  color: dimgray;
+  font-size:0.9em;
 }
+
+.checkboxes input {
+  vertical-align: top;
+  padding: 0px;
+}
+.checkboxes span {
+  vertical-align: top;
+}
+
 
 #search button {
-  height: 30px;
+  height: 26px;
   margin-top: -3px;
 }
 
