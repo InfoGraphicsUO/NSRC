@@ -1271,19 +1271,20 @@ zoomHome.addTo(map);
         runLayerQuery(keyword)
     };
 
-    
+
     // Add all the layers to the client in the desired order
-    client.addLayers([regionsLayer, oceanLayer, countryBoundLayer, regionsLabelLayer]);
+    client.addLayers([regionsLayer, oceanLayer, countryBoundLayer, regionsLabelLayer, activityLayer]);
 
     // Group all the layers on the client as tiles and add them to the map object.  
     client.getLeafletLayer().addTo(map);  
+//    
+//      This was about the bounds
+//    //add this layer to the client that is otherwise empty
+//    fakeClient.addLayer(activityLayer);
+//    var actLayer = fakeClient.getLeafletLayer(); // get it as a leaflet layer
     
-    //add this layer to the client that is otherwise empty
-    fakeClient.addLayer(activityLayer);
-    var actLayer = fakeClient.getLeafletLayer(); // get it as a leaflet layer
-    
-    actLayer.addTo(map); // add it to the map
-    console.log(actLayer); //look at the content.
+//    actLayer.addTo(map); // add it to the map
+//    console.log(actLayer); //look at the content.
     
     // Add dataviews for highcharts queries to client
     client.addDataview(activityTypesDataview);
@@ -1291,8 +1292,8 @@ zoomHome.addTo(map);
     client.addDataview(activityBycountry);
     client.addDataview(regionsDataview);
     client.addDataview(numberOfRegions);
-    
 
+    
     // Lengend for save/print map functionality
     var legend = L.control({position: 'bottomleft'});
     
