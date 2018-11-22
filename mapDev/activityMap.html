@@ -1272,23 +1272,17 @@ zoomHome.addTo(map);
 
       
     //  Second client that doesn't refresh, just for base layers
-    //add this layer to the client that is otherwise empty
+    // Add all the layers to the client in the desired order
     client2.addLayers([regionsLayer, oceanLayer, countryBoundLayer, regionsLabelLayer]);
+    // Group all the layers on the client as tiles and add them to the map object. 
     var baseLayers = client2.getLeafletLayer(); // get it as a leaflet layer
-    
     baseLayers.addTo(map); // add it to the map
     //console.log(actLayer); //look at the content.  
       
-      
-
-    // Add all the layers to the client in the desired order
-    client.addLayer(activityLayer);
-
-    // Group all the layers on the client as tiles and add them to the map object.  
+    // add the activity layer to the client and add to map
+    client.addLayer(activityLayer); 
     client.getLeafletLayer().addTo(map);  
-//    
-
-    
+   
     // Add dataviews for highcharts queries to client
     client.addDataview(activityTypesDataview);
     client.addDataview(numberOfActivities);
