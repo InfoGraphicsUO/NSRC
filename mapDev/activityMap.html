@@ -74,13 +74,10 @@
                <div class="checkboxes">
                    <input type="checkbox" id="resetWidgets"><span> Maintain filters</span>
               </div>
+              <a href="" id='download'></a>
            </div>
-      
-
-  </div>
-       
+  </div>  
     </div>
-    
   <div id="content">
  
     <div id="map"></div>
@@ -186,40 +183,54 @@
   </script>
   <script>
     
-  var takeScreenShot = function() {
-      var leg = $('.legend').html();
+var takeScreenShot = function() {
+      // of dates are untouched they are null
       if (calStartDate == null || calEndDate == null) {
         calStartDate = 1990;
         calEndDate = 2018;
       }
-      var activities = '';
-      for (i = 0; i < typeSelectionList.length; i++) {
-        activities += "<br>" + typeSelectionList[i].replace(/ +(?= )/g,'').trim();
-      }
-       var regions = '';
+      //region string
+      var regions = '';
       for (i = 0; i < regionSelectionList.length; i++) {
         regions += "<br>" + regionSelectionList[i].replace(/ +(?= )/g,'').trim();
       }
-     $('.legend').html("<center>NSRC Internet Development and Deployment</center><br><b>Filters:</b><br>" + calStartDate + " to " + calEndDate + activities + regions + "<br><br>" +  leg);
-      console.log(typeSelectionList)
-      $('.legend').show();
+      if (regions.length == 0) {
+        regions = '<br>All regions'
+      }
+      // Lengend for save/print map functionality
+      var legend = L.control({position: 'bottomleft'});
+    
+      legend.onAdd = function (map) {
+      var div = L.DomUtil.create('div', 'info legend');
+      // loop through our density intervals and generate a label with a colored square for each interval
+      div.innerHTML = "<center>NSRC Internet Development and Deployment</center><br><b>Filters:</b><br>" + calStartDate + " to " + calEndDate + regions +"<br>"
+      for (a in getActivityColor) {
+        if (typeSelectionList.includes(a) || typeSelectionList.length == 0) {
+          div.innerHTML +=
+              '<i style="background:' + getActivityColor[a] + '"></i> ' + a+'<br>';
+          }
+        }
+      return div;
+      };
+
+      legend.addTo(map);
       map.removeControl(zoomHome);
       html2canvas(document.getElementById("map"), {
           useCORS: true,
           onrendered: function (canvas) { 
               var tempcanvas=document.createElement('canvas');
-              tempcanvas.width=1800;
-              tempcanvas.height=1000;
+              var m = document.getElementById("map");
+              tempcanvas.width=m.clientWidth;
+              tempcanvas.height=m.clientHeight;
               var context=tempcanvas.getContext('2d');
               context.drawImage(canvas, 0,0);
-              var link=document.createElement("a");
-              link.href=tempcanvas.toDataURL('image/jpg');   //function blocks CORS
-              link.download = 'NSRCmap.jpg';
+              var link = $('#download').get(0);
+              link.href=tempcanvas.toDataURL('image/png');   //function blocks CORS
+              link.download = 'NSRCmap.png';
               link.click();
           }
       });
-      $('.legend').hide();
-      $('.legend').html(leg);
+      map.removeControl(legend);
       zoomHome.addTo(map);
   }
     $(function(){
@@ -1291,26 +1302,6 @@ zoomHome.addTo(map);
     client.addDataview(numberOfRegions);
 
     
-    // Lengend for save/print map functionality
-    var legend = L.control({position: 'bottomleft'});
-    
-    legend.onAdd = function (map) {
-
-      var div = L.DomUtil.create('div', 'info legend');
-      // loop through our density intervals and generate a label with a colored square for each interval
-      for (a in getActivityColor) {
-          div.innerHTML +=
-              '<i style="background:' + getActivityColor[a] + '"></i> ' + a+'<br>';
-      }
-
-      return div;
-    };
-
-
-    legend.addTo(map);
-    
-    
-
       // From BOX(-179.5 -89.9,179.3 82.3) to bounds object
      function parseExtent (extent) {
         const floatRegex = /-?[0-9]\d*(\.\d+)?/g;
