@@ -192,10 +192,10 @@ var takeScreenShot = function() {
       //region string
       var regions = '';
       for (i = 0; i < regionSelectionList.length; i++) {
-        regions += "<br>" + regionSelectionList[i].replace(/ +(?= )/g,'').trim();
+        regions += regionSelectionList[i].replace(/ +(?= )/g,'').trim() + "<br>";
       }
       if (regions.length == 0) {
-        regions = '<br>All regions'
+        regions = 'All regions'
       }
       // Lengend for save/print map functionality
       var legend = L.control({position: 'bottomleft'});
@@ -203,7 +203,7 @@ var takeScreenShot = function() {
       legend.onAdd = function (map) {
       var div = L.DomUtil.create('div', 'info legend');
       // loop through our density intervals and generate a label with a colored square for each interval
-      div.innerHTML = "<center>NSRC Internet Development and Deployment</center><br><b>Filters:</b><br>" + calStartDate + " to " + calEndDate + regions +"<br>"
+      div.innerHTML = "<center><h4>NSRC Internet Development and Deployment</h4></center><br>" + calStartDate + " to " + calEndDate +"<br><h6><b>Region Filters:</b></h6>" +  regions +"<h6><b>Activity Filters:</b></h6>" 
       for (a in getActivityColor) {
         if (typeSelectionList.includes(a) || typeSelectionList.length == 0) {
           div.innerHTML +=
@@ -1131,12 +1131,13 @@ zoomHome.addTo(map);
         document.getElementById('keyword').value = keyword_clean; //replace string in search box
         sql = keyword_sql
         //console.log(sql)
-        var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom_webmercator, the_geom FROM nsrc_activities_jan23_geocoded ";
+        //var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_jan23_geocoded ";
+         var queryStart = "SELECT ST_Extent(the_geom) FROM nsrc_activities_jan23_geocoded ";
 
          var queryEnd = sql.substring(sql.indexOf("WHERE"));  // cut everything up to where from the query
          
          var queryExtent = ") SELECT ST_Extent(the_geom) FROM x"
-         var query = queryStart + queryEnd + queryExtent;
+         var query = queryStart + queryEnd //+ queryExtent;
        
          var boundsUrl = "https://"+username+".carto.com/api/v2/sql?q="+query+"&api_key="+apiKey;  
          var boundsUrl = boundsUrl.replace(/(\r\n\t|\n|\r\t|\t|\s\s\s)/gm,"");
@@ -1156,9 +1157,12 @@ zoomHome.addTo(map);
                   [bounds.north, bounds.east]
                 ]
               );
-             
+             console.log([
+                  [bounds.south, bounds.west],
+                  [bounds.north, bounds.east]
+                ])
             if (map.getZoom() > 6) {
-              map.setZoom(5)
+              map.setZoom(4)
             }
 
             }
@@ -1318,6 +1322,15 @@ zoomHome.addTo(map);
         s = (s < -60) ? -60 : s
         n = (Number.parseFloat(matches[3]) > 60) ? 60 : Number.parseFloat(matches[3])
         n = (n < -60) ? -60 : n
+        
+
+        // return {
+        //   west: Number.parseFloat(matches[0]),
+        //   south: Number.parseFloat(matches[1]),
+        //   east: Number.parseFloat(matches[2]),
+        //   north: Number.parseFloat(matches[3])
+        // };
+
         return {
           west: w,
           south: s,
