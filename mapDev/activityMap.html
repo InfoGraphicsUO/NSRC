@@ -1122,7 +1122,7 @@ zoomHome.addTo(map);
             var sql_tmpl = sql + " AND to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city)";
         }
         // THIS IS POSTGRESQL THE @@ PART 
-        sql_tmpl  += " @@ plainto_tsquery('english', '{{keyword}}') "; 
+        sql_tmpl  += " @@ plainto_tsquery('english', '{{keyword}}')"; 
         sql_tmpl  += " ORDER BY Random() LIMIT 10000";
 
         var keyword_clean = keyword.replace(/[;:\"!@#$%^&\*\(\)\[\]\{\}\?\+\/\\=]/g, "");
@@ -1130,17 +1130,14 @@ zoomHome.addTo(map);
         var keyword_sql = sql_tmpl.replace("{{keyword}}", keyword_clean_sql); //replaces in search string
         document.getElementById('keyword').value = keyword_clean; //replace string in search box
         sql = keyword_sql
-      }
+        //console.log(sql)
+        var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom_webmercator, the_geom FROM nsrc_activities_jan23_geocoded ";
 
-      //console.log(sql);
-      activityDataset.setQuery(sql+sqlActivities2);
-      
-       if (search != null) {
-        
-         //var queryStart = "SELECT ST_Extent(ST_Transform(the_geom,54030)) FROM nsrc_activities_jan23_geocoded ";
-         var queryStart = "SELECT ST_Extent(the_geom) FROM nsrc_activities_jan23_geocoded ";
          var queryEnd = sql.substring(sql.indexOf("WHERE"));  // cut everything up to where from the query
-         var query = queryStart + queryEnd
+         
+         var queryExtent = ") SELECT ST_Extent(the_geom) FROM x"
+         var query = queryStart + queryEnd + queryExtent;
+       
          var boundsUrl = "https://"+username+".carto.com/api/v2/sql?q="+query+"&api_key="+apiKey;  
          var boundsUrl = boundsUrl.replace(/(\r\n\t|\n|\r\t|\t|\s\s\s)/gm,"");
          // DO THE zoom!  
@@ -1152,18 +1149,24 @@ zoomHome.addTo(map);
               const extent = json.rows[0].st_extent;
               if (extent != null) {
               const bounds = parseExtent(extent);
+
               map.fitBounds(
                 [
                   [bounds.south, bounds.west],
                   [bounds.north, bounds.east]
                 ]
               );
-              if (map.getZoom() > 6) {
-                map.setZoom(5);
-              }
+             
+            if (map.getZoom() > 6) {
+              map.setZoom(5)
+            }
+
             }
             });
       }
+
+      //console.log(sql);
+      activityDataset.setQuery(sql+sqlActivities2);
       
     };
 
@@ -1306,11 +1309,20 @@ zoomHome.addTo(map);
      function parseExtent (extent) {
         const floatRegex = /-?[0-9]\d*(\.\d+)?/g;
         const matches = extent.match(floatRegex);
+        var w, s, e, n;
+        w = (Number.parseFloat(matches[0]) > 140) ? 140 : Number.parseFloat(matches[0])
+        w = (w < -140) ? -140 : w
+        e = (Number.parseFloat(matches[2]) > 140) ? 140 : Number.parseFloat(matches[2])
+        e = (e < -140) ? -140 : e
+        s = (Number.parseFloat(matches[1]) > 60) ? 60 : Number.parseFloat(matches[1])
+        s = (s < -60) ? -60 : s
+        n = (Number.parseFloat(matches[3]) > 60) ? 60 : Number.parseFloat(matches[3])
+        n = (n < -60) ? -60 : n
         return {
-          west: Number.parseFloat(matches[0]),
-          south: Number.parseFloat(matches[1]),
-          east: Number.parseFloat(matches[2]),
-          north: Number.parseFloat(matches[3])
+          west: w,
+          south: s,
+          east: e,
+          north: n
         };
       }  
  
