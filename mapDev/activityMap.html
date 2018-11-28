@@ -679,22 +679,64 @@ zoomHome.addTo(map);
     });  
 
           
-    var sqlRegions = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, region, url FROM regions_dissolved'
+    var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, region, url FROM regions_dissolved`
 //    var sqlCountries =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM nsrcregions`  // PRETTY SURE THIS IS NEVER USED? DELTE?
-    var sqlCountryBound =  'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM country_bound'
-    var sqlOcean =  'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_ocean'
+    var sqlCountryBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM country_bound`
+    var sqlOcean =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_ocean`
     
 
     // background ocean layer 
     var oceansData = new carto.source.SQL(sqlOcean);
-    var oceanStyle = new  carto.style.CartoCSS('#layer {polygon-fill: #d8dde2; polygon-opacity:0.5;}');
+    var oceanStyle = new  carto.style.CartoCSS(`
+       #layer {
+            polygon-fill: #d8dde2;
+            polygon-opacity:0.5;
+        }
+    `);
       
     var oceanLayer = new carto.layer.Layer(oceansData, oceanStyle);
     // end ocean layer  
 
     // country layer
     var countryBoundDataset = new carto.source.SQL(sqlCountryBound);
-    var countryStyle = new  carto.style.CartoCSS('#layer::polygon {polygon-fill: transparent; line-color: white; line-opacity: 0.7; [zoom>=4]{ line-width: 3;}}#layer::labels[zoom>=4]{text-name: [name];text-face-name: "Lato Bold";text-size: 9;text-fill: black;text-opacity: 0.4;text-halo-radius: 1;text-halo-opacity: 0.8;text-allow-overlap: false;text-character-spacing: 1.5;text-wrap-width:10;text-placement-type: simple;text-avoid-edges: true;text-label-position-tolerance: 0;[zoom>=4]{text-size: 14;text-halo-radius: 2;text-character-spacing: 3;}[zoom>=6]{text-size: 19;text-character-spacing: 8;}}');
+    var countryStyle = new  carto.style.CartoCSS(`
+        #layer::polygon {
+            polygon-fill: transparent;
+            line-color: white;
+            line-opacity: 0.7;
+            [zoom>=4]{
+                line-width: 3;
+
+            }
+        }
+
+        #layer::labels[zoom>=4]{
+            text-name: [name];
+            text-face-name: "Lato Bold";
+            text-size: 9;
+            text-fill: black;
+            text-opacity: 0.4;
+            text-halo-radius: 1;
+            text-halo-opacity: 0.8;
+            text-allow-overlap: false;
+            text-character-spacing: 1.5;
+            text-wrap-width:10;
+            text-placement-type: simple;
+            text-avoid-edges: true;
+            text-label-position-tolerance: 0;
+
+          
+            [zoom>=4]{
+                      text-size: 14;
+                      text-halo-radius: 2;
+                      text-character-spacing: 3;
+                    }
+            [zoom>=6]{
+                      text-size: 19;
+                      text-character-spacing: 8;
+                    }
+        }
+     `);
     var countryBoundLayer = new carto.layer.Layer(countryBoundDataset, countryStyle, {
       featureClickColumns: ['iso_a2','country','url','region']
     });
@@ -727,9 +769,151 @@ zoomHome.addTo(map);
     
     //background regions
     var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
-     var regionsLabelStyle = new  carto.style.CartoCSS('#layer{ text-face-name: "Lato Bold"; text-name: [region]; text-transform: uppercase; text-character-spacing: 3; text-size: 12; text-fill: ramp([region], ('+regionLabelColors+'), ("Africa", "Europe", "Middle East", "Central america and carribean", "South America","Oceania","North America","Asia","Antarctica"), "="); text-label-position-tolerance: 0; text-allow-overlap: false; text-wrap-width: 30; [zoom > 4] {text-size: 20;} [zoom > 6] {text-size: 22;}}');
-    
-    var regionsStyle = new  carto.style.CartoCSS('#layer::glow{  line-join: round; line-cap: round;}' +        '#layer::glow[region="Africa"] {::crop{ line-opacity: 1; polygon-opacity:0.3; line-width: 5; image-filters: agg-stack-blur(10,10); line-join: round; line-cap: round; comp-op: dst-in;} line-color: '+getRegionColor["Africa"]+'; polygon-fill: '+getRegionColor["Africa"]+';}' +                '#layer::glow[region="Middle East"] {          ::crop{            polygon-opacity:0.3;            line-width: 5;            line-opacity: 0.8;            image-filters: agg-stack-blur(3,3);            line-join: round;            line-cap: round;            comp-op: dst-in;          }            line-color: '+getRegionColor["Middle East"]+';            polygon-fill: '+getRegionColor["Middle East"]+';        }        #layer::glow[region="Central america and carribean"] {          ::crop{            polygon-opacity:0.3;            line-width: 5;            line-opacity: 0.8;            image-filters: agg-stack-blur(3,3);            line-join: round;            line-cap: round;            comp-op: dst-in;           }                     line-color: '+getRegionColor["Latin America/Caribbean islands"]+';            polygon-fill: '+getRegionColor["Latin America/Caribbean islands"]+';        }        #layer::glow[region="South America"] {          ::crop{            polygon-opacity:0.3;            line-width: 5;            line-opacity: 0.8;            image-filters: agg-stack-blur(3,3);            line-join: round;            line-cap: round;            comp-op: dst-in;           }                     line-color: '+getRegionColor["Latin America/Caribbean islands"]+';            polygon-fill: '+getRegionColor["Latin America/Caribbean islands"]+';        }        #layer::glow[region="Oceania"] {          ::crop{            polygon-opacity:0.3;            line-width: 5;            line-opacity: 0.8;            image-filters: agg-stack-blur(3,3);            line-join: round;            line-cap: round;            comp-op: dst-in;           }                     line-color: '+getRegionColor["Asia/Australia/Pacific"]+';            polygon-fill: '+getRegionColor["Asia/Australia/Pacific"]+';        }        #layer::glow[region="North America"] {          ::crop{            polygon-opacity:0.3;            line-width:5;            line-opacity: 0.8;            image-filters: agg-stack-blur(3,3);            line-join: round;            line-cap: round;            comp-op: dst-in;           }                     line-color: '+getRegionColor["North America"]+';            polygon-fill: '+getRegionColor["North America"]+';        }        #layer::glow[region="Asia"] {          ::crop{            polygon-opacity:0.3;            line-width: 5;            line-opacity: 0.8;            image-filters: agg-stack-blur(3,3);            line-join: round;            line-cap: round;            comp-op: dst-in;           }            line-color: '+getRegionColor["Asia/Australia/Pacific"]+';            polygon-fill: '+getRegionColor["Asia/Australia/Pacific"]+';        }        #layer::glow[region="Europe"] {        ::crop{            polygon-opacity:0.3;            line-width: 5;            line-opacity: 0.8;            image-filters: agg-stack-blur(3,3);            line-join: round;            line-cap: round;              comp-op: dst-in;           }            line-color: '+getRegionColor["Europe"]+';            polygon-fill: '+getRegionColor["Europe"]+';        }        #layer::glow[region="Antarctica"] {          ::crop{            polygon-opacity:0.3;            line-width: 5;            line-opacity: 0.8;            image-filters: agg-stack-blur(3,3);            line-join: round;            line-cap: round;            comp-op: dst-in;           }                     line-color:   #FFF;            polygon-fill: #FFF;        }');
+    var regionsLabelStyle = new  carto.style.CartoCSS(`
+        #layer{
+            text-name: [region];
+            text-face-name: "Lato Bold";
+            text-transform: uppercase;
+            text-character-spacing: 3;
+            text-size: 12;
+            text-fill: ramp([region], (`+regionLabelColors+`), ("Africa", "Europe", "Middle East", "Central america and carribean", "South America","Oceania","North America","Asia","Antarctica"), "=");
+            text-label-position-tolerance: 0;
+            text-allow-overlap: false;
+            text-wrap-width: 30;
+          [zoom > 4] {
+            text-size: 20;
+          }
+          [zoom > 6] {
+            text-size: 22;
+          }
+        }
+      `);
+    var regionsStyle = new  carto.style.CartoCSS(`
+        #layer::glow{ 
+          line-join: round;
+          line-cap: round;
+        }
+
+        #layer::glow[region="Africa"] {
+         ::crop{
+            line-opacity: 1;
+            polygon-opacity:0.3;
+            line-width: 5;
+            image-filters: agg-stack-blur(10,10);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }
+            line-color: `+getRegionColor["Africa"]+`;
+            polygon-fill: `+getRegionColor["Africa"]+`;
+        }
+        #layer::glow[region="Middle East"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width: 5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }
+            line-color: `+getRegionColor["Middle East"]+`;
+            polygon-fill: `+getRegionColor["Middle East"]+`;
+        }
+        #layer::glow[region="Central america and carribean"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width: 5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }         
+            line-color: `+getRegionColor["Latin America/Caribbean islands"]+`;
+            polygon-fill: `+getRegionColor["Latin America/Caribbean islands"]+`;
+        }
+        #layer::glow[region="South America"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width: 5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }         
+            line-color: `+getRegionColor["Latin America/Caribbean islands"]+`;
+            polygon-fill: `+getRegionColor["Latin America/Caribbean islands"]+`;
+        }
+        #layer::glow[region="Oceania"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width: 5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }         
+            line-color: `+getRegionColor["Asia/Australia/Pacific"]+`;
+            polygon-fill: `+getRegionColor["Asia/Australia/Pacific"]+`;
+        }
+        #layer::glow[region="North America"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width:5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }         
+            line-color: `+getRegionColor["North America"]+`;
+            polygon-fill: `+getRegionColor["North America"]+`;
+        }
+        #layer::glow[region="Asia"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width: 5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }
+            line-color: `+getRegionColor["Asia/Australia/Pacific"]+`;
+            polygon-fill: `+getRegionColor["Asia/Australia/Pacific"]+`;
+        }
+        #layer::glow[region="Europe"] {
+        ::crop{
+            polygon-opacity:0.3;
+            line-width: 5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+              comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }
+            line-color: `+getRegionColor["Europe"]+`;
+            polygon-fill: `+getRegionColor["Europe"]+`;
+        }
+        #layer::glow[region="Antarctica"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width: 5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+          }         
+            line-color:   #FFF;
+            polygon-fill: #FFF;
+        }
+
+        
+      `);
 
     var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
     var regionsLabelLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsLabelStyle);
@@ -811,7 +995,23 @@ zoomHome.addTo(map);
             }
           }
 
-    var activityStyle = new  carto.style.CartoCSS('        #layer {          marker-width: 9;          marker-fill: ramp([activity_group], ('+activityColors+'), ("Workshop", "Assist with infrastructure", "Attend technical conference", "Presentation", "Tutorial"), "=");          marker-fill-opacity: 1;          marker-allow-overlap: true;          marker-line-width: 0.5;          marker-line-color: #FFFFFF;          marker-line-opacity: 0.5;          [zoom > 4] {            marker-width: 15;          }          [zoom > 6] {            marker-width: 20;          }}');
+    var activityStyle = new  carto.style.CartoCSS(`
+        #layer {
+          marker-width: 9;
+          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Attend technical conference", "Presentation", "Tutorial"), "=");
+          marker-fill-opacity: 1;
+          marker-allow-overlap: true;
+          marker-line-width: 0.5;
+          marker-line-color: #FFFFFF;
+          marker-line-opacity: 0.5;
+          [zoom > 4] {
+            marker-width: 15;
+          }
+          [zoom > 6] {
+            marker-width: 20;
+          }
+        }
+      `);
 
     
 
