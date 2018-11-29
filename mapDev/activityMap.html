@@ -166,18 +166,13 @@
           f.p*.22
         ),54030) the_geom_webmercator, 
         f.cartodb_id, 
-      n.nsrc_activ,
       n.activity,
       n.region,
-      n.activity_type,
-      n.geocodeuni,
       n.country,
       n.city,
-      n.type,
       n.activity_group,
       n.start_date_string,
       n.end_date_string,
-      n.year
     FROM f, nsrc_activities_jan23_geocoded n
     WHERE f.cartodb_id = n.cartodb_id 
   </script>
