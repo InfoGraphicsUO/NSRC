@@ -145,7 +145,7 @@
        SELECT 
         cartodb_id, 
         ST_SnapToGrid(the_geom,.5) as the_geom
-       FROM nsrc_activities_jan23_geocoded
+       FROM nsrc_activities_11_28_2018
   </script>
   <script type="sql/html" id="sql_template2">
       ),
@@ -173,7 +173,7 @@
       n.activity_group,
       n.start_date_string,
       n.end_date_string
-    FROM f, nsrc_activities_jan23_geocoded n
+    FROM f, nsrc_activities_11_28_2018 n
     WHERE f.cartodb_id = n.cartodb_id 
   </script>
   <script>
@@ -279,7 +279,7 @@ var takeScreenShot = function() {
     // Highcharts code
     var typeSelectionList = [];
     var regionSelectionList = [];
-    //var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,start_date,end_date,region,activity_type,country,city,type,activity_group,start_date_string,end_date_string,year FROM nsrc_activities_jan23_geocoded';
+    //var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,start_date,end_date,region,activity_type,country,city,type,activity_group,start_date_string,end_date_string,year FROM nsrc_activities_11_28_2018';
 
     var sqlActivities1 = $('#sql_template1').html();
     var sqlActivities2 = $('#sql_template2').html();
@@ -413,7 +413,11 @@ var takeScreenShot = function() {
         data: null,
         cursor: 'pointer',
         allowPointSelect:false, 
-        colors: activityColors //colors for bar chart
+        colors: activityColors, //colors for bar chart
+        dataLabels: {
+            enabled: true,
+            color: '#666666'
+        }
       }],
       exporting: {
         enabled: false
@@ -428,7 +432,7 @@ var takeScreenShot = function() {
     var lat = -15;
     var lng = -22;
     var zoom = 2;
-    var map = L.map('map', {zoomControl: false, attributionControl: false}).setView([lat, lng], zoom); // uses a custom zoom control
+    var map = L.map('map', {zoomControl: false, attributionControl: false, zoomSnap: 0.25}).setView([lat, lng], zoom); // uses a custom zoom control
       
     // map initialization  
     map.setMaxBounds([
@@ -593,43 +597,43 @@ zoomHome.addTo(map);
 
         series: {
             point: {
-          events: {
-          click: function(e) {
-            $('#keyword').val(''); //replace string in search box
-              if (e.shiftKey || e.ctrlKey) {//Shift-Click       
-                // check if it was already selected.
-          var index = regionSelectionList.indexOf(this.name);
-          if (index !== -1){
-            // if it was already selected, remove it from the selection
-            regionSelectionList.splice(index, 1);
-          } else {// otherwise add to list
-                  regionSelectionList.push(this.name);
+              events: {
+              click: function(e) {
+                $('#keyword').val(''); //replace string in search box
+                  if (e.shiftKey || e.ctrlKey) {//Shift-Click       
+                    // check if it was already selected.
+              var index = regionSelectionList.indexOf(this.name);
+              if (index !== -1){
+                // if it was already selected, remove it from the selection
+                regionSelectionList.splice(index, 1);
+              } else {// otherwise add to list
+                      regionSelectionList.push(this.name);
+                    }
+            } else {//  regular click
+              //check if any are already selected
+              if (regionSelectionList.length > 1){
+                //if more than one, high charts treats this as a clear/reset
+                regionSelectionList=[];
+                var series = this.series;
+                for (var i=0; i < series.data.length; i++) {
+                  var point = series.data[i];
+                  point.update({color: getRegionColor[point.name]}); // other get color
                 }
-        } else {//  regular click
-          //check if any are already selected
-          if (regionSelectionList.length > 1){
-            //if more than one, high charts treats this as a clear/reset
-            regionSelectionList=[];
-            var series = this.series;
-            for (var i=0; i < series.data.length; i++) {
-              var point = series.data[i];
-              point.update({color: getRegionColor[point.name]}); // other get color
-            }
-          } else {
-            // one or none are selected
-            var index = regionSelectionList.indexOf(this.name);
-            if (index !== -1){
-              // if it was already selected, remove it from the selection
-              regionSelectionList.splice(index, 1);
-              var series = this.series;
-              for (var i=0; i < series.data.length; i++) {
-                var point = series.data[i];
-                point.update({color: getRegionColor[point.name]}); // other get color
-              }
-            } else {
-              // if it wasn't, it is the new selection
-              regionSelectionList=[this.name];
-            }
+              } else {
+                // one or none are selected
+                var index = regionSelectionList.indexOf(this.name);
+                if (index !== -1){
+                  // if it was already selected, remove it from the selection
+                  regionSelectionList.splice(index, 1);
+                  var series = this.series;
+                  for (var i=0; i < series.data.length; i++) {
+                    var point = series.data[i];
+                    point.update({color: getRegionColor[point.name]}); // other get color
+                  }
+                } else {
+                  // if it wasn't, it is the new selection
+                  regionSelectionList=[this.name];
+                }
           }
         }
 
@@ -649,7 +653,11 @@ zoomHome.addTo(map);
         runLayerQuery();
             }
           }
-        },
+            },
+            dataLabels: {
+                enabled: true,
+                color: '#666666'
+            }
         }
       },
       
@@ -711,8 +719,7 @@ zoomHome.addTo(map);
             text-size: 9;
             text-fill: black;
             text-opacity: 0.4;
-            text-halo-radius: 1;
-            text-halo-opacity: 0.8;
+
             text-allow-overlap: false;
             text-character-spacing: 1.5;
             text-wrap-width:10;
@@ -723,7 +730,6 @@ zoomHome.addTo(map);
           
             [zoom>=4]{
                       text-size: 14;
-                      text-halo-radius: 2;
                       text-character-spacing: 3;
                     }
             [zoom>=6]{
@@ -1136,8 +1142,8 @@ zoomHome.addTo(map);
         document.getElementById('keyword').value = keyword_clean; //replace string in search box
         sql = keyword_sql
         //console.log(sql)
-        //var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_jan23_geocoded ";
-         var queryStart = "SELECT ST_Extent(the_geom) FROM nsrc_activities_jan23_geocoded ";
+        //var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_11_28_2018 ";
+         var queryStart = "SELECT ST_Extent(the_geom) FROM nsrc_activities_11_28_2018 ";
 
          var queryEnd = sql.substring(sql.indexOf("WHERE"));  // cut everything up to where from the query
          

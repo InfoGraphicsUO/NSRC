@@ -33,8 +33,10 @@ h5 {
   font-size: 1.1em;
 }
 
+/* h6 used in info controls*/
 h6 {
   font-size: 0.9em;
+  margin-bottom: 0;
 }
 
 #content {
@@ -149,7 +151,7 @@ h6 {
 }
 
 #activity-count-result{
-  font-size: .8em;
+/*  font-size: .8em;*/
   margin-bottom: .25em;
 }
 
