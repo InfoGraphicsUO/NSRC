@@ -416,7 +416,11 @@ var takeScreenShot = function() {
         colors: activityColors, //colors for bar chart
         dataLabels: {
             enabled: true,
-            color: '#666666'
+            color: '#666666',
+//            backgroundColor:'red',
+            style: {
+                    "textOutline": "0.5px contrast"
+                }
         }
       }],
       exporting: {
@@ -432,7 +436,7 @@ var takeScreenShot = function() {
     var lat = -15;
     var lng = -22;
     var zoom = 2;
-    var map = L.map('map', {zoomControl: false, attributionControl: false, zoomSnap: 0.25}).setView([lat, lng], zoom); // uses a custom zoom control
+    var map = L.map('map', {zoomControl: false, attributionControl: false, zoomSnap: 0.5}).setView([lat, lng], zoom); // uses a custom zoom control
       
     // map initialization  
     map.setMaxBounds([
@@ -1013,6 +1017,24 @@ zoomHome.addTo(map);
           }
         }
       `);
+      
+    var activityHighlightStyle = new  carto.style.CartoCSS(`
+        #layer {
+          marker-width: 9;
+          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Attend technical conference", "Presentation", "Tutorial"), "=");
+          marker-fill-opacity: 1;
+          marker-allow-overlap: true;
+          marker-line-width: 2.5;
+          marker-line-color: #ffff00 ;
+          marker-line-opacity: 0.5;
+          [zoom > 4] {
+            marker-width: 15;
+          }
+          [zoom > 6] {
+            marker-width: 20;
+          }
+        }
+      `);
 
     
 
@@ -1024,7 +1046,7 @@ zoomHome.addTo(map);
     //open popup - note featureover is a carto.js function, not a leaflet function.
     activityLayer.on('featureOver', function(featureEvent) {
       //$("#sidebar").css( "opacity", 0);
-
+//      highlight(featureEvent.target);
       popup.setLatLng(featureEvent.latLng);
       
       var thisColor= getActivityColor[featureEvent.data.activity_group]
