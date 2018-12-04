@@ -150,13 +150,13 @@
   <script type="sql/html" id="sql_template2">
       ),
       m AS (
-        SELECT array_agg(cartodb_id) id_list, the_geom, ST_Y(the_geom) y 
+        SELECT array_agg(cartodb_id) id_list, the_geom, ST_Y(the_geom) y
         FROM data 
         GROUP BY the_geom
         ORDER BY y DESC
       ),
       f AS (
-        SELECT  generate_series(1, array_length(id_list,1)) p, unnest(id_list) cartodb_id, the_geom 
+        SELECT generate_series(1, array_length(id_list,1)) p, unnest(id_list) cartodb_id, the_geom 
         FROM m
       )
     SELECT    
@@ -165,7 +165,7 @@
           0,
           f.p*.22
         ),54030) the_geom_webmercator, 
-        f.cartodb_id, 
+        f.cartodb_id,
       n.activity,
       n.region,
       n.country,
@@ -288,6 +288,7 @@ var takeScreenShot = function() {
 
     var activityDataset = new carto.source.SQL(sqlActivities);
     var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
+    var activitiesHighlight = new carto.source.SQL(sqlActivities);
       
      //** BOUNDS **// 
      // bounds example: https://bl.ocks.org/ivanmalagon/4c6607df493cca652624e094568593ec  from https://gis.stackexchange.com/questions/274352/fitting-bounds-with-carto-js
@@ -419,7 +420,7 @@ var takeScreenShot = function() {
             color: '#666666',
 //            backgroundColor:'red',
             style: {
-                    "textOutline": "0.5px contrast"
+                    "textOutline": "2px floralwhite",
                 }
         }
       }],
@@ -436,7 +437,7 @@ var takeScreenShot = function() {
     var lat = -15;
     var lng = -22;
     var zoom = 2;
-    var map = L.map('map', {zoomControl: false, attributionControl: false, zoomSnap: 0.5}).setView([lat, lng], zoom); // uses a custom zoom control
+    var map = L.map('map', {zoomControl: false, attributionControl: false}).setView([lat, lng], zoom); // uses a custom zoom control
       
     // map initialization  
     map.setMaxBounds([
@@ -532,6 +533,11 @@ zoomHome.addTo(map);
     });
 
     var client2 = new carto.Client({
+      apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
+      username: 'infographics'
+    });
+      
+    var client3 = new carto.Client({
       apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
       username: 'infographics'
     });
@@ -747,11 +753,11 @@ zoomHome.addTo(map);
     });
     
 
-    var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
-      operation: carto.operation.COUNT
-    });
-
-    //console.log(typeof activityBycountry);
+//    // can be used to color or report # of activities per countries. not currently being used.
+//      var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
+//      operation: carto.operation.COUNT
+//    });
+//    //console.log(typeof activityBycountry);
 
     // pop up for country values 
     var popupCountry = L.popup(countryBoundLayer);
@@ -1009,7 +1015,7 @@ zoomHome.addTo(map);
           marker-line-width: 0.5;
           marker-line-color: #FFFFFF;
           marker-line-opacity: 0.5;
-          [zoom > 4] {
+          [zoom > 3] {
             marker-width: 15;
           }
           [zoom > 6] {
@@ -1022,12 +1028,12 @@ zoomHome.addTo(map);
         #layer {
           marker-width: 9;
           marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Attend technical conference", "Presentation", "Tutorial"), "=");
+          marker-fill: transparent;
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
-          marker-line-width: 2.5;
-          marker-line-color: #ffff00 ;
-          marker-line-opacity: 0.5;
-          [zoom > 4] {
+          marker-line-width: 4;
+          marker-line-color: #ffff00;
+          [zoom > 3] {
             marker-width: 15;
           }
           [zoom > 6] {
@@ -1039,19 +1045,51 @@ zoomHome.addTo(map);
     
 
     var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
-          featureClickColumns: ['activity','activity_group','start_date_string','end_date_string', 'city', 'country']
+//          featureClickColumns: ['activity','activity_group','start_date_string','end_date_string', 'city', 'country'],
+            featureOverColumns: ['activity','activity_group','start_date_string','end_date_string', 'city', 'country']
     });
+      
+    var highlightLayer = new carto.layer.Layer(activitiesHighlight, activityHighlightStyle);
+    var leafletHighlightLayer;
+    var highlightID =  '-99'
+    activitiesHighlight.setQuery(sqlActivities1 + ' WHERE cartodb_id =' + highlightID + sqlActivities2); // initally none should match
+    
 
     var popup = L.popup();
     //open popup - note featureover is a carto.js function, not a leaflet function.
     activityLayer.on('featureOver', function(featureEvent) {
       //$("#sidebar").css( "opacity", 0);
-//      highlight(featureEvent.target);
+//         console.log(featureEvent.data)
+//         console.log(featureEvent.data.cartodb_id)
+//         console.log(featureEvent.latLng) // logs CURSOR location in map space
+//        
+//        if (highlight) {
+//              map.removeLayer(highlight);
+//            }
+//      
+/*//   This draws a yellow dot UNDER THE CURSOR
+        highlight = L.circle(featureEvent.latLng, {
+            radius: 20000,
+            color: '#ff0',
+            fillColor: '#ff0',
+            fillOpacity: 0.5
+        }).addTo(map);
+        */
+
+        //check if the feature has changed, if so, update
+        if (highlightID != featureEvent.data.cartodb_id ){
+                highlightID = featureEvent.data.cartodb_id;
+                console.log("new highlight query for ID " + highlightID )
+                newHighlightSQL =  sqlActivities1 + ' WHERE cartodb_id = ' + highlightID + sqlActivities2;
+                activitiesHighlight.setQuery(newHighlightSQL);
+        }
+        
+   
+      // popup 
       popup.setLatLng(featureEvent.latLng);
-      
       var thisColor= getActivityColor[featureEvent.data.activity_group]
 
-    //date formatting conditional on if start and end dates are the same
+      //date formatting conditional on if start and end dates are the same
       if (featureEvent.data.start_date_string == featureEvent.data.end_date_string){
         popup.setContent("<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<h5>"+ featureEvent.data.start_date_string + " <br>"+ featureEvent.data.city+", " + featureEvent.data.country+"</h5>");
         popup.openOn(map);
@@ -1066,6 +1104,8 @@ zoomHome.addTo(map);
       //$("#sidebar").css( "opacity", 1);
       if (popup && map) {
         map.closePopup(popup);
+        highlightID =  '-99'
+        activitiesHighlight.setQuery(sqlActivities1 + ' WHERE cartodb_id =' + highlightID + sqlActivities2); // set so none match
       }
     });
 
@@ -1094,6 +1134,7 @@ zoomHome.addTo(map);
       refreshNumberOfActivitiesWidget(newData.result);
     });
       
+  
     // End Activity listeners //  
       
       
@@ -1111,12 +1152,13 @@ zoomHome.addTo(map);
      
     };
 
-  function appendLayerQuery(sqlBase, attribute, newItem) {
-    
-    //add new item to the selection lists
-      if (attribute == "region"){ regionSelectionList.push(newItem);}
-      else if (attribute == "type"){ typeSelectionList.push(newItem);}
-  };
+ // not used?      
+//  function appendLayerQuery(sqlBase, attribute, newItem) {
+//    
+//    //add new item to the selection lists
+//      if (attribute == "region"){ regionSelectionList.push(newItem);}
+//      else if (attribute == "type"){ typeSelectionList.push(newItem);}
+//  };
 
   function runLayerQuery(search=null) {
 
@@ -1333,11 +1375,15 @@ zoomHome.addTo(map);
     // add the activity layer to the client and add to map
     client.addLayer(activityLayer); 
     client.getLeafletLayer().addTo(map);  
+      
+    // for highlights. is empty at first.
+    client3.addLayer(highlightLayer); 
+    client3.getLeafletLayer().addTo(map);  
    
     // Add dataviews for highcharts queries to client
     client.addDataview(activityTypesDataview);
     client.addDataview(numberOfActivities);
-    client.addDataview(activityBycountry);
+//    client.addDataview(activityBycountry);
     client.addDataview(regionsDataview);
     client.addDataview(numberOfRegions);
 
