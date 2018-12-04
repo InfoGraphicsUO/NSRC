@@ -145,7 +145,7 @@
        SELECT 
         cartodb_id, 
         ST_SnapToGrid(the_geom,.5) as the_geom
-       FROM nsrc_activities_11_28_2018
+       FROM nsrc_activities_12_04_2018
   </script>
   <script type="sql/html" id="sql_template2">
       ),
@@ -173,7 +173,7 @@
       n.activity_group,
       n.start_date_string,
       n.end_date_string
-    FROM f, nsrc_activities_11_28_2018 n
+    FROM f, nsrc_activities_12_04_2018 n
     WHERE f.cartodb_id = n.cartodb_id 
   </script>
   <script>
@@ -251,12 +251,11 @@ var takeScreenShot = function() {
     const  getActivityColor = {
       "Workshop": '#194B91',
       "Assist with infrastructure" : '#3A9F1D',
-      "Attend technical conference" : '#F1A400' ,
-      "Presentation": '#D62222' ,
-      "Tutorial" : '#3e393b' 
+      "Technical conference" : '#F1A400',
+      "Presentation or Tutorial" : '#3e393b' 
     };
     //activity colors array. used by both the chart and the map.
-    var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Attend technical conference"], getActivityColor["Presentation"], getActivityColor["Tutorial"]];
+    var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Technical conference"], getActivityColor["Presentation or Tutorial"]];
     
     //region colors used for map labels (darker shades) 
     var regionLabelColors = ['#C3ACBA', '#f8c398', '#f0a491', 'transparent', '#edce83', '#a09c57', '#8AC9C1', '#a09c57', 'transparent']
@@ -279,7 +278,7 @@ var takeScreenShot = function() {
     // Highcharts code
     var typeSelectionList = [];
     var regionSelectionList = [];
-    //var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,start_date,end_date,region,activity_type,country,city,type,activity_group,start_date_string,end_date_string,year FROM nsrc_activities_11_28_2018';
+    //var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,start_date,end_date,region,activity_type,country,city,type,activity_group,start_date_string,end_date_string,year FROM nsrc_activities_12_04_2018';
 
     var sqlActivities1 = $('#sql_template1').html();
     var sqlActivities2 = $('#sql_template2').html();
@@ -303,7 +302,7 @@ var takeScreenShot = function() {
       chart: {
         renderTo:'activityTypesChart',
         type: 'bar',
-        height: 225,
+        height: 190,
         spacingBottom: 0,
         // spacingTop: 0,
         fontFamily: 'Lato',
@@ -1027,7 +1026,7 @@ zoomHome.addTo(map);
     var activityStyle = new  carto.style.CartoCSS(`
         #layer {
           marker-width: 9;
-          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Attend technical conference", "Presentation", "Tutorial"), "=");
+          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Technical conference", "Presentation or Tutorial"), "=");
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
@@ -1045,7 +1044,7 @@ zoomHome.addTo(map);
     var activityHighlightStyle = new  carto.style.CartoCSS(`
         #layer {
           marker-width: 9;
-          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Attend technical conference", "Presentation", "Tutorial"), "=");
+          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Technical conference", "Presentation or Tutorial"), "=");
           marker-fill: transparent;
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
@@ -1094,14 +1093,14 @@ zoomHome.addTo(map);
         }).addTo(map);
         */
 
-        //check if the feature has changed, if so, update
-        if (highlightID != featureEvent.data.cartodb_id ){
-                highlightID = featureEvent.data.cartodb_id;
-                console.log("new highlight query for ID " + highlightID )
-                newHighlightSQL =  sqlActivities1 + ' WHERE cartodb_id = ' + highlightID + sqlActivities2;
-                activitiesHighlight.setQuery(newHighlightSQL);
-        }
-        
+//        //check if the feature has changed, if so, update
+//        if (highlightID != featureEvent.data.cartodb_id ){
+//                highlightID = featureEvent.data.cartodb_id;
+//                console.log("new highlight query for ID " + highlightID )
+//                newHighlightSQL =  sqlActivities1 + ' WHERE cartodb_id = ' + highlightID + sqlActivities2;
+//                activitiesHighlight.setQuery(newHighlightSQL);
+//        }
+//        
    
       // popup 
       popup.setLatLng(featureEvent.latLng);
@@ -1122,9 +1121,9 @@ zoomHome.addTo(map);
       //$("#sidebar").css( "opacity", 1);
       if (popup && map) {
         map.closePopup(popup);
-        highlightID =  '-99'
-        activitiesHighlight.setQuery(sqlActivities1 + ' WHERE cartodb_id =' + highlightID + sqlActivities2); // set so none match
       }
+//        highlightID =  '-99'
+//        activitiesHighlight.setQuery(sqlActivities1 + ' WHERE cartodb_id =' + highlightID + sqlActivities2); // set so none match
     });
 
 
@@ -1224,8 +1223,8 @@ zoomHome.addTo(map);
         document.getElementById('keyword').value = keyword_clean; //replace string in search box
         sql = keyword_sql
         //console.log(sql)
-        //var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_11_28_2018 ";
-         var queryStart = "SELECT ST_Extent(the_geom) FROM nsrc_activities_11_28_2018 ";
+        //var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_12_04_2018 ";
+         var queryStart = "SELECT ST_Extent(the_geom) FROM nsrc_activities_12_04_2018 ";
 
          var queryEnd = sql.substring(sql.indexOf("WHERE"));  // cut everything up to where from the query
          
