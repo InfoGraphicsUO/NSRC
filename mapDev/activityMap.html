@@ -252,10 +252,10 @@ var takeScreenShot = function() {
       "Workshop": '#194B91',
       "Assist with infrastructure" : '#3A9F1D',
       "Technical conference" : '#F1A400',
-      "Presentation or Tutorial" : '#3e393b' 
-    };
+      "Presentation or Tutorial" : '#7F1919' 
+    }; //#3e393b grey
     //activity colors array. used by both the chart and the map.
-    var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Technical conference"], getActivityColor["Presentation or Tutorial"]];
+    var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Technical conference"], getActivityColor["Presentation or Tutorial"] ];
     
     //region colors used for map labels (darker shades) 
     var regionLabelColors = ['#C3ACBA', '#f8c398', '#f0a491', 'transparent', '#edce83', '#a09c57', '#8AC9C1', '#a09c57', 'transparent']
@@ -441,7 +441,7 @@ var takeScreenShot = function() {
     // map initialization  
     map.setMaxBounds([
          [-90, -Infinity],
-        [90, Infinity]
+        [70, Infinity]
         ]);
     map.setMinZoom(2);
     map.setMaxZoom(8);
@@ -566,7 +566,7 @@ zoomHome.addTo(map);
       chart: {
         renderTo:'regionsChart',
         type: 'bar',
-        height: 250,
+        height: 245,
         spacingBottom: 0,
         fontFamily: 'Lato',
         spacingLeft: 0,
