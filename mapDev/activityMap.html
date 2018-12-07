@@ -171,6 +171,8 @@
       n.country,
       n.city,
       n.activity_group,
+      n.start_date,
+      n.end_date,
       n.start_date_string,
       n.end_date_string
     FROM f, nsrc_activities_12_04_2018 n
@@ -1059,11 +1061,11 @@ zoomHome.addTo(map);
         }
       `);
 
-    
+     
 
     var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
-//          featureClickColumns: ['activity','activity_group','start_date_string','end_date_string', 'city', 'country'],
-            featureOverColumns: ['activity','activity_group','start_date_string','end_date_string', 'city', 'country']
+          featureClickColumns: ['activity','activity_group', 'start_date', 'end_date','start_date_string','end_date_string', 'city', 'country'],
+          featureOverColumns: ['activity','activity_group','start_date', 'end_date','start_date_string','end_date_string', 'city', 'country']
     });
       
     var highlightLayer = new carto.layer.Layer(activitiesHighlight, activityHighlightStyle);
@@ -1076,7 +1078,7 @@ zoomHome.addTo(map);
     //open popup - note featureover is a carto.js function, not a leaflet function.
     activityLayer.on('featureOver', function(featureEvent) {
       //$("#sidebar").css( "opacity", 0);
-//         console.log(featureEvent.data)
+         console.log(featureEvent.data)
 //         console.log(featureEvent.data.cartodb_id)
 //         console.log(featureEvent.latLng) // logs CURSOR location in map space
 //        
@@ -1104,7 +1106,11 @@ zoomHome.addTo(map);
    
       // popup 
       popup.setLatLng(featureEvent.latLng);
-      var thisColor= getActivityColor[featureEvent.data.activity_group]
+      var thisColor= getActivityColor[featureEvent.data.activity_group];
+//      var this_start_date= featureEvent.data.start_date;
+      
+//      console.log(this_start_date.toLocaleDateString("en-US"))
+      
 
       //date formatting conditional on if start and end dates are the same
       if (featureEvent.data.start_date_string == featureEvent.data.end_date_string){
