@@ -188,7 +188,6 @@
       </div>
 
     </div>
-  </div>
   <script>
     
 
@@ -196,12 +195,11 @@
     const  getActivityColor = {
       "Workshop": '#194B91',
       "Assist with infrastructure" : '#3A9F1D',
-      "Attend technical conference" : '#F1A400' ,
-      "Presentation": '#D62222' ,
-      "Tutorial" : '#2C292A' 
+      "Technical conference" : '#F1A400' ,
+      "Presentation or Tutorial": '#D62222' ,
     };
     //activity colors array. used by both the chart and the map.
-    var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Attend technical conference"], getActivityColor["Presentation"], getActivityColor["Tutorial"]];
+    var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Technical conference"], getActivityColor["Presentation or Tutorial"]];
     //var regionColors = ['#C3ACBA', '#B0BBC0', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
 
     
@@ -213,7 +211,7 @@
     // var sqlActivities = "SELECT * FROM nsrc_activities_jan23_geocoded"; // works
     // var sqlActivities = "SELECT * FROM nsrcallactivitiesigl_driveexample1"; // this works
     // var sqlActivities = "SELECT * FROM nsrcallactivitiesigl_driveexample1b"; // this works
-     var sqlActivities = "SELECT * FROM nsrcallactivitiesigl_driveexample5"; // nope
+     var sqlActivities = "SELECT * FROM nsrc_activities_12_04_2018"; // nope
     // var sqlActivities = "SELECT * FROM nsrcallactivitiesigl_driveexample"; // nope
     
 
@@ -713,7 +711,7 @@
     var activityStyle = new  carto.style.CartoCSS(`
         #layer {
           marker-width: 9;
-          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Attend technical conference", "Presentation", "Tutorial"), "=");
+          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Technical conference", "Presentation or Tutorial"), "=");
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
           marker-line-width: 0.5;

@@ -81,30 +81,6 @@
               <span class="caret"></span></button>
                 <ul id="StartYearBtn" class="dropdown-menu">
                   <li><a href="#">1990</a></li>
-                  <li><a href="#">1991</a></li>
-                  <li><a href="#">1992</a></li>
-                  <li><a href="#">1993</a></li>
-                  <li><a href="#">1994</a></li>
-                  <li><a href="#">1995</a></li>
-                  <li><a href="#">1996</a></li>
-                  <li><a href="#">1997</a></li>
-                  <li><a href="#">1998</a></li>
-                  <li><a href="#">1999</a></li>
-                  <li><a href="#">2000</a></li>
-                  <li><a href="#">2001</a></li>
-                  <li><a href="#">2002</a></li>
-                  <li><a href="#">2003</a></li>
-                  <li><a href="#">2004</a></li>
-                  <li><a href="#">2005</a></li>
-                  <li><a href="#">2006</a></li>
-                  <li><a href="#">2007</a></li>
-                  <li><a href="#">2008</a></li>
-                  <li><a href="#">2009</a></li>
-                  <li><a href="#">2010</a></li>
-                  <li><a href="#">2011</a></li>
-                  <li><a href="#">2012</a></li>
-                  <li><a href="#">2013</a></li>
-                  <li><a href="#">2014</a></li>
                   <li><a href="#">2015</a></li>
                   <li><a href="#">2016</a></li>
                   <li><a href="#">2017</a></li>
@@ -117,30 +93,6 @@
               <span class="caret"></span></button>
                 <ul id="EndYearBtn" class="dropdown-menu">
                   <li><a href="#">1990</a></li>
-                  <li><a href="#">1991</a></li>
-                  <li><a href="#">1992</a></li>
-                  <li><a href="#">1993</a></li>
-                  <li><a href="#">1994</a></li>
-                  <li><a href="#">1995</a></li>
-                  <li><a href="#">1996</a></li>
-                  <li><a href="#">1997</a></li>
-                  <li><a href="#">1998</a></li>
-                  <li><a href="#">1999</a></li>
-                  <li><a href="#">2000</a></li>
-                  <li><a href="#">2001</a></li>
-                  <li><a href="#">2002</a></li>
-                  <li><a href="#">2003</a></li>
-                  <li><a href="#">2004</a></li>
-                  <li><a href="#">2005</a></li>
-                  <li><a href="#">2006</a></li>
-                  <li><a href="#">2007</a></li>
-                  <li><a href="#">2008</a></li>
-                  <li><a href="#">2009</a></li>
-                  <li><a href="#">2010</a></li>
-                  <li><a href="#">2011</a></li>
-                  <li><a href="#">2012</a></li>
-                  <li><a href="#">2013</a></li>
-                  <li><a href="#">2014</a></li>
                   <li><a href="#">2015</a></li>
                   <li><a href="#">2016</a></li>
                   <li><a href="#">2017</a></li>
@@ -260,80 +212,15 @@
     	console.log(countryBoundLayer.getSource( ));
 
     	var regionsStyle = new  carto.style.CartoCSS(`
-	        #layer::glow[zoom>=3]{ 
+	        #layer{ 
 	          line-color: #fff3dc;
 	          line-width: 10;
 	          line-opacity: 0.5;
 	          image-filters: agg-stack-blur(20,20);
 
-	        line-color: ramp([region], (#C3ACBA, #F9CCA8, #B0BBC0, #F4BDAF, #EFD492, #EFD492, #B0BBC0, #8AC9C1, #A06177, #8C785D, #467378, #7C7C7C), ("Africa", "Europe", "Asia", "Middle East", "Central america and carribean", "South America", "Oceania", "North America", "Antarctica"), "=");
-	        }
-
-
-	        #layer::glow{ 
-	          //polygon-fill: #fce2af;
-	          polygon-opacity:0.2;
-	          line-color: #fce2af; // white glow on polyons
-	          line-width: 10;
-	          line-opacity: 1;
-	          image-filters: agg-stack-blur(5,5);
-	          line-join: round;
-	          line-cap: round;
-	        }
-
-	        #layer::glow[region="Africa"] {
-	            line-color: #C3ACBA;
-	            polygon-fill: #C3ACBA;
-	        }
-	        #layer::glow[region="Europe"] {
-	            line-color: #F9CCA8;
-	            polygon-fill: #F9CCA8;
-	        }
-	        #layer::glow[region="Asia"] {
-	            line-color: #B0BBC0;
-	            polygon-fill: #B0BBC0;
-	        }
-	        #layer::glow[region="Middle East"] {
-	            line-color: #F4BDAF;
-	            polygon-fill: #F4BDAF;
-	        }
-	        #layer::glow[region="Central america and carribean"] {
-	            line-color: #EFD492;
-	            polygon-fill: #EFD492;
-	        }
-	        #layer::glow[region="South America"] {
-	            line-color: #EFD492;
-	            polygon-fill: #EFD492;
-	        }
-	        #layer::glow[region="Oceania"] {
-	            line-color: #B0BBC0;
-	            polygon-fill: #B0BBC0;
-	        }
-	        #layer::glow[region="North America"] {
-	            line-color: #8AC9C1;
-	            polygon-fill: #8AC9C1;
-	        }
-	        #layer::glow[region="Antarctica"] {
-	            line-color: #FFFFFF;
-	            polygon-fill: #FFFFFF;
-	        }
-
-	        #layer::outline {
-	          line-width: 0.5;
-	          line-color: dimgray;    
-	        }
-
-	        #layer::crop{
-	          line-join: round;
-	          line-cap: round;
-	          polygon-opacity: 1;
-	          comp-op: dst-in; // only show destination layer parts that intersect with this source layer
-	        }
-
-	        // trying to get region labels to disappear to make space for country labels
-	        // #layer::text[zoom>=4] { 
-	        //         text-name: [none];
-	      `);
+	        line-color: black;
+	        }`
+    );
 
     	//background regions
 	    var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
