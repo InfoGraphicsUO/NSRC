@@ -432,7 +432,7 @@ a {
     overflow-x: hidden;
     direction: rtl;
     top: 6em;
-    bottom: 0.5em;
+    bottom: 7vh;
 }
 
 
@@ -500,6 +500,7 @@ a {
   padding-bottom: 2px;
   color: #2c292a;
   vertical-align: top;
+  background-color: white;
 }
 
 .fa-close {

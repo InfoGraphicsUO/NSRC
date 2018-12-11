@@ -842,7 +842,38 @@ zoomHome.addTo(map);
             text-size: 22;
           }
         }
+
+        #layer[region="Oceania"] {
+          text-dy: -30;
+          text-dx: -20;
+          [zoom > 2] {
+            text-dy: -60;
+            text-dx: -60;
+          }
+          [zoom > 3] {
+            text-dy: -120;
+            text-dx: -120;
+          }
+          [zoom > 4] {
+            text-dy: -240;
+            text-dx: -240;
+          }
+          [zoom > 5] {
+            text-dy: -500;
+            text-dx: -500;
+          }
+          [zoom > 6] {
+            text-dy: -1000;
+            text-dx: -1000;
+          }
+          [zoom > 7] {
+            text-dy: -2000;
+            text-dx: -2000;
+          }
+        }
       `);
+
+
     var regionsStyle = new  carto.style.CartoCSS(`
         #layer::glow{ 
           line-join: round;
