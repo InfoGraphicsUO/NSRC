@@ -54,91 +54,104 @@
   
 </head>
 
+
 <body>
-  <div class="wrapper" id="topnav">
-    <!-- top navbar -->             
-    <!-- top navbar -->
-       <div class="fixed-left">
+    <div class="container-fluid" >
+        <div class="col-sm-8"> 
+            <h1>NSRC Internet Development and Deployment</h1> 
+        </div>
+        <div class="col-sm-12 mobileShow">
+            <h6><i class="fa fa-exclamation-circle" style="color:darkgrey; font-size:110%;"></i> Hint:<br> 
+                On mobile, use two fingers to pan/zoom map.<br>
+                Open the menu for intreactive graphs.<br>
+                Filter the map by clicking on the graphs.<br>
+            </h6>
+            
+        </div>
+        <div class="col-4"> 
+         <div id="search" class="right col-4" >                <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search event name or location...">&nbsp;<button type="button" class="btn btn-default btn-sm"><i class="fas fa-search"></i></button>
 
-          <div id="nsrc">
-              <h1>NSRC Internet Development and Deployment</h1>
-          </div>
-          
-          <div id="search" class="widget">
-            <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search event name or location...">&nbsp;<button type="button" class="btn btn-default btn-sm"><i class="fas fa-search"></i></button>
-
-            <a href="javascript:resetLayerQueryS();">
+                <a href="javascript:resetLayerQueryS();">
                   <button type="button" class="btn btn-default btn-sm" style="color: 'white';">Reset</button>
-               </a>  
+                </a>
+
                <button class="btn btn-default btn-sm" onclick="takeScreenShot()">Save Map</button>
                <div class="checkboxes">
                    <input type="checkbox" id="resetWidgets"><span> Maintain filters</span>
               </div>
               <a href="" id='download'></a>
            </div>
-  </div>  
-    </div>
-  <div id="content">
- 
-    <div id="map"></div>
-
-    <!-- sidebar -->
-    <div class="btn btn-default btn-sm toggle-side">
-        <i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-right" ></i>
-    </div>
-         
-    <nav id="sidebar">
-<!--        <button class="btn btn-default btn-sm close-side" ><strong>&#x25AF;&nbsp;</strong><i class="fas fa-arrow-left" ></i></button>--> 
-    <button class="btn btn-default btn-sm close-side" ><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-left" ></i></button>
-
-     <div id="widgets">
-      <div id="numActivityWidget" class="widget widget-formula">
-        <p>
-           <span class="js-activity-count" id="activity-count-result" style="font-size: 1.1em">xxx</span> visible activities 
-        </p>
-        <h6><i class="fa fa-exclamation-circle" style="color:darkgrey; font-size:110%;"></i> Hint:&nbsp; Filter the map by clicking on the graphs. 
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        Use <small><b>SHIFT</b></small> to select multiple attributes.
-        </h6>
-      </div>
-
-      <div id="TimeSeriesWidget" class="widget">
-        <h1>Activities by year</h1>
-        <h6>Move slider to filter activities on the map.</h6>
-        <div id="timeSliderWidget"> 
-               <div id="slider"><!--Slider goes here --></div>
         </div>
-      </div> <!-- End Time Series Widget -->
+    </div>
+    
+    <div class="container-fluid" >
 
-      <div id="ActivityTypeWidget" class="widget">
-        <h1>Activities by type</h1>
-          <div id="activityTypesChart">
-            <!-- chart goes here -->
+        <div id="map">
+             <div id = "togglebutton" class="btn btn-default btn-sm toggle-side">
+            <i class="fas fa-bars" ></i>&nbsp;<i class="fas fa-arrow-right fa-sm" ></i>
+            </div>
+        </div>
+
+        
+        
+        
+        <!-- sidebar -->
+        <nav id="sidebar">
+            <div id="innerSidebar"> 
+    <!--        <button class="btn btn-default btn-sm close-side" ><strong>&#x25AF;&nbsp;</strong><i class="fas fa-arrow-left" ></i></button>--> 
+        <button class="btn btn-default btn-sm close-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-left" ></i></button>
+
+         <div id="widgets">
+          <div id="numActivityWidget" class="widget widget-formula">
+            <p>
+               <span class="js-activity-count" id="activity-count-result" style="font-size: 1.1em">xxx</span> visible activities 
+            </p>
+            <h6><i class="fa fa-exclamation-circle" style="color:darkgrey; font-size:110%;"></i> Hint:&nbsp; Filter the map by clicking on the graphs. 
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <span class = mobileHide>Use <small><b>SHIFT</b></small> to select multiple attributes.</span>
+            </h6>
           </div>
-          <div class = "buttonDiv"> 
-            <a href="javascript:resetLayerQueryA();">
-              <button type="button" class="btn btn-default btn-sm topright2" style="font-size: .75em;">Reset</button>
-            </a> 
-          </div> <!-- end button div -->
-      </div> <!-- end ActivityTypeWidget -->
 
-      <div id="RegionsWidget" class="widget">
-        <h1>Activities by region</h1>     
-        <div id="regionsChart"> 
-          <!-- chart goes here -->
-        </div>
-        <div class = "buttonDiv"> 
-        <a href="javascript:resetLayerQueryR();">
-              <button type="button" class="btn btn-default btn-sm topright2" style="font-size: .75em;">Reset</button>
-        </a>
-      </div>
-        <div id="regions_c" class="bottomleft">
-          <input type="checkbox" checked="true" id="showRegions" name="showRegions" onclick="showRegionsF();"/> Toggle regions
-        </div>
-      </div> <!-- End RegionsWidget -->
-    </div> <!-- End Widgets -->
-  </nav>
-  </div> <!-- End Container -->
+          <div id="TimeSeriesWidget" class="widget">
+            <h1>Activities by year</h1>
+            <h6>Move slider to filter activities on the map.</h6>
+            <div id="timeSliderWidget"> 
+                   <div id="slider"><!--Slider goes here --></div>
+            </div>
+          </div> <!-- End Time Series Widget -->
+
+          <div id="ActivityTypeWidget" class="widget">
+            <h1>Activities by type</h1>
+              <div id="activityTypesChart">
+                <!-- chart goes here -->
+              </div>
+              <div class = "buttonDiv"> 
+                <a href="javascript:resetLayerQueryA();">
+                  <button type="button" class="btn btn-default btn-sm topright2" style="font-size: .75em;">Reset</button>
+                </a> 
+              </div> <!-- end button div -->
+          </div> <!-- end ActivityTypeWidget -->
+
+          <div id="RegionsWidget" class="widget">
+            <h1>Activities by region</h1>     
+            <div id="regionsChart"> 
+              <!-- chart goes here -->
+            </div>
+            <div class = "buttonDiv"> 
+            <a href="javascript:resetLayerQueryR();">
+                  <button type="button" class="btn btn-default btn-sm topright2" style="font-size: .75em;">Reset</button>
+            </a>
+          </div>
+            <div id="regions_c" class="bottomleft">
+              <input type="checkbox" checked="true" id="showRegions" name="showRegions" onclick="showRegionsF();"/> Toggle regions
+            </div>
+          </div> <!-- End RegionsWidget -->
+        </div> <!-- End Widgets -->
+        </div> <!-- end inner sidebar -->
+      </nav> <!-- End sidebar -->
+
+ </div> <!-- End container-fluid-->
+
   <script type="sql/html" id="sql_template1">
     WITH 
      data as (
@@ -203,10 +216,14 @@ var takeScreenShot = function() {
       div.innerHTML = "<center><h4>NSRC Internet Development and Deployment</h4></center><br>" + calStartDate + " to " + calEndDate +"<br><h6><b>Region Filters:</b></h6>" +  regions +"<h6><b>Activity Filters:</b></h6>" 
       for (a in getActivityColor) {
         if (typeSelectionList.includes(a) || typeSelectionList.length == 0) {
-          div.innerHTML +=
-              '<i style="background:' + getActivityColor[a] + '"></i> ' + a+'<br>';
+//          div.innerHTML +=
+//              '<i style="background-color:' + getActivityColor[a] + ';"></i> ' + a+'<br>';
+//          }
+          
+            div.innerHTML +=
+              '<i style="color:' + getActivityColor[a] + ';" class="fas fa-circle fa-sm"></i> ' + a+'<br>';
           }
-        }
+      }
       return div;
       };
 
@@ -438,15 +455,23 @@ var takeScreenShot = function() {
     var lat = -15;
     var lng = -22;
     var zoom = 2;
-    var map = L.map('map', {zoomControl: false, attributionControl: false}).setView([lat, lng], zoom); // uses a custom zoom control
+    if (!L.Browser.mobile){
+        zoom = 0;
+    }
       
-    // map initialization  
-    map.setMaxBounds([
-         [-90, -Infinity],
-        [70, Infinity]
-        ]);
-    map.setMinZoom(2);
-    map.setMaxZoom(8);
+
+      
+    var map = L.map('map', {zoomControl: false, attributionControl: false, dragging: !L.Browser.mobile}).setView([lat, lng], zoom); // uses a custom zoom control
+      
+    // map initialization, set limits if not on mobile
+    if (!L.Browser.mobile){
+        map.setMaxBounds([
+             [-90, -Infinity],
+            [70, Infinity]
+            ]);
+        map.setMinZoom(2);
+        map.setMaxZoom(8);
+    }
 
     // custom zoom bar control that includes a Zoom Home function
 L.Control.zoomHome = L.Control.extend({
@@ -543,26 +568,16 @@ zoomHome.addTo(map);
       username: 'infographics'
     });
 
-    var attr = L.control({position: 'bottomleft'});
+    var attr = L.control({position: 'bottomright'});
         attr.onAdd = function (map) {
         var div = L.DomUtil.create('attr', 'attr');
 
-        div.innerHTML = 'Interactive map created by <a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab, Department of Geography</a>'
-
-        return div;
-    };
-
-    var attr2 = L.control({position: 'bottomright'});
-        attr2.onAdd = function (map) {
-        var div = L.DomUtil.create('attr', 'attr');
-
-        div.innerHTML = '<a href="https://carto.com/developers/carto-js/v3/">CARTO.js</a> | <a href="https://www.highcharts.com/">HighCharts</a> | <a href="https://leafletjs.com/">Leaflet</a>'
+        div.innerHTML = 'Interactive map created by <a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab, Department of Geography</a> | <a href="https://carto.com/developers/carto-js/v3/">CARTO.js</a> | <a href="https://www.highcharts.com/">HighCharts</a> | <a href="https://leafletjs.com/">Leaflet</a>'
 
         return div;
     };
 
     attr.addTo(map);
-    attr2.addTo(map);
 
     var regionsChart = new Highcharts.chart({
       chart: {
