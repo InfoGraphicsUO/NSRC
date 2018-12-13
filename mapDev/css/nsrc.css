@@ -6,12 +6,16 @@
 /*message for mobile only*/
 .mobileShow { display: none;}
 
-  /* Smartphone Portrait and Landscape */
-  @media only screen
-    and (min-device-width : 320px)
-    and (max-device-width : 480px){ 
-      .mobileShow {display:inherit;}
-  }
+/* Smartphone Portrait and Landscape */
+@media only screen
+and (min-device-width : 320px)
+and (max-device-width : 480px){ 
+  .mobileShow {display:inherit;}
+}
+
+
+/*message for when NOTE mobile*/
+.mobileHide { display: none;}
     
 html {
   box-sizing: border-box;
@@ -480,6 +484,10 @@ a {
         float:left;
         position: relative;
     }
+    
+    #map {
+      height: 50vh;
+    }
 
 }
 
@@ -494,12 +502,6 @@ a {
 }
 /*
 
-.navbar {
-  background-color: white;
-}
-*/
-
-
 
 /*the button when the panel is closed*/
 .toggle-side{
@@ -513,18 +515,8 @@ a {
   background-color:white; 
   border: rgba(0,0,0,0.2) 2px solid;
   margin: 10px !important;
-    z-index: 9999;
-
 }
 
-/*
-    position:absolute;
-    overflow-y: auto;
-    overflow-x: hidden;
-    direction: rtl;
-    top: 0;
-    bottom: 7vh;
-*/
 
 /*text alignment within the open panel button*/
 .toggle-side .fas{
@@ -593,12 +585,6 @@ a {
 
 }
 
-/*
-.legend .fas{
-    background-color: red;
-
-}
-*/
 
 
 html {
