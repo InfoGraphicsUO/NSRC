@@ -474,7 +474,7 @@ a {
     overflow-x: hidden;
     direction: rtl;
     top: 0;
-    bottom: 1vh;
+    bottom: 5px;
 }
 
 /* uses relative so the button has an anchor*/
