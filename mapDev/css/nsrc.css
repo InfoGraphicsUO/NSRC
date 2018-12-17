@@ -3,22 +3,6 @@
   padding: 0px;
 }  
 
-/*message for mobile only*/
-.mobileShow { display: none;}
-
-/* Smartphone Portrait and Landscape */
-@media only screen
-and (min-device-width : 320px)
-and (max-device-width : 480px){ 
-  .mobileShow {
-      display:inherit;
-      margin-left: 0px;
-    }
-}
-
-
-/*message for when NOTE mobile*/
-.mobileHide { display: none;}
     
 html {
   box-sizing: border-box;
@@ -281,10 +265,8 @@ h6 {
 
 
 #map {
-
   flex: 1;
   position:relative;
-
   width: 100%;
   z-index: 0;
   top: 0px;
@@ -483,31 +465,6 @@ a {
 
 }
 
-
-@media (max-width: 768px) {
-    #sidebar {
-        display: none;
-        overflow-y: scroll;
-        padding-left: 50px;
-        height:auto;
-    }
-   
-
-    #nsrc {
-     padding-left: 0;
-    }
-    
-    #search{
-        float:left;
-        position: relative;
-    }
-    
-    #map {
-      height: 50vh;
-    }
-    
-}
-
 .attr {
   bottom: -10px;
   padding: 3px;
@@ -619,4 +576,45 @@ html {
 
 #topnav {
   height: 90px;
+}
+
+/*message for mobile only*/
+.mobileShow { display: none;}
+
+/* Smartphone Portrait and Landscape */
+@media only screen
+and (min-device-width : 320px)
+and (max-device-width : 480px){ 
+  .mobileShow {
+      display:inherit;
+      margin-left: 0px;
+    }
+    /*message for when NOT mobile*/
+   .mobileHide { 
+       display: none;
+    }
+}
+
+
+@media (max-width: 768px) {
+    #sidebar {
+        display: none;
+        overflow-y: scroll;
+        padding-left: 50px;
+        height:auto;
+    }
+   
+
+    #nsrc {
+     padding-left: 0;
+    }
+    
+    #search{
+        float:left;
+        position: relative;
+    }
+    
+    #map {
+      height: 50vh;
+    }
 }
