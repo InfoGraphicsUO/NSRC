@@ -43,6 +43,11 @@
  <!-- slider src -->
   <link href="src/noUiSlider-12.0.0/distribute/nouislider.css" rel="stylesheet">
   <script src="src/noUiSlider-12.0.0/distribute/nouislider.js"></script>
+    
+<!--
+   Leaflet.TouchHover 
+  <script src="src/Control.TouchHover.js"></script>
+-->
 
   <!-- screen capture -->
   <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
@@ -299,7 +304,7 @@ var takeScreenShot = function() {
 
     var activityDataset = new carto.source.SQL(sqlActivities);
     var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
-    var activitiesHighlight = new carto.source.SQL(sqlActivities);
+    //var activitiesHighlight = new carto.source.SQL(sqlActivities);
       
      //** BOUNDS **// 
      // bounds example: https://bl.ocks.org/ivanmalagon/4c6607df493cca652624e094568593ec  from https://gis.stackexchange.com/questions/274352/fitting-bounds-with-carto-js
@@ -448,7 +453,7 @@ var takeScreenShot = function() {
     var lat = -15;
     var lng = -22;
     var zoom = 2;
-    if (!L.Browser.mobile){
+    if (L.Browser.mobile){
         zoom = 0;
     }
       
@@ -1107,23 +1112,23 @@ zoomHome.addTo(map);
         }
       `);
       
-    var activityHighlightStyle = new  carto.style.CartoCSS(`
-        #layer {
-          marker-width: 9;
-          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Technical conference", "Presentation or Tutorial"), "=");
-          marker-fill: transparent;
-          marker-fill-opacity: 1;
-          marker-allow-overlap: true;
-          marker-line-width: 4;
-          marker-line-color: #ffff00;
-          [zoom > 3] {
-            marker-width: 15;
-          }
-          [zoom > 6] {
-            marker-width: 20;
-          }
-        }
-      `);
+//    var activityHighlightStyle = new  carto.style.CartoCSS(`
+//        #layer {
+//          marker-width: 9;
+//          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Technical conference", "Presentation or Tutorial"), "=");
+//          marker-fill: transparent;
+//          marker-fill-opacity: 1;
+//          marker-allow-overlap: true;
+//          marker-line-width: 4;
+//          marker-line-color: #ffff00;
+//          [zoom > 3] {
+//            marker-width: 15;
+//          }
+//          [zoom > 6] {
+//            marker-width: 20;
+//          }
+//        }
+//      `);
 
      
 
@@ -1132,34 +1137,23 @@ zoomHome.addTo(map);
           featureOverColumns: ['activity','activity_group','start_date', 'end_date','start_date_string','end_date_string', 'city', 'country']
     });
       
-    var highlightLayer = new carto.layer.Layer(activitiesHighlight, activityHighlightStyle);
-    var leafletHighlightLayer;
-    var highlightID =  '-99'
-    activitiesHighlight.setQuery(sqlActivities + ' AND n.cartodb_id =' + highlightID); // initally none should match
-    
+//    var highlightLayer = new carto.layer.Layer(activitiesHighlight, activityHighlightStyle);
+//    var leafletHighlightLayer;
+//    var highlightID =  '-99'
+//    activitiesHighlight.setQuery(sqlActivities + ' AND n.cartodb_id =' + highlightID); // initally none should match
+//    
 
     var popup = L.popup();
     //open popup - note featureover is a carto.js function, not a leaflet function.
     activityLayer.on('featureOver', function(featureEvent) {
        
-       // if (typeof highlight !== 'undefined') {
-       //       map.removeLayer(highlight);
-       //     }
-  //This draws a yellow dot UNDER THE CURSOR
-        // highlight = L.circle(featureEvent.latLng, {
-        //     radius: 20000,
-        //     color: '#ff0',
-        //     fillColor: '#ff0',
-        //     fillOpacity: 0.5
-        // }).addTo(map);
-
-       //check if the feature has changed, if so, update
-       if (highlightID != featureEvent.data.cartodb_id ){
-               highlightID = featureEvent.data.cartodb_id;
-               console.log("new highlight query for ID " + highlightID )
-               newHighlightSQL =  sqlActivities + ' AND n.cartodb_id = ' + highlightID;
-               activitiesHighlight.setQuery(newHighlightSQL);
-       }
+//       //check if the feature has changed, if so, update
+//       if (highlightID != featureEvent.data.cartodb_id ){
+//               highlightID = featureEvent.data.cartodb_id;
+//               console.log("new highlight query for ID " + highlightID )
+//               newHighlightSQL =  sqlActivities + ' AND n.cartodb_id = ' + highlightID;
+//               activitiesHighlight.setQuery(newHighlightSQL);
+//       }
    
       // popup 
       popup.setLatLng(featureEvent.latLng);
@@ -1185,9 +1179,8 @@ zoomHome.addTo(map);
       if (popup && map) {
         map.closePopup(popup);
       }
-       highlightID =  '-99'
-       activitiesHighlight.setQuery(sqlActivities + ' AND n.cartodb_id =' + highlightID); // set so none match
-       //map.removeLayer(highlight);
+//       highlightID =  '-99'
+//       activitiesHighlight.setQuery(sqlActivities + ' AND n.cartodb_id =' + highlightID); // set so none match
     });
 
 
@@ -1458,8 +1451,8 @@ zoomHome.addTo(map);
     client.getLeafletLayer().addTo(map);  
       
     // for highlights. is empty at first.
-    client3.addLayer(highlightLayer); 
-    client3.getLeafletLayer().addTo(map);  
+//    client3.addLayer(highlightLayer); 
+//    client3.getLeafletLayer().addTo(map);  
    
     // Add dataviews for highcharts queries to client
     client.addDataview(activityTypesDataview);

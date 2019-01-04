@@ -580,6 +580,10 @@ html {
 
 /*message for mobile only*/
 .mobileShow { display: none;}
+/*message for desktop only*/
+.mobileHide { 
+       display: inherit;
+    }
 
 /* Smartphone Portrait and Landscape */
 @media only screen
@@ -614,7 +618,12 @@ and (max-device-width : 480px){
         position: relative;
     }
     
+    /* h1 used for title*/
+    .h1, h1 {
+        font-size: 22px;
+    }
+    
     #map {
-      height: 50vh;
+      height: 60vh;
     }
 }
