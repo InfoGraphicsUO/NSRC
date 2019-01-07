@@ -710,6 +710,7 @@ zoomHome.addTo(map);
 //    var sqlCountries =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM nsrcregions`  // PRETTY SURE THIS IS NEVER USED? DELTE?
     var sqlCountryBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM country_bound`
     var sqlStateBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_admin_1_states`
+    var sqlCity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, name, rank_max, adm0cap, labelrank FROM ne_50m_populated_places_simple`
     var sqlOcean =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_ocean`
     
 
@@ -723,7 +724,7 @@ zoomHome.addTo(map);
     `);
       
     var oceanLayer = new carto.layer.Layer(oceansData, oceanStyle);
-    // end ocean layer 
+    // end ocean layer
       
       
     //  state layer 
@@ -751,7 +752,51 @@ zoomHome.addTo(map);
       
     var stateLayer = new carto.layer.Layer(stateData, stateStyle);
     var stateBorderLayer = new carto.layer.Layer(stateData, stateBorderStyle);
-    // end state layer   
+    // end state layer
+      
+      
+   //  city layer 
+    var cityData = new carto.source.SQL(sqlCity);
+    var cityStyle = new  carto.style.CartoCSS(`
+    #layer {
+          marker-allow-overlap: true;
+          marker-line-width: 0.5;
+          marker-line-color: #FFFFFF;
+          marker-line-opacity: 0.5;
+          marker-fill-opacity: 0;
+          marker-fill: #444444;
+          marker-width: 0;  
+        [zoom>=4][adm0cap>=1][rank_max>8]{
+            marker-fill-opacity: 1;
+            marker-width: 6;
+
+        }
+        [zoom>=5][adm0cap=1][rank_max>8]{
+            marker-fill-opacity: 1;
+            marker-width: 10;
+        }
+    }
+    #layer::labels[zoom>=4][adm0cap=1][labelrank<=4] {
+        text-name: [name];
+        text-face-name: "Lato Bold";
+        text-size: 11;
+        text-fill: #444444;
+        text-label-position-tolerance: 10;
+        text-halo-radius: 0;
+        text-dy: -10;
+        text-dx: -5;
+        text-allow-overlap: false;
+        text-placement: point;
+        text-placement-type: dummy;
+    }
+
+
+
+    `);
+      
+    var cityLayer = new carto.layer.Layer(cityData, cityStyle);
+    // end city layer   
+      
 
     // country layer
     var countryBoundDataset = new carto.source.SQL(sqlCountryBound);
@@ -776,9 +821,9 @@ zoomHome.addTo(map);
             text-allow-overlap: false;
             text-character-spacing: 1.5;
             text-wrap-width:10;
-            text-placement-type: simple;
-            text-avoid-edges: true;
-            text-label-position-tolerance: 0;
+            text-placement: interior;
+            text-avoid-edges: false;
+            text-label-position-tolerance: 10;
 
           
             [zoom>=4]{
@@ -794,8 +839,9 @@ zoomHome.addTo(map);
     var countryBorder = new  carto.style.CartoCSS(`
         #layer::polygon {
             polygon-fill: transparent;
-            line-color: grey;
-            line-opacity: 0.7;
+            polygon-gamma: 1;
+            line-color: black;
+            line-opacity: 1;
             [zoom>=4]{
                 line-width: 3;
 
@@ -1440,7 +1486,7 @@ zoomHome.addTo(map);
       
     //  Second client that doesn't refresh, just for base layers
     // Add all the layers to the client in the desired order
-    client2.addLayers([countryBorderLayer, stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, regionsLabelLayer]);
+    client2.addLayers([countryBorderLayer, stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, cityLayer, regionsLabelLayer]);
     // Group all the layers on the client as tiles and add them to the map object. 
     var baseLayers = client2.getLeafletLayer(); // get it as a leaflet layer
     baseLayers.addTo(map); // add it to the map
