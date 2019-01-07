@@ -79,6 +79,10 @@
                 </a>
 
                <button class="btn btn-default btn-sm" onclick="takeScreenShot()">Save Map</button>
+               <select id="fileType" class="btn btn-default btn-sm">
+				  <option value="png">PNG</option>
+				  <option value="pdf">PDF</option>
+				</select>
                <div class="checkboxes">
                    <input type="checkbox" id="resetWidgets"><span> Maintain filters</span>
               </div>
@@ -237,8 +241,8 @@ var takeScreenShot = function() {
               var context=tempcanvas.getContext('2d');
               context.drawImage(canvas, 0,0);
               var link = $('#download').get(0);
-              link.href=tempcanvas.toDataURL('image/png');   //function blocks CORS
-              link.download = 'NSRCmap.png';
+              link.href=tempcanvas.toDataURL('image/' + document.getElementById("fileType").value);   //function blocks CORS
+              link.download = 'NSRCmap.' + document.getElementById("fileType").value;
               link.click();
           }
       });
