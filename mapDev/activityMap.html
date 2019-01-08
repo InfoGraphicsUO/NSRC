@@ -723,7 +723,7 @@ zoomHome.addTo(map);
 //    var sqlCountries =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM nsrcregions`  // PRETTY SURE THIS IS NEVER USED? DELTE?
     var sqlCountryBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM country_bound`
     var sqlStateBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_admin_1_states`
-    var sqlCity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, name, rank_max, adm0cap, labelrank FROM ne_50m_populated_places_simple`
+    var sqlCity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, name, rank_max, scalerank, adm0cap, labelrank FROM ne_50m_populated_places_simple`
     var sqlOcean =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_ocean`
     
 
@@ -792,7 +792,7 @@ zoomHome.addTo(map);
         }
 
         [adm0cap=0]{
-            [zoom>=5][rank_max=13]{
+            [zoom>=5][rank_max>13]{
                 marker-fill-opacity: 0.4;
                 marker-width:8;
             }
@@ -820,7 +820,7 @@ zoomHome.addTo(map);
                 text-opacity: 0.4;
             }
         }
-        [adm0cap>=0][zoom>=5][rank_max=13]{
+        [adm0cap>=0][zoom>=5][rank_max>13]{
                 text-opacity: 0.4;
             }
     }
