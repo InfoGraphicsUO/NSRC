@@ -285,7 +285,7 @@ var takeScreenShot = function() {
       "Presentation or Tutorial" : '#7F1919' 
     }; //#3e393b grey
     //activity colors array. used by both the chart and the map.
-    var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Technical conference"], getActivityColor["Presentation or Tutorial"] ];
+    var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Presentation or Tutorial"], getActivityColor["Technical conference"] ];
     
     //region colors used for map labels (darker shades) 
     var regionLabelColors = ['#C3ACBA', '#f8c398', '#f0a491', 'transparent', '#edce83', '#a09c57', '#8AC9C1', '#a09c57', 'transparent']
@@ -1184,7 +1184,7 @@ zoomHome.addTo(map);
     var activityStyle = new  carto.style.CartoCSS(`
         #layer {
           marker-width: 9;
-          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Technical conference", "Presentation or Tutorial"), "=");
+          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Presentation or Tutorial","Technical conference"), "=");
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
