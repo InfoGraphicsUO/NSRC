@@ -78,12 +78,13 @@
                 <a href="javascript:resetLayerQueryS();">
                   <button type="button" class="btn btn-default btn-sm" style="color: 'white';">Reset</button>
                 </a>
-
-               <button class="btn btn-default btn-sm" onclick="takeScreenShot()">Save Map</button>
-               <select id="fileType" class="btn btn-default btn-sm">
-				  <option value="png">PNG</option>
-				  <option value="pdf">PDF</option>
-				</select>
+               <div class="dropdown" style="float:right; margin-left:2px;">
+                <button class="btn btn-default btn-sm">Save Map</button>
+                <div class="dropdown-content">
+                <a onclick="takeScreenShot('png')">PNG</a>
+                <a onclick="takeScreenShot('pdf')">PDF</a>
+                </div>
+              </div>
                <div class="checkboxes">
                    <input type="checkbox" id="resetWidgets"><span> Maintain filters</span>
               </div>
@@ -197,7 +198,7 @@
   </script>
   <script>
     
-var takeScreenShot = function() {
+var takeScreenShot = function(fileType) {
       // of dates are untouched they are null
       if (calStartDate == null || calEndDate == null) {
         calStartDate = 1990;
@@ -243,19 +244,19 @@ var takeScreenShot = function() {
               var context=tempcanvas.getContext('2d');
               context.drawImage(canvas, 0,0);
               var link = $('#download').get(0);
-	          link.href=tempcanvas.toDataURL('image/png');   //function blocks CORS
-              if (document.getElementById("fileType").value == 'png') {
+	            link.href=tempcanvas.toDataURL('image/png');   //function blocks CORS
+              if (fileType == 'png') {
 	              link.download = 'NSRCmap.png';
 	              link.click();
           	  }
           	  else {
-				  var pdf = new jsPDF({
-            orientation: 'landscape',
-            unit: 'px',
-            format: [tempcanvas.width/1.7, tempcanvas.height/1.7]
-          })
-				  pdf.addImage(link.href, 'PNG',15,8);
-				  pdf.save("NSRCmap.pdf");
+    				    var pdf = new jsPDF({
+                orientation: 'landscape',
+                unit: 'px',
+                format: [tempcanvas.width/1.7, tempcanvas.height/1.7]
+                })
+      				  pdf.addImage(link.href, 'PNG',15,8);
+      				  pdf.save("NSRCmap.pdf");
           	  }
           }
       });
