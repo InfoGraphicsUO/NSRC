@@ -289,7 +289,7 @@ var takeScreenShot = function() {
       "Presentation or Tutorial" : '#7F1919' 
     }; //#3e393b grey
     //activity colors array. used by both the chart and the map.
-    var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Technical conference"], getActivityColor["Presentation or Tutorial"] ];
+    var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Presentation or Tutorial"], getActivityColor["Technical conference"] ];
     
     //region colors used for map labels (darker shades) 
     var regionLabelColors = ['#C3ACBA', '#f8c398', '#f0a491', 'transparent', '#edce83', '#a09c57', '#8AC9C1', '#a09c57', 'transparent']
@@ -426,11 +426,14 @@ var takeScreenShot = function() {
                   point.update({color: '#CCCCCC'}); // make grey
                 }else{
                   point.update({color: getActivityColor[point.name]}); // else get color
+                  console.log("clicked on" + point.name)
                 }
               }
           }
             //console.log(typeSelectionList); // print the full list
+            console.log("clicked on" + point.name + " should be redrawing the widget")
             runLayerQuery();
+ 
           }
         }
       }
@@ -776,13 +779,13 @@ zoomHome.addTo(map);
     var cityData = new carto.source.SQL(sqlCity);
     var cityStyle = new  carto.style.CartoCSS(`
     #layer {
-          marker-allow-overlap: false;
+          marker-allow-overlap: true;
           marker-line-width: 0.5;
           marker-line-color: #FFFFFF;
           marker-line-opacity: 0.5;
           marker-fill: #444444;
           marker-fill-opacity: 0;
-          marker-width: 0;  
+          marker-width: 0;
         [adm0cap>=1]{
             marker-file: url('https://s3.amazonaws.com/com.cartodb.users-assets.production/maki-icons/star-18.svg');
             [zoom>=4][rank_max>8]{
@@ -809,24 +812,39 @@ zoomHome.addTo(map);
     #layer::labels{
         text-name: [name];
         text-face-name: "Lato Bold";
-        text-size: 11;
+        text-placements: "NE,SE,NW,SW,S,N,E,W,11,9,8";
         text-fill: #444444;
         text-label-position-tolerance: 5;
         text-halo-radius: 0;
-        text-dy: -8;
-        text-dx: -5;
-        text-allow-overlap: true;
+        text-dy: 10;
+        text-dx: 10;
+        text-allow-overlap: false;
         text-placement: point;
         text-placement-type: dummy;
         text-opacity: 0;
-        [adm0cap>=1][rank_max>8][zoom>=4]{
+        [adm0cap=1][rank_max>8]{
+            text-opacity: 0.4;
             [zoom>=4]{
-                text-opacity: 0.4;
+                text-label-position-tolerance: 10;
+                text-dy: 10;
+                text-dx: 10;
+            }
+            [zoom>=6]{
+                text-label-position-tolerance: 20;
+                text-dy: 14;
+                text-dx: 14;
             }
         }
-        [adm0cap>=0][zoom>=5][rank_max>13]{
+        [adm0cap=0][rank_max>13]{
                 text-opacity: 0.4;
+            [zoom>=4]{
+                text-label-position-tolerance: 8;
             }
+            [zoom>=6]{
+                text-label-position-tolerance: 12;
+            }
+                
+       }
     }
 
 
@@ -846,7 +864,6 @@ zoomHome.addTo(map);
             line-opacity: 0.7;
             [zoom>=4]{
                 line-width: 3;
-
             }
         }
 
@@ -866,18 +883,19 @@ zoomHome.addTo(map);
                     }
             [zoom>=6]{
                       text-size: 19;
-                      text-character-spacing: 8;
+                      text-character-spacing: 7;
                     }
         }
      `);
     var countryBorder = new  carto.style.CartoCSS(`
         #layer::polygon {
+            line-width: 1;
             polygon-fill: transparent;
             polygon-gamma: 1;
-            line-color: black;
-            line-opacity: 1;
+            line-color: dimgrey;
+            line-opacity: 0.2;
             [zoom>=4]{
-                line-width: 3;
+                line-width: 2;
 
             }
         }
@@ -925,8 +943,8 @@ zoomHome.addTo(map);
             text-character-spacing: 3;
             text-size: 12;
             text-fill: ramp([region], (`+regionLabelColors+`), ("Africa", "Europe", "Middle East", "Central america and carribean", "South America","Oceania","North America","Asia","Antarctica"), "=");
-            text-label-position-tolerance: 0;
-            text-allow-overlap: false;
+            text-label-position-tolerance: 100;
+            text-allow-overlap: true;
             text-wrap-width: 30;
           [zoom > 4] {
             text-size: 20;
@@ -1169,8 +1187,10 @@ zoomHome.addTo(map);
             if (document.getElementById('showRegions').checked == true) 
             {
               regionsLayer.show();
+              countryBorderLayer.hide();
             } else {
               regionsLayer.hide();
+              countryBorderLayer.show();
             }
           }
       
@@ -1186,7 +1206,7 @@ zoomHome.addTo(map);
     var activityStyle = new  carto.style.CartoCSS(`
         #layer {
           marker-width: 9;
-          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Technical conference", "Presentation or Tutorial"), "=");
+          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Presentation or Tutorial","Technical conference"), "=");
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
@@ -1529,8 +1549,9 @@ zoomHome.addTo(map);
       
     //  Second client that doesn't refresh, just for base layers
     // Add all the layers to the client in the desired order
-    client2.addLayers([countryBorderLayer, stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, cityLayer, regionsLabelLayer]);
-    showCities(); // check if cities should be visigle or not
+    client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, cityLayer, regionsLabelLayer]);
+    showCities(); // check if cities should be visible or not
+    showRegionsF(); // check if regions should be visible or not
     
     // Group all the layers on the client as tiles and add them to the map object. 
     var baseLayers = client2.getLeafletLayer(); // get it as a leaflet layer
