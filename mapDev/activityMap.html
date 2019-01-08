@@ -146,7 +146,8 @@
             </a>
           </div>
             <div id="regions_c" class="bottomleft">
-              <input type="checkbox" checked="true" id="showRegions" name="showRegions" onclick="showRegionsF();"/> Toggle regions
+              <input type="checkbox" checked="true" id="showRegions" name="showRegions" onclick="showRegionsF();"/> Toggle regions <br>
+              <input type="checkbox" id="showCities" name="showCities" onclick="showCities();"/> Toggle cities
             </div>
           </div> <!-- End RegionsWidget -->
         </div> <!-- End Widgets -->
@@ -771,35 +772,57 @@ zoomHome.addTo(map);
     var cityData = new carto.source.SQL(sqlCity);
     var cityStyle = new  carto.style.CartoCSS(`
     #layer {
-          marker-allow-overlap: true;
+          marker-allow-overlap: false;
           marker-line-width: 0.5;
           marker-line-color: #FFFFFF;
           marker-line-opacity: 0.5;
-          marker-fill-opacity: 0;
           marker-fill: #444444;
+          marker-fill-opacity: 0;
           marker-width: 0;  
-        [zoom>=4][adm0cap>=1][rank_max>8]{
-            marker-fill-opacity: 1;
-            marker-width: 6;
-
+        [adm0cap>=1]{
+            marker-file: url('https://s3.amazonaws.com/com.cartodb.users-assets.production/maki-icons/star-18.svg');
+            [zoom>=4][rank_max>8]{
+                marker-fill-opacity: 0.4;
+                marker-width: 12;
+            }
+            [zoom>=5][adm0cap=1][rank_max>8]{
+                marker-fill-opacity: 0.4;
+                marker-width: 16;
+            }
         }
-        [zoom>=5][adm0cap=1][rank_max>8]{
-            marker-fill-opacity: 1;
-            marker-width: 10;
+
+        [adm0cap=0]{
+            [zoom>=5][rank_max=13]{
+                marker-fill-opacity: 0.4;
+                marker-width:8;
+            }
+            [zoom>=6][rank_max>13]{
+                marker-fill-opacity: 0.4;
+                marker-width: 10;
+            }
         }
     }
-    #layer::labels[zoom>=4][adm0cap=1][labelrank<=4] {
+    #layer::labels{
         text-name: [name];
         text-face-name: "Lato Bold";
         text-size: 11;
         text-fill: #444444;
-        text-label-position-tolerance: 10;
+        text-label-position-tolerance: 5;
         text-halo-radius: 0;
-        text-dy: -10;
+        text-dy: -8;
         text-dx: -5;
-        text-allow-overlap: false;
+        text-allow-overlap: true;
         text-placement: point;
         text-placement-type: dummy;
+        text-opacity: 0;
+        [adm0cap>=1][rank_max>8][zoom>=4]{
+            [zoom>=4]{
+                text-opacity: 0.4;
+            }
+        }
+        [adm0cap>=0][zoom>=5][rank_max=13]{
+                text-opacity: 0.4;
+            }
     }
 
 
@@ -826,19 +849,14 @@ zoomHome.addTo(map);
         #layer::labels[zoom>=4]{
             text-name: [name];
             text-face-name: "Lato Bold";
-            text-size: 9;
             text-fill: black;
             text-opacity: 0.4;
-
             text-allow-overlap: false;
-            text-character-spacing: 1.5;
             text-wrap-width:10;
             text-placement: interior;
-            text-avoid-edges: false;
+            text-avoid-edges: true;
             text-label-position-tolerance: 10;
-
-          
-            [zoom>=4]{
+           [zoom>=4]{
                       text-size: 14;
                       text-character-spacing: 3;
                     }
@@ -1149,6 +1167,15 @@ zoomHome.addTo(map);
               regionsLayer.show();
             } else {
               regionsLayer.hide();
+            }
+          }
+      
+    function showCities() {
+            if (document.getElementById('showCities').checked == true) 
+            {
+              cityLayer.show();
+            } else {
+              cityLayer.hide();
             }
           }
 
