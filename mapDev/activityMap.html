@@ -842,7 +842,6 @@ zoomHome.addTo(map);
             line-opacity: 0.7;
             [zoom>=4]{
                 line-width: 3;
-
             }
         }
 
@@ -868,12 +867,13 @@ zoomHome.addTo(map);
      `);
     var countryBorder = new  carto.style.CartoCSS(`
         #layer::polygon {
+            line-width: 1;
             polygon-fill: transparent;
             polygon-gamma: 1;
-            line-color: black;
-            line-opacity: 1;
+            line-color: dimgrey;
+            line-opacity: 0.2;
             [zoom>=4]{
-                line-width: 3;
+                line-width: 2;
 
             }
         }
@@ -1165,8 +1165,10 @@ zoomHome.addTo(map);
             if (document.getElementById('showRegions').checked == true) 
             {
               regionsLayer.show();
+              countryBorderLayer.hide();
             } else {
               regionsLayer.hide();
+              countryBorderLayer.show();
             }
           }
       
@@ -1525,8 +1527,9 @@ zoomHome.addTo(map);
       
     //  Second client that doesn't refresh, just for base layers
     // Add all the layers to the client in the desired order
-    client2.addLayers([countryBorderLayer, stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, cityLayer, regionsLabelLayer]);
-    showCities(); // check if cities should be visigle or not
+    client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, cityLayer, regionsLabelLayer]);
+    showCities(); // check if cities should be visible or not
+    showRegionsF(); // check if regions should be visible or not
     
     // Group all the layers on the client as tiles and add them to the map object. 
     var baseLayers = client2.getLeafletLayer(); // get it as a leaflet layer
