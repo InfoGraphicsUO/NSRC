@@ -781,7 +781,7 @@ zoomHome.addTo(map);
           marker-line-opacity: 0.5;
           marker-fill: #444444;
           marker-fill-opacity: 0;
-          marker-width: 0;  
+          marker-width: 0;
         [adm0cap>=1]{
             marker-file: url('https://s3.amazonaws.com/com.cartodb.users-assets.production/maki-icons/star-18.svg');
             [zoom>=4][rank_max>8]{
@@ -808,26 +808,30 @@ zoomHome.addTo(map);
     #layer::labels{
         text-name: [name];
         text-face-name: "Lato Bold";
-        text-size: 11;
+        text-placements: "NE,SE,NW,SW,S,N,E,W,11,9,8";
         text-fill: #444444;
         text-label-position-tolerance: 5;
         text-halo-radius: 0;
-        text-dy: -8;
-        text-dx: -5;
+        text-dy: 10;
+        text-dx: 10;
         text-allow-overlap: false;
         text-placement: point;
         text-placement-type: dummy;
         text-opacity: 0;
-        [adm0cap>=1][rank_max>8]{
+        [adm0cap=1][rank_max>8]{
             text-opacity: 0.4;
             [zoom>=4]{
                 text-label-position-tolerance: 10;
+                text-dy: 10;
+                text-dx: 10;
             }
             [zoom>=6]{
-                text-label-position-tolerance: 16;
+                text-label-position-tolerance: 20;
+                text-dy: 14;
+                text-dx: 14;
             }
         }
-        [adm0cap>=0][rank_max>13]{
+        [adm0cap=0][rank_max>13]{
                 text-opacity: 0.4;
             [zoom>=4]{
                 text-label-position-tolerance: 8;
@@ -935,7 +939,7 @@ zoomHome.addTo(map);
             text-character-spacing: 3;
             text-size: 12;
             text-fill: ramp([region], (`+regionLabelColors+`), ("Africa", "Europe", "Middle East", "Central america and carribean", "South America","Oceania","North America","Asia","Antarctica"), "=");
-            text-label-position-tolerance: 10;
+            text-label-position-tolerance: 100;
             text-allow-overlap: true;
             text-wrap-width: 30;
           [zoom > 4] {
