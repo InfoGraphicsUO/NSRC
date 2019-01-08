@@ -249,8 +249,12 @@ var takeScreenShot = function() {
 	              link.click();
           	  }
           	  else {
-				  var pdf = new jsPDF("landscape");
-				  pdf.addImage(link.href, 'PNG',0,0);
+				  var pdf = new jsPDF({
+            orientation: 'landscape',
+            unit: 'px',
+            format: [tempcanvas.width/1.7, tempcanvas.height/1.7]
+          })
+				  pdf.addImage(link.href, 'PNG',15,8);
 				  pdf.save("NSRCmap.pdf");
           	  }
           }
