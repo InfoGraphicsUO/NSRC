@@ -1526,6 +1526,8 @@ zoomHome.addTo(map);
     //  Second client that doesn't refresh, just for base layers
     // Add all the layers to the client in the desired order
     client2.addLayers([countryBorderLayer, stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, cityLayer, regionsLabelLayer]);
+    showCities(); // check if cities should be visigle or not
+    
     // Group all the layers on the client as tiles and add them to the map object. 
     var baseLayers = client2.getLeafletLayer(); // get it as a leaflet layer
     baseLayers.addTo(map); // add it to the map
