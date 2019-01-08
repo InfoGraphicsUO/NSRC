@@ -422,11 +422,14 @@ var takeScreenShot = function() {
                   point.update({color: '#CCCCCC'}); // make grey
                 }else{
                   point.update({color: getActivityColor[point.name]}); // else get color
+                  console.log("clicked on" + point.name)
                 }
               }
           }
             //console.log(typeSelectionList); // print the full list
+            console.log("clicked on" + point.name + " should be redrawing the widget")
             runLayerQuery();
+ 
           }
         }
       }
@@ -772,7 +775,7 @@ zoomHome.addTo(map);
     var cityData = new carto.source.SQL(sqlCity);
     var cityStyle = new  carto.style.CartoCSS(`
     #layer {
-          marker-allow-overlap: false;
+          marker-allow-overlap: true;
           marker-line-width: 0.5;
           marker-line-color: #FFFFFF;
           marker-line-opacity: 0.5;
@@ -811,18 +814,29 @@ zoomHome.addTo(map);
         text-halo-radius: 0;
         text-dy: -8;
         text-dx: -5;
-        text-allow-overlap: true;
+        text-allow-overlap: false;
         text-placement: point;
         text-placement-type: dummy;
         text-opacity: 0;
-        [adm0cap>=1][rank_max>8][zoom>=4]{
+        [adm0cap>=1][rank_max>8]{
+            text-opacity: 0.4;
             [zoom>=4]{
-                text-opacity: 0.4;
+                text-label-position-tolerance: 10;
+            }
+            [zoom>=6]{
+                text-label-position-tolerance: 16;
             }
         }
-        [adm0cap>=0][zoom>=5][rank_max>13]{
+        [adm0cap>=0][rank_max>13]{
                 text-opacity: 0.4;
+            [zoom>=4]{
+                text-label-position-tolerance: 8;
             }
+            [zoom>=6]{
+                text-label-position-tolerance: 12;
+            }
+                
+       }
     }
 
 
@@ -861,7 +875,7 @@ zoomHome.addTo(map);
                     }
             [zoom>=6]{
                       text-size: 19;
-                      text-character-spacing: 8;
+                      text-character-spacing: 7;
                     }
         }
      `);
@@ -921,8 +935,8 @@ zoomHome.addTo(map);
             text-character-spacing: 3;
             text-size: 12;
             text-fill: ramp([region], (`+regionLabelColors+`), ("Africa", "Europe", "Middle East", "Central america and carribean", "South America","Oceania","North America","Asia","Antarctica"), "=");
-            text-label-position-tolerance: 0;
-            text-allow-overlap: false;
+            text-label-position-tolerance: 10;
+            text-allow-overlap: true;
             text-wrap-width: 30;
           [zoom > 4] {
             text-size: 20;
