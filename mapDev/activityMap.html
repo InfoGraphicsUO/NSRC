@@ -292,7 +292,7 @@ var takeScreenShot = function() {
     var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Presentation or Tutorial"], getActivityColor["Technical conference"] ];
     
     //region colors used for map labels (darker shades) 
-    var regionLabelColors = ['#C3ACBA', '#f8c398', '#f0a491', 'transparent', '#edce83', '#a09c57', '#8AC9C1', '#a09c57', 'transparent']
+    var regionLabelColors = ['#C3ACBA', '#f8c398', '#f0a491', '#edce83', '#edce83', '#a09c57', '#8AC9C1', '#a09c57', 'transparent']
     
     
     // Regions colors for HighChart
@@ -778,7 +778,7 @@ zoomHome.addTo(map);
    //  city layer 
     var cityData = new carto.source.SQL(sqlCity);
     var cityStyle = new  carto.style.CartoCSS(`
-    #layer {
+    #layer[zoom>=4]{
           marker-allow-overlap: true;
           marker-line-width: 0.5;
           marker-line-color: #FFFFFF;
@@ -809,10 +809,10 @@ zoomHome.addTo(map);
             }
         }
     }
-    #layer::labels{
+    #layer::labels[zoom>=4]{
         text-name: [name];
         text-face-name: "Lato Bold";
-        text-placements: "NE,SE,NW,SW,S,N,E,W,11,9,8";
+        text-placements: "NE,SE,NW,SW,S,N,E,W,12,11";
         text-fill: #444444;
         text-label-position-tolerance: 5;
         text-halo-radius: 0;
@@ -870,21 +870,34 @@ zoomHome.addTo(map);
         #layer::labels[zoom>=4]{
             text-name: [name];
             text-face-name: "Lato Bold";
-            text-fill: black;
-            text-opacity: 0.4;
+            text-fill: ramp([region], (`+regionLabelColors+`), ("Africa", "Europe", "Middle East", "Central America and Caribbean", "South America","Oceania","North America","Asia","Antarctica"), "=");
+            text-opacity: 1;
             text-allow-overlap: false;
             text-wrap-width:10;
-            text-placement: interior;
+            text-wrap-width: 30;
+            text-placement: point;
             text-avoid-edges: true;
             text-label-position-tolerance: 10;
            [zoom>=4]{
-                      text-size: 14;
-                      text-character-spacing: 3;
+                      text-placements: "NE,SE,NW,SW,S,N,E,W,14,13,12";
+                      text-line-spacing:-1;
                     }
             [zoom>=6]{
-                      text-size: 19;
-                      text-character-spacing: 7;
+                      text-placements: "NE,SE,NW,SW,S,N,E,W,18,17,16";
+                      text-line-spacing:-3;
                     }
+
+           [name="Canada"],[name="United States of America"]{
+                [zoom>=4]{
+                         text-character-spacing: 4;
+                         text-line-spacing:2;
+                    }
+                [zoom>=6]{
+                      text-character-spacing: 8;
+                      text-line-spacing:3;
+                    }
+            }
+
         }
      `);
     var countryBorder = new  carto.style.CartoCSS(`
@@ -936,24 +949,25 @@ zoomHome.addTo(map);
     //background regions
     var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
     var regionsLabelStyle = new  carto.style.CartoCSS(`
-        #layer{
+        #layer[region!="Central America and Caribbean"]{
             text-name: [region];
             text-face-name: "Lato Bold";
             text-transform: uppercase;
             text-character-spacing: 3;
             text-size: 12;
-            text-fill: ramp([region], (`+regionLabelColors+`), ("Africa", "Europe", "Middle East", "Central america and carribean", "South America","Oceania","North America","Asia","Antarctica"), "=");
+            text-fill: ramp([region], (`+regionLabelColors+`), ("Africa", "Europe", "Middle East", "Central America and Caribbean", "South America","Oceania","North America","Asia","Antarctica"), "=");
             text-label-position-tolerance: 100;
-            text-allow-overlap: true;
+            text-allow-overlap: false;
             text-wrap-width: 30;
+            text-placement: point;
+           
           [zoom > 4] {
-            text-size: 20;
+            text-placements: "NE,SE,NW,SW,S,N,E,W,22,21,20";
           }
           [zoom > 6] {
-            text-size: 22;
+            text-placements: "NE,SE,NW,SW,S,N,E,W,28,27,26";
           }
         }
-
         #layer[region="Oceania"] {
           text-dy: -30;
           text-dx: -20;
@@ -1017,7 +1031,7 @@ zoomHome.addTo(map);
             line-color: `+getRegionColor["Middle East"]+`;
             polygon-fill: `+getRegionColor["Middle East"]+`;
         }
-        #layer::glow[region="Central america and carribean"] {
+        #layer::glow[region="Central America and Caribbean"] {
           ::crop{
             polygon-opacity:0.3;
             line-width: 5;
