@@ -335,9 +335,11 @@ var takeScreenShot = function(fileType) {
     
     var activityTypesChart = new Highcharts.chart({
       chart: {
+        reflow:false,
         renderTo:'activityTypesChart',
         type: 'bar',
         height: 190,
+        width: 280,
         spacingBottom: 0,
         // spacingTop: 0,
         fontFamily: 'Lato',
@@ -353,12 +355,10 @@ var takeScreenShot = function(fileType) {
         }
       },
       yAxis: {
+        //max: 600,
         min: 0,
         title: {
           text: 'Number of Activities'
-        },
-        labels: {
-          overflow: 'justify'
         }
       },
       tooltip: {
@@ -369,9 +369,6 @@ var takeScreenShot = function(fileType) {
         bar: {
           colorByPoint: true, // allows bars to be unique colors
           allowPointSelect: true,
-          dataLabels: {
-            enabled: true
-          },
           pointPadding: 0 //wider bars
           //groupPadding: 0 //widest bard touch
         },
@@ -395,29 +392,38 @@ var takeScreenShot = function(fileType) {
                   if (typeSelectionList.length > 1) {
                       //if more than one was selected, high charts treats this click as a clear/reset
                       typeSelectionList=[];
+                      
+                      //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+                      if(navigator.userAgent.indexOf("Firefox") == -1 ) {
                       var series = this.series;
                       for (var i=0; i < series.data.length; i++) {
                         var point = series.data[i];
                         point.update({color: getActivityColor[point.name]}); // else get color                        
                       }
+                    }
                   } else {
                       // one or none were selected, add the new one to the list
                       var index = typeSelectionList.indexOf(this.name);
                       if (index !== -1){
                         // if it was already selected, remove it from the selection
-                        typeSelectionList.splice(index, 1);
+                        typeSelectionList = [];
+                        
+                        //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+                        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
                         var series = this.series;
                         for (var i=0; i < series.data.length; i++) {
                           var point = series.data[i];
                           point.update({color: getActivityColor[point.name]}); // else get color                        
                         }
+                      } 
                       } else {
                         // if it wasn't, it is the new selection
                         typeSelectionList=[this.name];
                       }
                   }
               }
-
+              //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+              if(navigator.userAgent.indexOf("Firefox") == -1 ) {
               if (typeSelectionList.length > 0) {
               //GREY OUT COLORS OF NON SELECTED BARS
               var series = this.series;
@@ -431,8 +437,8 @@ var takeScreenShot = function(fileType) {
                 }
               }
           }
+          }
             //console.log(typeSelectionList); // print the full list
-            console.log("clicked on" + point.name + " should be redrawing the widget")
             runLayerQuery();
  
           }
@@ -457,19 +463,13 @@ var takeScreenShot = function(fileType) {
             color: '#666666',
 //            backgroundColor:'red',
             style: {
-                    "textOutline": "2px floralwhite",
+                    "textOutline": "1.25px floralwhite",
                 }
         }
       }],
       exporting: {
         enabled: false
-      },
-        states: {
-          select: {
-              color: 'red',
-              borderColor: 'gray'
-          }
-        },
+      }
     });
     var lat = -15;
     var lng = -22;
@@ -600,6 +600,7 @@ zoomHome.addTo(map);
 
     var regionsChart = new Highcharts.chart({
       chart: {
+        reflow: false,
         renderTo:'regionsChart',
         type: 'bar',
         height: 245,
@@ -621,9 +622,6 @@ zoomHome.addTo(map);
         min: 0,
         title: {
           text: 'Number of Activities'
-        },
-        labels: {
-          overflow: 'justify'
         }
       },
       tooltip: {
@@ -659,29 +657,38 @@ zoomHome.addTo(map);
               if (regionSelectionList.length > 1){
                 //if more than one, high charts treats this as a clear/reset
                 regionSelectionList=[];
+                
+                //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+                if(navigator.userAgent.indexOf("Firefox") == -1 ) {
                 var series = this.series;
                 for (var i=0; i < series.data.length; i++) {
                   var point = series.data[i];
                   point.update({color: getRegionColor[point.name]}); // other get color
                 }
+              }
               } else {
                 // one or none are selected
                 var index = regionSelectionList.indexOf(this.name);
                 if (index !== -1){
                   // if it was already selected, remove it from the selection
                   regionSelectionList.splice(index, 1);
+                  
+                  //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+                  if(navigator.userAgent.indexOf("Firefox") == -1 ) {
                   var series = this.series;
                   for (var i=0; i < series.data.length; i++) {
                     var point = series.data[i];
                     point.update({color: getRegionColor[point.name]}); // other get color
                   }
+                }
                 } else {
                   // if it wasn't, it is the new selection
                   regionSelectionList=[this.name];
                 }
           }
         }
-
+        //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
         // FOR GREYING OUT NON SELECTED BARs
         if (regionSelectionList.length > 0) {
           var series = this.series;
@@ -694,15 +701,16 @@ zoomHome.addTo(map);
             }
           }
         }
+        }
         //console.log(typeSelectionList);
         runLayerQuery();
-            }
-          }
-            },
-            dataLabels: {
-                enabled: true,
-                color: '#666666'
-            }
+        }
+        }
+      },
+      dataLabels: {
+          enabled: true,
+          color: '#666666'
+      }
         }
       },
       
@@ -715,7 +723,7 @@ zoomHome.addTo(map);
       },
       
       series: [{
-        name: 's1',
+        name: 's2',
         data: null,
         cursor: 'pointer',
         allowPointSelect:false, 
