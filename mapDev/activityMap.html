@@ -785,8 +785,8 @@ zoomHome.addTo(map);
           marker-line-color: #FFFFFF;
           marker-line-opacity: 0.5;
           marker-fill: #444444;
-          marker-fill-opacity: 0;
-          marker-width: 0;
+          marker-fill-opacity: 1;
+          marker-width: 1;
         [adm0cap>=1]{
             marker-file: url('https://s3.amazonaws.com/com.cartodb.users-assets.production/maki-icons/star-18.svg');
             [zoom>=4][rank_max>8]{
@@ -888,7 +888,7 @@ zoomHome.addTo(map);
                       text-line-spacing:-3;
                     }
 
-           [name="Canada"],[name="United States of America"]{
+           [name="Canada"],[name="Mexico"],[name="United States of America"],[name="Russia"],[name="China"],[name="Australia"]{
                 [zoom>=4]{
                          text-character-spacing: 4;
                          text-line-spacing:2;
@@ -897,6 +897,9 @@ zoomHome.addTo(map);
                       text-character-spacing: 8;
                       text-line-spacing:3;
                     }
+            }
+            [name="Brazil"]{
+               text-dy: -20;
             }
 
         }
@@ -961,6 +964,8 @@ zoomHome.addTo(map);
             text-allow-overlap: false;
             text-wrap-width: 30;
             text-placement: point;
+            text-dy: -10;
+            text-line-spacing:3;
            
           [zoom > 4] {
             text-placements: "NE,SE,NW,SW,S,N,E,W,22,21,20";
@@ -968,6 +973,12 @@ zoomHome.addTo(map);
           [zoom > 6] {
             text-placements: "NE,SE,NW,SW,S,N,E,W,28,27,26";
           }
+          [region="Middle East"]{
+             text-dy: 0;
+             [zoom >= 3]{
+                 text-dx: -2;
+              }
+            }
         }
         #layer[region="Oceania"] {
           text-dy: -30;
