@@ -567,6 +567,8 @@ L.Control.zoomHome = L.Control.extend({
         }
     }
 });
+      
+      
 // add the new control to the map
 var zoomHome = new L.Control.zoomHome();
 zoomHome.addTo(map);
@@ -821,6 +823,8 @@ zoomHome.addTo(map);
     #layer::labels[zoom>=4]{
         text-name: [name];
         text-face-name: "Lato Bold";
+        text-placement: point;
+        text-placement-type: simple;
         text-placements: "NE,SE,NW,SW,S,N,E,W,12,11";
         text-fill: #444444;
         text-label-position-tolerance: 5;
@@ -828,8 +832,6 @@ zoomHome.addTo(map);
         text-dy: 10;
         text-dx: 10;
         text-allow-overlap: false;
-        text-placement: point;
-        text-placement-type: dummy;
         text-opacity: 0;
         [adm0cap=1][rank_max>8]{
             text-opacity: 0.4;
@@ -875,25 +877,29 @@ zoomHome.addTo(map);
                 line-width: 3;
             }
         }
-
         #layer::labels[zoom>=4]{
             text-name: [name];
             text-face-name: "Lato Bold";
             text-fill: ramp([region], (`+regionLabelColors+`), ("Africa", "Europe", "Middle East", "Central America and Caribbean", "South America","Oceania","North America","Asia","Antarctica"), "=");
             text-opacity: 1;
             text-allow-overlap: false;
-            text-wrap-width:10;
             text-wrap-width: 30;
+            text-wrap-before: true;
             text-placement: point;
+            point-placement: interior;
+            text-placement-type: simple;
             text-avoid-edges: true;
             text-label-position-tolerance: 10;
-           [zoom>=4]{
-                      text-placements: "NE,SE,NW,SW,S,N,E,W,14,13,12";
+            text-size:10;
+            text-placements: "NE,SE,NW,SW,S,N,E,W";
+            [zoom>=5]{
+                      text-size:13;
                       text-line-spacing:-1;
+                        
                     }
             [zoom>=6]{
-                      text-placements: "NE,SE,NW,SW,S,N,E,W,18,17,16";
                       text-line-spacing:-3;
+                      text-size:13;
                     }
 
            [name="Canada"],[name="Mexico"],[name="United States of America"],[name="Russia"],[name="China"],[name="Australia"]{
@@ -907,7 +913,72 @@ zoomHome.addTo(map);
                     }
             }
             [name="Brazil"]{
+               text-placement-type: dummy;
                text-dy: -20;
+            }
+            [name="Nigeria"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: 1;
+                    text-dy: 12;
+                }
+                [zoom>=5]{
+                    text-dy: 35;
+                }
+            }
+            [name="Burkina Faso"]{
+                text-placement-type: dummy;
+                [zoom>=5]{
+                    text-dx: -2;
+                    text-dy: 1;
+                }
+            }
+            [name="Zimbabwe"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dy: -3;
+                }
+            }
+            [name="South Africa"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: -3;
+                    text-dy: 2;
+                }
+
+            }
+            [name="Uganda"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: -3;
+                    text-dy: 2;
+                }
+                [zoom>=5]{
+                    text-dy: 16;
+                }
+            }
+            [name="Kenya"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: 3;
+                }
+            }
+            [name="Myanmar"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dy: 5;
+                }
+            }
+            [name="Norway"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: -5;
+                    text-dy: 18;
+                }
+                [zoom>=5]{
+                    text-dx: -20;
+                    text-dy: 22;
+                }
             }
 
         }
@@ -929,7 +1000,6 @@ zoomHome.addTo(map);
     var countryBoundLayer = new carto.layer.Layer(countryBoundDataset, countryStyle, {
       featureClickColumns: ['iso_a2','country','url','region']
     });
-
     var countryBorderLayer = new carto.layer.Layer(countryBoundDataset, countryBorder);
     
 
@@ -955,7 +1025,7 @@ zoomHome.addTo(map);
       
     // End country layer   
       
-    // regions lablels
+    // Regions lablels
 
     
     //background regions
@@ -966,20 +1036,21 @@ zoomHome.addTo(map);
             text-face-name: "Lato Bold";
             text-transform: uppercase;
             text-character-spacing: 3;
-            text-size: 12;
             text-fill: ramp([region], (`+regionLabelColors+`), ("Africa", "Europe", "Middle East", "Central America and Caribbean", "South America","Oceania","North America","Asia","Antarctica"), "=");
             text-label-position-tolerance: 100;
             text-allow-overlap: false;
             text-wrap-width: 30;
             text-placement: point;
+            text-placement-type: dummy;
             text-dy: -10;
             text-line-spacing:3;
            
-          [zoom > 4] {
-            text-placements: "NE,SE,NW,SW,S,N,E,W,22,21,20";
+          [zoom >= 4] {
+            text-size: 17;
+            text-placements: "NE,SE,NW,SW,S,N,E,W";
           }
           [zoom > 6] {
-            text-placements: "NE,SE,NW,SW,S,N,E,W,28,27,26";
+            text-placements: "NE,SE,NW,SW,S,N,E,W";
           }
           [region="Middle East"]{
              text-dy: 0;
@@ -1014,6 +1085,17 @@ zoomHome.addTo(map);
           [zoom > 7] {
             text-dy: -2000;
             text-dx: -2000;
+          }
+        }
+     #layer[region="Europe"] {
+          [zoom > 2] {
+            text-dx: -40;
+          }
+          [zoom > 3] {
+            text-dx: -100;
+          }
+          [zoom > 4] {
+            text-dx: -240;
           }
         }
       `);
@@ -1606,7 +1688,7 @@ zoomHome.addTo(map);
 //    client.addDataview(activityBycountry);
     client.addDataview(regionsDataview);
     client.addDataview(numberOfRegions);
-
+      
     
       // From BOX(-179.5 -89.9,179.3 82.3) to bounds object
      function parseExtent (extent) {
@@ -1638,6 +1720,12 @@ zoomHome.addTo(map);
         };
       }  
  
+    // report zoom changes for debugging
+     map.on("zoomend", function(){
+        zoomLev = map.getZoom();
+        console.log(zoomLev);
+    });
+      
   </script>
 </body>
 
