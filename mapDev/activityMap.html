@@ -1422,7 +1422,7 @@ zoomHome.addTo(map);
     var popup = L.popup();
     //open popup - note featureover is a carto.js function, not a leaflet function.
     activityLayer.on('featureOver', function(featureEvent) {
-       
+   
 //       //check if the feature has changed, if so, update
 //       if (highlightID != featureEvent.data.cartodb_id ){
 //               highlightID = featureEvent.data.cartodb_id;
@@ -1430,7 +1430,7 @@ zoomHome.addTo(map);
 //               newHighlightSQL =  sqlActivities + ' AND n.cartodb_id = ' + highlightID;
 //               activitiesHighlight.setQuery(newHighlightSQL);
 //       }
-   
+        
       // popup 
       popup.setLatLng(featureEvent.latLng);
       var thisColor= getActivityColor[featureEvent.data.activity_group];
