@@ -892,8 +892,9 @@ zoomHome.addTo(map);
             text-label-position-tolerance: 10;
             text-size:10;
             text-placements: "NE,SE,NW,SW,S,N,E,W";
+            text-line-spacing:-1;
             [zoom>=5]{
-                      text-size:13;
+                      text-size:12;
                       text-line-spacing:-1;
                         
                     }
@@ -926,6 +927,26 @@ zoomHome.addTo(map);
                     text-dy: 35;
                 }
             }
+            [name="Sri Lanka"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: 1;
+                    text-dy: 12;
+                }
+                [zoom>=5]{
+                    text-dy: 35;
+                }
+            }
+            [name="New Caledonia"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dy: -2;
+                    text-dy: 14;
+                }
+                [zoom>=5]{
+                    text-dy: 14;
+                }
+            }
             [name="Burkina Faso"]{
                 text-placement-type: dummy;
                 [zoom>=5]{
@@ -951,6 +972,34 @@ zoomHome.addTo(map);
                 text-placement-type: dummy;
                 [zoom>=4]{
                     text-dx: -3;
+                    text-dy: 2;
+                }
+                [zoom>=5]{
+                    text-dy: 16;
+                }
+            }
+            [name="Thailand"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: 9;
+                }
+                [zoom>=5]{
+                    text-dx: 18;
+                }
+            }
+            [name="Philippines"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dy: 30;
+                }
+                [zoom>=5]{
+                    text-dy: 55;
+                }
+            }
+            [name="United Kingdom"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: 2;
                     text-dy: 2;
                 }
                 [zoom>=5]{
@@ -1041,18 +1090,18 @@ zoomHome.addTo(map);
             text-allow-overlap: false;
             text-wrap-width: 30;
             text-placement: point;
-            text-placement-type: dummy;
+            text-placement-type: simple;
             text-dy: -10;
             text-line-spacing:3;
+            text-size: 13;
            
           [zoom >= 4] {
+            text-character-spacing: 4;
             text-size: 17;
             text-placements: "NE,SE,NW,SW,S,N,E,W";
           }
-          [zoom > 6] {
-            text-placements: "NE,SE,NW,SW,S,N,E,W";
-          }
-          [region="Middle East"]{
+        #layer[region="Middle East"]{
+             text-placement-type: dummy;
              text-dy: 0;
              [zoom >= 3]{
                  text-dx: -2;
@@ -1060,6 +1109,7 @@ zoomHome.addTo(map);
             }
         }
         #layer[region="Oceania"] {
+          text-placement-type: dummy;
           text-dy: -30;
           text-dx: -20;
           [zoom > 2] {
@@ -1088,6 +1138,7 @@ zoomHome.addTo(map);
           }
         }
      #layer[region="Europe"] {
+          text-placement-type: dummy;
           [zoom > 2] {
             text-dx: -40;
           }
