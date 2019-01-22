@@ -790,17 +790,24 @@ zoomHome.addTo(map);
    //  city layer 
     var cityData = new carto.source.SQL(sqlCity);
     var cityStyle = new  carto.style.CartoCSS(`
-    #layer[zoom>=4]{
-          marker-allow-overlap: true;
-          marker-line-width: 0.5;
-          marker-line-color: #FFFFFF;
-          marker-line-opacity: 0.5;
-          marker-fill: #444444;
-          marker-fill-opacity: 1;
-          marker-width: 1;
-        [adm0cap>=1]{
+    #layer[zoom>=3][adm0cap>=1]{
+         marker-allow-overlap: true;
+         marker-line-width: 0.5;
+         marker-line-color: #FFFFFF;
+         marker-line-opacity: 0.5;
+         marker-fill: #444444;
+         marker-fill-opacity: 1;
+         marker-width: 0;
+
+         [adm0cap>=1][rank_max>8]{
             marker-file: url('https://s3.amazonaws.com/com.cartodb.users-assets.production/maki-icons/star-18.svg');
-            [zoom>=4][rank_max>8]{
+            marker-fill-opacity: 0.4;
+            marker-width: 9;
+         }
+    }
+    #layer[zoom>=4]{
+        [adm0cap>=1]{
+            [rank_max>8]{
                 marker-fill-opacity: 0.4;
                 marker-width: 12;
             }
@@ -1097,17 +1104,38 @@ zoomHome.addTo(map);
             text-size: 13;
            
           [zoom >= 4] {
-            text-character-spacing: 4;
+            text-character-spacing: 6;
             text-size: 17;
             text-placements: "NE,SE,NW,SW,S,N,E,W";
           }
+        [zoom >= 5] {
+            text-character-spacing: 10;
+
+          }
+    }
         #layer[region="Middle East"]{
              text-placement-type: dummy;
              text-dy: 0;
              [zoom >= 3]{
-                 text-dx: -2;
+                 text-dy: 5;
+                 text-dx: -5;
               }
-            }
+              [zoom >= 4]{
+                 text-size: 15;
+                 text-dy: 0;
+                 text-dx: -35;
+              }
+             [zoom >= 5]{
+                 text-size: 17;
+                 text-dy: 0;
+                 text-dx: -25;
+              }
+        }
+        #layer[region="Africa"]{
+             text-placement-type: dummy;
+             [zoom >= 4]{
+                 text-dy: -35;
+              }
         }
         #layer[region="Oceania"] {
           text-placement-type: dummy;
