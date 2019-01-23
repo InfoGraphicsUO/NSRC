@@ -273,6 +273,14 @@ h6 {
   background-color: #fefefe;
 }
 
+
+#map:active:hover {
+    cursor: grabbing!important;
+    cursor: -moz-grabbing!important;
+    cursor: -webkit-grabbing!important;
+    
+}
+
 .leaflet-bar a {
   display: inline-block!important;
   border-bottom: 0px!important;

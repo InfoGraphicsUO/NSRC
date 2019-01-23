@@ -111,8 +111,9 @@
             <p>
                <span class="js-activity-count" id="activity-count-result" style="font-size: 1.1em">xxx</span> visible activities 
             </p>
-            <h6><i class="fa fa-exclamation-circle" style="color:darkgrey; font-size:110%;"></i> Hint:&nbsp; Filter the map by clicking on the graphs.<span class = mobileHide>            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-               Use <small><b>SHIFT</b></small> to select multiple attributes.</span>
+            <h6><i class="fa fa-exclamation-circle" style="color:darkgrey; font-size:110%;"></i> Hint:&nbsp; Filter the map by clicking on the graphs.<span class = mobileHide>        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+               Use <small><b>SHIFT</b></small> to select multiple attributes.       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+               Hover over points for activity details.</span>
             </h6>
           </div>
 
@@ -789,17 +790,24 @@ zoomHome.addTo(map);
    //  city layer 
     var cityData = new carto.source.SQL(sqlCity);
     var cityStyle = new  carto.style.CartoCSS(`
-    #layer[zoom>=4]{
-          marker-allow-overlap: true;
-          marker-line-width: 0.5;
-          marker-line-color: #FFFFFF;
-          marker-line-opacity: 0.5;
-          marker-fill: #444444;
-          marker-fill-opacity: 1;
-          marker-width: 1;
-        [adm0cap>=1]{
+    #layer[zoom>=3][adm0cap>=1]{
+         marker-allow-overlap: true;
+         marker-line-width: 0.5;
+         marker-line-color: #FFFFFF;
+         marker-line-opacity: 0.5;
+         marker-fill: #444444;
+         marker-fill-opacity: 1;
+         marker-width: 0;
+
+         [adm0cap>=1][rank_max>8]{
             marker-file: url('https://s3.amazonaws.com/com.cartodb.users-assets.production/maki-icons/star-18.svg');
-            [zoom>=4][rank_max>8]{
+            marker-fill-opacity: 0.4;
+            marker-width: 9;
+         }
+    }
+    #layer[zoom>=4]{
+        [adm0cap>=1]{
+            [rank_max>8]{
                 marker-fill-opacity: 0.4;
                 marker-width: 12;
             }
@@ -892,8 +900,9 @@ zoomHome.addTo(map);
             text-label-position-tolerance: 10;
             text-size:10;
             text-placements: "NE,SE,NW,SW,S,N,E,W";
+            text-line-spacing:-1;
             [zoom>=5]{
-                      text-size:13;
+                      text-size:12;
                       text-line-spacing:-1;
                         
                     }
@@ -926,6 +935,26 @@ zoomHome.addTo(map);
                     text-dy: 35;
                 }
             }
+            [name="Sri Lanka"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: 1;
+                    text-dy: 12;
+                }
+                [zoom>=5]{
+                    text-dy: 35;
+                }
+            }
+            [name="New Caledonia"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dy: -2;
+                    text-dy: 14;
+                }
+                [zoom>=5]{
+                    text-dy: 14;
+                }
+            }
             [name="Burkina Faso"]{
                 text-placement-type: dummy;
                 [zoom>=5]{
@@ -951,6 +980,34 @@ zoomHome.addTo(map);
                 text-placement-type: dummy;
                 [zoom>=4]{
                     text-dx: -3;
+                    text-dy: 2;
+                }
+                [zoom>=5]{
+                    text-dy: 16;
+                }
+            }
+            [name="Thailand"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: 9;
+                }
+                [zoom>=5]{
+                    text-dx: 18;
+                }
+            }
+            [name="Philippines"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dy: 30;
+                }
+                [zoom>=5]{
+                    text-dy: 55;
+                }
+            }
+            [name="United Kingdom"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: 2;
                     text-dy: 2;
                 }
                 [zoom>=5]{
@@ -1041,25 +1098,47 @@ zoomHome.addTo(map);
             text-allow-overlap: false;
             text-wrap-width: 30;
             text-placement: point;
-            text-placement-type: dummy;
+            text-placement-type: simple;
             text-dy: -10;
             text-line-spacing:3;
+            text-size: 13;
            
           [zoom >= 4] {
+            text-character-spacing: 6;
             text-size: 17;
             text-placements: "NE,SE,NW,SW,S,N,E,W";
           }
-          [zoom > 6] {
-            text-placements: "NE,SE,NW,SW,S,N,E,W";
+        [zoom >= 5] {
+            text-character-spacing: 10;
+
           }
-          [region="Middle East"]{
+    }
+        #layer[region="Middle East"]{
+             text-placement-type: dummy;
              text-dy: 0;
              [zoom >= 3]{
-                 text-dx: -2;
+                 text-dy: 5;
+                 text-dx: -5;
               }
-            }
+              [zoom >= 4]{
+                 text-size: 15;
+                 text-dy: 0;
+                 text-dx: -35;
+              }
+             [zoom >= 5]{
+                 text-size: 17;
+                 text-dy: 0;
+                 text-dx: -25;
+              }
+        }
+        #layer[region="Africa"]{
+             text-placement-type: dummy;
+             [zoom >= 4]{
+                 text-dy: -35;
+              }
         }
         #layer[region="Oceania"] {
+          text-placement-type: dummy;
           text-dy: -30;
           text-dx: -20;
           [zoom > 2] {
@@ -1088,6 +1167,7 @@ zoomHome.addTo(map);
           }
         }
      #layer[region="Europe"] {
+          text-placement-type: dummy;
           [zoom > 2] {
             text-dx: -40;
           }
@@ -1371,7 +1451,7 @@ zoomHome.addTo(map);
     var popup = L.popup();
     //open popup - note featureover is a carto.js function, not a leaflet function.
     activityLayer.on('featureOver', function(featureEvent) {
-       
+   
 //       //check if the feature has changed, if so, update
 //       if (highlightID != featureEvent.data.cartodb_id ){
 //               highlightID = featureEvent.data.cartodb_id;
@@ -1379,7 +1459,7 @@ zoomHome.addTo(map);
 //               newHighlightSQL =  sqlActivities + ' AND n.cartodb_id = ' + highlightID;
 //               activitiesHighlight.setQuery(newHighlightSQL);
 //       }
-   
+        
       // popup 
       popup.setLatLng(featureEvent.latLng);
       var thisColor= getActivityColor[featureEvent.data.activity_group];
