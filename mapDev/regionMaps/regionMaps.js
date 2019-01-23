@@ -1,78 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-  <link rel="shortcut icon" href="https://nsrc.org/sites/default/files/favicon_2.ico" type="image/vnd.microsoft.icon"/>
-  <title>NSRC Worlwide Activities</title>
 
-  <!--   Include Leaflet 1.3.4 Library --> 
-   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
-   integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
-   crossorigin=""/>
-   <script src="https://unpkg.com/leaflet@1.3.4/dist/leaflet.js"
-   integrity="sha512-nMMmRyTVoLYqjP9hrbed9S+FzjZHW5gY1TWCHA5ckwXZBadntCNs8kEqAWdrb9O7rxbCaA4lKTIWjDXZxflOcA=="
-   crossorigin=""></script>
-
-  <!-- Include cartodb.js Library -->
-  <!-- <script src="https://libs.cartocdn.com/carto.js/v4.1.5/carto.min.js"></script> -->
-  <script src="src/carto.js"></script>
-
-  <!-- Fonts -->
-  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
-  <link href="https://fonts.googleapis.com/css?family=Lato:400,700,900" rel="stylesheet">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
-  <link href="https://fonts.googleapis.com/css?family=Oswald:400,500,600,700" rel="stylesheet">
-
-
-  <!--  jquery   --> 
-   <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script> 
-   <!-- <script src="https://code.jquery.com/ui/1.10.2/jquery-ui.min.js"></script> for slider --> 
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <!-- boostrap css + js -->
-  <script src="https://npmcdn.com/tether@1.2.4/dist/js/tether.min.js"></script> <!-- added teather to remove teather error. see https://stackoverflow.com/questions/34567939/how-to-fix-the-error-error-bootstrap-tooltips-require-tether-http-github-h -->
- 
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
- 
-  <!-- High Charts for graphs -->
-  <script src="https://code.highcharts.com/highcharts.js"></script>
-  <script src="https://code.highcharts.com/modules/exporting.js"></script>
-
-  
- <!-- slider src -->
-  <link href="src/noUiSlider-12.0.0/distribute/nouislider.css" rel="stylesheet">
-  <script src="src/noUiSlider-12.0.0/distribute/nouislider.js"></script>
-    
-<!--
-   Leaflet.TouchHover 
-  <script src="src/Control.TouchHover.js"></script>
--->
-
-  <!-- screen capture -->
-  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.5.0-beta4/html2canvas.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.3/jspdf.min.js"></script>
-
-  <!-- NSRC custom CSS -->
-  <link rel="stylesheet" href="css/nsrc.css">
-  
-</head>
-<style>
-  #map {
-    width: 800px;
-    height: 850px;
-  }
-</style>
-<body>
-
-
-        <div id="map"></div>
-         
- </div> <!-- End container-fluid-->
-
-  <script>
-  
     //region colors used for map labels (darker shades) 
     var regionLabelColors = ['#C3ACBA', '#f8c398', '#f0a491', '#edce83', '#edce83', '#a09c57', '#8AC9C1', '#a09c57', 'transparent']
     
@@ -95,21 +21,6 @@
      //note, need to hide credentials
      var apiKey= '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9';
      var username= 'infographics';
-      
-
-   
-    var lat = 0;
-    var lng = 10;
-    var zoom = 4;
-     
-
-      
-    var map = L.map('map', {zoomControl: false, attributionControl: false, dragging: !L.Browser.mobile}).setView([lat, lng], zoom); // uses a custom zoom control
-
-    map.dragging.disable();
-    map.touchZoom.disable();
-    map.doubleClickZoom.disable();
-    map.scrollWheelZoom.disable();
 
     var client = new carto.Client({
       apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
@@ -130,12 +41,11 @@
         attr.onAdd = function (map) {
         var div = L.DomUtil.create('attr', 'attr');
 
-        div.innerHTML = 'Interactive map created by <a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab, Department of Geography</a> | <a href="https://carto.com/developers/carto-js/v3/">CARTO.js</a> | <a href="https://www.highcharts.com/">HighCharts</a> | <a href="https://leafletjs.com/">Leaflet</a>'
+        div.innerHTML = 'Interactive map created by <a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab, Department of Geography</a> | <a href="https://carto.com/developers/carto-js/v3/">CARTO.js</a> | <a href="https://leafletjs.com/">Leaflet</a>'
 
         return div;
     };
 
-    attr.addTo(map);
 
    
 
@@ -144,7 +54,7 @@
 //    var sqlCountries =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM nsrcregions`  // PRETTY SURE THIS IS NEVER USED? DELTE?
     var sqlCountryBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM country_bound`
     var sqlStateBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_admin_1_states`
-    var sqlCity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, name, rank_max, scalerank, adm0cap, labelrank FROM ne_50m_populated_places_simple`
+    
     var sqlOcean =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_ocean`
     
 
@@ -189,86 +99,7 @@
     // end state layer
       
       
-   //  city layer 
-    var cityData = new carto.source.SQL(sqlCity);
-    var cityStyle = new  carto.style.CartoCSS(`
-    #layer[zoom>=4]{
-          marker-allow-overlap: true;
-          marker-line-width: 0.5;
-          marker-line-color: #FFFFFF;
-          marker-line-opacity: 0.5;
-          marker-fill: #444444;
-          marker-fill-opacity: 1;
-          marker-width: 1;
-        [adm0cap>=1]{
-            marker-file: url('https://s3.amazonaws.com/com.cartodb.users-assets.production/maki-icons/star-18.svg');
-            [zoom>=4][rank_max>8]{
-                marker-fill-opacity: 0.4;
-                marker-width: 12;
-            }
-            [zoom>=5][adm0cap=1][rank_max>8]{
-                marker-fill-opacity: 0.4;
-                marker-width: 16;
-            }
-        }
-
-        [adm0cap=0]{
-            [zoom>=5][rank_max>13]{
-                marker-fill-opacity: 0.4;
-                marker-width:8;
-            }
-            [zoom>=6][rank_max>13]{
-                marker-fill-opacity: 0.4;
-                marker-width: 10;
-            }
-        }
-    }
-    #layer::labels[zoom>=4]{
-        text-name: [name];
-        text-face-name: "Lato Bold";
-        text-placement: point;
-        text-placement-type: simple;
-        text-placements: "NE,SE,NW,SW,S,N,E,W,12,11";
-        text-fill: #444444;
-        text-label-position-tolerance: 5;
-        text-halo-radius: 0;
-        text-dy: 10;
-        text-dx: 10;
-        text-allow-overlap: false;
-        text-opacity: 0;
-        [adm0cap=1][rank_max>8]{
-            text-opacity: 0.4;
-            [zoom>=4]{
-                text-label-position-tolerance: 10;
-                text-dy: 10;
-                text-dx: 10;
-            }
-            [zoom>=6]{
-                text-label-position-tolerance: 20;
-                text-dy: 14;
-                text-dx: 14;
-            }
-        }
-        [adm0cap=0][rank_max>13]{
-                text-opacity: 0.4;
-            [zoom>=4]{
-                text-label-position-tolerance: 8;
-            }
-            [zoom>=6]{
-                text-label-position-tolerance: 12;
-            }
-                
-       }
-    }
-
-
-
-    `);
-      
-    var cityLayer = new carto.layer.Layer(cityData, cityStyle);
-    // end city layer   
-      
-
+   
     // country layer
     var countryBoundDataset = new carto.source.SQL(sqlCountryBound);
     var countryStyle = new  carto.style.CartoCSS(`
@@ -405,6 +236,10 @@
     });
     var countryBorderLayer = new carto.layer.Layer(countryBoundDataset, countryBorder);
     
+    //open popup - note featureover is a carto.js function, not a leaflet function.
+    countryBoundLayer.on('featureClicked', function(featureEvent) {
+      window.open('https://nsrc.org/db/lookup/country.php?ISO=' + featureEvent.data.iso_a2);
+    });
 
 //    // can be used to color or report # of activities per countries. not currently being used.
 //      var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
@@ -412,19 +247,7 @@
 //    });
 //    //console.log(typeof activityBycountry);
 
-    // pop up for country values 
-    var popupCountry = L.popup(countryBoundLayer);
-    //open popup - note featureover is a carto.js function, not a leaflet function.
-    countryBoundLayer.on('featureClicked', function(featureEvent) {
-      popupCountry.setLatLng(featureEvent.latLng);
-      
-      if(!popupCountry.isOpen()) {
-          
-       popupCountry.setContent("<h5>View <a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + "' target='_blank'> NSRC Connectivity Providers Database for <b>" + featureEvent.data.country + "</b></a>.<br><br>View <a href='https://nsrc.org//" + featureEvent.data.url + "' target='_blank'> list of countries in the <b>" + featureEvent.data.region + "</b> region</a>.</h5>");
-
-        popupCountry.openOn(map);
-      }
-    });
+    
       
     // End country layer   
       
@@ -640,26 +463,14 @@
       
     //  Second client that doesn't refresh, just for base layers
     // Add all the layers to the client in the desired order
-    client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, cityLayer, regionsLabelLayer]);
+    client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer]);
 
     
     // Group all the layers on the client as tiles and add them to the map object. 
     var baseLayers = client2.getLeafletLayer(); // get it as a leaflet layer
-    baseLayers.addTo(map); // add it to the map
-    //console.log(actLayer); //look at the content.  
-      
-    // add the activity layer to the client and add to map
-    client.getLeafletLayer().addTo(map);  
-      
-    // for highlights. is empty at first.
-//    client3.addLayer(highlightLayer); 
-//    client3.getLeafletLayer().addTo(map);  
-   
-    // Add dataviews for highcharts queries to client
+    
 
-  
-      
-  </script>
-</body>
-
-</html>
+    
+    function createRegionMap(lat,lng,zoom) { 
+      map.setView([lat, lng], zoom); // uses a custom zoom control
+    }
