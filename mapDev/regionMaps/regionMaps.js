@@ -252,19 +252,32 @@
       window.open('https://nsrc.org/db/lookup/country.php?ISO=' + featureEvent.data.iso_a2);
     });
     
+
+    var countrySelected = new  carto.style.CartoCSS(`
+        #layer::polygon {
+             polygon-opacity: 0.2;
+        }
+     `);
+
     var s = false;
+    var highlightID =  '-99'
+    
     countryBoundLayer.on('featureOver', function(featureEvent) {
-      client.removeLayers(client.getLayers());
-      var selected = new carto.source.SQL(`SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM country_bound where cartodb_id = `+ featureEvent.data.cartodb_id)
-      var selectedCountry = new carto.layer.Layer(selected, countrySelected);
-      client.addLayer(selectedCountry);
-      s = true
+      if (highlightID != featureEvent.data.cartodb_id ){
+        highlightID = featureEvent.data.cartodb_id;
+        client.removeLayers(client.getLayers());
+        var selected = new carto.source.SQL(`SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM country_bound where cartodb_id = `+ featureEvent.data.cartodb_id)
+        var selectedCountry = new carto.layer.Layer(selected, countrySelected);
+        client.addLayer(selectedCountry);
+        s = true;
+      }
     });
 
      countryBoundLayer.on('featureOut', function(featureEvent) {
           if (s) {
              client.removeLayers(client.getLayers());
              s= false;
+             highlightID = -99;
           }
          
           })
