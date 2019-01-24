@@ -260,7 +260,7 @@
      `);
 
     var s = false;
-    var highlightID =  '-99'
+    var highlightID =  '-99';
     
     countryBoundLayer.on('featureOver', function(featureEvent) {
       if (highlightID != featureEvent.data.cartodb_id ){
