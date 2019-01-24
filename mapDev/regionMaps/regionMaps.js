@@ -37,6 +37,11 @@
       username: 'infographics'
     });
 
+    var client4 = new carto.Client({
+      apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
+      username: 'infographics'
+    });
+
     var attr = L.control({position: 'bottomright'});
         attr.onAdd = function (map) {
         var div = L.DomUtil.create('attr', 'attr');
@@ -230,7 +235,13 @@
             }
         }
      `);
-    
+
+    var countrySelected = new  carto.style.CartoCSS(`
+        #layer::polygon {
+             polygon-opacity: 0.2;
+        }
+     `);
+
     var countryBoundLayer = new carto.layer.Layer(countryBoundDataset, countryStyle, {
       featureClickColumns: ['iso_a2','country','url','region']
     });
@@ -240,92 +251,26 @@
     countryBoundLayer.on('featureClicked', function(featureEvent) {
       window.open('https://nsrc.org/db/lookup/country.php?ISO=' + featureEvent.data.iso_a2);
     });
-
-//    // can be used to color or report # of activities per countries. not currently being used.
-//      var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
-//      operation: carto.operation.COUNT
-//    });
-//    //console.log(typeof activityBycountry);
-
     
-      
-    // End country layer   
-      
-    // Regions lablels
+    var s = false;
+    countryBoundLayer.on('featureOver', function(featureEvent) {
+      client.removeLayers(client.getLayers());
+      var selected = new carto.source.SQL(`SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM country_bound where cartodb_id = `+ featureEvent.data.cartodb_id)
+      var selectedCountry = new carto.layer.Layer(selected, countrySelected);
+      client.addLayer(selectedCountry);
+      s = true
+    });
 
+     countryBoundLayer.on('featureOut', function(featureEvent) {
+          if (s) {
+             client.removeLayers(client.getLayers());
+             s= false;
+          }
+         
+          })
     
     //background regions
     var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
-    var regionsLabelStyle = new  carto.style.CartoCSS(`
-        #layer[region!="Central America and Caribbean"]{
-            text-name: [region];
-            text-face-name: "Lato Bold";
-            text-transform: uppercase;
-            text-character-spacing: 3;
-            text-fill: ramp([region], (`+regionLabelColors+`), ("Africa", "Europe", "Middle East", "Central America and Caribbean", "South America","Oceania","North America","Asia","Antarctica"), "=");
-            text-label-position-tolerance: 100;
-            text-allow-overlap: false;
-            text-wrap-width: 30;
-            text-placement: point;
-            text-placement-type: dummy;
-            text-dy: -10;
-            text-line-spacing:3;
-           
-          [zoom >= 4] {
-            text-size: 17;
-            text-placements: "NE,SE,NW,SW,S,N,E,W";
-          }
-          [zoom > 6] {
-            text-placements: "NE,SE,NW,SW,S,N,E,W";
-          }
-          [region="Middle East"]{
-             text-dy: 0;
-             [zoom >= 3]{
-                 text-dx: -2;
-              }
-            }
-        }
-        #layer[region="Oceania"] {
-          text-dy: -30;
-          text-dx: -20;
-          [zoom > 2] {
-            text-dy: -60;
-            text-dx: -60;
-          }
-          [zoom > 3] {
-            text-dy: -120;
-            text-dx: -120;
-          }
-          [zoom > 4] {
-            text-dy: -240;
-            text-dx: -240;
-          }
-          [zoom > 5] {
-            text-dy: -500;
-            text-dx: -500;
-          }
-          [zoom > 6] {
-            text-dy: -1000;
-            text-dx: -1000;
-          }
-          [zoom > 7] {
-            text-dy: -2000;
-            text-dx: -2000;
-          }
-        }
-     #layer[region="Europe"] {
-          [zoom > 2] {
-            text-dx: -40;
-          }
-          [zoom > 3] {
-            text-dx: -100;
-          }
-          [zoom > 4] {
-            text-dx: -240;
-          }
-        }
-      `);
-
 
     var regionsStyle = new  carto.style.CartoCSS(`
         #layer::glow{ 
@@ -455,7 +400,6 @@
       `);
 
     var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
-    var regionsLabelLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsLabelStyle);
     // end region background layer  
     
     
@@ -463,7 +407,7 @@
       
     //  Second client that doesn't refresh, just for base layers
     // Add all the layers to the client in the desired order
-    client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer]);
+    client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer]);
 
     
     // Group all the layers on the client as tiles and add them to the map object. 
