@@ -3,7 +3,7 @@
 <head>
   <meta http-equiv="content-type" content="text/html; charset=UTF-8">
   <link rel="shortcut icon" href="https://nsrc.org/sites/default/files/favicon_2.ico" type="image/vnd.microsoft.icon"/>
-  <title>NSRC Worlwide Activities</title>
+  <title>Oceania Region</title>
    
   <!--   Include Leaflet 1.3.4 Library --> 
    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
@@ -36,7 +36,6 @@
 <body>
 <div id="map"></div>
   <script>
-    
       var map = L.map('map', {zoomControl: false, attributionControl: false})
 
       // no zoom or pan
@@ -49,14 +48,24 @@
 
       baseLayers.addTo(map); // add it to the map
         
-      // add the activity layer to the client and add to map
+      // client for hover
       client.getLeafletLayer().addTo(map);  
 
-      // lat, lng, zoom
-      //createRegionMap(0,10,4)
-      createRegionMap(-20,110,4)  // South America
-      //createRegionMap(-15,-60,4)  // North America
-        
+      // lat, lng, zoom (need to adjust w/h of map in css too)
+      createRegionMap(-20,110,4)  // Oceania
+      
+      var legend = L.control({position: 'bottomleft'});
+      legend.onAdd = function (map) {
+      var div = L.DomUtil.create('div', 'info legend');
+
+      div.innerHTML = "<center><h4>Oceania Region Map</h4></center><br>"
+      
+            div.innerHTML +=
+              '<i style="color:' + getRegionColor['Asia/Australia/Pacific'] + ';" class="fas fa-circle fa-sm"></i> Asia/Australia/Pacific<br>';
+      return div;
+      };
+
+      legend.addTo(map);
   </script>
 </body>
 </html>

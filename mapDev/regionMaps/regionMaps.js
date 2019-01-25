@@ -46,7 +46,7 @@
         attr.onAdd = function (map) {
         var div = L.DomUtil.create('attr', 'attr');
 
-        div.innerHTML = 'Interactive map created by <a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab, Department of Geography</a> | <a href="https://carto.com/developers/carto-js/v3/">CARTO.js</a> | <a href="https://leafletjs.com/">Leaflet</a>'
+        div.innerHTML = '<a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab, Department of Geography</a> | <a href="https://carto.com/developers/carto-js/v3/">CARTO.js</a> | <a href="https://leafletjs.com/">Leaflet</a>'
 
         return div;
     };
@@ -58,7 +58,6 @@
     var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, region, url FROM regions_dissolved`
 //    var sqlCountries =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM nsrcregions`  // PRETTY SURE THIS IS NEVER USED? DELTE?
     var sqlCountryBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, region, country, url FROM country_bound`
-    var sqlStateBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_admin_1_states`
     
     var sqlOcean =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_ocean`
     
@@ -74,36 +73,6 @@
       
     var oceanLayer = new carto.layer.Layer(oceansData, oceanStyle);
     // end ocean layer
-      
-      
-    //  state layer 
-    var stateData = new carto.source.SQL(sqlStateBound);
-    var stateStyle = new  carto.style.CartoCSS(`
-       #layer {
-            polygon-fill: transparent;
-            [zoom>=4]{
-                line-width: 1.5;
-                line-color: white;
-                line-opacity: 0.4;
-            }
-        }
-    `);
-    var stateBorderStyle = new  carto.style.CartoCSS(`
-       #layer {
-            polygon-fill: transparent;
-            [zoom>=4]{
-                line-width: 1.5;
-                line-color: grey;
-                line-opacity: 0.4;
-            }
-        }
-    `);
-      
-    var stateLayer = new carto.layer.Layer(stateData, stateStyle);
-    var stateBorderLayer = new carto.layer.Layer(stateData, stateBorderStyle);
-    // end state layer
-      
-      
    
     // country layer
     var countryBoundDataset = new carto.source.SQL(sqlCountryBound);
@@ -420,7 +389,7 @@
       
     //  Second client that doesn't refresh, just for base layers
     // Add all the layers to the client in the desired order
-    client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer]);
+    client2.addLayers([regionsLayer, oceanLayer, countryBoundLayer, countryBorderLayer]);
 
     
     // Group all the layers on the client as tiles and add them to the map object. 
