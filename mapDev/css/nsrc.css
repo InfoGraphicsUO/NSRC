@@ -262,6 +262,7 @@ h6 {
 }
 
 #map {
+  cursor: default;
   flex: 1;
   position:relative;
   width: 100%;
@@ -271,6 +272,10 @@ h6 {
   border-radius: 8px;
   height: 90vh;
   background-color: #fefefe;
+}
+
+#map:hover {
+  cursor: default;
 }
 
 
