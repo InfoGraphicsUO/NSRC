@@ -14,8 +14,8 @@
    crossorigin=""></script>
 
   <!-- Include cartodb.js Library -->
-  <!--  <script src="src/carto.js"></script>  using  4.0.0-alpha.28 works  -->
-   <script src="https://libs.cartocdn.com/carto.js/v4.0.9/carto.js"></script> <!--   breaks -->
+   <script src="src/carto.js"></script>   <!--   using  4.0.0-alpha.28 works  -->
+   <!-- <script src="https://libs.cartocdn.com/carto.js/v4.0.9/carto.js"></script> <!--   breaks -->
  <!--  <script src="https://rawgit.com/CartoDB/cartodb.js/dist/carto.js"></script>4.0.0-alpha.34  breaks-->
 
   <!-- Fonts -->
@@ -149,8 +149,11 @@
             </a>
           </div>
             <div id="regions_c" class="bottomleft">
-              <input type="checkbox" checked="true" id="showRegions" name="showRegions" onclick="showRegionsF();"/> Toggle regions <br>
+
+              <input type="checkbox" checked="true" id="showRegions" name="showRegions" onclick="showRegionsF();"/> Toggle regions
+                <!--<br>
               <input type="checkbox" id="showCities" name="showCities" onclick="showCities();"/> Toggle cities
+-->
             </div>
           </div> <!-- End RegionsWidget -->
         </div> <!-- End Widgets -->
@@ -747,7 +750,7 @@ zoomHome.addTo(map);
 //    var sqlCountries =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM nsrcregions`  // PRETTY SURE THIS IS NEVER USED? DELTE?
     var sqlCountryBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, region, country, url FROM country_bound`
     var sqlStateBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_admin_1_states`
-    var sqlCity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, name, rank_max, scalerank, adm0cap, labelrank FROM ne_50m_populated_places_simple`
+//    var sqlCity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, name, rank_max, scalerank, adm0cap, labelrank FROM ne_50m_populated_places_simple`
     var sqlOcean =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_ocean`
     
 
@@ -790,94 +793,7 @@ zoomHome.addTo(map);
     var stateLayer = new carto.layer.Layer(stateData, stateStyle);
     var stateBorderLayer = new carto.layer.Layer(stateData, stateBorderStyle);
     // end state layer
-      
-      
-   //  city layer 
-    var cityData = new carto.source.SQL(sqlCity);
-    var cityStyle = new  carto.style.CartoCSS(`
-    #layer[zoom>=3][adm0cap>=1]{
-         marker-allow-overlap: true;
-         marker-line-width: 0.5;
-         marker-line-color: #FFFFFF;
-         marker-line-opacity: 0.5;
-         marker-fill: #444444;
-         marker-fill-opacity: 1;
-         marker-width: 0;
 
-         [adm0cap>=1][rank_max>8]{
-            marker-file: url('https://s3.amazonaws.com/com.cartodb.users-assets.production/maki-icons/star-18.svg');
-            marker-fill-opacity: 0.4;
-            marker-width: 9;
-         }
-    }
-    #layer[zoom>=4]{
-        [adm0cap>=1]{
-            [rank_max>8]{
-                marker-fill-opacity: 0.4;
-                marker-width: 12;
-            }
-            [zoom>=5][adm0cap=1][rank_max>8]{
-                marker-fill-opacity: 0.4;
-                marker-width: 16;
-            }
-        }
-
-        [adm0cap=0]{
-            [zoom>=5][rank_max>13]{
-                marker-fill-opacity: 0.4;
-                marker-width:8;
-            }
-            [zoom>=6][rank_max>13]{
-                marker-fill-opacity: 0.4;
-                marker-width: 10;
-            }
-        }
-    }
-    #layer::labels[zoom>=4]{
-        text-name: [name];
-        text-face-name: "Lato Bold";
-        text-placement: point;
-        text-placement-type: simple;
-        text-placements: "NE,SE,NW,SW,S,N,E,W,12,11";
-        text-fill: #444444;
-        text-label-position-tolerance: 5;
-        text-halo-radius: 0;
-        text-dy: 10;
-        text-dx: 10;
-        text-allow-overlap: false;
-        text-opacity: 0;
-        [adm0cap=1][rank_max>8]{
-            text-opacity: 0.4;
-            [zoom>=4]{
-                text-label-position-tolerance: 10;
-                text-dy: 10;
-                text-dx: 10;
-            }
-            [zoom>=6]{
-                text-label-position-tolerance: 20;
-                text-dy: 14;
-                text-dx: 14;
-            }
-        }
-        [adm0cap=0][rank_max>13]{
-                text-opacity: 0.4;
-            [zoom>=4]{
-                text-label-position-tolerance: 8;
-            }
-            [zoom>=6]{
-                text-label-position-tolerance: 12;
-            }
-                
-       }
-    }
-
-
-
-    `);
-      
-    var cityLayer = new carto.layer.Layer(cityData, cityStyle);
-    // end city layer   
-      
 
     // country layer
     var countryBoundDataset = new carto.source.SQL(sqlCountryBound);
@@ -1398,14 +1314,14 @@ zoomHome.addTo(map);
             }
           }
       
-    function showCities() {
-            if (document.getElementById('showCities').checked == true) 
-            {
-              cityLayer.show();
-            } else {
-              cityLayer.hide();
-            }
-          }
+//    function showCities() {
+//            if (document.getElementById('showCities').checked == true) 
+//            {
+//              cityLayer.show();
+//            } else {
+//              cityLayer.hide();
+//            }
+//          }
 
     var activityStyle = new  carto.style.CartoCSS(`
         #layer {
@@ -1752,8 +1668,8 @@ zoomHome.addTo(map);
       
     //  Second client that doesn't refresh, just for base layers
     // Add all the layers to the client in the desired order
-    client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, cityLayer, regionsLabelLayer]);
-    showCities(); // check if cities should be visible or not
+    client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer]);
+//    showCities(); // check if cities should be visible or not
     showRegionsF(); // check if regions should be visible or not
     
     // Group all the layers on the client as tiles and add them to the map object. 
