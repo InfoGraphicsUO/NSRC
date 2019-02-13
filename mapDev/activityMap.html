@@ -399,13 +399,13 @@ var takeScreenShot = function(fileType) {
                       typeSelectionList=[];
                       
                       //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-                      if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+//                      if(navigator.userAgent.indexOf("Firefox") == -1 ) {
                       var series = this.series;
                       for (var i=0; i < series.data.length; i++) {
                         var point = series.data[i];
                         point.update({color: getActivityColor[point.name]}); // else get color                        
                       }
-                    }
+//                    }
                   } else {
                       // one or none were selected, add the new one to the list
                       var index = typeSelectionList.indexOf(this.name);
@@ -414,13 +414,13 @@ var takeScreenShot = function(fileType) {
                         typeSelectionList = [];
                         
                         //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-                        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+//                        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
                         var series = this.series;
                         for (var i=0; i < series.data.length; i++) {
                           var point = series.data[i];
                           point.update({color: getActivityColor[point.name]}); // else get color                        
                         }
-                      } 
+//                      } 
                       } else {
                         // if it wasn't, it is the new selection
                         typeSelectionList=[this.name];
@@ -428,7 +428,7 @@ var takeScreenShot = function(fileType) {
                   }
               }
               //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-              if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+//              if(navigator.userAgent.indexOf("Firefox") == -1 ) {
               if (typeSelectionList.length > 0) {
               //GREY OUT COLORS OF NON SELECTED BARS
               var series = this.series;
@@ -442,7 +442,7 @@ var takeScreenShot = function(fileType) {
                 }
               }
           }
-          }
+//          }
             //console.log(typeSelectionList); // print the full list
             runLayerQuery();
  
@@ -670,13 +670,13 @@ zoomHome.addTo(map);
                 regionSelectionList=[];
                 
                 //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-                if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+//                if(navigator.userAgent.indexOf("Firefox") == -1 ) {
                 var series = this.series;
                 for (var i=0; i < series.data.length; i++) {
                   var point = series.data[i];
                   point.update({color: getRegionColor[point.name]}); // other get color
                 }
-              }
+//              }
               } else {
                 // one or none are selected
                 var index = regionSelectionList.indexOf(this.name);
@@ -685,13 +685,13 @@ zoomHome.addTo(map);
                   regionSelectionList.splice(index, 1);
                   
                   //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-                  if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+//                  if(navigator.userAgent.indexOf("Firefox") == -1 ) {
                   var series = this.series;
                   for (var i=0; i < series.data.length; i++) {
                     var point = series.data[i];
                     point.update({color: getRegionColor[point.name]}); // other get color
                   }
-                }
+//                }
                 } else {
                   // if it wasn't, it is the new selection
                   regionSelectionList=[this.name];
@@ -699,7 +699,7 @@ zoomHome.addTo(map);
           }
         }
         //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+//        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
         // FOR GREYING OUT NON SELECTED BARs
         if (regionSelectionList.length > 0) {
           var series = this.series;
@@ -712,7 +712,7 @@ zoomHome.addTo(map);
             }
           }
         }
-        }
+//        }
         //console.log(typeSelectionList);
         runLayerQuery();
         }
