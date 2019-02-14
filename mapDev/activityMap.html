@@ -400,6 +400,7 @@ var takeScreenShot = function(fileType) {
                       
                       //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
 //                      if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+
                       var series = this.series;
                       for (var i=0; i < series.data.length; i++) {
                         var point = series.data[i];
@@ -438,7 +439,7 @@ var takeScreenShot = function(fileType) {
                   point.update({color: '#CCCCCC'}); // make grey
                 }else{
                   point.update({color: getActivityColor[point.name]}); // else get color
-                  console.log("clicked on" + point.name)
+//                  console.log("clicked on" + point.name)
                 }
               }
           }
@@ -484,7 +485,7 @@ var takeScreenShot = function(fileType) {
     }
       
 
-      
+    // initialize map  
     var map = L.map('map', {
         zoomControl: false, 
         attributionControl: false, 
@@ -499,6 +500,22 @@ var takeScreenShot = function(fileType) {
             ]);
         map.setMinZoom(2);
         map.setMaxZoom(8);
+    }
+     
+    // get firefox version to check for 
+    if (navigator.userAgent.indexOf("Firefox") > 0 ){  
+        var match = navigator.userAgent.match(/Firefox\/([0-9]+)\./);
+        var ver = match ? parseInt(match[1]) : 0;
+        //console.log(ver);  
+        if (ver == 64) {
+            var circle = L.circle([0, 0], {
+                color: 'transparent',
+                fillColor: 'transparent',
+                fillOpacity: 0,
+                radius: 1
+            }).addTo(map);
+            circle.bindPopup("<h4>It looks like your Firefox is out of date. The map filter tools may not work correctly.<br>Please restart Firefox to update to the latest version.</h4>").openPopup();
+        }  
     }
 
     // custom zoom bar control that includes a Zoom Home function
@@ -1731,7 +1748,7 @@ zoomHome.addTo(map);
         };
       }  
  
-    // report zoom changes for debugging
+//     report zoom changes for debugging
 //     map.on("zoomend", function(){
 //        zoomLev = map.getZoom();
 //        console.log(zoomLev);
