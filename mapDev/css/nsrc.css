@@ -7,11 +7,13 @@
 html {
   box-sizing: border-box;
   height: 100%;
+
 }    
     
 body {
   background: #fff;
-  height: 100%;
+  height: 50%;
+/*  max-height:750px;*/
   font-family: Lato, "Open sans", Helvetica, Arial, sans-serif;
 }
 
@@ -90,6 +92,7 @@ h6 {
   font-size: 1.2em;
 }
 
+/*
 #RegionsWidget h1 {
   margin: .5em;
   font-weight: 700;
@@ -99,18 +102,13 @@ h6 {
   margin: .5em;
   font-weight: 700;
 }
+*/
 
 #search h1 {
   margin-bottom: .1em;
   font-weight: 700;
 }
 
-#TimeSeriesWidget h6 {
-  font-size: .9em;
-  margin: 0.5em;
-  margin-bottom: 0;
-  padding-bottom: 0;
-}
 
 .widget-formula .result {
   font-size: 2em;
@@ -150,11 +148,25 @@ h6 {
   position: relative;
 }
 
-#ActivityTypeWidget h1 {
+.widget h1 {
   margin: .5em;
   font-weight: 700;
+  font-size: 1.2em;
+  margin-bottom: 0px;
 }
 
+.widget h6 {
+  font-size: .9em;
+  margin: 0.6em;
+  padding-bottom: 0.2em;
+}
+
+#TimeSeriesWidget h6 {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/*
 
 #ActivityTypeWidget h6 {
   font-size: .8em;
@@ -165,22 +177,41 @@ h6 {
   font-size: .8em;
   margin-bottom: .25em;
 }
+*/
 
-#activity-count-result{
-/*  font-size: .8em;*/
+#activity-count{
+  font-size: 2em;
   margin-bottom: .25em;
 }
 
 #numActivityWidget {
   /*max-height: 4.4em;*/
+/*
   padding: 10px 10px;
   padding-top: 15px;
+*/
   z-index: 1000!important;
 }
 
 #numActivityWidget p {
   margin-top: -.5em;
 }
+
+/* info button */ 
+
+.infoButton {
+    background-color: transparent;
+    color: darkgray !important;
+    border:none !important;
+    font-size: 1.2em;
+    padding-right: 3px;
+}
+
+.infoButton i {
+    color: darkgray !important;
+    border:none !important;
+}
+
 
 
 #timeSliderWidget{
@@ -228,9 +259,16 @@ h6 {
   font-family: Lato;
   font-size: 1em;
 }
+
+.leaflet-popup-content p {
+/*    color:red;*/
+    margin: 10px 0;
+    font-weight: 500;
+}
 .popup {
   z-index: 99999!important;
 }
+
 
 #regions_c {
   vertical-align: middle;
@@ -271,6 +309,7 @@ h6 {
   bottom: 0px;
   border-radius: 8px;
   height: 90vh;
+ max-height: 725px;
   background-color: #fefefe;
 }
 
