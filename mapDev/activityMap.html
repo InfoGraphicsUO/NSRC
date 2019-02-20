@@ -460,12 +460,12 @@ var takeScreenShot = function(fileType) {
         enabled: false
       }
     });
-    var lat = -10;
-    var lng = 0;
-    var zoom = 2.25;
+    var lat = -15;
+    var lng = -22;
+    var zoom = 2;
     if (L.Browser.mobile){
         var lng = 0;
-        zoom = 1;
+        zoom = 0;
     }
       
 
@@ -474,7 +474,7 @@ var takeScreenShot = function(fileType) {
         zoomControl: false, 
         attributionControl: false, 
         dragging: !L.Browser.mobile,
-        zoomSnap: 0.25
+        zoomSnap: 0.5
     }).setView([lat, lng], zoom); // uses a custom zoom control
       
     // map initialization, set limits if not on mobile
@@ -1571,7 +1571,7 @@ zoomHome.addTo(map);
 //       activitiesHighlight.setQuery(sqlActivities + ' AND n.cartodb_id =' + highlightID); // set so none match
     });
       
-    activityLayer.on('featureClick', function(featureEvent) {
+    activityLayer.on('featureClicked', function(featureEvent) {
         activityDetails(featureEvent);
     });
 
