@@ -704,6 +704,10 @@ and (max-device-width : 480px){
     #map {
       height: 60vh;
     }
+    
+    .widget{
+        background: rgba(255, 250, 250, .95);
+    }
 }
 
 
