@@ -74,8 +74,8 @@
             
         </div>
         <div class="col-4"> 
-         <div id="search" class="right col-4" >                
-             <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search event name or location...">&nbsp;<button type="button" class="btn btn-default btn-sm"><i class="fas fa-search"></i></button>
+         <div id="search" class="right col-4" >
+                <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search event name or location...">&nbsp;<button type="button" class="btn btn-default btn-sm"><i class="fas fa-search"></i></button>
 
                 <a href="javascript:resetLayerQueryS();">
                   <button type="button" class="btn btn-default btn-sm" style="color: 'white';">Reset</button>
@@ -1396,7 +1396,6 @@ zoomHome.addTo(map);
           console.log("selected point" + p.name);
           p.select(false); //Set the selection state of the unidentified points to "false"
        });
-       //console.log(selectedPoints);
 
       // RESET COLORS 
       var series = regionsChart.series[0];
@@ -1414,9 +1413,10 @@ zoomHome.addTo(map);
       // reset everything else
       typeSelectionList = [];//clear selected activity type list 
       regionSelectionList = []; //clear selected region list  
-      slider.noUiSlider.set([1990, 2018]); // reset the slider values
       calStartDate = null;
       calEndDate = null;
+      slider.noUiSlider.set([1990, 2018]); // reset the slider values
+
       runLayerQuery(); // run the layer query
 
     }; 
@@ -1702,7 +1702,7 @@ zoomHome.addTo(map);
                   [bounds.south, bounds.west],
                   [bounds.north, bounds.east]
                 ])
-            if (map.getZoom() > 6) {
+            if (map.getZoom() > 5) {
               map.setZoom(4)
             }
 
