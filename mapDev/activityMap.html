@@ -1413,12 +1413,9 @@ zoomHome.addTo(map);
       $('#keyword').val(''); //replace string in search box
       
       // reset everything else
-      typeSelectionList = [];//clear selected activity type list 
-      regionSelectionList = []; //clear selected region list  
-      calStartDate = null;
-      calEndDate = null;
-      slider.noUiSlider.set([1990, 2018]); // reset the slider values
-
+      resetLayerQueryT();
+      resetLayerQueryR();
+      resetLayerQueryA();
       runLayerQuery(); // run the layer query
 
     }; 
