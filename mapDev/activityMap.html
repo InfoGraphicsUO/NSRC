@@ -75,7 +75,9 @@
         </div>
         <div class="col-4"> 
          <div id="search" class="right col-4" >
-                <input id="keyword" class="js-keyword" onchange="setKeyword(this.value)" type="keyword" placeholder="Search event name or location...">&nbsp;<button type="button" class="btn btn-default btn-sm"><i class="fas fa-search"></i></button>
+                <input id="keyword" class="js-keyword" type="keyword" placeholder="Search event name or location...">&nbsp;
+
+                <button type="button" class="btn btn-default btn-sm" onclick="setKeyword()"><i class="fas fa-search"></i></button>
 
                 <a href="javascript:resetLayerQueryS();">
                   <button type="button" class="btn btn-default btn-sm" style="color: 'white';">Reset</button>
@@ -1814,10 +1816,11 @@ zoomHome.addTo(map);
     // End time handlers //
     
     // TEXT SEARCH HANDLER
-    function setKeyword(keyword) {
-      if ( keyword == "" ) {
-          return;
-        }
+    function setKeyword() {
+	    var keyword = $('#keyword').val();
+	    if ( keyword == "" ) {
+	        return;
+	    }
 
         //"maintain filters" not ckecked, reset the selection graphs
         if (! document.getElementById("resetWidgets").checked) {
