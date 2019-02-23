@@ -14,8 +14,8 @@
    crossorigin=""></script>
 
   <!-- Include cartodb.js Library -->
-   <script src="src/carto.js"></script>   <!--   using  4.0.0-alpha.28 works  -->
-   <!-- <script src="https://libs.cartocdn.com/carto.js/v4.0.9/carto.js"></script> <!--   breaks -->
+<!--   <script src="src/carto.js"></script>      using  4.0.0-alpha.28 works  -->
+    <script src="https://libs.cartocdn.com/carto.js/v4.0.9/carto.js"></script> <!--   breaks 
  <!--  <script src="https://rawgit.com/CartoDB/cartodb.js/dist/carto.js"></script>4.0.0-alpha.34  breaks-->
 
   <!-- Fonts -->
@@ -461,6 +461,8 @@ var takeScreenShot = function(fileType) {
         enabled: false
       }
     });
+      
+    // home extent  
     var lat = -15;
     var lng = -22;
     var zoom = 2;
@@ -481,8 +483,8 @@ var takeScreenShot = function(fileType) {
     // map initialization, set limits if not on mobile
     if (!L.Browser.mobile){
         map.setMaxBounds([
-             [-90, -Infinity],
-            [70, Infinity]
+             [-90, -140],
+            [70, 140]
             ]);
         map.setMinZoom(1);
         map.setMaxZoom(8);
@@ -792,6 +794,7 @@ zoomHome.addTo(map);
       
     //  state layer 
     var stateData = new carto.source.SQL(sqlStateBound);
+    //state - white lines  
     var stateStyle = new  carto.style.CartoCSS(`
        #layer {
             polygon-fill: transparent;
@@ -802,6 +805,7 @@ zoomHome.addTo(map);
             }
         }
     `);
+    // state - grey lines  
     var stateBorderStyle = new  carto.style.CartoCSS(`
        #layer {
             polygon-fill: transparent;
@@ -1238,7 +1242,7 @@ zoomHome.addTo(map);
             image-filters: agg-stack-blur(10,10);
             line-join: round;
             line-cap: round;
-            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+            comp-op: dst-in; 
           }
             line-color: `+getRegionColor["Africa"]+`;
             polygon-fill: `+getRegionColor["Africa"]+`;
@@ -1251,7 +1255,7 @@ zoomHome.addTo(map);
             image-filters: agg-stack-blur(3,3);
             line-join: round;
             line-cap: round;
-            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+            comp-op: dst-in; 
           }
             line-color: `+getRegionColor["Middle East"]+`;
             polygon-fill: `+getRegionColor["Middle East"]+`;
@@ -1264,7 +1268,7 @@ zoomHome.addTo(map);
             image-filters: agg-stack-blur(3,3);
             line-join: round;
             line-cap: round;
-            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+            comp-op: dst-in; 
           }         
             line-color: `+getRegionColor["Latin America/Caribbean islands"]+`;
             polygon-fill: `+getRegionColor["Latin America/Caribbean islands"]+`;
@@ -1277,7 +1281,7 @@ zoomHome.addTo(map);
             image-filters: agg-stack-blur(3,3);
             line-join: round;
             line-cap: round;
-            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+            comp-op: dst-in; 
           }         
             line-color: `+getRegionColor["Latin America/Caribbean islands"]+`;
             polygon-fill: `+getRegionColor["Latin America/Caribbean islands"]+`;
@@ -1290,7 +1294,7 @@ zoomHome.addTo(map);
             image-filters: agg-stack-blur(3,3);
             line-join: round;
             line-cap: round;
-            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+            comp-op: dst-in; 
           }         
             line-color: `+getRegionColor["Asia/Australia/Pacific"]+`;
             polygon-fill: `+getRegionColor["Asia/Australia/Pacific"]+`;
@@ -1303,7 +1307,7 @@ zoomHome.addTo(map);
             image-filters: agg-stack-blur(3,3);
             line-join: round;
             line-cap: round;
-            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+            comp-op: dst-in; 
           }         
             line-color: `+getRegionColor["North America"]+`;
             polygon-fill: `+getRegionColor["North America"]+`;
@@ -1316,7 +1320,7 @@ zoomHome.addTo(map);
             image-filters: agg-stack-blur(3,3);
             line-join: round;
             line-cap: round;
-            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+            comp-op: dst-in; 
           }
             line-color: `+getRegionColor["Asia/Australia/Pacific"]+`;
             polygon-fill: `+getRegionColor["Asia/Australia/Pacific"]+`;
@@ -1329,7 +1333,7 @@ zoomHome.addTo(map);
             image-filters: agg-stack-blur(3,3);
             line-join: round;
             line-cap: round;
-              comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+              comp-op: dst-in;
           }
             line-color: `+getRegionColor["Europe"]+`;
             polygon-fill: `+getRegionColor["Europe"]+`;
@@ -1342,7 +1346,7 @@ zoomHome.addTo(map);
             image-filters: agg-stack-blur(3,3);
             line-join: round;
             line-cap: round;
-            comp-op: dst-in; // only show destination layer parts that intersect with this source layer
+            comp-op: dst-in;
           }         
             line-color:   #FFF;
             polygon-fill: #FFF;
@@ -1394,7 +1398,7 @@ zoomHome.addTo(map);
 
        var selectedPoints = regionsChart.getSelectedPoints(); // find what currently selected in the chart 
        $.each(selectedPoints, function(i, p) {
-          console.log("selected point" + p.name);
+//          console.log("selected point" + p.name);
           p.select(false); //Set the selection state of the unidentified points to "false"
        });
 
@@ -1696,10 +1700,10 @@ zoomHome.addTo(map);
                   [bounds.north, bounds.east]
                 ]
               );
-             console.log([
-                  [bounds.south, bounds.west],
-                  [bounds.north, bounds.east]
-                ])
+//             console.log([
+//                  [bounds.south, bounds.west],
+//                  [bounds.north, bounds.east]
+//                ])
             if (map.getZoom() > 5) {
               map.setZoom(4)
             }
@@ -1825,26 +1829,28 @@ zoomHome.addTo(map);
           resetLayerQueryT();
         } 
         // run search
-        runLayerQuery(keyword)
+        runLayerQuery(keyword);
     };
 
       
     //  Second client that doesn't refresh, just for base layers
     // Add all the layers to the client in the desired order
     client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer]);
+  
+      
 //    showCities(); // check if cities should be visible or not
     showRegionsF(); // check if regions should be visible or not
     
     // Group all the layers on the client as tiles and add them to the map object. 
-    var baseLayers = client2.getLeafletLayer(); // get it as a leaflet layer
-      // no srap require 4.0.9
-//    var baseLayers = client2.getLeafletLayer({
-//      noWrap: true,
-//      bounds: [
-//        [-90, -180],
-//        [90, 180]
-//      ]
-//    }); // get it as a leaflet layer without wrap 
+//    var baseLayers = client2.getLeafletLayer(); // get it as a leaflet layer
+//       note:  noWrap requires Carto.js 4.0.9 (?)
+    var baseLayers = client2.getLeafletLayer({
+      noWrap: true, // no effect(?)
+      bounds: [
+        [-90, -160],
+        [90, 160]
+      ]
+    }); // get it as a leaflet layer without wrap 
     baseLayers.addTo(map); // add it to the map
     //console.log(actLayer); //look at the content.  
       
