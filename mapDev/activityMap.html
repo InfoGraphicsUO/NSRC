@@ -463,8 +463,8 @@ var takeScreenShot = function(fileType) {
     });
       
     // home extent  
-    var lat = -15;
-    var lng = -22;
+    var lat = 0;
+    var lng = -40;
     var zoom = 2;
     if (L.Browser.mobile){
         var lng = 0;
@@ -480,11 +480,11 @@ var takeScreenShot = function(fileType) {
         zoomSnap: 0.5
     }).setView([lat, lng], zoom); // uses a custom zoom control
       
-    // map initialization, set limits if not on mobile
+    // map initialization, set limits if NOT on mobile
     if (!L.Browser.mobile){
         map.setMaxBounds([
-             [-90, -140],
-            [70, 140]
+             [-90, -225],
+            [70, 225]
             ]);
         map.setMinZoom(1);
         map.setMaxZoom(8);
@@ -1131,7 +1131,7 @@ zoomHome.addTo(map);
             text-dx: -240;
           }
         }
-      `);
+`);
 //     } else{ // mobile style
 //      regionsLabelStyle = new  carto.style.CartoCSS(`
 //        #layer[region!="Central America and Caribbean"][zoom > 3]{
@@ -1354,7 +1354,7 @@ zoomHome.addTo(map);
 
         
       `);
-
+      
     var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
     var regionsLabelLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsLabelStyle);
     // end region background layer  
