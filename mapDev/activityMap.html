@@ -1411,7 +1411,42 @@ zoomHome.addTo(map);
        regionsChart.redraw(); // redraw the chart now that is has no selection
     }; 
 
-    function resetLayerQueryS() { // use the top reset button to reset everything
+
+
+    function resetLayerQueryT() {
+      //console.log("resetting");
+      //$('#keyword').val(''); //replace string in search box
+      slider.noUiSlider.set([1990, 2018]); // reset the slider values
+      calStartDate = null;
+      calEndDate = null;
+      runLayerQuery(); // run the layer query (no time involved)
+    }; 
+
+    function resetLayerQueryA() {
+      $('#keyword').val(''); //replace string in search box
+      //console.log("resetting");
+      typeSelectionList = [];//clear selected list 
+      runLayerQuery(); // rerun the query with this list cleared
+
+
+       var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
+      //console.log(selectedPoints)
+       $.each(selectedPoints, function(i, p) {
+         p.select(false); //Set the selection state of the unidentified points to "false"
+       });
+
+      //RESET COLORS
+      var series = activityTypesChart.series[0];
+      for (var i=0; i < series.data.length; i++){
+        var point = series.data[i];
+          point.update({color: getActivityColor[point.name]});
+      }
+
+      activityTypesChart.redraw();
+    };
+
+
+     function resetLayerQueryS() { // use the top reset button to reset everything
       //console.log("resetting");
       $('#keyword').val(''); //replace string in search box
       
@@ -1421,15 +1456,6 @@ zoomHome.addTo(map);
       resetLayerQueryA();
       runLayerQuery(); // run the layer query
 
-    }; 
-
-    function resetLayerQueryT() {
-      //console.log("resetting");
-      //$('#keyword').val(''); //replace string in search box
-      slider.noUiSlider.set([1990, 2018]); // reset the slider values
-      calStartDate = null;
-      calEndDate = null;
-      runLayerQuery(); // run the layer query (no time involved)
     }; 
 
 
@@ -1740,28 +1766,7 @@ zoomHome.addTo(map);
     }
 
 
-    function resetLayerQueryA() {
-      $('#keyword').val(''); //replace string in search box
-      //console.log("resetting");
-      typeSelectionList = [];//clear selected list 
-      runLayerQuery(); // rerun the query with this list cleared
-
-
-       var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
-      //console.log(selectedPoints)
-       $.each(selectedPoints, function(i, p) {
-         p.select(false); //Set the selection state of the unidentified points to "false"
-       });
-
-      //RESET COLORS
-      var series = activityTypesChart.series[0];
-      for (var i=0; i < series.data.length; i++){
-        var point = series.data[i];
-          point.update({color: getActivityColor[point.name]});
-      }
-
-      activityTypesChart.redraw();
-    };
+    
 
     var calStartDate = null;
     var calEndDate = null;
