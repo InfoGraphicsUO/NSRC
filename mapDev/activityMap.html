@@ -15,7 +15,7 @@
 
   <!-- Include cartodb.js Library -->
    <script src="src/carto.js"></script>   <!--   using  4.0.0-alpha.28 works  -->
-   <!-- <script src="https://libs.cartocdn.com/carto.js/v4.0.9/carto.js"></script> <!--   breaks -->
+   <!-- <script src="https://libs.cartocdn.com/carto.js/v4.0.9/carto.js"></script> breaks -->
  <!--  <script src="https://rawgit.com/CartoDB/cartodb.js/dist/carto.js"></script>4.0.0-alpha.34  breaks-->
 
   <!-- Fonts -->
@@ -1408,7 +1408,42 @@ zoomHome.addTo(map);
        regionsChart.redraw(); // redraw the chart now that is has no selection
     }; 
 
-    function resetLayerQueryS() { // use the top reset button to reset everything
+
+
+    function resetLayerQueryT() {
+      //console.log("resetting");
+      //$('#keyword').val(''); //replace string in search box
+      slider.noUiSlider.set([1990, 2018]); // reset the slider values
+      calStartDate = null;
+      calEndDate = null;
+      runLayerQuery(); // run the layer query (no time involved)
+    }; 
+
+    function resetLayerQueryA() {
+      $('#keyword').val(''); //replace string in search box
+      //console.log("resetting");
+      typeSelectionList = [];//clear selected list 
+      runLayerQuery(); // rerun the query with this list cleared
+
+
+       var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
+      //console.log(selectedPoints)
+       $.each(selectedPoints, function(i, p) {
+         p.select(false); //Set the selection state of the unidentified points to "false"
+       });
+
+      //RESET COLORS
+      var series = activityTypesChart.series[0];
+      for (var i=0; i < series.data.length; i++){
+        var point = series.data[i];
+          point.update({color: getActivityColor[point.name]});
+      }
+
+      activityTypesChart.redraw();
+    };
+
+
+     function resetLayerQueryS() { // use the top reset button to reset everything
       //console.log("resetting");
       $('#keyword').val(''); //replace string in search box
       
@@ -1418,15 +1453,6 @@ zoomHome.addTo(map);
       resetLayerQueryA();
       runLayerQuery(); // run the layer query
 
-    }; 
-
-    function resetLayerQueryT() {
-      //console.log("resetting");
-      //$('#keyword').val(''); //replace string in search box
-      slider.noUiSlider.set([1990, 2018]); // reset the slider values
-      calStartDate = null;
-      calEndDate = null;
-      runLayerQuery(); // run the layer query (no time involved)
     }; 
 
 
@@ -1679,34 +1705,34 @@ zoomHome.addTo(map);
          var queryExtent = ") SELECT ST_Extent(the_geom) FROM x"
          var query = queryStart + queryEnd //+ queryExtent;
        
-         var boundsUrl = "https://"+username+".carto.com/api/v2/sql?q="+query+"&api_key="+apiKey;  
-         var boundsUrl = boundsUrl.replace(/(\r\n\t|\n|\r\t|\t|\s\s\s)/gm,"");
-         // DO THE zoom!  
-        fetch(boundsUrl)
-            .then(response => {
-              return response.json()
-            })
-            .then(json => {
-              const extent = json.rows[0].st_extent;
-              if (extent != null) {
-              const bounds = parseExtent(extent);
+        //  var boundsUrl = "https://"+username+".carto.com/api/v2/sql?q="+query+"&api_key="+apiKey;  
+        //  var boundsUrl = boundsUrl.replace(/(\r\n\t|\n|\r\t|\t|\s\s\s)/gm,"");
+        //  // DO THE zoom!  
+        // fetch(boundsUrl)
+        //     .then(response => {
+        //       return response.json()
+        //     })
+        //     .then(json => {
+        //       const extent = json.rows[0].st_extent;
+        //       if (extent != null) {
+        //       const bounds = parseExtent(extent);
 
-              map.fitBounds(
-                [
-                  [bounds.south, bounds.west],
-                  [bounds.north, bounds.east]
-                ]
-              );
-             console.log([
-                  [bounds.south, bounds.west],
-                  [bounds.north, bounds.east]
-                ])
-            if (map.getZoom() > 5) {
-              map.setZoom(4)
-            }
+        //       map.fitBounds(
+        //         [
+        //           [bounds.south, bounds.west],
+        //           [bounds.north, bounds.east]
+        //         ]
+        //       );
+        //      console.log([
+        //           [bounds.south, bounds.west],
+        //           [bounds.north, bounds.east]
+        //         ])
+        //     if (map.getZoom() > 5) {
+        //       map.setZoom(4)
+        //     }
 
-            }
-            });
+        //     }
+        //     });
       }
 
       //console.log(sql);
@@ -1737,28 +1763,7 @@ zoomHome.addTo(map);
     }
 
 
-    function resetLayerQueryA() {
-      $('#keyword').val(''); //replace string in search box
-      //console.log("resetting");
-      typeSelectionList = [];//clear selected list 
-      runLayerQuery(); // rerun the query with this list cleared
-
-
-       var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
-      //console.log(selectedPoints)
-       $.each(selectedPoints, function(i, p) {
-         p.select(false); //Set the selection state of the unidentified points to "false"
-       });
-
-      //RESET COLORS
-      var series = activityTypesChart.series[0];
-      for (var i=0; i < series.data.length; i++){
-        var point = series.data[i];
-          point.update({color: getActivityColor[point.name]});
-      }
-
-      activityTypesChart.redraw();
-    };
+    
 
     var calStartDate = null;
     var calEndDate = null;
