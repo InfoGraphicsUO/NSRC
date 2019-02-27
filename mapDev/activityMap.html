@@ -153,7 +153,7 @@
        SELECT 
         cartodb_id, 
         ST_SnapToGrid(the_geom,.5) as the_geom
-       FROM nsrc_activities_12_04_2018
+       FROM nsrc_activities
   </script>
   <script type="sql/html" id="sql_template2">
       ),
@@ -183,7 +183,7 @@
       n.end_date,
       n.start_date_string,
       n.end_date_string
-    FROM f, nsrc_activities_12_04_2018 n
+    FROM f, nsrc_activities n
     WHERE f.cartodb_id = n.cartodb_id 
   </script>
   <script>
@@ -192,7 +192,7 @@ var takeScreenShot = function(fileType) {
       // of dates are untouched they are null
       if (calStartDate == null || calEndDate == null) {
         calStartDate = 1990;
-        calEndDate = 2018;
+        calEndDate = 2019;
       }
       //region string
       var regions = '';
@@ -1416,7 +1416,7 @@ zoomHome.addTo(map);
     function resetLayerQueryT() {
       //console.log("resetting");
       //$('#keyword').val(''); //replace string in search box
-      slider.noUiSlider.set([1990, 2018]); // reset the slider values
+      slider.noUiSlider.set([1990, 2019]); // reset the slider values
       calStartDate = null;
       calEndDate = null;
       runLayerQuery(); // run the layer query (no time involved)
@@ -1701,7 +1701,7 @@ zoomHome.addTo(map);
         sql = keyword_sql
         //console.log(sql)
         //var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_12_04_2018 ";
-         var queryStart = "SELECT ST_Extent(the_geom) FROM nsrc_activities_12_04_2018 ";
+         var queryStart = "SELECT ST_Extent(the_geom) FROM nsrc_activities ";
 
          var queryEnd = sql.substring(sql.indexOf("WHERE"));  // cut everything up to where from the query
          
@@ -1794,12 +1794,12 @@ zoomHome.addTo(map);
 
     var slider = document.getElementById('slider');
     noUiSlider.create(slider, {
-        start: [1990, 2018],
+        start: [1990, 2019],
         connect: true,
         tooltips: [true, true],
         range: {
             'min': 1990,
-            'max': 2018
+            'max': 2019
         },
         format: { //integer values only
           from: function(value) {
