@@ -19,26 +19,26 @@
      //** BOUNDS **// 
      // bounds example: https://bl.ocks.org/ivanmalagon/4c6607df493cca652624e094568593ec  from https://gis.stackexchange.com/questions/274352/fitting-bounds-with-carto-js
      //note, need to hide credentials
-     var apiKey= '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9';
+     var apiKey= 'Uz1nqPBWCQVSAD_NrX23Lw';
      var username= 'infographics';
 
     var client = new carto.Client({
-      apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
+      apiKey: 'Uz1nqPBWCQVSAD_NrX23Lw',
       username: 'infographics'
     });
 
     var client2 = new carto.Client({
-      apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
+      apiKey: 'Uz1nqPBWCQVSAD_NrX23Lw',
       username: 'infographics'
     });
       
     var client3 = new carto.Client({
-      apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
+      apiKey: 'Uz1nqPBWCQVSAD_NrX23Lw',
       username: 'infographics'
     });
 
     var client4 = new carto.Client({
-      apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
+      apiKey: 'Uz1nqPBWCQVSAD_NrX23Lw',
       username: 'infographics'
     });
 
@@ -53,9 +53,9 @@
 
 
              
-    var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54031 ) as the_geom_webmercator, region, url FROM regions_dissolved`
+    var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, region, url FROM regions_dissolved`
 
-    var sqlCountryBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54031 ) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, region, country, url FROM country_bound`
+    var sqlCountryBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, region, country, url FROM country_bound`
     
     var sqlOcean =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator FROM ne_50m_ocean`
     
