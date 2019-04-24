@@ -219,7 +219,7 @@
     countryBoundLayer.on('featureClicked', function(featureEvent) {
       window.open('https://nsrc.org/db/lookup/country.php?ISO=' + featureEvent.data.iso_a2);
     });
-    
+
 
     var countrySelected = new  carto.style.CartoCSS(`
         #layer::polygon {
@@ -388,9 +388,9 @@
       
     //  Second client that doesn't refresh, just for base layers
     // Add all the layers to the client in the desired order
-//    client2.addLayers([regionsLayer, oceanLayer, countryBoundLayer, countryBorderLayer]);
+    client2.addLayers([regionsLayer, oceanLayer, countryBoundLayer, countryBorderLayer]);
 
-    client2.addLayer(regionsLayer);
+//    client2.addLayer(regionsLayer);
 
     
     // Group all the layers on the client as tiles and add them to the map object. 
