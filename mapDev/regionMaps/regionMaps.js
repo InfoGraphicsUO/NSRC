@@ -16,6 +16,7 @@
     };
 
 
+
      //** BOUNDS **// 
      // bounds example: https://bl.ocks.org/ivanmalagon/4c6607df493cca652624e094568593ec  from https://gis.stackexchange.com/questions/274352/fitting-bounds-with-carto-js
      //note, need to hide credentials
@@ -95,7 +96,7 @@
             text-placement: point;
             point-placement: interior;
             text-placement-type: simple;
-            text-avoid-edges: true;
+            text-avoid-edges: false;
             text-label-position-tolerance: 10;
             text-size:10;
             text-placements: "NE,SE,NW,SW,S,N,E,W";
@@ -187,9 +188,88 @@
                     text-dy: 22;
                 }
             }
-
+            [name="Suriname"]{
+                text-placement-type: dummy;
+                [zoom>=3]{
+                    text-dy: -15;
+                    text-dx: 1;
+                }
+            }
+            [name="Haiti"]{
+                text-placement-type: dummy;
+                [zoom>=3]{
+                    text-dx: -5;
+                    text-dy: 0;
+                }
+            }
+            [name="Dominican Rep."]{
+                text-placement-type: dummy;
+                [zoom>=3]{
+                    text-dx: 0;
+                    text-dy: 8;
+                }
+            }
+            [name="Puerto Rico"]{
+                text-placement-type: dummy;
+                [zoom>=3]{
+                    text-dx: 0;
+                    text-dy: -4;
+                }
+            }
+            [name="Nicaragua"]{
+                text-placement-type: dummy;
+                [zoom>=3]{
+                    text-dx: 1;
+                    text-dy: 0;
+                }
+            }
+            [name="United Arab Emirates"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: 3;
+                    text-dy: -1;
+                }
+            }
+            [name="Honduras"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: 3;
+                    text-dy: -1;
+                }
+            }
+            [name="Russia"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: -330;
+                    text-dy: 25;
+                }
+            }
+            [name="Greenland"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: 25;
+                    text-dy: -10;
+                }
+            }
+            [name="Italy"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: 15;
+                    text-dy: 20;
+                }
+            }
+            [name="Canada"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: -33;
+                    text-dy: 0;
+                }
+            }
         }
      `);
+
+//Russia, Greenland, Italy label placement only needed on Europe.html
+//Canada only need for na.html
     var countryBorder = new  carto.style.CartoCSS(`
         #layer::polygon {
             line-width: 1;

@@ -844,7 +844,7 @@ zoomHome.addTo(map);
             text-placement: point;
             point-placement: interior;
             text-placement-type: simple;
-            text-avoid-edges: true;
+            text-avoid-edges: false;
             text-label-position-tolerance: 10;
             text-size:10;
             text-placements: "NE,SE,NW,SW,S,N,E,W";
@@ -985,7 +985,6 @@ zoomHome.addTo(map);
                     text-dy: 22;
                 }
             }
-
         }
      `);
     var countryBorder = new  carto.style.CartoCSS(`
