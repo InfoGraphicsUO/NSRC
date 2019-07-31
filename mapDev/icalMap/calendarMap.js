@@ -45,6 +45,7 @@
     var attr = L.control({position: 'bottomright'});
         attr.onAdd = function (map) {
         var div = L.DomUtil.create('attr', 'attr');
+	
 
         div.innerHTML = '<a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab, Department of Geography</a> | <a href="https://carto.com/developers/carto-js/v3/">CARTO.js</a> | <a href="https://leafletjs.com/">Leaflet</a>'
 
@@ -400,4 +401,11 @@
     
     function createRegionMap(lat,lng,zoom) { 
       map.setView([lat, lng], zoom); // uses a custom zoom control
+      map.setMaxBounds([
+                    [-90, -225],
+                   [70, 225]
+                   ]);
+          map.setMinZoom(3);
+          map.setMaxZoom(8);
+	
     }
