@@ -487,6 +487,49 @@
                     text-dy: -10;
                 }
             }
+            [name="Kazakhstan"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: -85;
+                    text-dy: -5;
+                }
+            }
+            [name="Algeria"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: 0;
+                    text-dy: -56;
+                }
+            }
+            [name="Netherlands"]{
+                text-placement-type: simple;
+                [zoom>=2]{
+                    text-avoid-edges: true;
+                    text-dx: 0;
+                    text-dy: 0;
+                }
+            }
+            [name="Iraq"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: -1;
+                    text-dy: -6;
+                }
+            }
+            [name="Iran"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: -13;
+                    text-dy: -10;
+                }
+            }
+            [name="Morocco"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: 4;
+                    text-dy: -30;
+                }
+            }
             [name="Italy"]{
                 text-placement-type: dummy;
                 [zoom>=2]{
@@ -494,6 +537,15 @@
                     text-dy: 20;
                 }
             }`;
+          //else if(thisDoc == "Europe Region") {
+            //return `[name="Russia"]{
+              //text-placement-type: dummy;
+              //[zoom>=2]{
+                  //text-dx: -330;
+                  //text-dy: 25;
+              //}
+            //}
+            //}`;
          } else {
              return "";
          }
