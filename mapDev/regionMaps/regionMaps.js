@@ -1,4 +1,8 @@
+    //  get title of parent HTML to set specfic label positions
+    var docTitle = document.title;
+    var mapSpecificCSS = setPage(docTitle);
 
+    
     //region colors used for map labels (darker shades) 
     var regionLabelColors = ['#C3ACBA', '#f8c398', '#f0a491', '#edce83', '#edce83', '#a09c57', '#8AC9C1', '#a09c57', 'transparent']
     
@@ -14,6 +18,7 @@
       "Europe" : '#F9CCA8',
       "Middle East" : '#f2b1a0'
     };
+
 
 
 
@@ -52,8 +57,6 @@
         return div;
     };
 
-
-             
     var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, region, url FROM regions_dissolved`
 
     var sqlCountryBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, region, country, url FROM country_bound`
@@ -76,7 +79,7 @@
    
     // country layer
     var countryBoundDataset = new carto.source.SQL(sqlCountryBound);
-    var countryStyle = new  carto.style.CartoCSS(`
+        countryStyle = new  carto.style.CartoCSS(`
         #layer::polygon {
             polygon-fill: transparent;
             line-color: white;
@@ -236,37 +239,16 @@
                     text-dx: 3;
                     text-dy: -1;
                 }
-            }
-            [name="Russia"]{
-                text-placement-type: dummy;
-                [zoom>=2]{
-                    text-dx: -330;
-                    text-dy: 25;
-                }
-            }
-            [name="Greenland"]{
-                text-placement-type: dummy;
-                [zoom>=2]{
-                    text-dx: 25;
-                    text-dy: -10;
-                }
-            }
-            [name="Italy"]{
-                text-placement-type: dummy;
-                [zoom>=2]{
-                    text-dx: 15;
-                    text-dy: 20;
-                }
-            }
-            [name="Canada"]{
-                text-placement-type: dummy;
-                [zoom>=2]{
-                    text-dx: -33;
-                    text-dy: 0;
-                }
-            }
-        }
-     `);
+            
+           }`+ mapSpecificCSS +
+      `}`
+    );
+
+
+//}`+mapSpecificCSS+
+//     `}`
+//    );
+
 
 //Russia, Greenland, Italy label placement only needed on Europe.html
 //Canada only need for na.html
@@ -332,7 +314,6 @@
     
     //background regions
     var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
-
     var regionsStyle = new  carto.style.CartoCSS(`
         #layer::glow{ 
           line-join: round;
@@ -480,4 +461,40 @@
     
     function createRegionMap(lat,lng,zoom) { 
       map.setView([lat, lng], zoom); // uses a custom zoom control
+    }
+
+    function setPage(thisDoc){
+        if (thisDoc == "North America Region"){
+               console.log (thisDoc);
+               return `[name="Canada"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: -33;
+                    text-dy: 0;}
+                }`;
+         } else if(thisDoc == "Europe Region") {
+             return `[name="Russia"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: -330;
+                    text-dy: 25;
+                }
+            }
+            [name="Greenland"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: 25;
+                    text-dy: -10;
+                }
+            }
+            [name="Italy"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: 15;
+                    text-dy: 20;
+                }
+            }`;
+         } else {
+             return "";
+         }
     }
