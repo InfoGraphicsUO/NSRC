@@ -476,6 +476,8 @@
              return `[name="Russia"]{
                 text-placement-type: dummy;
                 [zoom>=2]{
+                    text-character-spacing: 1;
+                    text-line-spacing:0;
                     text-dx: -330;
                     text-dy: 25;
                 }
@@ -516,11 +518,25 @@
                     text-dy: -6;
                 }
             }
+            [name="Uzbekistan"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: -45;
+                    text-dy: -16;
+                }
+            }
             [name="Iran"]{
                 text-placement-type: dummy;
                 [zoom>=2]{
-                    text-dx: -13;
-                    text-dy: -10;
+                    text-dx: -15;
+                    text-dy: -13;
+                }
+            }
+            [name="Armenia"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: -2;
+                    text-dy: 0;
                 }
             }
             [name="Morocco"]{
@@ -537,15 +553,78 @@
                     text-dy: 20;
                 }
             }`;
-          //else if(thisDoc == "Europe Region") {
-            //return `[name="Russia"]{
-              //text-placement-type: dummy;
-              //[zoom>=2]{
-                  //text-dx: -330;
-                  //text-dy: 25;
-              //}
-            //}
-            //}`;
+          } else if(thisDoc == "Middle East Region") {
+            return `[name="Kazakhstan"]{
+              text-placement-type: dummy;
+              [zoom>=2]{
+                  text-dx: 0;
+                  text-dy: 25;
+                }
+            }
+            [name="Russia"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-character-spacing: 1;
+                         text-line-spacing: 0;
+                    text-dx:   -345;
+                    text-dy: 145;
+                }
+            }
+            [name="Pakistan"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx:   -14;
+                    text-dy: 14;
+                }
+            }
+            [name="Eritrea"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx:   2;
+                    text-dy: 0;
+                }
+            }
+            [name="Sudan"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx:   1;
+                    text-dy: -30;
+                }
+            }`;
+          } else if(thisDoc == "Latin America Region") {
+             return `[name="Cabo Verde"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx: -10;
+                    text-dy: 0;
+                }
+            }
+            [name="Peru"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-dx:   -2;
+                    text-dy: 0;
+                }
+            }`;
+          } else if(thisDoc == "Asia Region") {
+             return `[name="Russia"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                    text-character-spacing: 1;
+                         text-line-spacing: 0;
+                    text-dx: 75;
+                    text-dy: 70;
+                }
+            }
+            [name="China"]{
+                text-placement-type: dummy;
+                [zoom>=2]{
+                  text-character-spacing: 1;
+                  text-line-spacing: 0;
+                    text-dx: -5;
+                    text-dy: 0;
+                }
+            }`;
          } else {
              return "";
          }
