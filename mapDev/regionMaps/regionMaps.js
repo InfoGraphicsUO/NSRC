@@ -628,10 +628,10 @@
             }
             [name="Afghanistan"]{
                 text-placement-type: dummy;
-                text-dx: -7;
+                text-dx: 0;
             }[name="Azerbaijan"],[name="Ethiopia"]{
                 text-placement-type: dummy;
-                text-dy: -2;
+                text-dy: -3;
                 text-dx: 1;
             }[name="Armenia"]{
                 text-placement-type: dummy;
