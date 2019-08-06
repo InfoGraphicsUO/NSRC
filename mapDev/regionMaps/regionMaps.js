@@ -113,7 +113,7 @@
                       text-size:13;
                     }
 
-           [name="Canada"],[name="Mexico"],[name="United States of America"],[name="Russia"],[name="China"],[name="Australia"]{
+           [name="Canada"],[name="Mexico"],[name="United States of America"],[name="Russia"],[name="China"],[name="Australia"],[name="India"]{
                 [zoom>=4]{
                          text-character-spacing: 4;
                          text-line-spacing:2;
@@ -160,7 +160,7 @@
             }
             [name="Uganda"]{
                 text-placement-type: dummy;
-                [zoom>=4]{
+                [zoom>4]{
                     text-dx: -3;
                     text-dy: 2;
                 }
@@ -232,6 +232,10 @@
                     text-dx: 3;
                     text-dy: -1;
                 }
+                [zoom>=4]{
+                    text-dx: 0;
+                    text-dy: 0.5;
+                }
             }
             [name="Honduras"]{
                 text-placement-type: dummy;
@@ -240,7 +244,18 @@
                     text-dy: -1;
                 }
             
-           }`+ mapSpecificCSS +
+            }
+            [name="Oman"]{
+                    text-placement-type: dummy;
+                    text-dx: -0.5;
+                    text-dy: 15;
+            }
+            [name="Vietnam"]{
+                    text-placement-type: dummy;
+                    text-dx: 2;
+                    text-dy: 2;
+
+            }`+ mapSpecificCSS +
       `}`
     );
 
@@ -467,17 +482,22 @@
         if (thisDoc == "North America Region"){
                console.log (thisDoc);
                return `[name="Canada"]{
-                text-placement-type: dummy;
-                [zoom>=2]{
-                    text-dx: -33;
-                    text-dy: 0;}
+                    text-placement-type: dummy;
+                        text-dx: -33;
+                        text-dy: 0;
+                        text-size:13;
+                }[name="United States of America"],[name="Mexico"]{
+                    text-placement-type: dummy;
+                        text-size:13;
+                }
+    
+                [name="Saint Lucia"],[name="Barbados"],[name="France"]{
+                    text-name: "";
                 }`;
          } else if(thisDoc == "Europe Region") {
              return `[name="Russia"]{
                 text-placement-type: dummy;
                 [zoom>=2]{
-                    text-character-spacing: 1;
-                    text-line-spacing:0;
                     text-dx: -330;
                     text-dy: 25;
                 }
@@ -515,7 +535,7 @@
                 text-placement-type: dummy;
                 [zoom>=2]{
                     text-dx: -1;
-                    text-dy: -6;
+                    text-dy: -7;
                 }
             }
             [name="Uzbekistan"]{
@@ -529,13 +549,17 @@
                 text-placement-type: dummy;
                 [zoom>=2]{
                     text-dx: -15;
-                    text-dy: -13;
+                    text-dy: -14;
                 }
             }
             [name="Armenia"]{
                 text-placement-type: dummy;
                 [zoom>=2]{
                     text-dx: -2;
+                    text-dy: 0;
+                }
+                [zoom>=4]{
+                    text-dx: -5;
                     text-dy: 0;
                 }
             }
@@ -554,33 +578,35 @@
                 }
             }`;
           } else if(thisDoc == "Middle East Region") {
-            return `[name="Kazakhstan"]{
+            return `[name="Albania"],[name="Kosovo"],[name="Serbia"],[name="Hungary"],[name="Moldova"],[name="Macedonia"],[name="Central African Rep."],[name="Tajikistan"]{
+                   text-name:"";
+            }
+        [name="Kazakhstan"]{
               text-placement-type: dummy;
               [zoom>=2]{
-                  text-dx: 0;
-                  text-dy: 25;
+                  text-dy: 20;
                 }
             }
             [name="Russia"]{
                 text-placement-type: dummy;
                 [zoom>=2]{
-                    text-character-spacing: 1;
+                    text-character-spacing: 0;
                          text-line-spacing: 0;
-                    text-dx:   -345;
+                    text-dx:   -350;
                     text-dy: 145;
                 }
             }
             [name="Pakistan"]{
                 text-placement-type: dummy;
                 [zoom>=2]{
-                    text-dx:   -14;
-                    text-dy: 14;
+                    text-dx: -21;
+                    text-dy: 10;
                 }
             }
             [name="Eritrea"]{
                 text-placement-type: dummy;
                 [zoom>=2]{
-                    text-dx:   2;
+                    text-dx:   1;
                     text-dy: 0;
                 }
             }
@@ -590,6 +616,26 @@
                     text-dx:   1;
                     text-dy: -30;
                 }
+            }
+            [name="Libya"]{
+                text-placement-type: dummy;
+                text-dx: 12;
+            }
+            [name="Chad"]{
+                text-placement-type: dummy;
+                text-dy: -37;
+                text-dx: 5;
+            }
+            [name="Afghanistan"]{
+                text-placement-type: dummy;
+                text-dx: -7;
+            }[name="Azerbaijan"],[name="Ethiopia"]{
+                text-placement-type: dummy;
+                text-dy: -2;
+                text-dx: 1;
+            }[name="Armenia"]{
+                text-placement-type: dummy;
+                text-dx: -1;
             }`;
           } else if(thisDoc == "Latin America Region") {
              return `[name="Cabo Verde"]{
@@ -610,21 +656,89 @@
              return `[name="Russia"]{
                 text-placement-type: dummy;
                 [zoom>=2]{
-                    text-character-spacing: 1;
-                         text-line-spacing: 0;
                     text-dx: 75;
                     text-dy: 70;
                 }
             }
-            [name="China"]{
+            [name="Iraq"]{
                 text-placement-type: dummy;
-                [zoom>=2]{
-                  text-character-spacing: 1;
-                  text-line-spacing: 0;
-                    text-dx: -5;
-                    text-dy: 0;
-                }
+                text-dx: 6;
+                text-dy: 5;
+            }
+            [name="Azerbaijan"]{
+                text-placement-type: dummy;
+                text-dx: 1;
+            }
+
+            [name="Armenia"]{
+                text-placement-type: dummy;
+                text-dx: -15;
+            }
+            [name="Djibouti"]{
+                 text-name:""
             }`;
+         } else if(thisDoc == "Central America Region") {
+             return `[name="Brazil"]{
+                    text-placement-type: dummy;
+                    text-dx: -120;
+                    text-dy: -190;
+                }
+                [name="Mexico"]{
+                    text-placement-type: dummy;
+                    text-dx: 30;
+                    text-dy: 105;
+                }
+                [name="Peru"]{
+                    text-placement-type: dummy;
+                    text-dx: -10;
+                    text-dy: -110;
+                } 
+                [name="Dominican Rep."]{
+                text-placement-type: dummy;
+                    text-dx: 0;
+                    text-dy: -1;
+                }[name="Suriname"]{
+                    [zoom>=3]{
+                        text-placement-type: dummy;
+                        text-dy: 2;
+                        text-dx: 0;
+                    }
+            }[name="France"]{
+                        text-placement-type: dummy;
+                        text-name:"";
+
+            }`;
+         } else if(thisDoc == "Africa Region") {
+             return `[name="Turkey"]{
+                    text-placement-type: dummy;
+                    text-dy: 9;
+                }
+                [name="Greece"]{
+                    text-placement-type: dummy;
+                    text-dy: 25;
+                }
+                [name="Spain"]{
+                    text-placement-type: dummy;
+                    text-dy: 24;
+                }
+                [name="Portugal"]{
+                    text-placement-type: dummy;
+                    text-dy: 16;
+                    text-dx: -1;
+                }
+                [name="France"]{
+                    text-avoid-edges: true;
+                }
+                [name="Mauritius"]{
+                    text-placement-type: dummy;
+                    text-dx: -5;
+                    text-dy: 20;
+                }
+                [name="Seychelles"]{
+                    text-placement-type: dummy;
+                    text-dx: -5;
+                    text-dy: 8;
+                }`;
          } else {
              return "";
          }
