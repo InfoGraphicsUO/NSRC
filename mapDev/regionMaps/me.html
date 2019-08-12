@@ -29,8 +29,8 @@
 </head>
 <style>
   #map {
-    width: 450px;
-    height: 450px;
+    width: 700px;
+    height: 680px;
   }
 </style>
 <body>
@@ -38,7 +38,7 @@
   <script>
       var map = L.map('map', {zoomControl: false, attributionControl: false})
       // no zoom or pan
-      map.dragging.disable();
+      //map.dragging.disable();
       map.touchZoom.disable();
       map.doubleClickZoom.disable();
       //map.scrollWheelZoom.disable();
@@ -51,7 +51,7 @@
       client.getLeafletLayer().addTo(map);  
 
       // lat, lng, zoom (need to adjust w/h of map in css too)
-      createRegionMap(25,35,4)  // Middle East
+      createRegionMap(25,38.3,4.5)  // Middle East
 
       var legend = L.control({position: 'bottomleft'});
       legend.onAdd = function (map) {
