@@ -37,7 +37,7 @@
 <div id="map"></div>
   <script>
       var map = L.map('map', {zoomControl: false, attributionControl: false})
-      // noo zoom or pan 
+      // no zoom or pan 
       //map.dragging.disable();
       //map.touchZoom.disable();
       //map.doubleClickZoom.disable();
@@ -51,7 +51,7 @@
       client.getLeafletLayer().addTo(map);  
 
       // lat, lng, zoom (need to adjust w/h of map in css too)
-      createRegionMap(0,0,2) // Africa
+      createRegionMap(0,0,2) 
 
       var legend = L.control({position: 'bottomleft'});
     
@@ -60,8 +60,8 @@
 
       div.innerHTML = "<center><h4>Events</h4></center><br>"
       
-            //div.innerHTML +=
-              //'<i style="color:' + getRegionColor['Africa'] + ';" class="fas fa-circle fa-sm"></i> Africa<br>'+
+            div.innerHTML +=
+              '<i style="color: blue;" class="fas fa-circle fa-sm"></i> Upcoming event<br>';
               //'<i style="color:' + getRegionColor['Europe'] + ';" class="fas fa-circle fa-sm"></i> Europe<br>'+
               //'<i style="color:' + getRegionColor['Middle East'] + ';" class="fas fa-circle fa-sm"></i> Middle East<br>';
               
