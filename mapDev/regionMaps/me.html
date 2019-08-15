@@ -29,8 +29,8 @@
 </head>
 <style>
   #map {
-    width: 450px;
-    height: 450px;
+    width: 700px;
+    height: 680px;
   }
 </style>
 <body>
@@ -51,7 +51,7 @@
       client.getLeafletLayer().addTo(map);  
 
       // lat, lng, zoom (need to adjust w/h of map in css too)
-      createRegionMap(25,35,4)  // Middle East
+      createRegionMap(25,38.3,4.5)  // Middle East
 
       var legend = L.control({position: 'bottomleft'});
       legend.onAdd = function (map) {
@@ -61,9 +61,9 @@
       
             div.innerHTML +=
               '<i style="color:' + getRegionColor['Middle East'] + ';" class="fas fa-circle fa-sm"></i> Middle East<br>'+
-              '<a href="https://nsrc.org/ASIA"><i style="color:' + getRegionColor['Asia/Australia/Pacific'] + ';" class="fas fa-circle fa-sm"></i> Asia</a><br>'+
-              '<a href="https://nsrc.org/AFRICA"><i style="color:' + getRegionColor['Africa'] + ';" class="fas fa-circle fa-sm"></i> Africa</a><br>'+
-              '<a href="https://nsrc.org/EUROPE"><i style="color:' + getRegionColor['Europe'] + ';" class="fas fa-circle fa-sm"></i> Europe</a><br>';
+              '<a href="https://nsrc.org/ASIA" title="Click to view Asia"><i style="color:' + getRegionColor['Asia/Australia/Pacific'] + ';" class="fas fa-circle fa-sm"></i> Asia<i class="fa fa-xs fa-link"></i></a><br>'+
+              '<a href="https://nsrc.org/AFRICA" title="Click to view Africa"><i style="color:' + getRegionColor['Africa'] + ';" class="fas fa-circle fa-sm"></i> Africa<i class="fa fa-xs fa-link"></i></a><br>'+
+              '<a href="https://nsrc.org/EUROPE" title="Click to view Europe"><i style="color:' + getRegionColor['Europe'] + ';" class="fas fa-circle fa-sm"></i> Europe<i class="fa fa-xs fa-link"></i></a><br>';
       
       return div;
       };

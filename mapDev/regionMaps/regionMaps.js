@@ -232,7 +232,7 @@
             }
             [name="Oman"]{
                     text-placement-type: dummy;
-                    text-dx: -0.5;
+                    text-dx: 0;
                     text-dy: 15;
             }
             [name="Vietnam"]{
@@ -545,48 +545,43 @@
             return `[name="Albania"],[name="Kosovo"],[name="Serbia"],[name="Hungary"],[name="Moldova"],[name="Macedonia"],[name="Central African Rep."],[name="Tajikistan"]{
                    text-name:"";
             }
-        [name="Kazakhstan"]{
-              text-placement-type: dummy;
-                  text-dy: 20;
-            }
             [name="Russia"]{
                 text-placement-type: dummy;
                     text-character-spacing: 0;
-                    text-line-spacing: 0;
-                    text-dx:   -350;
-                    text-dy: 145;
+
+                         text-line-spacing: 0;
+                    text-dx:   -630;
+                    text-dy: 384;
+                }
             }
             [name="Pakistan"]{
                 text-placement-type: dummy;
-                    text-dx: -21;
-                    text-dy: 10;
+                [zoom>=2]{
+                    text-dx: -71;
+                    text-dy: 19;
+                }
             }
             [name="Eritrea"]{
                 text-placement-type: dummy;
-                    text-dx:   1;
-                    text-dy: 0;
+                [zoom>=2]{
+                    text-dx: 1;
+
+                    text-dy: -50;
+                }
             }
-            [name="Sudan"]{
-                text-placement-type: dummy;
-                    text-dx:   1;
-                    text-dy: -30;
-            }
-            [name="Libya"]{
-                text-placement-type: dummy;
-                text-dx: 12;
-            }
-            [name="Chad"]{
-                text-placement-type: dummy;
-                text-dy: -37;
-                text-dx: 5;
-            }
+
             [name="Afghanistan"]{
                 text-placement-type: dummy;
-                text-dx: 0;
-            }[name="Azerbaijan"],[name="Ethiopia"]{
+                text-dx: -4;
+                text-dy: 10;
+            }[name="Azerbaijan"]{
                 text-placement-type: dummy;
                 text-dy: -3;
                 text-dx: 1;
+            }[name="Ethiopia"]{
+                text-placement-type: dummy;
+                text-dy: -65;
+                text-dx: -2;
             }[name="Armenia"]{
                 text-placement-type: dummy;
                 text-dx: -1;

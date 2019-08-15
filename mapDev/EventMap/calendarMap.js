@@ -96,10 +96,11 @@
             text-placement: point;
             point-placement: interior;
             text-placement-type: simple;
-            text-avoid-edges: true;
+            text-avoid-edges: false;
             text-label-position-tolerance: 10;
             text-size:10;
             text-placements: "NE,SE,NW,SW,S,N,E,W";
+ 	        marker-multi-policy: largest;
             [zoom>=5]{
                       text-size:13;
                       text-line-spacing:-1;
@@ -188,7 +189,6 @@
                     text-dy: 22;
                 }
             }
-
         }
      `);
     var countryBorder = new  carto.style.CartoCSS(`
