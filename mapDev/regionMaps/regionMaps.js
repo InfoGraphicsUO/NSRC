@@ -678,6 +678,12 @@
                     text-dy: 16;
                     text-dx: -1;
                 }
+                [name="Nigeria"]{
+                    text-placement-type: dummy;
+                    text-dy: 100;
+                    text-dx: -100;
+                    
+                }
                 [name="France"]{
                     text-avoid-edges: true;
                 }

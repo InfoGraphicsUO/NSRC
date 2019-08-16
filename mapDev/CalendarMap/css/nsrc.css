@@ -327,8 +327,6 @@ h6 {
   position:relative;
   width: 100%;
   z-index: 0;
-  top: 0px;
-  bottom: 0px;
   border-radius: 8px;
   height: 90vh;
   max-height: 615px;

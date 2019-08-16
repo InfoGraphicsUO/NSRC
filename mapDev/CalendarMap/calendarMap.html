@@ -27,8 +27,13 @@
 
   <!--  jquery   --> 
    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script> 
-   <!-- <script src="https://code.jquery.com/ui/1.10.2/jquery-ui.min.js"></script> for slider --> 
+   
+   <!--  Pickaday   --> 
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/pikaday/css/pikaday.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.5.1/moment.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pikaday/pikaday.js"></script>
 
+   
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <!-- boostrap css + js -->
   <script src="https://npmcdn.com/tether@1.2.4/dist/js/tether.min.js"></script> <!-- added teather to remove teather error. see https://stackoverflow.com/questions/34567939/how-to-fix-the-error-error-bootstrap-tooltips-require-tether-http-github-h -->
@@ -45,10 +50,6 @@
   <link href="src/noUiSlider-12.0.0/distribute/nouislider.css" rel="stylesheet">
   <script src="src/noUiSlider-12.0.0/distribute/nouislider.js"></script>
     
-<!--
-   Leaflet.TouchHover 
-  <script src="src/Control.TouchHover.js"></script>
--->
 
   <!-- screen capture -->
   <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
@@ -99,7 +100,8 @@
     
 	<div class="container-fluid">
 		<span class="btn btn-default btn-sm toggle-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-right fa-sm"></i></span>
-		<div id="map"></div><!-- sidebar -->
+		<div id="map"></div>
+    <!-- sidebar -->
 		<nav id="sidebar">
 			<div id="innerSidebar">
 				<!--        <button class="btn btn-default btn-sm close-side" ><strong>&#x25AF;&nbsp;</strong><i class="fas fa-arrow-left" ></i></button>--><button class="btn btn-default btn-sm close-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-left"></i></button>
@@ -118,7 +120,51 @@
 								<!--Slider goes here -->
 							</div>
 						</div>
-					</div><!-- End Time Series Widget -->
+            <!--Pikaday Datepicker starts here -->
+           <div class="widget" id="Pikaday">
+          <h1>Pick date</h1>
+            <label for="datetimepicker">Date:</label>
+              <br>
+              <input type="text" id="datetimepicker">
+              <!--<div id="selected">hello</div>-->
+              <br>
+            <div id="pickadaywiget">
+              <div id="datetimepicker">
+
+                  </div>
+                </div>
+              </div>             
+              <script>
+                var aDate;
+                var timepicker = new Pikaday({
+                    field: document.getElementById('datetimepicker'),
+                    defaultDate: moment().toDate(), 
+                    firstDay: 0,
+                    //setDefaultDate: true;
+                    minDate: moment().toDate(),
+                    maxDate: new Date(2100, 12, 31),
+                    yearRange: [2016,2100],
+                    showTime: true,
+                    autoClose: false,
+                    use24hour: false,
+                    onSelect: function() {
+                        // moment date formatting https://momentjs.com/docs/#/displaying/format/
+                        var thisDate = document.createTextNode(this.getMoment().format('Do MMMM YYYY') + ' ');
+                        //document.getElementById('selected').appendChild(thisDate);
+                        aDate = this.getMoment();
+                       // document.getElementById('selected').innerHTML = aDate.format('Do MMMM YYYY');
+
+                       // note to det just the date from aDate use aDate._d
+
+                    }
+                    
+                });
+
+                timepicker.setMoment(moment());
+                </script>
+		      
+    <!-- End Datepicker Widget -->
+          </div><!-- End Time Series Widget -->
 					<div class="widget" id="ActivityTypeWidget">
 						<h1>Activities by type</h1>
 						<div id="activityTypesChart">
@@ -316,7 +362,7 @@ var takeScreenShot = function(fileType) {
       
      //** BOUNDS **// 
      // bounds example: https://bl.ocks.org/ivanmalagon/4c6607df493cca652624e094568593ec  from https://gis.stackexchange.com/questions/274352/fitting-bounds-with-carto-js
-     var apiKey= 'Uz1nqPBWCQVSAD_NrX23Lw';
+     var apiKey=  '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9'; //'Uz1nqPBWCQVSAD_NrX23Lw'; MASTER KEY CHANGE ME!!!!!
      var username= 'infographics';
       
 
