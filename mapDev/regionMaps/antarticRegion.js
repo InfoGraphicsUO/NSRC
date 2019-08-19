@@ -74,6 +74,24 @@
         #layer {
             polygon-fill: #0080ff;
             polygon-opacity:0.3;
+            }
+
+        #layer::labels{
+            [name= "Ross Ice Shelf"],[name= "Ronne Ice Shelf"],[name= "Shackleton Ice Shelf"]{
+                text-name: [name];
+                text-face-name: "Lato Italic";
+                text-fill: #048;
+                text-opacity: 1;
+                text-size:10;
+                text-wrap-width: 30;
+                text-placement-type: dummy;
+            }
+            [name= "Ross Ice Shelf"]{
+                    text-dx: 3;
+            }
+            [name= "Ronne Ice Shelf"]{
+                    text-dy: -1;
+            }
         }
 
     `);
@@ -92,10 +110,10 @@
                 line-width: 3;
             }
         }
-        #layer::labels[zoom>=4]{
+        #layer::labels{
             text-name: [name];
             text-face-name: "Lato Bold";
-            text-fill: ramp([region], (`+regionLabelColors+`), ("Antarctica"), "=");
+            text-fill: #888;
             text-opacity: 1;
             text-allow-overlap: false;
             text-wrap-width: 30;
@@ -105,17 +123,8 @@
             text-placement-type: simple;
             text-avoid-edges: false;
             text-label-position-tolerance: 10;
-            text-size:10;
+            text-size:15;
             text-placements: "NE,SE,NW,SW,S,N,E,W";
-            [zoom>=5]{
-                      text-size:13;
-                      text-line-spacing:-1;
-                        
-             }
-            [zoom>=6]{
-                      text-line-spacing:-3;
-                      text-size:13;
-            }
         }`
     );
 
