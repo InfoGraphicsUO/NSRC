@@ -199,7 +199,7 @@
        SELECT 
         cartodb_id, 
         ST_SnapToGrid(the_geom,.5) as the_geom
-       FROM nsrc_activities
+       FROM  nsrc_activities_calendar_events
   </script>
   <script type="sql/html" id="sql_template2">
       ),
@@ -229,7 +229,7 @@
       n.end_date,
       n.start_date_string,
       n.end_date_string
-    FROM f, nsrc_activities n
+    FROM f,  nsrc_activities_calendar_events n
     WHERE f.cartodb_id = n.cartodb_id 
   </script>
   <script>
@@ -1746,7 +1746,7 @@ zoomHome.addTo(map);
         sql = keyword_sql
         //console.log(sql)
         //var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_12_04_2018 ";
-         var queryStart = "SELECT ST_Extent(the_geom) FROM nsrc_activities ";
+         var queryStart = "SELECT ST_Extent(the_geom) FROM  nsrc_activities_calendar_events ";
 
          var queryEnd = sql.substring(sql.indexOf("WHERE"));  // cut everything up to where from the query
          
