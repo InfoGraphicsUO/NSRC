@@ -199,7 +199,7 @@
        SELECT 
         cartodb_id, 
         ST_SnapToGrid(the_geom,.5) as the_geom
-       FROM  nsrc_activities_calendar_events
+       FROM nsrc_activities_calendar_events
   </script>
   <script type="sql/html" id="sql_template2">
       ),
@@ -221,6 +221,8 @@
         ),54030) the_geom_webmercator, 
         f.cartodb_id,
       n.activity,
+      n.countrycode,
+      n.language,
       n.region,
       n.country,
       n.city,
@@ -229,7 +231,7 @@
       n.end_date,
       n.start_date_string,
       n.end_date_string
-    FROM f,  nsrc_activities_calendar_events n
+    FROM f, nsrc_activities_calendar_events n
     WHERE f.cartodb_id = n.cartodb_id 
   </script>
   <script>
@@ -1589,8 +1591,8 @@ zoomHome.addTo(map);
      
 
     var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
-          featureClickColumns: ['activity','activity_group', 'start_date', 'end_date','start_date_string','end_date_string', 'city', 'country'],
-          featureOverColumns: ['activity','activity_group','start_date', 'end_date','start_date_string','end_date_string', 'city', 'country']
+          featureClickColumns: ['activity','activity_group', 'start_date', 'end_date','start_date_string','end_date_string', 'city', 'country','language','countrycode'],
+          featureOverColumns: ['activity','activity_group','start_date', 'end_date','start_date_string','end_date_string', 'city', 'country','language','countrycode']
     });
       
 //    var highlightLayer = new carto.layer.Layer(activitiesHighlight, activityHighlightStyle);
@@ -1621,10 +1623,10 @@ zoomHome.addTo(map);
 
       //date formatting conditional on if start and end dates are the same
       if (featureEvent.data.start_date_string == featureEvent.data.end_date_string){
-        popup.setContent("<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<h5>"+ featureEvent.data.start_date_string + " <br>"+ featureEvent.data.city+", " + featureEvent.data.country+"</h5>");
+        popup.setContent("<h5 style='text-align: center'>"+"<img src='https://nsrc.org/nsrc_images/flags/"+featureEvent.data.countrycode.toUpperCase()+".gif' >"+ "</h5>"+"<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<h5>"+ featureEvent.data.start_date_string + " <br>"+ featureEvent.data.city+", " + featureEvent.data.country+", " + featureEvent.data.countrycode+"<br>"+ featureEvent.data.language + "</h5>");
         popup.openOn(map);
       } else {
-        popup.setContent("<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<h5>"+ featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string + "<br>" + featureEvent.data.city+", " + featureEvent.data.country+"</h5>");
+        popup.setContent("<h5 style='text-align: center'>"+"<img src='https://nsrc.org/nsrc_images/flags/"+featureEvent.data.countrycode.toUpperCase()+".gif' >"+ "</h5>"+"<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<h5>"+ featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string + "<br>" + featureEvent.data.city+", " + featureEvent.data.country+", " + featureEvent.data.countrycode+"<br>"+ featureEvent.data.language + "</h5>");
         popup.openOn(map);
       }        
         
@@ -1746,7 +1748,7 @@ zoomHome.addTo(map);
         sql = keyword_sql
         //console.log(sql)
         //var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_12_04_2018 ";
-         var queryStart = "SELECT ST_Extent(the_geom) FROM  nsrc_activities_calendar_events ";
+         var queryStart = "SELECT ST_Extent(the_geom) FROM  nsrc_activities_calendar_events";
 
          var queryEnd = sql.substring(sql.indexOf("WHERE"));  // cut everything up to where from the query
          
