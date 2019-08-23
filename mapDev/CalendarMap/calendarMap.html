@@ -1623,10 +1623,10 @@ zoomHome.addTo(map);
 
       //date formatting conditional on if start and end dates are the same
       if (featureEvent.data.start_date_string == featureEvent.data.end_date_string){
-        popup.setContent("<h5 style='text-align: center'>"+"<img src='https://nsrc.org/nsrc_images/flags/"+featureEvent.data.countrycode.toUpperCase()+".gif' >"+ "</h5>"+"<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<h5>"+ featureEvent.data.start_date_string + " <br>"+ featureEvent.data.city+", " + featureEvent.data.country+", " + featureEvent.data.countrycode+"<br>"+ featureEvent.data.language + "</h5>");
+        popup.setContent("<h5 style='text-align: center'>"+"<img src='https://nsrc.org/nsrc_images/flags/"+featureEvent.data.countrycode.toUpperCase()+".gif' >"+ "</h5>"+"<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<h5>" + "Language: " + featureEvent.data.language + "</h5>" + "<h5>"+ featureEvent.data.city+", " + featureEvent.data.country+" <br>"+ featureEvent.data.start_date_string + "</h5>");
         popup.openOn(map);
       } else {
-        popup.setContent("<h5 style='text-align: center'>"+"<img src='https://nsrc.org/nsrc_images/flags/"+featureEvent.data.countrycode.toUpperCase()+".gif' >"+ "</h5>"+"<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<h5>"+ featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string + "<br>" + featureEvent.data.city+", " + featureEvent.data.country+", " + featureEvent.data.countrycode+"<br>"+ featureEvent.data.language + "</h5>");
+        popup.setContent("<h5 style='text-align: center'>"+"<img src='https://nsrc.org/nsrc_images/flags/"+featureEvent.data.countrycode.toUpperCase()+".gif' >"+ "</h5>"+"<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" +"<h5>"+"Language: "+featureEvent.data.language + "</h5>" + "<h5>" + featureEvent.data.city+", " + featureEvent.data.country+"<br>"+ featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string +"</h5>");
         popup.openOn(map);
       }        
         
