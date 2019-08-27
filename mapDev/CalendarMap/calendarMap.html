@@ -76,9 +76,9 @@
         </div>
         <div class="col-4"> 
          <div id="search" class="right col-4" >
-                <input id="keyword" class="js-keyword" type="keyword" placeholder="Search event name or location...">&nbsp;
+                <input id="keyword" class="js-keyword" type="keyword" placeholder="Search event, location, language...">&nbsp;
 
-                <button type="button" class="btn btn-default btn-sm" onclick="setKeyword()"><i class="fas fa-search"></i></button>
+                <button id= "searchButton" type="button" class="btn btn-default btn-sm" onclick="setKeyword()"><i class="fas fa-search"></i></button>
 
                 <a href="javascript:resetLayerQueryS();">
                   <button type="button" class="btn btn-default btn-sm" style="color: 'white';">Reset</button>
@@ -120,24 +120,24 @@
 								<!--Slider goes here -->
 							</div>
 						</div>
-            <!--Pikaday Datepicker starts here -->
-           <div class="widget" id="Pikaday">
+            <!--Pikaday startDatepicker starts here -->
+           <div class="widget" id="Pikaday" style="border-style: none">
             <h1>Events by date</h1>
-            <label for="datetimepicker">Date:</label>
+            <label for="startdatetimepicker">Start date:</label>
               <br>
-              <input type="text" id="datetimepicker">
+              <input type="text" id="startdatetimepicker">
               <!--<div id="selected">hello</div>-->
               <br>
             <div id="pickadaywiget">
-              <div id="datetimepicker">
+              <div id="startdatetimepicker">
 
                   </div>
                 </div>
               </div>             
               <script>
-                var aDate;
-                var timepicker = new Pikaday({
-                    field: document.getElementById('datetimepicker'),
+                var aStartDate;
+                var start_timepicker = new Pikaday({
+                    field: document.getElementById('startdatetimepicker'),
                     defaultDate: moment().toDate(), 
                     firstDay: 0,
                     //setDefaultDate: true;
@@ -151,7 +151,7 @@
                         // moment date formatting https://momentjs.com/docs/#/displaying/format/
                         var thisDate = document.createTextNode(this.getMoment().format('Do MMMM YYYY') + ' ');
                         //document.getElementById('selected').appendChild(thisDate);
-                        aDate = this.getMoment();
+                        aStartDate = this.getMoment();
                        // document.getElementById('selected').innerHTML = aDate.format('Do MMMM YYYY');
 
                        // note to det just the date from aDate use aDate._d
@@ -160,7 +160,50 @@
                     
                 });
 
-                timepicker.setMoment(moment());
+                start_timepicker.setMoment(moment());
+                </script>
+
+                <!--Pikaday endDatepicker starts here -->
+                <div class="widget" id="Pikaday" style="border-style: none">
+            <!--<h1>Events by ending date</h1>-->
+            <label for="enddatetimepicker">End date:</label>
+              <br>
+              <input type="text" id="enddatetimepicker">
+              <!--<div id="selected">hello</div>-->
+              <br>
+            <div id="pickadaywiget">
+              <div id="enddatetimepicker">
+
+                  </div>
+                </div>
+              </div>             
+              <script>
+                var aEndDate;
+                var end_timepicker = new Pikaday({
+                    field: document.getElementById('enddatetimepicker'),
+                    defaultDate: moment().toDate(), 
+                    firstDay: 0,
+                    //setDefaultDate: true;
+                    minDate: moment().toDate(),
+                    maxDate: new Date(2100, 12, 31),
+                    yearRange: [2016,2100],
+                    showTime: true,
+                    autoClose: false,
+                    use24hour: false,
+                    onSelect: function() {
+                        // moment date formatting https://momentjs.com/docs/#/displaying/format/
+                        var thisDate = document.createTextNode(this.getMoment().format('Do MMMM YYYY') + ' ');
+                        //document.getElementById('selected').appendChild(thisDate);
+                        aEndDate = this.getMoment();
+                       // document.getElementById('selected').innerHTML = aDate.format('Do MMMM YYYY');
+
+                       // note to det just the date from aDate use aDate._d
+
+                    }
+                    
+                });
+
+                end_timepicker.setMoment(moment());
                 </script>
 		      
     <!-- End Datepicker Widget -->
@@ -1733,9 +1776,9 @@ zoomHome.addTo(map);
       if (search != null) {
         keyword = search;
         if ((calStartDate == null || calEndDate == null) && (regionSelectionList.length == 0 && typeSelectionList.length == 0)){
-            var sql_tmpl = sql + " WHERE to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city)";
+            var sql_tmpl = sql + " WHERE to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city) || to_tsvector('english', language)";
         } else {
-            var sql_tmpl = sql + " AND to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city)";
+            var sql_tmpl = sql + " AND to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city) || to_tsvector('english', language)";
         }
         // THIS IS POSTGRESQL THE @@ PART 
         sql_tmpl  += " @@ plainto_tsquery('english', '{{keyword}}')"; 
@@ -1754,7 +1797,14 @@ zoomHome.addTo(map);
          
          var queryExtent = ") SELECT ST_Extent(the_geom) FROM x"
          var query = queryStart + queryEnd //+ queryExtent;
-       
+        
+         var input= document.getElementById("keyword");
+         input.addEventListener("keyup", function(event){
+          if (event.keyCode === 13){
+            event.preventDefault();
+            document.getElementById("searchButton").onclick();
+          }
+         });
 //          var boundsUrl = "https://"+username+".carto.com/api/v2/sql?q="+query+"&api_key="+apiKey;  
 //          var boundsUrl = boundsUrl.replace(/(\r\n\t|\n|\r\t|\t|\s\s\s)/gm,"");
 //          // DO THE zoom!  
@@ -1926,6 +1976,14 @@ zoomHome.addTo(map);
 //    client.addDataview(activityBycountry);
     client.addDataview(regionsDataview);
     client.addDataview(numberOfRegions);
+
+    var input= document.getElementById("keyword");
+         input.addEventListener("keyup", function(event){
+          if (event.keyCode === 13){
+            event.preventDefault();
+            document.getElementById("searchButton").onclick();
+          }
+         });
       
     
       // From BOX(-179.5 -89.9,179.3 82.3) to bounds object
