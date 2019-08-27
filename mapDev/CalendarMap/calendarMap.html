@@ -3,7 +3,7 @@
 <head>
   <meta http-equiv="content-type" content="text/html; charset=UTF-8">
   <link rel="shortcut icon" href="https://nsrc.org/sites/default/files/favicon_2.ico" type="image/vnd.microsoft.icon"/>
-  <title>NSRC Worlwide Activities</title>
+  <title>Upcoming Events</title>
 
   <!--   Include Leaflet 1.3.4 Library --> 
    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
@@ -64,7 +64,7 @@
 <body>
     <div class="container-fluid" >
         <div class="col-sm-8"> 
-            <h1>NSRC Internet Development and Deployment</h1> 
+            <h1>Upcoming Events</h1> 
         </div>
         <div class="col-sm-12 mobileShow">
             <h6><i class="fa fa-exclamation-circle" style="color:#7F1919; font-size:110%;"></i> Hint:<br> 
@@ -107,14 +107,14 @@
 				<!--        <button class="btn btn-default btn-sm close-side" ><strong>&#x25AF;&nbsp;</strong><i class="fas fa-arrow-left" ></i></button>--><button class="btn btn-default btn-sm close-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-left"></i></button>
 				<div id="widgets">
 					<div class="widget widget-formula" id="numActivityWidget">
-                        <h1><span class="js-activity-count" id="activity-count-result">xxx</span> visible activities</h1>
+                        <h1><span class="js-activity-count" id="activity-count-result">xxx</span> visible Events</h1>
                         <span class="mobileHide">
                             <h6><button class="infoButton" onclick="openInfo();" tabindex="0"><span class="mobileHide"><i class="fa fa-info-circle"></i></span></button><span id="infotext">Map info and instructions</span>
                             </h6>
                         </span>
 					</div>
 					<div class="widget" id="TimeSeriesWidget">
-						<h1>Activities by year</h1>
+						<h1>Events by year</h1>
 						<div id="timeSliderWidget">
 							<div id="slider">
 								<!--Slider goes here -->
@@ -122,7 +122,7 @@
 						</div>
             <!--Pikaday Datepicker starts here -->
            <div class="widget" id="Pikaday">
-            <h1>Activities by date</h1>
+            <h1>Events by date</h1>
             <label for="datetimepicker">Date:</label>
               <br>
               <input type="text" id="datetimepicker">
@@ -166,7 +166,7 @@
     <!-- End Datepicker Widget -->
           </div><!-- End Time Series Widget -->
 					<div class="widget" id="ActivityTypeWidget">
-						<h1>Activities by type</h1>
+						<h1>Events by type</h1>
 						<div id="activityTypesChart">
 							<!-- chart goes here -->
 						</div>
@@ -175,7 +175,7 @@
 						</div><!-- end button div -->
 					</div><!-- end ActivityTypeWidget -->
 					<div class="widget" id="RegionsWidget">
-						<h1>Activities by region</h1>
+						<h1>Events by region</h1>
 						<div id="regionsChart">
 							<!-- chart goes here -->
 						</div>
@@ -256,7 +256,7 @@ var takeScreenShot = function(fileType) {
       legend.onAdd = function (map) {
       var div = L.DomUtil.create('div', 'info legend');
       // loop through our density intervals and generate a label with a colored square for each interval
-      div.innerHTML = "<center><h4>NSRC Internet Development and Deployment</h4></center><br>" + calStartDate + " to " + calEndDate +"<br><h6><b>Region Filters:</b></h6>" +  regions +"<h6><b>Activity Filters:</b></h6>" 
+      div.innerHTML = "<center><h4>Upcoming Events</h4></center><br>" + calStartDate + " to " + calEndDate +"<br><h6><b>Region Filters:</b></h6>" +  regions +"<h6><b>Activity Filters:</b></h6>" 
       for (a in getActivityColor) {
         if (typeSelectionList.includes(a) || typeSelectionList.length == 0) {
 //          div.innerHTML +=
@@ -395,7 +395,7 @@ var takeScreenShot = function(fileType) {
         //max: 600,
         min: 0,
         title: {
-          text: 'Number of Activities'
+          text: 'Number of Events'
         }
       },
       tooltip: {
@@ -562,7 +562,7 @@ var takeScreenShot = function(fileType) {
     if ( thisBRowser > 0 && ver == 64) {    
         circle.bindPopup("<h4>It looks like your Firefox is out of date. The map filter tools may not work correctly.<br>Please restart Firefox to update to the latest version.</h4>").openPopup(); 
     } else{
-        circle.bindPopup('<h3>Map info and instructions</h3><h4><p><b>Hover</b> over points for individual activity details.</p><p><b>Click</b> on a country to view the connectivity providers by country or a list of countries in the region.</p><p><b>Filter</b> activities shown on the map by dragging the <b>year</b> slider and by clicking on the <b>type</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
+        circle.bindPopup('<h3>Map info and instructions</h3><h4><p><b>Hover</b> over points for individual activity details.</p><p><b>Click</b> on a country to view the connectivity providers by country or a list of countries in the region.</p><p><b>Filter</b> Events shown on the map by dragging the <b>year</b> slider and by clicking on the <b>type</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
         if (!L.Browser.mobile){ // open the welcome window on desktop only
             circle.openPopup();
         } 
@@ -705,7 +705,7 @@ zoomHome.addTo(map);
       yAxis: {
         min: 0,
         title: {
-          text: 'Number of Activities'
+          text: 'Number of Events'
         }
       },
       tooltip: {
@@ -1055,7 +1055,7 @@ zoomHome.addTo(map);
     var countryBorderLayer = new carto.layer.Layer(countryBoundDataset, countryBorder);
     
 
-//    // can be used to color or report # of activities per countries. not currently being used.
+//    // can be used to color or report # of Events per countries. not currently being used.
 //      var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
 //      operation: carto.operation.COUNT
 //    });
@@ -1623,10 +1623,10 @@ zoomHome.addTo(map);
 
       //date formatting conditional on if start and end dates are the same
       if (featureEvent.data.start_date_string == featureEvent.data.end_date_string){
-        popup.setContent("<h5 style='text-align: center'>"+"<img src='https://nsrc.org/nsrc_images/flags/"+featureEvent.data.countrycode.toUpperCase()+".gif' >"+ "</h5>"+"<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<h5>" + "Language: " + featureEvent.data.language + "</h5>" + "<h5>"+ featureEvent.data.city+", " + featureEvent.data.country+" <br>"+ featureEvent.data.start_date_string + "</h5>");
+        popup.setContent("<h5 style='text-align: center'>"+"<img src='https://nsrc.org/nsrc_images/flags/"+featureEvent.data.countrycode.toUpperCase()+".gif' >"+ "</h5>"+"<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<h5>" + "Primary Language: " + featureEvent.data.language + "</h5>" + "<h5>"+ featureEvent.data.city+", " + featureEvent.data.country+" <br>"+ featureEvent.data.start_date_string + "</h5>");
         popup.openOn(map);
       } else {
-        popup.setContent("<h5 style='text-align: center'>"+"<img src='https://nsrc.org/nsrc_images/flags/"+featureEvent.data.countrycode.toUpperCase()+".gif' >"+ "</h5>"+"<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" +"<h5>"+"Language: "+featureEvent.data.language + "</h5>" + "<h5>" + featureEvent.data.city+", " + featureEvent.data.country+"<br>"+ featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string +"</h5>");
+        popup.setContent("<h5 style='text-align: center'>"+"<img src='https://nsrc.org/nsrc_images/flags/"+featureEvent.data.countrycode.toUpperCase()+".gif' >"+ "</h5>"+"<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" +"<h5>"+"Primary Language: "+featureEvent.data.language + "</h5>" + "<h5>" + featureEvent.data.city+", " + featureEvent.data.country+"<br>"+ featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string +"</h5>");
         popup.openOn(map);
       }        
         
