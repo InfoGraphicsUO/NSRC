@@ -126,7 +126,7 @@
             <label for="startdatetimepicker">Start date:</label>
               <br>
               <input type="text" id="startdatetimepicker">
-              <div id="selected">hello</div>
+          <!-- <div id="selected">hello</div> -->
               <br>
             <div id="pickadaywiget">
               <div id="startdatetimepicker">
@@ -152,34 +152,7 @@
                   </div>
                 </div>
               </div>             
-              <script>
-                var aEndDate;
-                var end_timepicker = new Pikaday({
-                    field: document.getElementById('enddatetimepicker'),
-                    defaultDate: moment().toDate(), 
-                    firstDay: 0,
-                    //setDefaultDate: true;
-                    minDate: moment().toDate(),
-                    maxDate: new Date(2100, 12, 31),
-                    yearRange: [2016,2100],
-                    showTime: true,
-                    autoClose: false,
-                    use24hour: false,
-                    onSelect: function() {
-                        // moment date formatting https://momentjs.com/docs/#/displaying/format/
-                        var thisDate = document.createTextNode(this.getMoment().format('Do MMMM YYYY') + ' ');
-                        //document.getElementById('selected').appendChild(thisDate);
-                        aEndDate = this.getMoment();
-                       // document.getElementById('selected').innerHTML = aDate.format('Do MMMM YYYY');
-
-                       // note to det just the date from aDate use aDate._d
-
-                    }
-                    
-                });
-
-                end_timepicker.setMoment(moment());
-                </script>
+              
 		      
     <!-- End Datepicker Widget -->
           </div><!-- End Time Series Widget -->
@@ -1852,7 +1825,7 @@ zoomHome.addTo(map);
         if (calStartDate != null && calEndDate != null){
           var thisStartDate = "DATE'"+calStartDate+"'";
             console.log(thisStartDate);
-          var thisEndDate = "DATE'"+calEndDate+"-12-31'";
+          var thisEndDate = "DATE'"+calEndDate+"'";
           var sql = " start_date >" + thisStartDate + " AND start_date < " + thisEndDate;
           activityDataset.setQuery(sqlActivities);
         } else if (calStartDate != null){
@@ -2001,39 +1974,62 @@ zoomHome.addTo(map);
 //    });
       
       
-      /// working with Pikaday date picker
+      /// working with Pikaday date picker    https://github.com/Pikaday/Pikaday
       var aStartDate;
       var start_timepicker = new Pikaday({
             field: document.getElementById('startdatetimepicker'),
 //            defaultDate: moment().toDate(), // uses today
-            defaultDate: new Date(1990, 01, 01), 
+            defaultDate: new Date('1990, 01, 01'), 
             firstDay: 0,
-            //setDefaultDate: true;
+            setDefaultDate: true,
             //minDate: moment().toDate(),  // uses today
-            minDate: new Date(1990, 01, 01),
-            maxDate: new Date(2100, 12, 31),
-            yearRange: [2016,2100],
+            minDate: new Date('1980, 01, 01'),
+            maxDate: new Date('2100, 12, 31'),
+            yearRange: [1980,2100],
             showTime: true,
+            format: 'Do MMMM YYYY',
             autoClose: false,
             use24hour: false,
             onSelect: function() {
                 // moment date formatting https://momentjs.com/docs/#/displaying/format/
-                var thisDate = document.createTextNode(this.getMoment().format('Do MMMM YYYY') + ' ');
-                //document.getElementById('selected').appendChild(thisDate);
+                // var thisDate = document.createTextNode(this.getMoment().format('Do MMMM YYYY') + ' '); // use to print or log
                 aStartDate = this.getMoment();
 
-               // document.getElementById('selected').innerHTML = aDate.format('Do MMMM YYYY');
                //document.getElementById('selected').innerHTML = aStartDate.format('YYYY-MM-DD');
                calStartDate = aStartDate.format('YYYY-MM-DD');
                runLayerQuery(); // run the layer query (no time involved)
 
-               // note to det just the date from aDate use aDate._d
+               
 
          }
 
-    });
+      });
 
-    start_timepicker.setMoment(moment());
+      var aEndDate;
+      var end_timepicker = new Pikaday({
+          field: document.getElementById('enddatetimepicker'),
+          defaultDate: new Date('2050,12,31'), 
+          firstDay: 0,
+          setDefaultDate: true,
+          minDate: new Date('1980,12,31'),
+          maxDate: new Date('2100, 12, 31'),
+          yearRange: [1980,2100],
+          showTime: false,
+          format: 'Do MMMM YYYY',
+          autoClose: false,
+          use24hour: false,
+          onSelect: function() {
+              // moment date formatting https://momentjs.com/docs/#/displaying/format/
+              aEndDate = this.getMoment();
+              // document.getElementById('selected').innerHTML = aDate.format('Do MMMM YYYY');
+              calEndDate = aEndDate.format('YYYY-MM-DD');
+              runLayerQuery(); // run the layer query (no time involved)
+                                       
+
+                    }
+                    
+       });
+
       
   </script>
 </body>
