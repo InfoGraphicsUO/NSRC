@@ -307,7 +307,7 @@ var ver = match ? parseInt(match[1]) : 0;
 if (thisBRowser > 0 && ver == 64) {
 	circle.bindPopup("<h4>It looks like your Firefox is out of date. The map filter tools may not work correctly.<br>Please restart Firefox to update to the latest version.</h4>").openPopup();
 } else {
-	circle.bindPopup('<h3>Map info and instructions</h3><h4><p><b>Hover</b> over points for individual activity details.</p><p><b>Click</b> on a country to view the connectivity providers by country or a list of countries in the region.</p><p><b>Filter</b> Events shown on the map by dragging the <b>year</b> slider and by clicking on the <b>type</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
+	circle.bindPopup('<h3>Map info and instructions</h3><h4><p><b>Hover</b> over points for individual event details.</p><p><b>Click</b> on a country to view the connectivity providers by country or a list of countries in the region.</p><p><b>Filter</b> events shown on the map by selecting a start and end <b>date</b> or by clicking on the <b>type</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
 	if (!L.Browser.mobile) { // open the welcome window on desktop only
 		circle.openPopup();
 	}
@@ -1147,7 +1147,6 @@ function resetLayerQueryR() {
 function resetLayerQueryT() {
 	//console.log("resetting");
 	//$('#keyword').val(''); //replace string in search box
-	slider.noUiSlider.set([1990, 2019]); // reset the slider values
 	calStartDate = null;
 	calEndDate = null;
 	runLayerQuery(); // run the layer query (no time involved)
@@ -1492,14 +1491,14 @@ function buildTimeQuery() {
 //     }
 // }
 // });
-// //on the "end" of a slider move (mouseup), set the date values
+//on the "end" of a slider move (mouseup), set the date values
 // slider.noUiSlider.on('end', function(values, handle){ 
 //   calStartDate = values[0];
 //   calEndDate = values[1];
 //   runLayerQuery();
 // });
-// End time handlers //
-// TEXT SEARCH HANDLER
+//End time handlers //
+//TEXT SEARCH HANDLER//
 function setKeyword() {
 	var keyword = $('#keyword').val();
 	if (keyword == "") {

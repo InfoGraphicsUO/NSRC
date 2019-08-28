@@ -66,7 +66,7 @@
 <body>
     <div class="container-fluid" >
         <div class="col-sm-8"> 
-            <h1>Upcoming Events</h1>
+            <h1 style="margin-left: 19px">Upcoming Events</h1>
         </div>
         <div class="col-sm-12 mobileShow">
             <h6><i class="fa fa-exclamation-circle" style="color:#7F1919; font-size:110%;"></i> Hint:<br> 
@@ -109,29 +109,30 @@
         <!--        <button class="btn btn-default btn-sm close-side" ><strong>&#x25AF;&nbsp;</strong><i class="fas fa-arrow-left" ></i></button>--><button class="btn btn-default btn-sm close-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-left"></i></button>
         <div id="widgets">
           <div class="widget widget-formula" id="numActivityWidget">
-                        <h1><span class="js-activity-count" id="activity-count-result">xxx</span> visible Events</h1>
+                        <h1><span class="js-activity-count" id="activity-count-result">xxx</span> Visible Events</h1>
                         <span class="mobileHide">
                             <h6><button class="infoButton" onclick="openInfo();" tabindex="0"><span class="mobileHide"><i class="fa fa-info-circle"></i></span></button><span id="infotext">Map info and instructions</span>
                             </h6>
                         </span>
           </div>
-        <div class="widget" id="TimeSeriesWidget">
+         <div class="widget" id="TimeSeriesWidget" > 
           
           <!-- <h1>Events by year</h1> --> 
-            <!-- <div id="timeSliderWidget">
+             <!-- <div id="timeSliderWidget">
               <div id="slider">
                 
               </div>
             </div> -->
             <!--Pikaday startDatepicker starts here -->
           <h1>Events by date</h1>
+        
            <div class="widget" id="Pikaday" style="border-style: none">
             <span style="padding-left: 5px"></span>
-            <label for="startdatetimepicker">Start date:</label>
-              <br>
+            <label for="startdatetimepicker">From:</label>
+              
               <input type="text" id="startdatetimepicker" style="margin: 5px">
           
-              <br>
+              
           
               </div>             
               <script>
@@ -141,11 +142,11 @@
                 <!--Pikaday endDatepicker starts here -->
                 <div class="widget" id="Pikaday" style="border-style: none">
             <span style="padding-left: 5px"></span>
-            <label for="enddatetimepicker">End date:</label>
-              <br>
-              <input type="text" id="enddatetimepicker" style="margin: 5px">
+            <label for="enddatetimepicker">To:</label>
+              
+              <input type="text" id="enddatetimepicker" style="margin-left: 23px">
               <!--<div id="selected">hello</div>-->
-              <br>
+              
             <div id="pickadaywiget">
               <div id="enddatetimepicker">
               </span>

@@ -208,30 +208,6 @@ h6 {
 
 
 
-#timeSliderWidget{
-  padding-top: 25px ;
-  padding-left: 15px;
-  padding-right: 15px ;
-  padding-bottom: 5px ;
-}
-
-.noUi-connect {
-  background: darkgrey;
-}
-
-.noUi-target .noUi-ltr .noUi-horizontal{
-  height: 20px;
-}
-
-.noUi-tooltip{
-  font-size: 12px;
-  font-weight: bold;
-  padding-bottom: 0;
-  background: transparent;
-  border: none;
-}
-
-
 .custom-popup, .leaflet-popup-content-wrapper {
   background:rgba(255, 250, 250, 1);
   opacity: 0.86;
@@ -464,54 +440,6 @@ background-color: rgba(255, 250, 250, .85);
 
 a {
   text-decoration: none;
-}
-
-/* height of the gutter */
-.noUi-horizontal {
-  height: 7.5px;
-  padding-right: 15px;
-}
-
-/*
-.noUi-base {
-    width:100px;
-}
-*/
-
-.noUi-base .noUi-handle {
-  border: 1px #ddd solid;
-  border-radius: 12px;
-  box-shadow: none;
-  font-size: 12px;
-/*circle height*/
-  height: 15px;
-  padding: 0;
-/*  position: absolute;*/
-  text-align: left;
-  width: 18.5px;
-  z-index: 2;
-}
-/*.noUi-horizontal .noUi-base .noUi-handle {
-  cursor: ew-resize;
-}*/
-
-.noUi-base .noUi-handle:hover {
-  background-color: lightgrey;
-}
-
-.noUi-base .noUi-handle:focus {
-  outline: none;
-}
-
-.noUi-base .noUi-handle.noUi-active {
-  background-color: darkgrey;
-  z-index: 3;
-}
-.noUi-base .noUi-handle::before {
-  display: none;
-}
-.noUi-base .noUi-handle::after {
-  display: none;
 }
 
 
