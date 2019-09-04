@@ -75,7 +75,7 @@
         </div>
         <div class="col-4"> 
          <div id="search" class="right col-4" >
-                <input id="keyword" class="js-keyword" type="keyword" placeholder="Search event, location, language...">&nbsp;
+                <input id="keyword" class="js-keyword" type="keyword" placeholder="Search by activity, or location">&nbsp;
 
                 <button id="searchButton" type="button" class="btn btn-default btn-sm" onclick="setKeyword()"><i class="fas fa-search"></i></button>
 
@@ -1685,9 +1685,9 @@ zoomHome.addTo(map);
       if (search != null) {
         keyword = search;
         if ((calStartDate == null || calEndDate == null) && (regionSelectionList.length == 0 && typeSelectionList.length == 0)){
-            var sql_tmpl = sql + " WHERE to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city) || to_tsvector('english', language)";
+            var sql_tmpl = sql + " WHERE to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city)";
         } else {
-            var sql_tmpl = sql + " AND to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city) || to_tsvector('english', language)";
+            var sql_tmpl = sql + " AND to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city)";
         }
         // THIS IS POSTGRESQL THE @@ PART 
         sql_tmpl  += " @@ plainto_tsquery('english', '{{keyword}}')"; 
