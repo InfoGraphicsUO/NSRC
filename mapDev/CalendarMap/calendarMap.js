@@ -1473,6 +1473,30 @@ function buildTimeQuery() {
 	// run the query
 	return sql;
 };
+// var slider = document.getElementById('slider');
+// noUiSlider.create(slider, {
+//     start: [1990, 2019],
+//     connect: true,
+//     tooltips: [true, true],
+//     range: {
+//         'min': 1990,
+//         'max': 2019
+//     },
+//     format: { //integer values only
+//       from: function(value) {
+//         return parseInt(value);
+//     },
+//       to: function(value) {
+//         return parseInt(value);
+//     }
+// }
+// });
+//on the "end" of a slider move (mouseup), set the date values
+// slider.noUiSlider.on('end', function(values, handle){ 
+//   calStartDate = values[0];
+//   calEndDate = values[1];
+//   runLayerQuery();
+// });
 //End time handlers //
 //TEXT SEARCH HANDLER//
 function setKeyword() {

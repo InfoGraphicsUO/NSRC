@@ -66,7 +66,14 @@
 <body>
     <div class="container-fluid" >
         <div class="col-sm-8"> 
-            <h1 style="margin-left: 19px">Upcoming Events</h1>
+          <div class="widget widget-formula" id="numActivityWidget" style="max-width: 300px">
+                        <h1><span class="js-activity-count" id="activity-count-result">xxx</span> Visible Events</h1>
+                        <span class="mobileHide">
+                            <h6><button class="infoButton" onclick="openInfo();" tabindex="0"><span class="mobileHide"><i class="fa fa-info-circle"></i></span></button><span id="infotext">Map info and instructions</span>
+                            </h6>
+                        </span>
+          </div>
+           <!-- OLD TITLE <h1 style="margin-left: 19px">Upcoming Events</h1> --> 
         </div>
         <div class="col-sm-12 mobileShow">
             <h6><i class="fa fa-exclamation-circle" style="color:#7F1919; font-size:110%;"></i> Hint:<br> 
@@ -100,74 +107,50 @@
         </div>
     </div>
     
-  <div class="container-fluid">
+  <div>
     <span class="btn btn-default btn-sm toggle-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-right fa-sm"></i></span>
-    <div id="map"></div>
+
+    <div id="map">
+    </div>
+  </div>
     <!-- sidebar -->
-    <nav id="sidebar">
+    <nav id="sidebar" class="container-fluid">
       <div id="innerSidebar">
         <!--        <button class="btn btn-default btn-sm close-side" ><strong>&#x25AF;&nbsp;</strong><i class="fas fa-arrow-left" ></i></button>--><button class="btn btn-default btn-sm close-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-left"></i></button>
-        <div id="widgets">
-          <div class="widget widget-formula" id="numActivityWidget">
-                        <h1><span class="js-activity-count" id="activity-count-result">xxx</span> Visible Events</h1>
-                        <span class="mobileHide">
-                            <h6><button class="infoButton" onclick="openInfo();" tabindex="0"><span class="mobileHide"><i class="fa fa-info-circle"></i></span></button><span id="infotext">Map info and instructions</span>
-                            </h6>
-                        </span>
-          </div>
-         <div class="widget" id="TimeSeriesWidget" > 
+        <div id="widgets" class="row">
           
-          <!-- <h1>Events by year</h1> --> 
-             <!-- <div id="timeSliderWidget">
-              <div id="slider">
-                
-              </div>
-            </div> -->
-            <!--Pikaday startDatepicker starts here -->
+         
+            
+          <div class="widget col" id="TimeSeriesWidget" style="max-width: 300px;background-color:red" > 
           <h1>Events by date</h1>
-        
+          <!--Pikaday startDatepicker starts here -->
            <div class="widget" id="Pikaday" style="border-style: none">
-            <span style="padding-left: 5px"></span>
-            <label for="startdatetimepicker">From:</label>
-              
+              <span style="padding-left: 5px"></span>
+              <label for="startdatetimepicker">From:</label>
               <input type="text" id="startdatetimepicker" style="margin: 5px">
-          
-              
-          
-              </div>             
-              <script>
-                // script was here
-                </script>
+           </div>      <!--Pikaday startDatepicker ends here -->        
 
-                <!--Pikaday endDatepicker starts here -->
-                <div class="widget" id="Pikaday" style="border-style: none">
-            <span style="padding-left: 5px"></span>
-            <label for="enddatetimepicker">To:</label>
-              
-              <input type="text" id="enddatetimepicker" style="margin-left: 23px">
-              <!--<div id="selected">hello</div>-->
-              
-            <div id="pickadaywiget">
-              <div id="enddatetimepicker">
-              </span>
+            <!--Pikaday endDatepicker starts here -->
+            <div class="widget" id="Pikaday" style="border-style: none">
+                    <span style="padding-left: 5px"></span>
+                    <label for="enddatetimepicker">To:</label>
+                    <input type="text" id="enddatetimepicker" style="margin-left: 23px">
+            </div> <!--Pikaday endDatepicker end here -->
+          </div>  <!-- End Time Series Widget -->
+        
 
-                  </div>
-                </div>
-              </div>             
-              
-          
-    <!-- End Datepicker Widget -->
-          </div><!-- End Time Series Widget -->
-          <div class="widget" id="ActivityTypeWidget">
+          <div class="widget col" id="ActivityTypeWidget" style="max-width: 300px">
             <h1>Events by type</h1>
             <div id="activityTypesChart">
               <!-- chart goes here -->
             </div>
             <div class="buttonDiv">
-              <a href="javascript:resetLayerQueryA();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
+                <a href="javascript:resetLayerQueryA();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
             </div><!-- end button div -->
-          </div><!-- end ActivityTypeWidget -->
-          <div class="widget" id="RegionsWidget">
+          </div>
+          <!-- end ActivityTypeWidget -->
+
+          <div class="widget col" id="RegionsWidget" style="max-width: 300px;background-color:red">
             <h1>Events by region</h1>
             <div id="regionsChart">
               <!-- chart goes here -->
@@ -184,7 +167,9 @@
         </div><!-- End Widgets -->
       </div><!-- end inner sidebar -->
     </nav><!-- End sidebar -->
-  </div><!-- End container-fluid-->
+
+
+  
 
   <script type="sql/html" id="sql_template1">
     WITH 

@@ -57,21 +57,21 @@ h6 {
   padding: 0px;
 }
 
-
+/* ???
 #content {
   display: flex;
   width: 100%;
   height: 90%;
   position: relative;
   top: 0;
-}
+}*/
     
-#widgets {
-  overflow: auto;
-  width: 300px;
-  position: absolute;
-  direction:ltr;
-}
+/*#widgets {*/
+  /*overflow: auto;*/
+/*  width: 300px;*/
+/*  position: absolute;*/
+/*  direction:ltr;*/
+/*}*/
     
 .widget {
   background: rgba(255, 250, 250, .85);
@@ -80,7 +80,7 @@ h6 {
   margin-left: 5px;
 /*  margin-left: 25px;*/
   border: 1px solid #ddd;
-  position: relative;
+/*  position: relative;*/
 }
   
 .widget h1 {
@@ -138,11 +138,11 @@ h6 {
   border-radius: 8px;
   color: #222222;
 }
-
+/*
 #ActivityTypeWidget{
   position: relative;
 }
-
+*/
 .widget h1 {
   margin: .5em;
   font-weight: 700;
@@ -338,6 +338,8 @@ h6 {
 */
 
 
+/* not used?
+/*
 .col-lg {
 background-color: rgba(255, 250, 250, .85);
   border-radius: 8px;
@@ -347,7 +349,7 @@ background-color: rgba(255, 250, 250, .85);
   border: 1px solid #ddd;
   max-width: 369.328px;
   min-width: 309.328px;
-}
+}*/
 
 
 .bottomleft {
@@ -422,16 +424,16 @@ background-color: rgba(255, 250, 250, .85);
  
 }
 
-.row {
-/*    position: relative;*/
+/*.row {
+   position: relative;
   margin-left: 0px!important;
   margin-right: 0px!important;
-}
+}*/
 
-.row2 {
+/*.row2 {
     position: relative;
 }
-
+*/
 
 .right{
     position: absolute;
@@ -443,31 +445,31 @@ a {
 }
 
 
-.wrapper {
+/*.wrapper {
     display: flex;
     width: 100%;
     align-items: stretch;
-}
+}*/
 
 
 #sidebar {
-    min-width: 310px;
-    max-width: 310px;
+/*    min-width: 310px;*/
+    /*max-width: 310px;*/
     margin-top:10px;
     margin-left:5px;
-    position:absolute;
-    overflow-y: auto;
-    overflow-x: hidden;
-    direction: rtl;
-    top: 0;
-    bottom: 5px;
+    /*position:relative;*/
+/*    overflow-y: auto;
+    overflow-x: hidden;*/
+    /*direction: rtl;*/
+    
+/*    bottom: 5px;*/
 }
 
-/* uses relative so the button has an anchor*/
-#innerSidebar {
+ /*uses relative so the button has an anchor*/
+/*#innerSidebar {
     position:relative;
 
-}
+}*/
 
 .attr {
   bottom: -10px;
@@ -482,7 +484,7 @@ a {
 
 
 /*the button when the panel is closed*/
-.toggle-side{
+/*.toggle-side{
   display: none;  
   position: absolute;
   padding: 0px;  
@@ -494,12 +496,12 @@ a {
   margin: 10px !important;
   z-index: 999999 !important;
 }
-
+*/
 
 /*text alignment within the open panel button*/
-.toggle-side .fas{
+/*.toggle-side .fas{
     vertical-align: bottom; 
-}
+}*/
 
 
 .leaflet-bottom .leaflet-left{
@@ -524,7 +526,7 @@ a {
 
 
 /*the button when the panel is open*/
-.close-side{
+/*.close-side{
   position:absolute; 
   margin: 7px;
   z-index: 9999;
@@ -535,7 +537,7 @@ a {
   vertical-align: top;
   background-color: white;
 }
-
+*/
 .legend {
     font-family: Lato, "Open sans", Helvetica, Arial, sans-serif;
     line-height: 18px;
@@ -567,7 +569,7 @@ a {
 
 html {
     overflow: scroll;
-    overflow-x: hidden;
+    /*overflow-x: hidden;*/
 }
 ::-webkit-scrollbar {
     width: 0px;  /* remove scrollbar space */
@@ -631,9 +633,9 @@ and (max-device-width : 480px){
       height: 60vh;
     }
     
-    .widget{
+/*    .widget{
         background: rgba(255, 250, 250, .95);
-    }
+    }*/
 }
 
 
