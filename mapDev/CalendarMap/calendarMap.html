@@ -45,11 +45,6 @@
   <script src="https://code.highcharts.com/highcharts.js"></script>
   <script src="https://code.highcharts.com/modules/exporting.js"></script>
 
-  
- <!-- slider src -->
-  <link href="src/noUiSlider-12.0.0/distribute/nouislider.css" rel="stylesheet">
-  <script src="src/noUiSlider-12.0.0/distribute/nouislider.js"></script>
-    
 
   <!-- screen capture -->
   <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
@@ -66,7 +61,7 @@
 <body>
     <div class="container-fluid" >
         <div class="col-sm-8"> 
-          <div class="widget widget-formula" id="numActivityWidget" style="max-width: 300px">
+          <div class="widget widget-formula" id="numActivityWidget" style="max-width: 200px">
                         <h1><span class="js-activity-count" id="activity-count-result">xxx</span> Visible Events</h1>
                         <span class="mobileHide">
                             <h6><button class="infoButton" onclick="openInfo();" tabindex="0"><span class="mobileHide"><i class="fa fa-info-circle"></i></span></button><span id="infotext">Map info and instructions</span>
@@ -83,63 +78,68 @@
             </h6>
             
         </div>
-        <div class="col-4"> 
-         <div id="search" class="right col-4" >
-                <input id="keyword" class="js-keyword" type="keyword" placeholder="Search event, location, language...">&nbsp;
-
-                <button id= "searchButton" type="button" class="btn btn-default btn-sm" onclick="setKeyword()"><i class="fas fa-search"></i></button>
-
-                <a href="javascript:resetLayerQueryS();">
-                  <button type="button" class="btn btn-default btn-sm" style="color: 'white';">Reset</button>
-                </a>
-               <div class="dropdown" style="float:right; margin-left:2px;">
-                <button class="btn btn-default btn-sm">Save Map</button>
-                <div class="dropdown-content">
-                <a onclick="takeScreenShot('png')">PNG</a>
-                <a onclick="takeScreenShot('pdf')">PDF</a>
-                </div>
-              </div>
-               <div class="checkboxes">
-                   <input type="checkbox" id="resetWidgets"><span> Maintain filters</span>
-              </div>
-              <a href="" id='download'></a>
-           </div>
-        </div>
     </div>
-    
-  <div>
-    <span class="btn btn-default btn-sm toggle-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-right fa-sm"></i></span>
 
     <div id="map">
     </div>
-  </div>
+
+
+   <div class="col-md-4" id="search-tools"> 
+       <div id="search-tools-inner">
+         <div class="checkboxes">
+               <input type="checkbox" id="resetWidgets"><span> Maintain filters</span>
+          </div>
+     <div id="search" class="col-4" >
+            <input id="keyword" class="js-keyword" type="keyword" placeholder="Search event, location, language...">&nbsp;
+
+            <button id= "searchButton" type="button" class="btn btn-default btn-sm" onclick="setKeyword()"><i class="fas fa-search"></i></button>
+
+            <a href="javascript:resetLayerQueryS();">
+              <button type="button" class="btn btn-default btn-sm" style="color: 'white';">Reset</button>
+            </a>
+           <div class="dropdown" style="float:right; margin-left:2px;">
+            <button class="btn btn-default btn-sm">Save Map</button>
+            <div class="dropdown-content">
+            <a onclick="takeScreenShot('png')">PNG</a>
+            <a onclick="takeScreenShot('pdf')">PDF</a>
+            </div>
+          </div>
+          <a href="" id='download'></a>
+       </div>
+       </div>
+    </div>
     <!-- sidebar -->
+<!--
     <nav id="sidebar" class="container-fluid">
       <div id="innerSidebar">
-        <!--        <button class="btn btn-default btn-sm close-side" ><strong>&#x25AF;&nbsp;</strong><i class="fas fa-arrow-left" ></i></button>--><button class="btn btn-default btn-sm close-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-left"></i></button>
-        <div id="widgets" class="row">
-          
-         
+-->
+        <!--        <button class="btn btn-default btn-sm close-side" ><strong>&#x25AF;&nbsp;</strong><i class="fas fa-arrow-left" ></i></button>-->
+<!--          <button class="btn btn-default btn-sm close-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-left"></i></button>-->
+        <div id="widgets" class="container-fluid">
             
-          <div class="widget col" id="TimeSeriesWidget" style="max-width: 300px;background-color:red" > 
-          <h1>Events by date</h1>
-          <!--Pikaday startDatepicker starts here -->
-           <div class="widget" id="Pikaday" style="border-style: none">
-              <span style="padding-left: 5px"></span>
-              <label for="startdatetimepicker">From:</label>
-              <input type="text" id="startdatetimepicker" style="margin: 5px">
-           </div>      <!--Pikaday startDatepicker ends here -->        
+          <div class="col-xs-5 col-sm-8 col-md-3" >
+          <div class="widget col-md-12" id="TimeSeriesWidget">
+              <h1>Events by date</h1>
+              <!--Pikaday startDatepicker starts here -->
+               <div class="widget" id="Pikaday" style="border-style: none">
+                  <span style="padding-left: 5px">
+                  <label for="startdatetimepicker">From:</label>
+                  <input type="text" id="startdatetimepicker"> </span>
+               </div>      <!--Pikaday startDatepicker ends here -->        
 
-            <!--Pikaday endDatepicker starts here -->
-            <div class="widget" id="Pikaday" style="border-style: none">
-                    <span style="padding-left: 5px"></span>
-                    <label for="enddatetimepicker">To:</label>
-                    <input type="text" id="enddatetimepicker" style="margin-left: 23px">
-            </div> <!--Pikaday endDatepicker end here -->
+                <!--Pikaday endDatepicker starts here -->
+                <div class="widget" id="Pikaday" style="border-style: none">
+                        <span style="padding-left: 5px"></span>
+                        <label for="enddatetimepicker" style="margin-right: 18px">To:</label>
+                        <input type="text" id="enddatetimepicker">
+                </div> <!--Pikaday endDatepicker end here -->
+              </div> <!-- End inner widget -->
+
           </div>  <!-- End Time Series Widget -->
         
 
-          <div class="widget col" id="ActivityTypeWidget" style="max-width: 300px">
+          <div class="col-xs-5 col-sm-5 col-md-4" >
+           <div class=" widget col-md-12" id="ActivityTypeWidget">
             <h1>Events by type</h1>
             <div id="activityTypesChart">
               <!-- chart goes here -->
@@ -147,10 +147,11 @@
             <div class="buttonDiv">
                 <a href="javascript:resetLayerQueryA();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
             </div><!-- end button div -->
-          </div>
-          <!-- end ActivityTypeWidget -->
+            </div> <!-- End inner widget -->
+          </div> <!-- end ActivityTypeWidget -->
 
-          <div class="widget col" id="RegionsWidget" style="max-width: 300px;background-color:red">
+          <div class="col-xs-10 col-sm-5 col-md-5" >
+          <div class=" widget col-md-12" id="RegionsWidget">
             <h1>Events by region</h1>
             <div id="regionsChart">
               <!-- chart goes here -->
@@ -163,13 +164,9 @@
                       <input type="checkbox" id="showCities" name="showCities" onclick="showCities();"/> Toggle cities
         -->
             </div>
+            </div> <!-- End inner widget -->
           </div><!-- End RegionsWidget -->
         </div><!-- End Widgets -->
-      </div><!-- end inner sidebar -->
-    </nav><!-- End sidebar -->
-
-
-  
 
   <script type="sql/html" id="sql_template1">
     WITH 
