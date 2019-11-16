@@ -134,7 +134,7 @@ var activityTypesChart = new Highcharts.chart({
 		renderTo: 'activityTypesChart',
 		type: 'bar',
 		height: 170,
-		width: 280,
+		width: 270,
 		spacingBottom: 0,
 		// spacingTop: 0,
 		fontFamily: 'Lato',
@@ -208,7 +208,7 @@ var activityTypesChart = new Highcharts.chart({
 									for (var i = 0; i < series.data.length; i++) {
 										var point = series.data[i];
 										point.update({
-											color: getActivityColor[point.name]
+											color: getLanguageColor[point.name]
 										}); // else get color                        
 									}
 									//                      } 
@@ -272,7 +272,7 @@ var activityTypesChart = new Highcharts.chart({
 });
 // home extent  
 var lat = 0;
-var lng = -40;
+var lng = 0; // -40 for ativity map
 var zoom = 2;
 if (L.Browser.mobile) {
 	var lng = 0;
@@ -409,6 +409,7 @@ var regionsChart = new Highcharts.chart({
 		renderTo: 'regionsChart',
 		type: 'bar',
 		height: 210,
+        width: 300,
 		spacingBottom: 0,
 		fontFamily: 'Lato',
 		spacingLeft: 0,

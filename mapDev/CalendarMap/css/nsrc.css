@@ -7,7 +7,7 @@
 html {
   box-sizing: border-box;
   height: 100%;
-      width: 590px; /*simulating drupal site */
+  width: 590px; /*simulating drupal site */
 
 }    
     
@@ -314,7 +314,8 @@ h6 {
   flex: 1;
   position:absolute;
   top:0;
-  width: 100%;
+/*  width: 100%;*/
+   width: 965px; /*simulating drupal site */
   z-index: 0;
   border-radius: 8px;
   height: 70vh;
@@ -618,10 +619,12 @@ html {
     width: 0px;  /* remove scrollbar space */
     background: transparent;  /* optional: just make scrollbar invisible */
 }
-/* optional: show position indicator in red */
+/*
+ optional: show position indicator in red 
 ::-webkit-scrollbar-thumb {
     background: #FF0000;
 }
+*/
 
 #topnav {
   height: 90px;
