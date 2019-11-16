@@ -7,6 +7,7 @@
 html {
   box-sizing: border-box;
   height: 100%;
+      width: 590px; /*simulating drupal site */
 
 }    
     
@@ -15,6 +16,7 @@ body {
   height: 50%;
 /*  max-height:750px;*/
   font-family: Lato, "Open sans", Helvetica, Arial, sans-serif;
+
 }
 
 h4 {
@@ -77,6 +79,7 @@ h6 {
     
 .widget {
   background: rgba(255, 250, 250, .85);
+    margin-bottom: 5px;
 
 /*
   margin-bottom: 5px;
@@ -87,10 +90,6 @@ h6 {
   position: relative;
 }
   
-.widget h1 {
-  font-size: 1.2em;
-}
-
 /*
 #RegionsWidget h1 {
   margin: .5em;
@@ -157,7 +156,7 @@ h6 {
 }
 */
 .widget h1 {
-  margin: .5em;
+  margin: .5em 0px;
   font-weight: 700;
   font-size: 1.2em;
   margin-bottom: 0px;
@@ -386,6 +385,7 @@ background-color: rgba(255, 250, 250, .85);
     max-height: 615px;
     top:0;
     padding:0px;
+    pointer-events: none;
     
 }
 
@@ -422,8 +422,9 @@ background-color: rgba(255, 250, 250, .85);
 }
 
 #Pikaday input{
- margin-left: 0px;
-    max-width: 140px
+  margin-left: 0px;
+  margin-top: 5px;
+  max-width: 140px
 }
 
 
@@ -446,12 +447,18 @@ background-color: rgba(255, 250, 250, .85);
 .checkboxes input {
   vertical-align: top;
   padding: 0px;
+  pointer-events: auto;
 
 }
+/*
 .checkboxes span {
   vertical-align: top;
 }
+*/
 
+#search {
+    pointer-events: auto;
+}
 
 #search button {
   height: 26px;

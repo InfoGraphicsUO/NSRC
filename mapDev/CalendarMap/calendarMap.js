@@ -20,12 +20,9 @@ var takeScreenShot = function(fileType) {
 		var div = L.DomUtil.create('div', 'info legend');
 		// loop through our density intervals and generate a label with a colored square for each interval
 		div.innerHTML = "<center><h4>Upcoming Events</h4></center><br>" + calStartDate + " to " + calEndDate + "<br><h6><b>Region Filters:</b></h6>" + regions + "<h6><b>Activity Filters:</b></h6>"
-		for (a in getActivityColor) {
+		for (a in getLanguageColor) {
 			if (typeSelectionList.includes(a) || typeSelectionList.length == 0) {
-				//          div.innerHTML +=
-				//              '<i style="background-color:' + getActivityColor[a] + ';"></i> ' + a+'<br>';
-				//          }
-				div.innerHTML += '<i style="color:' + getActivityColor[a] + ';" class="fas fa-circle fa-sm"></i> ' + a + '<br>';
+				div.innerHTML += '<i style="color:' + getLanguageColor[a] + ';" class="fas fa-circle fa-sm"></i> ' + a + '<br>';
 			}
 		}
 		return div;
@@ -92,8 +89,18 @@ const getActivityColor = {
 	"Technical conference": '#F1A400',
 	"Presentation or Tutorial": '#7F1919'
 }; //#3e393b grey
+
+
+const getLanguageColor = {
+	"English": '#194B91',
+	"Esperanto": '#3A9F1D',
+	"French": '#F1A400',
+    "Spanish": '#7F1919'
+};
 //activity colors array. used by both the chart and the map.
 var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Presentation or Tutorial"], getActivityColor["Technical conference"]];
+
+var languageColors = [getLanguageColor["Esperanto"], getLanguageColor["Spanish"], getLanguageColor["English"], getLanguageColor["French"], '#000000'];
 //region colors used for map labels (darker shades) 
 var regionLabelColors = ['#C3ACBA', '#f8c398', '#f0a491', '#edce83', '#edce83', '#a09c57', '#8AC9C1', '#a09c57', 'transparent']
 // Regions colors for HighChart
@@ -109,7 +116,7 @@ const getRegionColor = {
 // Highcharts code
 var typeSelectionList = [];
 var regionSelectionList = [];
-//var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,start_date,end_date,region,activity_type,country,city,type,activity_group,start_date_string,end_date_string,year FROM nsrc_activities_12_04_2018';
+//var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,start_date,end_date,region,activity_type,country,city,type,language,start_date_string,end_date_string,year FROM nsrc_activities_12_04_2018';
 var sqlActivities1 = $('#sql_template1').html();
 var sqlActivities2 = $('#sql_template2').html();
 var sqlActivities = sqlActivities1 + sqlActivities2;
@@ -185,7 +192,7 @@ var activityTypesChart = new Highcharts.chart({
 								for (var i = 0; i < series.data.length; i++) {
 									var point = series.data[i];
 									point.update({
-										color: getActivityColor[point.name]
+										color: getLanguageColor[point.name]
 									}); // else get color                        
 								}
 								//                    }
@@ -224,7 +231,7 @@ var activityTypesChart = new Highcharts.chart({
 									}); // make grey
 								} else {
 									point.update({
-										color: getActivityColor[point.name]
+										color: getLanguageColor[point.name]
 									}); // else get color
 									//                  console.log("clicked on" + point.name)
 								}
@@ -249,7 +256,7 @@ var activityTypesChart = new Highcharts.chart({
 		data: null,
 		cursor: 'pointer',
 		allowPointSelect: false,
-		colors: activityColors, //colors for bar chart
+		colors: languageColors, //colors for bar chart
 		dataLabels: {
 			enabled: true,
 			color: '#666666',
@@ -307,7 +314,7 @@ var ver = match ? parseInt(match[1]) : 0;
 if (thisBRowser > 0 && ver == 64) {
 	circle.bindPopup("<h4>It looks like your Firefox is out of date. The map filter tools may not work correctly.<br>Please restart Firefox to update to the latest version.</h4>").openPopup();
 } else {
-	circle.bindPopup('<h3>Map info and instructions</h3><h4><p><b>Hover</b> over points for individual event details.</p><p><b>Click</b> on a country to view the connectivity providers by country or a list of countries in the region.</p><p><b>Filter</b> events shown on the map by selecting a start and end <b>date</b> or by clicking on the <b>type</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
+	circle.bindPopup('<h3>Map info and instructions</h3><h4><p><b>Hover</b> over points for individual event details.</p><p><b>Filter</b> events shown on the map by selecting a start and end <b>date</b> or by clicking on the <b>language</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
 	if (!L.Browser.mobile) { // open the welcome window on desktop only
 		circle.openPopup();
 	}
@@ -1167,7 +1174,7 @@ function resetLayerQueryA() {
 	for (var i = 0; i < series.data.length; i++) {
 		var point = series.data[i];
 		point.update({
-			color: getActivityColor[point.name]
+			color: getLanguageColor[point.name]
 		});
 	}
 	activityTypesChart.redraw();
@@ -1205,7 +1212,7 @@ if (L.Browser.mobile) { // circle sizes on mobile
 	activityStyle = new carto.style.CartoCSS(`
         #layer {
           marker-width: 5;
-          marker-fill: ramp([activity_group], (` + activityColors + `), ("Workshop", "Assist with infrastructure", "Presentation or Tutorial","Technical conference"), "=");
+          marker-fill: ramp([language], (` + languageColors + `), ("Esperanto", "Spanish", "English","French"), "=");
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
@@ -1226,7 +1233,7 @@ if (L.Browser.mobile) { // circle sizes on mobile
 	activityStyle = new carto.style.CartoCSS(`
         #layer {
           marker-width: 9;
-          marker-fill: ramp([activity_group], (` + activityColors + `), ("Workshop", "Assist with infrastructure", "Presentation or Tutorial","Technical conference"), "=");
+          marker-fill: ramp([language], (` + languageColors + `), ("Esperanto", "Spanish", "English","French"), "=");
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
@@ -1244,7 +1251,7 @@ if (L.Browser.mobile) { // circle sizes on mobile
 //    var activityHighlightStyle = new  carto.style.CartoCSS(`
 //        #layer {
 //          marker-width: 9;
-//          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Technical conference", "Presentation or Tutorial"), "=");
+//          marker-fill: ramp([language], (`+languagesColors+`), ("Workshop", "Assist with infrastructure", "Technical conference", "Presentation or Tutorial"), "=");
 //          marker-fill: transparent;
 //          marker-fill-opacity: 1;
 //          marker-allow-overlap: true;
@@ -1259,8 +1266,8 @@ if (L.Browser.mobile) { // circle sizes on mobile
 //        }
 //      `);
 var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
-	featureClickColumns: ['activity', 'activity_group', 'start_date', 'end_date', 'start_date_string', 'end_date_string', 'city', 'country', 'language', 'countrycode'],
-	featureOverColumns: ['activity', 'activity_group', 'start_date', 'end_date', 'start_date_string', 'end_date_string', 'city', 'country', 'language', 'countrycode']
+	featureClickColumns: ['activity', 'language', 'start_date', 'end_date', 'start_date_string', 'end_date_string', 'city', 'country', 'language', 'countrycode'],
+	featureOverColumns: ['activity', 'language', 'start_date', 'end_date', 'start_date_string', 'end_date_string', 'city', 'country', 'language', 'countrycode']
 });
 //    var highlightLayer = new carto.layer.Layer(activitiesHighlight, activityHighlightStyle);
 //    var leafletHighlightLayer;
@@ -1281,15 +1288,15 @@ function activityDetails(featureEvent) {
 	//       }
 	// popup 
 	popup.setLatLng(featureEvent.latLng);
-	var thisColor = getActivityColor[featureEvent.data.activity_group];
+	var thisColor = getLanguageColor[featureEvent.data.language];
 	//      var this_start_date= featureEvent.data.start_date;
 	//      console.log(this_start_date.toLocaleDateString("en-US"))
 	//date formatting conditional on if start and end dates are the same
 	if (featureEvent.data.start_date_string == featureEvent.data.end_date_string) {
-		popup.setContent("<h5 style='text-align: center'>" + "<img src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.countrycode.toUpperCase() + ".gif' >" + "</h5>" + "<h4 style='color:" + thisColor + ";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<h5>" + "Primary Language: " + featureEvent.data.language + "</h5>" + "<h5>" + featureEvent.data.city + ", " + featureEvent.data.country + " <br>" + featureEvent.data.start_date_string + "</h5>");
+		popup.setContent("<h5 style='text-align: center'>" + "<img src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.countrycode.toUpperCase() + ".gif'></h5>" + "<h4>" + featureEvent.data.activity + "</h4>" +"<h5>Primary Language:  <span style='color:" + thisColor + ";'> " + featureEvent.data.language + "</span></h5>" + "<h5>" + featureEvent.data.city + ", " + featureEvent.data.country + " <br>" + featureEvent.data.start_date_string + "</h5>");
 		popup.openOn(map);
 	} else {
-		popup.setContent("<h5 style='text-align: center'>" + "<img src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.countrycode.toUpperCase() + ".gif' >" + "</h5>" + "<h4 style='color:" + thisColor + ";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<h5>" + "Primary Language: " + featureEvent.data.language + "</h5>" + "<h5>" + featureEvent.data.city + ", " + featureEvent.data.country + "<br>" + featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string + "</h5>");
+		popup.setContent("<h5 style='text-align: center'>" + "<img src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.countrycode.toUpperCase() + ".gif' ></h5>" + "<h4>" + featureEvent.data.activity + "</h4>" + "<h5>Primary Language:  <span style='color:" + thisColor + ";'>"+ featureEvent.data.language + "</span></h5>" + "<h5>" + featureEvent.data.city + ", " + featureEvent.data.country + "<br>" + featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string + "</h5>");
 		popup.openOn(map);
 	}
 }
@@ -1308,10 +1315,10 @@ activityLayer.on('featureOut', function(featureEvent) {
 activityLayer.on('featureClicked', function(featureEvent) {
 	activityDetails(featureEvent);
 });
-var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'activity_group', {
+var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'language', {
 	limit: 100
 });
-var numberOfActivities = new carto.dataview.Formula(activityDataset, 'activity_group', {
+var numberOfActivities = new carto.dataview.Formula(activityDataset, 'language', {
 	operation: carto.operation.COUNT
 });
 // Activity listeners  // 
@@ -1443,11 +1450,11 @@ function buildRegionQuery() {
 }
 
 function buildTypeQuery() {
-	// build the activity_group aka type SQL statements joined by "OR"s
-	var sql = "(activity_group = '" + typeSelectionList[0] + "'";
+	// build the language aka type SQL statements joined by "OR"s
+	var sql = "(language = '" + typeSelectionList[0] + "'";
 	if (typeSelectionList.length > 1) {
 		for (i = 1; i < typeSelectionList.length; i++) {
-			sql = sql + " OR activity_group = '" + typeSelectionList[i] + "'";
+			sql = sql + " OR language = '" + typeSelectionList[i] + "'";
 		}
 	}
 	return sql + ")";
