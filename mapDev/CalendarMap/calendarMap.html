@@ -62,9 +62,9 @@
     <div class="container-fluid" >
         <div class="col-sm-8"> 
           <div class="widget widget-formula" id="numActivityWidget" style="max-width: 200px">
-                        <h1><span class="js-activity-count" id="activity-count-result">xxx</span> Visible Events</h1>
-                        <span class="mobileHide">
-                            <h6><button class="infoButton" onclick="openInfo();" tabindex="0"><span class="mobileHide"><i class="fa fa-info-circle"></i></span></button><span id="infotext">Map info and instructions</span>
+<!--                         <h1><span class="js-activity-count" id="activity-count-result">xxx</span> Visible Events</h1>
+ -->                        <span class="mobileHide">
+                            <h6><button class="infoButton" onclick="openInfo();" tabindex="0"><span class="mobileHide"><i class="fa fa-info-circle"></i></span></button> <span onclick="openInfo();" id="infotext">Map info and instructions</span>
                             </h6>
                         </span>
           </div>
@@ -83,31 +83,34 @@
     <div id="map">
     </div>
 
-
-   <div class="col-md-6" id="search-tools"> 
-       <div id="search-tools-inner">
-         <div class="checkboxes">
-               <input type="checkbox" id="resetWidgets"><span> Maintain filters</span>
-          </div>
-     <div id="search" class="col-4" >
+<div  id="tools"> <!-- Start TOOLS -->
+	 <!-- <div class="widget widget-formula" id="numActivityWidget" style="max-width: 200px"> -->
+                        <h1 align="center"><span class="js-activity-count" id="activity-count-result">xxx</span> Upcoming Events</h1>
+     
+   <div id="search" class="col-md-12" > 
+<!--        <div id="search-tools-inner">
+ -->        
+     <!-- <div id="search" class="col-4" > -->
             <input id="keyword" class="js-keyword" type="keyword" placeholder="Search event, location, language...">&nbsp;
 
             <button id= "searchButton" type="button" class="btn btn-default btn-sm" onclick="setKeyword()"><i class="fas fa-search"></i></button>
-
+			<!--  <div class="checkboxes"> -->
+               <input type="checkbox" id="resetWidgets"><span> Maintain filters during search</span>
+          <!-- </div> -->
             <a href="javascript:resetLayerQueryS();">
-              <button type="button" class="btn btn-default btn-sm" style="color: 'white';">Reset</button>
+              <button type="button" class="btn btn-default btn-sm" style="color: 'white'; float: right;">Reset</button>
             </a>
            <div class="dropdown" style="float:right; margin-left:2px;">
-            <button class="btn btn-default btn-sm">Save Map</button>
+            <button class="btn btn-default btn-sm" style="float: right;">Save Map</button>
             <div class="dropdown-content">
             <a onclick="takeScreenShot('png')">PNG</a>
             <a onclick="takeScreenShot('pdf')">PDF</a>
             </div>
           </div>
           <a href="" id='download'></a>
-       </div>
-       </div>
-    </div>
+   </div>
+<!--        </div>
+ -->    <!-- </div> -->
     <!-- sidebar -->
 <!--
     <nav id="sidebar" class="container-fluid">
@@ -115,9 +118,10 @@
 -->
         <!--        <button class="btn btn-default btn-sm close-side" ><strong>&#x25AF;&nbsp;</strong><i class="fas fa-arrow-left" ></i></button>-->
 <!--          <button class="btn btn-default btn-sm close-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-left"></i></button>-->
-        <div id="widgets" class="container-fluid">
-            
-          <div class="col-xs-5 col-sm-8 col-md-3" >
+       
+        <div class="widget" id="this" >
+          <div  class="container-fluid " >   
+          <div  id="widgets"  class="col-xs-5 col-sm-8 col-md-3" >
           <div class="widget col-md-12" id="TimeSeriesWidget">
               <h1>Events by date</h1>
               <!--Pikaday startDatepicker starts here -->
@@ -133,9 +137,9 @@
                         <label for="enddatetimepicker" style="margin-right: 18px">To:</label>
                         <input type="text" id="enddatetimepicker">
                 </div> <!--Pikaday endDatepicker end here -->
-              </div> <!-- End inner widget -->
+              </div> <!-- End Time Series Widget -->
 
-          </div>  <!-- End Time Series Widget -->
+          </div>  
         
 
           <div class="col-xs-5 col-sm-5 col-md-4" >
@@ -152,7 +156,7 @@
 
           <div class="col-xs-10 col-sm-5 col-md-5" >
           <div class=" widget col-md-12" id="RegionsWidget">
-            <h1>Events by region</h1>
+            <h1>Events by location</h1>
             <div id="regionsChart">
               <!-- chart goes here -->
             </div>
@@ -167,6 +171,7 @@
             </div> <!-- End inner widget -->
           </div><!-- End RegionsWidget -->
         </div><!-- End Widgets -->
+    </div> <!-- End Tools -->
 
   <script type="sql/html" id="sql_template1">
     WITH 
