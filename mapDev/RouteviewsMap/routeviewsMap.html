@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <link rel="shortcut icon" href="https://nsrc.org/sites/default/files/favicon_2.ico" type="image/vnd.microsoft.icon"/>
+  <title>Routviews Map</title>
+
+  <!--   Include Leaflet 1.3.4 Library --> 
+   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
+   integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
+   crossorigin=""/>
+   <script src="https://unpkg.com/leaflet@1.3.4/dist/leaflet.js"
+   integrity="sha512-nMMmRyTVoLYqjP9hrbed9S+FzjZHW5gY1TWCHA5ckwXZBadntCNs8kEqAWdrb9O7rxbCaA4lKTIWjDXZxflOcA=="
+   crossorigin=""></script>
+
+  <!-- Include cartodb.js Library -->
+<!--   <script src="src/carto.js"></script>   preivously using  4.0.0-alpha.28 works  -->
+    <script src="https://libs.cartocdn.com/carto.js/v4.1.1/carto.js"></script>
+
+
+  <!-- Fonts -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href="https://fonts.googleapis.com/css?family=Lato:400,700,900" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css?family=Oswald:400,500,600,700" rel="stylesheet">
+
+
+  <!--  jquery   --> 
+   <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script> 
+   
+   <!--  Pickaday   --> 
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/pikaday/css/pikaday.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.5.1/moment.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pikaday/pikaday.js"></script>
+
+   
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <!-- boostrap css + js -->
+  <script src="https://npmcdn.com/tether@1.2.4/dist/js/tether.min.js"></script> <!-- added teather to remove teather error. see https://stackoverflow.com/questions/34567939/how-to-fix-the-error-error-bootstrap-tooltips-require-tether-http-github-h -->
+ 
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+ 
+  <!-- High Charts for graphs -->
+  <script src="https://code.highcharts.com/highcharts.js"></script>
+  <script src="https://code.highcharts.com/modules/exporting.js"></script>
+
+
+  <!-- screen capture -->
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.5.0-beta4/html2canvas.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.3/jspdf.min.js"></script>
+
+  <!-- NSRC custom CSS -->
+  <link rel="stylesheet" href="css/nsrc.css">
+
+
+  
+</head>
+
+<body>
+    <div class="container-fluid" >
+        <div class="col-sm-8"> 
+          <div class="widget widget-formula" id="numActivityWidget" style="max-width: 200px">
+<!--                         <h1><span class="js-activity-count" id="activity-count-result">xxx</span> Visible Events</h1>
+ -->                        <span class="mobileHide">
+                            <h6><button class="infoButton" onclick="openInfo();" tabindex="0"><span class="mobileHide"><i class="fa fa-info-circle"></i></span></button> <span onclick="openInfo();" id="infotext">Map info and instructions</span>
+                            </h6>
+                        </span>
+          </div>
+           <!-- OLD TITLE <h1 style="margin-left: 19px">Upcoming Events</h1> --> 
+        </div>
+        <div class="col-sm-12 mobileShow">
+            <h6><i class="fa fa-exclamation-circle" style="color:#7F1919; font-size:110%;"></i> Hint:<br> 
+                On mobile, use <u>two</u> fingers to pan/zoom map.<br>
+                Open the menu &nbsp;<small><i class="fas fa-bars"></i></small>&nbsp; for interactive graphs.<br>
+                Filter the map by clicking on the graphs.<br>
+            </h6>
+            
+        </div>
+    </div>
+
+    <div id="map">
+    </div>
+
+<div  id="tools"> <!-- Start TOOLS -->
+	 <!-- <div class="widget widget-formula" id="numActivityWidget" style="max-width: 200px"> -->
+ 
+   <div id="search" class="col-md-12" > 
+<!--        <div id="search-tools-inner">
+ -->        
+     <!-- <div id="search" class="col-4" > -->
+            <input id="keyword" class="js-keyword" type="keyword" placeholder="Search event, location, language...">&nbsp;
+
+            <button id= "searchButton" type="button" class="btn btn-default btn-sm" onclick="setKeyword()"><i class="fas fa-search"></i></button>
+			<!--  <div class="checkboxes"> -->
+               <input type="checkbox" id="resetWidgets"><span> Maintain filters during search</span>
+          <!-- </div> -->
+            <a href="javascript:resetLayerQueryS();">
+              <button type="button" class="btn btn-default btn-sm" style="color: 'white'; float: right;">Reset</button>
+            </a>
+           <div class="dropdown" style="float:right; margin-left:2px;">
+            <button class="btn btn-default btn-sm" style="float: right;">Save Map</button>
+            <div class="dropdown-content">
+            <a onclick="takeScreenShot('png')">PNG</a>
+            <a onclick="takeScreenShot('pdf')">PDF</a>
+            </div>
+          </div>
+          <a href="" id='download'></a>
+   </div>
+<!--        </div>
+ -->    <!-- </div> -->
+    <!-- sidebar -->
+<!--
+    <nav id="sidebar" class="container-fluid">
+      <div id="innerSidebar">
+-->
+        <!--        <button class="btn btn-default btn-sm close-side" ><strong>&#x25AF;&nbsp;</strong><i class="fas fa-arrow-left" ></i></button>-->
+<!--          <button class="btn btn-default btn-sm close-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-left"></i></button>-->
+       
+        <div class="widget" id="this" >
+          <div  class="container-fluid " >   
+          <div  id="widgets"  class="col-xs-5 col-sm-8 col-md-3" >
+          <div class="widget col-md-12" id="TimeSeriesWidget">
+              <h1>Events by date</h1>
+              <!--Pikaday startDatepicker starts here -->
+               <div class="widget" id="Pikaday" style="border-style: none">
+                  <span style="padding-left: 5px">
+                  <label for="startdatetimepicker">From:</label>
+                  <input type="text" id="startdatetimepicker"> </span>
+               </div>      <!--Pikaday startDatepicker ends here -->        
+
+                <!--Pikaday endDatepicker starts here -->
+                <div class="widget" id="Pikaday" style="border-style: none">
+                        <span style="padding-left: 5px"></span>
+                        <label for="enddatetimepicker" style="margin-right: 18px">To:</label>
+                        <input type="text" id="enddatetimepicker">
+                </div> <!--Pikaday endDatepicker end here -->
+              </div> <!-- End Time Series Widget -->
+
+          </div>  
+        
+
+          <div class="col-xs-5 col-sm-5 col-md-4" >
+           <div class=" widget col-md-12" id="ActivityTypeWidget">
+            <h1>Type of Collector</h1>
+            <div id="activityTypesChart">
+              <!-- chart goes here -->
+            </div>
+            <div class="buttonDiv">
+                <a href="javascript:resetLayerQueryA();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
+            </div><!-- end button div -->
+            </div> <!-- End inner widget -->
+          </div> <!-- end ActivityTypeWidget -->
+
+          <div class="col-xs-10 col-sm-5 col-md-5" >
+          <div class=" widget col-md-12" id="RegionsWidget">
+            <h1>Events by location</h1>
+            <div id="regionsChart">
+              <!-- chart goes here -->
+            </div>
+            <div class="buttonDiv">
+              <a href="javascript:resetLayerQueryR();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
+            </div>
+            <div class="bottomleft" id="regions_c">
+              <input checked="true" id="showRegions" name="showRegions" onclick="showRegionsF();" type="checkbox"> Toggle regions <!--<br>
+                      <input type="checkbox" id="showCities" name="showCities" onclick="showCities();"/> Toggle cities
+        -->
+            </div>
+            </div> <!-- End inner widget -->
+          </div><!-- End RegionsWidget -->
+        </div><!-- End Widgets -->
+    </div> <!-- container fluid -->
+    </div> <!-- End Tools -->
+
+
+  <script type="sql/html" id="sql_template1">
+    WITH 
+     data as (
+       SELECT 
+        cartodb_id, 
+        ST_SnapToGrid(the_geom,.5) as the_geom
+       FROM collectors_1
+  </script>
+  <script type="sql/html" id="sql_template2">
+      ),
+      m AS (
+        SELECT array_agg(cartodb_id) id_list, the_geom, ST_Y(the_geom) y
+        FROM data 
+        GROUP BY the_geom
+        ORDER BY y DESC
+      ),
+      f AS (
+        SELECT generate_series(1, array_length(id_list,1)) p, unnest(id_list) cartodb_id, the_geom 
+        FROM m
+      )
+    SELECT    
+      ST_Transform(ST_Translate(
+          f.the_geom,
+          0,
+          f.p*.3
+        ),54030) the_geom_webmercator, 
+        f.cartodb_id,
+      n.name,
+      n.installed,
+      n.installed_string,
+      n.type,
+      n.ipv4,
+      n.ipv6,
+      n.bmp,
+      n.rpki,
+      n.ix_speed
+    FROM f, collectors_1 n
+    WHERE f.cartodb_id = n.cartodb_id 
+  </script>
+  
+  
+  <script src="routeviewsMap.js"></script>  
+
+</body>
+
+</html>
