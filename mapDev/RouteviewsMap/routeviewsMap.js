@@ -155,7 +155,7 @@ var activityTypesChart = new Highcharts.chart({
 		//max: 600,
 		min: 0,
 		title: {
-			text: 'Type of Collector'
+			text: 'Number of collectors'
 		}
 	},
 	tooltip: {
@@ -303,7 +303,8 @@ if (!L.Browser.mobile) {
 	map.setMinZoom(1);
 	map.setMaxZoom(5);
 }
-var circle = L.circle([-20, 0], {
+//centroid for the welcome popup
+var circle = L.circle([-25, 0], {
 	color: 'transparent',
 	fillColor: 'transparent',
 	fillOpacity: 0,
@@ -323,7 +324,7 @@ var ver = match ? parseInt(match[1]) : 0;
 if (thisBRowser > 0 && ver == 64) {
 	circle.bindPopup("<h4>It looks like your Firefox is out of date. The map filter tools may not work correctly.<br>Please restart Firefox to update to the latest version.</h4>").openPopup();
 } else {
-	circle.bindPopup('<h3>Map info and instructions</h3><h4><p><b>Hover</b> over points for individual collector details.</p><p><b>Filter</b> collectors shown on the map by selecting a start and end <b>date</b> or by clicking on the <b>Type</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
+	circle.bindPopup("<h3>Map info and instructions</h3><h4><p><b>Hover</b> over the small points for individual collector details.</p><p><b>Hover</b> over the large IANA circles to see the 2019 peer counts</p><p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p><p><b>Filter</b> collectors shown on the map by clicking on the <b>Type of collector</b> graph bars. To select multiple, hold down <small><b>SHIFT</b></small> then click multiple bars from the graph. Search for collectors by name (such as <i>gixa</i>).</p></h4>", customOptions)
 	if (!L.Browser.mobile) { // open the welcome window on desktop only
 		circle.openPopup();
 	}
@@ -435,7 +436,7 @@ var regionsChart = new Highcharts.chart({
 	yAxis: {
 		min: 0,
 		title: {
-			text: 'Number of Events'
+			text: 'Number of collectors'
 		}
 	},
 	tooltip: {
@@ -782,13 +783,13 @@ var countryBorderLayer = new carto.layer.Layer(countryBoundDataset, countryBorde
 if (!L.Browser.mobile) { // show providers on desktop only
 	var popupCountry = L.popup(countryBoundLayer);
 	//open popup - note featureover is a carto.js function, not a leaflet function.
-	countryBoundLayer.on('featureClicked', function(featureEvent) {
-		popupCountry.setLatLng(featureEvent.latLng);
-		if (!popupCountry.isOpen()) {
-			popupCountry.setContent("<h5>View <a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + "' target='_blank'> NSRC Connectivity Providers Database for <b>" + featureEvent.data.country + "</b></a>.<br><br>View <a href='https://nsrc.org//" + featureEvent.data.url + "' target='_blank'> list of countries in the <b>" + featureEvent.data.region + "</b> region</a>.</h5>");
-			popupCountry.openOn(map);
-		}
-	});
+//	countryBoundLayer.on('featureClicked', function(featureEvent) {
+//		popupCountry.setLatLng(featureEvent.latLng);
+//		if (!popupCountry.isOpen()) {
+//			popupCountry.setContent("<h5>View <a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + "' target='_blank'> NSRC Connectivity Providers Database for <b>" + featureEvent.data.country + "</b></a>.<br><br>View <a href='https://nsrc.org//" + featureEvent.data.url + "' target='_blank'> list of countries in the <b>" + featureEvent.data.region + "</b> region</a>.</h5>");
+//			popupCountry.openOn(map);
+//		}
+//	});
 }
 // End country layer
 
@@ -811,17 +812,17 @@ var ianaPV_IV4Layer = new carto.layer.Layer(ianaPV_IV4Dataset, ianaPV_IV4Style, 
 
 //open popup - note featureover is a carto.js function, not a leaflet function.
 function ianaPV_IV4Details(featureEvent) {
-	popup.setLatLng(featureEvent.latLng);
+	popup2.setLatLng(featureEvent.latLng);
 	const thisColor = getRegionColor[featureEvent.data.registry];
 //    const bmpBool = ;
 	//      var this_start_date= featureEvent.data.start_date;
 	//      console.log(this_start_date.toLocaleDateString("en-US"))
 	//date formatting conditional on if start and end dates are the same
 	if (featureEvent.data.start_date_string == featureEvent.data.end_date_string) {
-		popup.setContent("<h4><span style='color:" + thisColor + ";'>" + featureEvent.data.registry + "</span></h4>"
+		popup2.setContent("<h4><span style='color:" + thisColor + ";'>" + featureEvent.data.registry + " 2019 peers</span></h4> <img src='img/"+featureEvent.data.registry+"_2019_graph.png' width='250'>");
 //                          +"<h5>Installed: "+ featureEvent.data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ featureEvent.data.type + "</span></h5>" + "<h5>IPV4: "+ featureEvent.data.ipv4 + "<br>IPV6: " + featureEvent.data.ipv6 + "</h5> <h5>BMP: " + Boolean(featureEvent.data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(featureEvent.data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + featureEvent.data.ix_speed + "</h5>"
-                        );
-		popup.openOn(map);
+                        
+		popup2.openOn(map);
 	}
 }
 ianaPV_IV4Layer.on('featureOver', function(featureEvent) {
@@ -830,8 +831,8 @@ ianaPV_IV4Layer.on('featureOver', function(featureEvent) {
 // close popup. Note, using this method, you can't roll over the popup because it closes
 ianaPV_IV4Layer.on('featureOut', function(featureEvent) {
 	//$("#sidebar").css( "opacity", 1);
-	if (popup && map) {
-		map.closePopup(popup);
+	if (popup2 && map) {
+		map.closePopup(popup2);
 	}
 });
 
@@ -1212,6 +1213,12 @@ var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
 var popup = L.popup({
 	closeButon: false
 });
+
+   
+var popup2 = L.popup({
+	closeButon: false
+});
+
 //open popup - note featureover is a carto.js function, not a leaflet function.
 function activityDetails(featureEvent) {
 	popup.setLatLng(featureEvent.latLng);

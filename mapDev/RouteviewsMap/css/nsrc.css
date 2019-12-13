@@ -284,10 +284,9 @@ roatate pointer
 }
 
 /* welcome popup  */
-.welcomePopup .leaflet-popup-content-wrapper {
+.welcomePopup, .leaflet-popup-content-wrapper {
     pointer-events: none !important;
     color: #222 !important;
-    
 }
 /* welcome popup - no triangle  */
 .welcomePopup .leaflet-popup-tip{
@@ -380,7 +379,7 @@ roatate pointer
   cursor: default;
   flex: 1;
   position:absolute;
-  top: 68vh;
+  top: 65vh;
 /*  width: 100%;*/
    width: 965px; /*simulating drupal site */
   z-index: 1;
