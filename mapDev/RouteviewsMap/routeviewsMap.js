@@ -135,7 +135,7 @@ var activityTypesChart = new Highcharts.chart({
 		reflow: false,
 		renderTo: 'activityTypesChart',
 		type: 'bar',
-		height: 170,
+		height: 130,
 		width: 270,
 		spacingBottom: 0,
 		// spacingTop: 0,
@@ -324,7 +324,7 @@ var ver = match ? parseInt(match[1]) : 0;
 if (thisBRowser > 0 && ver == 64) {
 	circle.bindPopup("<h4>It looks like your Firefox is out of date. The map filter tools may not work correctly.<br>Please restart Firefox to update to the latest version.</h4>").openPopup();
 } else {
-	circle.bindPopup("<h3>Map info and instructions</h3><h4><p><b>Hover</b> over the small points for individual collector details.</p><p><b>Hover</b> over the large IANA circles to see the 2019 peer counts</p><p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p><p><b>Filter</b> collectors shown on the map by clicking on the <b>Type of collector</b> graph bars. To select multiple, hold down <small><b>SHIFT</b></small> then click multiple bars from the graph. Search for collectors by name (such as <i>gixa</i>).</p></h4>", customOptions)
+	circle.bindPopup("<h3>Map info and instructions</h3><h4><p>This map is interactive. Zoom using a mouse or the zoom buttons.</p><p><b>Hover</b> over the small points for individual collector details.</p><p><b>Click</b> on the large circles to see the IANA 2019 peer counts</p><p><b>Filter</b> collectors shown on the map by clicking on the <b>Type of collector</b> graph bars. To select multiple, hold down <small><b>SHIFT</b></small> then click multiple bars from the graph.</p> <p><b>Search</b> for collectors by name (such as <i>gixa</i>).</p><p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>", customOptions)
 	if (!L.Browser.mobile) { // open the welcome window on desktop only
 		circle.openPopup();
 	}
@@ -417,7 +417,7 @@ var regionsChart = new Highcharts.chart({
 		reflow: false,
 		renderTo: 'regionsChart',
 		type: 'bar',
-		height: 210,
+		height: 172,
         width: 300,
 		spacingBottom: 0,
 		fontFamily: 'Lato',
@@ -820,21 +820,20 @@ function ianaPV_IV4Details(featureEvent) {
 	//date formatting conditional on if start and end dates are the same
 	if (featureEvent.data.start_date_string == featureEvent.data.end_date_string) {
 		popup2.setContent("<h4><span style='color:" + thisColor + ";'>" + featureEvent.data.registry + " 2019 peers</span></h4> <img src='img/"+featureEvent.data.registry+"_2019_graph.png' width='250'>");
-//                          +"<h5>Installed: "+ featureEvent.data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ featureEvent.data.type + "</span></h5>" + "<h5>IPV4: "+ featureEvent.data.ipv4 + "<br>IPV6: " + featureEvent.data.ipv6 + "</h5> <h5>BMP: " + Boolean(featureEvent.data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(featureEvent.data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + featureEvent.data.ix_speed + "</h5>"
                         
 		popup2.openOn(map);
 	}
 }
-ianaPV_IV4Layer.on('featureOver', function(featureEvent) {
+ianaPV_IV4Layer.on('featureClicked', function(featureEvent) {
 	ianaPV_IV4Details(featureEvent);
 });
 // close popup. Note, using this method, you can't roll over the popup because it closes
-ianaPV_IV4Layer.on('featureOut', function(featureEvent) {
-	//$("#sidebar").css( "opacity", 1);
-	if (popup2 && map) {
-		map.closePopup(popup2);
-	}
-});
+//ianaPV_IV4Layer.on('featureOut', function(featureEvent) {
+//	//$("#sidebar").css( "opacity", 1);
+//	if (popup2 && map) {
+//		map.closePopup(popup2);
+//	}
+//});
 
 // end ianapeercount ipV4 layer 
 
