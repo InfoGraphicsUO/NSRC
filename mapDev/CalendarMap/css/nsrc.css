@@ -49,6 +49,7 @@ h6 {
   margin: 0px;
   padding: 0px;
   position: relative;
+  pointer-events: none;
 }
 
 .col-sm-8{
@@ -77,6 +78,7 @@ h6 {
 /*  width: 300px;*/
   padding-top: 5px;
   position: relative;
+    pointer-events:visible;
   /*top: 70vh;*/
 /*  direction:ltr;*/
 }
@@ -84,6 +86,7 @@ h6 {
 .widget {
   background: rgb(244, 244, 244);
     margin-bottom: 5px;
+    pointer-events:visible;
 
 /*
   margin-bottom: 5px;
