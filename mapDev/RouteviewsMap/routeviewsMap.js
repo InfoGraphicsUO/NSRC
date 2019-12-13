@@ -19,7 +19,7 @@ var takeScreenShot = function(fileType) {
 	legend.onAdd = function(map) {
 		var div = L.DomUtil.create('div', 'info legend');
 		// loop through our density intervals and generate a label with a colored square for each interval
-		div.innerHTML = "<center><h4>Upcoming Events</h4></center><br>" + calStartDate + " to " + calEndDate + "<br><h6><b>Region Filters:</b></h6>" + regions + "<h6><b>Activity Filters:</b></h6>"
+		div.innerHTML = "<center><h4>Routeview Collectors</h4></center><br>" + calStartDate + " to " + calEndDate + "<br><h6><b>Region Filters:</b></h6>" + regions + "<h6><b>Collector type:</b></h6>"
 		for (a in getTypeColor) {
 			if (typeSelectionList.includes(a) || typeSelectionList.length == 0) {
 				div.innerHTML += '<i style="color:' + getTypeColor[a] + ';" class="fas fa-circle fa-sm"></i> ' + a + '<br>';
@@ -99,10 +99,12 @@ const getTypeColor = {
 var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Presentation or Tutorial"], getActivityColor["Technical conference"]];
 
 var typeColors = [getTypeColor["Cisco"], getTypeColor["FRR"], getTypeColor["Quagga"], '#000000'];
-//region colors used for map labels (darker shades) 
-var regionLabelColors = ['#C3ACBA', '#f8c398', '#f0a491', '#edce83', '#edce83', '#a09c57', '#8AC9C1', '#a09c57', 'transparent']
+//region/country colors used for map labels (darker shades) 
+var countryLabelColors = ['#C3ACBA', '#f8c398', '#f0a491', '#edce83', '#edce83', '#a09c57', '#8AC9C1', '#a09c57', 'transparent'];
+
+var regionLabelColors = ['#C3ACBA','#bbb794','#8AC9C1','#EFD492','#F9CCA8'];
 // Regions colors for HighChart
-var regionsColors = ['#C3ACBA', '#b3ae81', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
+var regionsColors = ['#C3ACBA', '#b3ae81', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177'];
 const getRegionColor = {
 	"AFRINIC": '#C3ACBA',
 	"APNIC": '#bbb794',
@@ -287,10 +289,10 @@ var map = L.map('map', {
 if (!L.Browser.mobile) {
 	map.setMaxBounds([
 		[-90, -225],
-		[70, 225]
+		[80, 225]
 	]);
 	map.setMinZoom(1);
-	map.setMaxZoom(8);
+	map.setMaxZoom(5);
 }
 var circle = L.circle([-20, 0], {
 	color: 'transparent',
@@ -593,7 +595,7 @@ var countryStyle = new carto.style.CartoCSS(`
         #layer::labels[zoom>=4]{
             text-name: [name];
             text-face-name: "Lato Bold";
-           text-fill: ramp([region], (` + regionLabelColors + `), ("Africa", "Europe", "Middle East", "Central America and Caribbean", "South America","Oceania","North America","Asia","Antarctica"), "=");
+           text-fill: ramp([region], (` + countryLabelColors + `), ("Africa", "Europe", "Middle East", "Central America and Caribbean", "South America","Oceania","North America","Asia","Antarctica"), "=");
             text-opacity: 1;
             text-allow-overlap: false;
             text-wrap-width: 30;
@@ -778,7 +780,9 @@ if (!L.Browser.mobile) { // show providers on desktop only
 		}
 	});
 }
-// End country layer   
+// End country layer
+
+
 // Regions lablels
 //background regions
 var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
@@ -786,29 +790,48 @@ var regionsLabelStyle;
 //    if (!L.Browser.mobile){ // desktop style    
 regionsLabelStyle = new carto.style.CartoCSS(`
         #layer{
-            text-name: [region];
+            text-name: [registry];
             text-face-name: "Lato Bold";
             text-transform: uppercase;
             text-character-spacing: 3;
             text-fill: ramp([registry], (` + regionLabelColors + `), ("AFRINIC", "APNIC", "ARIN", "LACNIC", "RIPE NCC"), "=");
             text-label-position-tolerance: 100;
-            text-allow-overlap: false;
-            text-wrap-width: 30;
+            text-allow-overlap: true;
+            text-wrap-width: 40;
             text-placement: point;
             text-placement-type: simple;
             text-dy: -10;
             text-line-spacing:3;
-            text-size: 13;
+            text-size: 15;
            
           [zoom >= 4] {
             text-character-spacing: 6;
-            text-size: 17;
+            text-size: 22;
             text-placements: "NE,SE,NW,SW,S,N,E,W";
           }
-        [zoom >= 5] {
+          [zoom >= 5] {
             text-character-spacing: 10;
+            text-size: 30;
 
           }
+         #layer[registry="ARIN"]{
+             text-placement-type: dummy;
+             text-dy: -350;
+             text-dx: -250;
+             [zoom >= 3]{
+                text-dy: -690;
+                text-dx: -480;
+              }
+              [zoom >= 4]{
+                text-dy: -1400;
+                text-dx: -1060;
+              }
+             [zoom >= 5]{
+                 text-size: 17;
+                text-dy: -2700;
+                text-dx: -2160;
+              }
+        }
     }
 `);
 //     } else{ // mobile style
@@ -1031,7 +1054,7 @@ function resetLayerQueryR() {
 
 function resetLayerQueryT() {
 	//console.log("resetting");
-	//$('#keyword').val(''); //replace string in search box
+	$('#keyword').val(''); //replace string in search box
 //	calStartDate = null;
 //	calEndDate = null;
 	runLayerQuery(); // run the layer query (no time involved)
@@ -1039,33 +1062,33 @@ function resetLayerQueryT() {
 
 function resetLayerQueryA() {
 	$('#keyword').val(''); //replace string in search box
-//	//console.log("resetting");
-//	typeSelectionList = []; //clear selected list 
-//	runLayerQuery(); // rerun the query with this list cleared
-//	var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
-//	//console.log(selectedPoints)
-//	$.each(selectedPoints, function(i, p) {
-//		p.select(false); //Set the selection state of the unidentified points to "false"
-//	});
-//	//RESET COLORS
-//	var series = activityTypesChart.series[0];
-//	for (var i = 0; i < series.data.length; i++) {
-//		var point = series.data[i];
-//		point.update({
-//			color: getTypeColor[point.name]
-//		});
-//	}
+	//console.log("resetting");
+	typeSelectionList = []; //clear selected list 
+	runLayerQuery(); // rerun the query with this list cleared
+	var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
+	//console.log(selectedPoints)
+	$.each(selectedPoints, function(i, p) {
+		p.select(false); //Set the selection state of the unidentified points to "false"
+	});
+	//RESET COLORS
+	var series = activityTypesChart.series[0];
+	for (var i = 0; i < series.data.length; i++) {
+		var point = series.data[i];
+		point.update({
+			color: getTypeColor[point.name]
+		});
+	}
 	activityTypesChart.redraw();
 };
 
 function resetLayerQueryS() { // use the top reset button to reset everything
-//	// console.log("resetting");
-//	$('#keyword').val(''); //replace string in search box
-//	// reset everything else
+	// console.log("resetting");
+	$('#keyword').val(''); //replace string in search box
+	// reset everything else
 //	resetLayerQueryT();
 //	resetLayerQueryR();
 //	resetLayerQueryA();
-//	runLayerQuery(); // run the layer query
+	runLayerQuery(); // run the layer query
 };
 
 function showRegionsF() {
@@ -1138,12 +1161,13 @@ var popup = L.popup({
 //open popup - note featureover is a carto.js function, not a leaflet function.
 function activityDetails(featureEvent) {
 	popup.setLatLng(featureEvent.latLng);
-	var thisColor = getTypeColor[featureEvent.data.type];
+	const thisColor = getTypeColor[featureEvent.data.type];
+//    const bmpBool = ;
 	//      var this_start_date= featureEvent.data.start_date;
 	//      console.log(this_start_date.toLocaleDateString("en-US"))
 	//date formatting conditional on if start and end dates are the same
 	if (featureEvent.data.start_date_string == featureEvent.data.end_date_string) {
-		popup.setContent("<h4>Host: " + featureEvent.data.name + "</h4>" +"<h5>Installed: "+ featureEvent.data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ featureEvent.data.type + "</span></h5>" + "<h5>IPV4: "+ featureEvent.data.ipv4 + "<br>IPV6: " + featureEvent.data.ipv6 + "</h5>");
+		popup.setContent("<h4><span style='color:" + thisColor + ";'>Host: " + featureEvent.data.name + "</span></h4>" +"<h5>Installed: "+ featureEvent.data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ featureEvent.data.type + "</span></h5>" + "<h5>IPV4: "+ featureEvent.data.ipv4 + "<br>IPV6: " + featureEvent.data.ipv6 + "</h5> <h5>BMP: " + Boolean(featureEvent.data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(featureEvent.data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + featureEvent.data.ix_speed + "</h5>");
 		popup.openOn(map);
 	}
 }
@@ -1225,20 +1249,12 @@ function runLayerQuery(search = null) {
 	if (search != null) {
 		keyword = search;
 		if ((calStartDate == null || calEndDate == null) && (regionSelectionList.length == 0 && typeSelectionList.length == 0)) {
-			var sql_tmpl = sql + " WHERE to_tsvector('english', activity) || to_tsvector('english', name) || to_tsvector('english', type)";
+			var sql = sql + " WHERE name LIKE '%" + keyword +"%'"; // search uses wild card on a single field
 		} else {
-			var sql_tmpl = sql + " AND to_tsvector('english', activity) || to_tsvector('english', name) || to_tsvector('english', type)";
+			var sql = sql + " AND name LIKE '%" + keyword +"%'"; // search uses wild card on a single field
 		}
-		// THIS IS POSTGRESQL THE @@ PART 
-		sql_tmpl += " @@ plainto_tsquery('english', '{{keyword}}')";
-		sql_tmpl += " ORDER BY Random() LIMIT 10000";
-		var keyword_clean = keyword.replace(/[;:\"!@#$%^&\*\(\)\[\]\{\}\?\+\/\\=]/g, "");
-		var keyword_clean_sql = keyword_clean.replace(/\'/g, "''")
-		var keyword_sql = sql_tmpl.replace("{{keyword}}", keyword_clean_sql); //replaces in search string
-		document.getElementById('keyword').value = keyword_clean; //replace string in search box
-		sql = keyword_sql
-		//console.log(sql)
-		//var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_12_04_2018 ";
+//		console.log(sql);
+
 		var queryStart = "SELECT ST_Extent(the_geom) FROM  nsrc_activities_calendar_events";
 		var queryEnd = sql.substring(sql.indexOf("WHERE")); // cut everything up to where from the query
 		var queryExtent = ") SELECT ST_Extent(the_geom) FROM x"
@@ -1382,10 +1398,10 @@ function parseExtent(extent) {
 	};
 }
 //     report zoom changes for debugging
-//     map.on("zoomend", function(){
-//        zoomLev = map.getZoom();
-//        console.log(zoomLev);
-//    });
+     map.on("zoomend", function(){
+        zoomLev = map.getZoom();
+        console.log(zoomLev);
+    });
 /// working with Pikaday date picker    https://github.com/Pikaday/Pikaday
 var aStartDate;
 var start_timepicker = new Pikaday({
