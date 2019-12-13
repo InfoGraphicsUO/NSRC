@@ -95,6 +95,7 @@ const getTypeColor = {
 	"FRR": '#3A9F1D',
 	"Quagga": '#F1A400'
 };
+
 //activity colors array. used by both the chart and the map.
 var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Presentation or Tutorial"], getActivityColor["Technical conference"]];
 
@@ -105,6 +106,7 @@ var countryLabelColors = ['#C3ACBA', '#f8c398', '#f0a491', '#edce83', '#edce83',
 var regionLabelColors = ['#C3ACBA','#bbb794','#8AC9C1','#EFD492','#F9CCA8'];
 // Regions colors for HighChart
 var regionsColors = ['#C3ACBA', '#b3ae81', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177'];
+
 const getRegionColor = {
 	"AFRINIC": '#C3ACBA',
 	"APNIC": '#bbb794',
@@ -270,6 +272,13 @@ var activityTypesChart = new Highcharts.chart({
 		enabled: false
 	}
 });
+
+// end high charts
+
+
+
+
+
 // home extent  
 var lat = 0;
 var lng = 0; // -40 for ativity map
@@ -544,6 +553,7 @@ var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator
 var sqlCountryBound = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, region, country, url FROM country_bound`
 var sqlStateBound = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_admin_1_states`
 var sqlOcean = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_ocean`
+var SQLianapeercountipv4 = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, registry, jan_15_201, feb_15_201, mar_15_201 FROM ianapeercount_pt_2019_ipv4`
 // background ocean layer 
 var oceansData = new carto.source.SQL(sqlOcean);
 var oceanStyle = new carto.style.CartoCSS(`
@@ -782,6 +792,50 @@ if (!L.Browser.mobile) { // show providers on desktop only
 }
 // End country layer
 
+//iana peer count ipV4
+var ianaPV_IV4Dataset = new carto.source.SQL(SQLianapeercountipv4);
+var ianaPV_IV4Style = new carto.style.CartoCSS(`
+        #layer {
+          marker-width: 20;
+          marker-fill: ramp([registry], (` + regionLabelColors + `), ("AFRINIC", "APNIC", "ARIN", "LACNIC", "RIPE NCC"), "=");
+          marker-fill-opacity: 0.7;
+          marker-allow-overlap: true;
+          marker-line-color:  ramp([registry], (` + regionLabelColors + `), ("AFRINIC", "APNIC", "ARIN", "LACNIC", "RIPE NCC"), "=");
+          marker-line-opacity: 1;
+        }
+     `);
+
+var ianaPV_IV4Layer = new carto.layer.Layer(ianaPV_IV4Dataset, ianaPV_IV4Style, {
+	featureClickColumns: ['registry', 'jan_15_201', 'feb_15_201', 'mar_15_201']
+});
+
+//open popup - note featureover is a carto.js function, not a leaflet function.
+function ianaPV_IV4Details(featureEvent) {
+	popup.setLatLng(featureEvent.latLng);
+	const thisColor = getRegionColor[featureEvent.data.registry];
+//    const bmpBool = ;
+	//      var this_start_date= featureEvent.data.start_date;
+	//      console.log(this_start_date.toLocaleDateString("en-US"))
+	//date formatting conditional on if start and end dates are the same
+	if (featureEvent.data.start_date_string == featureEvent.data.end_date_string) {
+		popup.setContent("<h4><span style='color:" + thisColor + ";'>" + featureEvent.data.registry + "</span></h4>"
+//                          +"<h5>Installed: "+ featureEvent.data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ featureEvent.data.type + "</span></h5>" + "<h5>IPV4: "+ featureEvent.data.ipv4 + "<br>IPV6: " + featureEvent.data.ipv6 + "</h5> <h5>BMP: " + Boolean(featureEvent.data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(featureEvent.data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + featureEvent.data.ix_speed + "</h5>"
+                        );
+		popup.openOn(map);
+	}
+}
+ianaPV_IV4Layer.on('featureOver', function(featureEvent) {
+	ianaPV_IV4Details(featureEvent);
+});
+// close popup. Note, using this method, you can't roll over the popup because it closes
+ianaPV_IV4Layer.on('featureOut', function(featureEvent) {
+	//$("#sidebar").css( "opacity", 1);
+	if (popup && map) {
+		map.closePopup(popup);
+	}
+});
+
+// end ianapeercount ipV4 layer 
 
 // Regions lablels
 //background regions
@@ -1332,7 +1386,7 @@ function setKeyword() {
 };
 //  Second client that doesn't refresh, just for base layers
 // Add all the layers to the client in the desired order
-client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer]);
+client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, ianaPV_IV4Layer, regionsLabelLayer]);
 
 //    showCities(); // check if cities should be visible or not
 showRegionsF(); // check if regions should be visible or not
