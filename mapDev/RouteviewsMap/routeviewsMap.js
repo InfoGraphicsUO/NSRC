@@ -791,6 +791,10 @@ if (!L.Browser.mobile) { // show providers on desktop only
 //		}
 //	});
 }
+
+
+
+
 // End country layer
 
 //iana peer count ipV4
@@ -1057,10 +1061,9 @@ var regionsStyle = new carto.style.CartoCSS(`
       `);
 var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
 var regionsLabelLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsLabelStyle);
-// end region background layer  
-regionsLabelLayer.bind('featureOver', function(layer) {
-	$('#map').css('cursor', 'default');
-});
+// end region background layer 
+
+
 // regions chart dataview
 var regionsDatasetForWidget = new carto.source.SQL(sqlActivities);
 var regionsDataview = new carto.dataview.Category(regionsDatasetForWidget, 'region', {
@@ -1390,6 +1393,41 @@ function setKeyword() {
 	// run search
 	runLayerQuery(keyword);
 };
+
+
+// trying not to have pan button over the world an regions. no avail.
+stateBorderLayer.bind('featureOver', function(layer) {
+	$('#map').css('cursor', 'all-scroll');
+});
+
+stateLayer.bind('featureOver', function(layer) {
+	$('#map').css('cursor', 'all-scroll');
+});
+
+regionsLabelLayer.bind('featureOver', function(layer) {
+	$('#map').css('cursor', 'all-scroll');
+});
+
+regionsLayer.bind('featureOver', function(layer) {
+	$('#map').css('cursor', 'all-scroll');
+});
+
+
+
+countryBoundLayer.bind('featureOver', function(layer) {
+	$('#map').css('cursor', 'all-scroll');
+});
+
+
+countryBorderLayer.bind('featureOver', function(layer) {
+	$('#map').css('cursor', 'all-scroll');
+});
+
+
+oceanLayer.bind('featureOver', function(layer) {
+	$('#map').css('cursor', 'all-scroll');
+});
+
 //  Second client that doesn't refresh, just for base layers
 // Add all the layers to the client in the desired order
 client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, ianaPV_IV4Layer, regionsLabelLayer]);
