@@ -6,14 +6,14 @@
     
 html {
   box-sizing: border-box;
-  height: 100%;
+/*  height: 150vh;*/
   width: 590px; /*simulating drupal site */
 
 }    
     
 body {
   background: #fff;
-  height: 50%;
+/*  height: 50%;*/
 /*  max-height:750px;*/
   font-family: Lato, "Open sans", Helvetica, Arial, sans-serif;
 
@@ -29,7 +29,8 @@ h4 {
 
 /* h1 used for title*/
 .h1, h1 {
-    font-size: 34px;
+    font-size: 20px;
+    margin-top: 0px;
     /*color: rgb(0,89,176);*/
 }
 
@@ -78,22 +79,16 @@ h6 {
 /*  width: 300px;*/
   padding-top: 5px;
   position: relative;
-    pointer-events:visible;
+  pointer-events:visible;
   /*top: 70vh;*/
 /*  direction:ltr;*/
 }
     
 .widget {
   background: rgb(244, 244, 244);
-    margin-bottom: 5px;
-    pointer-events:visible;
-
-/*
   margin-bottom: 5px;
-  margin-left: 5px;
-*/
-/*  margin-left: 25px;*/
-  border: 1px solid #ddd;
+  pointer-events:visible;
+/*  border: 1px solid #ddd;*/
   position: relative;
 }
 
@@ -149,15 +144,17 @@ h6 {
   
 
 #numActivityWidget{
-  border-radius: 8px;
-  color: #222222;
+/*  border-radius: 8px;*/
+/*  color: #222222;*/
   text-align: center;
   position: relative;
+  z-index: 1000!important;
 }
 
-#showRegionsWidget, #ActivityTypeWidget, #RegionsWidget, #TimeSeriesWidget {
-  border-radius: 8px;
+#showRegionsWidget, #ActivityTypeWidget, #RegionsWidget {
+/*  border-radius: 8px;*/
   color: #222222;
+  border: 1px solid #ddd;
 }
 
 /*
@@ -174,10 +171,12 @@ h6 {
 }
 */
 .widget h1 {
-  margin: .5em 0px;
+/*  margin: .5em 0px;*/
   font-weight: 700;
   font-size: 1.2em;
   margin-bottom: 0px;
+  margin-top: 10px;
+  display: inline-block;
 }
 
 .widget h6 {
@@ -208,14 +207,6 @@ h6 {
   margin-bottom: .25em;
 }
 
-#numActivityWidget {
-  /*max-height: 4.4em;*/
-/*
-  padding: 10px 10px;
-  padding-top: 15px;
-*/
-  z-index: 1000!important;
-}
 
 #numActivityWidget p {
   margin-top: -.5em;
@@ -270,6 +261,11 @@ h6 {
 .welcomePopup .leaflet-popup-tip{
     background-color: transparent;
     box-shadow: none !important;
+}
+
+/*zoom buttons*/
+.gin-control-zoom .leaflet-bar .leaflet-control{
+    border: 1px;
 }
 
 .leaflet-popup-content h3 {
@@ -333,10 +329,10 @@ h6 {
   position:absolute;
   top:0;
 /*  width: 100%;*/
-   width: 965px; /*simulating drupal site */
+   width: 850px; /*simulating drupal site */
   z-index: 0;
   border-radius: 8px;
-  height: 70vh;
+  height: 60vh;
   max-height: 615px;
   background-color: #fefefe;
 }
@@ -357,9 +353,9 @@ h6 {
   cursor: default;
   flex: 1;
   position:absolute;
-  top: 70vh;
-/*  width: 100%;*/
-   width: 965px; /*simulating drupal site */
+  top: 60vh;
+  width: 98%;
+/*   width: 965px; simulating drupal site */
   z-index: 1;
   border-radius: 8px;
   /*height: 30vh;*/
@@ -454,13 +450,15 @@ background-color: rgba(255, 250, 250, .85);
   vertical-align: bottom;
 }
 
+#Pikaday{
+  display: inline-block;
+}
+
 #Pikaday input{
   margin-left: 0px;
   margin-top: 5px;
   max-width: 140px
 }
-
-
 
 .btn {
   background: rgba(255, 255, 255, 1)

@@ -95,10 +95,8 @@
 
             <button id= "searchButton" type="button" class="btn btn-default btn-sm" onclick="setKeyword()"><i class="fas fa-search"></i></button>
 			<!--  <div class="checkboxes"> -->
-               <input type="checkbox" id="resetWidgets"><span> Maintain filters during search</span>
-          <!-- </div> -->
             <a href="javascript:resetLayerQueryS();">
-              <button type="button" class="btn btn-default btn-sm" style="color: 'white'; float: right;">Reset</button>
+              <button type="button" class="btn btn-default btn-sm" style="color: 'white';">Reset</button>
             </a>
            <div class="dropdown" style="float:right; margin-left:2px;">
             <button class="btn btn-default btn-sm" style="float: right;">Save Map</button>
@@ -108,42 +106,38 @@
             </div>
           </div>
           <a href="" id='download'></a>
+          <br><input type="checkbox" id="resetWidgets"><span> Maintain filters during search</span>
    </div>
-<!--        </div>
- -->    <!-- </div> -->
-    <!-- sidebar -->
-<!--
-    <nav id="sidebar" class="container-fluid">
-      <div id="innerSidebar">
--->
-        <!--        <button class="btn btn-default btn-sm close-side" ><strong>&#x25AF;&nbsp;</strong><i class="fas fa-arrow-left" ></i></button>-->
-<!--          <button class="btn btn-default btn-sm close-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-left"></i></button>-->
+
        
         <div class="widget" id="this" >
           <div  class="container-fluid " >   
-          <div  id="widgets"  class="col-xs-5 col-sm-8 col-md-3" >
+          <div  id="widgets"  class="col-sm-12" >
           <div class="widget col-md-12" id="TimeSeriesWidget">
               <h1>Events by date</h1>
-              <!--Pikaday startDatepicker starts here -->
+<!--              Pikaday startDatepicker starts here -->
                <div class="widget" id="Pikaday" style="border-style: none">
-                  <span style="padding-left: 5px">
+                  <span style="padding-left: 10px">
                   <label for="startdatetimepicker">From:</label>
                   <input type="text" id="startdatetimepicker"> </span>
-               </div>      <!--Pikaday startDatepicker ends here -->        
+                   <span style="padding-left: 5px"></span>
+                        <label for="enddatetimepicker" style="margin-right: 18px">To:</label>
+                        <input type="text" id="enddatetimepicker"> 
+                   
+                   
+<!--               </div>      Pikaday startDatepicker ends here         -->
 
                 <!--Pikaday endDatepicker starts here -->
-                <div class="widget" id="Pikaday" style="border-style: none">
-                        <span style="padding-left: 5px"></span>
-                        <label for="enddatetimepicker" style="margin-right: 18px">To:</label>
-                        <input type="text" id="enddatetimepicker">
-                </div> <!--Pikaday endDatepicker end here -->
-              </div> <!-- End Time Series Widget -->
+<!--                <div class="widget" id="Pikaday" style="border-style: none">-->
+                       
+<!--                </div> Pikaday endDatepicker end here -->
+             </div> 
 
-          </div>  
+          </div>    <!-- End Time Series Widget -->
         
 
-          <div class="col-xs-5 col-sm-5 col-md-4" >
-           <div class=" widget col-md-12" id="ActivityTypeWidget">
+          <div class="col-sm-6" >
+           <div class="widget col-md-12" id="ActivityTypeWidget">
             <h1>Events by language</h1>
             <div id="activityTypesChart">
               <!-- chart goes here -->
@@ -154,8 +148,8 @@
             </div> <!-- End inner widget -->
           </div> <!-- end ActivityTypeWidget -->
 
-          <div class="col-xs-10 col-sm-5 col-md-5" >
-          <div class=" widget col-md-12" id="RegionsWidget">
+          <div class="col-sm-6" >
+          <div class="widget col-md-12" id="RegionsWidget">
             <h1>Events by location</h1>
             <div id="regionsChart">
               <!-- chart goes here -->
