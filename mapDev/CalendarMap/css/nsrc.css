@@ -62,14 +62,6 @@ h6 {
   padding: 0px;
 }
 
-/* ???
-#content {
-  display: flex;
-  width: 100%;
-  height: 90%;
-  position: relative;
-  top: 0;
-}*/
 #infotext{
   cursor: pointer;
 }
@@ -93,23 +85,10 @@ h6 {
   position:static ;
 }
   
-/*
-#RegionsWidget h1 {
-  margin: .5em;
-  font-weight: 700;
-}
-
-#TimeSeriesWidget h1 {
-  margin: .5em;
-  font-weight: 700;
-}
-*/
-
 #search h1 {
   margin-bottom: .1em;
   font-weight: 700;
 }
-
 
 .widget-formula .result {
   font-size: 2em;
@@ -122,6 +101,7 @@ h6 {
   max-width: 150px;
 /*  float: left;*/
 }
+
 .btn {
   padding: 3px 5px 3px 5px;
 }
@@ -139,28 +119,22 @@ h6 {
   right: 7px;
 }
   
-
 #numActivityWidget{
-/*  border-radius: 8px;*/
-/*  color: #222222;*/
   text-align: center;
   position: relative;
   z-index: 1000!important;
 }
 
 #showRegionsWidget, #ActivityTypeWidget, #RegionsWidget {
-/*  border-radius: 8px;*/
   color: #222222;
   border: 1px solid #ddd;
 }
 
 .widget h1 {
-/*  margin: .5em 0px;*/
   font-weight: 700;
   font-size: 1.2em;
   margin-bottom: 0px;
   margin-top: 10px;
-/*  display: inline-block;*/
 }
 
 .widget h6 {
@@ -307,10 +281,10 @@ h6 {
   position:absolute;
   top:0;
 /*  width: 100%;*/
-   width: 850px; /*simulating drupal site */
+  width: 850px; /*simulating drupal site */
   z-index: 0;
   border-radius: 8px;
-  height: 60vh;
+  height: 55vh;
   max-height: 615px;
   background-color: #fefefe;
 }
@@ -331,7 +305,7 @@ h6 {
   cursor: default;
   flex: 1;
   position:absolute;
-  top: 60vh;
+  top: 55vh;
   width: 98%; /*   width: 965px; simulating drupal site */
   z-index: 1;
   border-radius: 8px;
