@@ -19,7 +19,7 @@ var takeScreenShot = function(fileType) {
 	legend.onAdd = function(map) {
 		var div = L.DomUtil.create('div', 'info legend');
 		// loop through our density intervals and generate a label with a colored square for each interval
-		div.innerHTML = "<center><h4>Upcoming Events</h4></center><br>" + calStartDate + " to " + calEndDate + "<br><h6><b>Region Filters:</b></h6>" + regions + "<h6><b>Activity Filters:</b></h6>"
+		div.innerHTML = "<center><h4>Upcoming Events</h4></center><br>" + calStartDate + " to " + calEndDate + "<br><h6><b>Region Filters:</b></h6>" + regions + "<h6><b>Language Filters:</b></h6>"
 		for (a in getLanguageColor) {
 			if (typeSelectionList.includes(a) || typeSelectionList.length == 0) {
 				div.innerHTML += '<i style="color:' + getLanguageColor[a] + ';" class="fas fa-circle fa-sm"></i> ' + a + '<br>';
@@ -133,8 +133,8 @@ var activityTypesChart = new Highcharts.chart({
 		reflow: false,
 		renderTo: 'activityTypesChart',
 		type: 'bar',
-		height: 170,
-		width: 270,
+		height: 210,
+		width: 325,
 		spacingBottom: 0,
 		// spacingTop: 0,
 		fontFamily: 'Lato',
@@ -409,7 +409,7 @@ var regionsChart = new Highcharts.chart({
 		renderTo: 'regionsChart',
 		type: 'bar',
 		height: 210,
-        width: 300,
+        width: 325,
 		spacingBottom: 0,
 		fontFamily: 'Lato',
 		spacingLeft: 0,
