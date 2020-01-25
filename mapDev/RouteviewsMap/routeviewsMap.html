@@ -83,42 +83,40 @@
     <div id="map">
     </div>
 
+    
+    
 <div  id="tools"> <!-- Start TOOLS -->
-	 <!-- <div class="widget widget-formula" id="numActivityWidget" style="max-width: 200px"> -->
- 
-   <div id="search" class="col-md-12" > 
-<!--        <div id="search-tools-inner">
- -->        
-     <!-- <div id="search" class="col-4" > -->
-            <input id="keyword" class="js-keyword" type="keyword" placeholder="Search for collector by name...">&nbsp;
-
-            <button id= "searchButton" type="button" class="btn btn-default btn-sm" onclick="setKeyword()"><i class="fas fa-search"></i></button>
-			<!--  <div class="checkboxes"> -->
-               <input type="checkbox" id="resetWidgets"><span> Maintain filters during search</span>
-          <!-- </div> -->
-            <a href="javascript:resetLayerQueryS();">
-              <button type="button" class="btn btn-default btn-sm" style="color: 'white'; float: right;">Reset</button>
-            </a>
-           <div class="dropdown" style="float:right; margin-left:2px;">
-            <button class="btn btn-default btn-sm" style="float: right;">Save Map</button>
-            <div class="dropdown-content">
-            <a onclick="takeScreenShot('png')">PNG</a>
-            <a onclick="takeScreenShot('pdf')">PDF</a>
-            </div>
-          </div>
-          <a href="" id='download'></a>
-   </div>
-<!--        </div>
- -->    <!-- </div> -->
-    <!-- sidebar -->
-<!--
-    <nav id="sidebar" class="container-fluid">
-      <div id="innerSidebar">
--->
-        <!--        <button class="btn btn-default btn-sm close-side" ><strong>&#x25AF;&nbsp;</strong><i class="fas fa-arrow-left" ></i></button>-->
-<!--          <button class="btn btn-default btn-sm close-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-left"></i></button>-->
-       
-        <div class="widget" id="this" >
+    
+    
+    <div class="container">
+    
+    <!-- Nav tabs -->
+    <ul class="nav nav-tabs" role="tablist">
+      <li class="active">
+          <a href="#home" role="tab" data-toggle="tab">
+              <icon class="fa fa-home"></icon> Home
+          </a>
+      </li>
+      <li><a href="#profile" role="tab" data-toggle="tab">
+          <i class="fa fa-user"></i> Profile
+          </a>
+      </li>
+      <li>
+          <a href="#messages" role="tab" data-toggle="tab">
+              <i class="fa fa-envelope"></i> Messages
+          </a>
+      </li>
+      <li>
+          <a href="#settings" role="tab" data-toggle="tab">
+              <i class="fa fa-cog"></i> Settings
+          </a>
+      </li>
+    </ul>
+    
+    <!-- Tab panes -->
+    <div class="tab-content">
+      <div class="tab-pane fade active in" id="home">
+          <div class="widget" id="this" >
           <div  class="container-fluid " >   
           <div  id="widgets"  class="col-xs-5 col-sm-8 col-md-3" >
           <div class="widget col-md-12" id="TimeSeriesWidget">
@@ -154,11 +152,11 @@
             
              <!-- Rounded switch -->
             <br> RPKI &nbsp; <label class="switch">
-              <input type="checkbox">
+              <input type="checkbox" id="RPKI_switch">
               <span class="slider round"></span>
             </label> <i>In development</i>
                 <br> BMP &nbsp;&nbsp;<label class="switch">
-              <input type="checkbox">
+              <input type="checkbox" id="BMP_switch">
               <span class="slider round"></span>
             </label> <i>In development</i>
                </div> <!-- End inner widget -->
@@ -181,9 +179,55 @@
           </div><!-- End RegionsWidget -->
         </div><!-- End Widgets -->
     </div> <!-- container fluid -->
+
+      </div>
+      <div class="tab-pane fade" id="profile">
+          <h2>Profile Content Goes Here</h2>
+          <img src="http://lorempixel.com/400/400/cats/2" alt="Cats"/>
+      </div>
+      <div class="tab-pane fade" id="messages">
+          <h2>Messages Content Goes Here</h2>
+          <img src="http://lorempixel.com/400/400/cats/3" alt="Cats"/>
+      </div>
+      <div class="tab-pane fade" id="settings">
+          <h2>Settings Content Goes Here</h2>
+          <img src="http://lorempixel.com/400/400/cats/4" alt="Cats"/>
+      </div>
+    </div>
+    
+</div>
+    
+	 <!-- <div class="widget widget-formula" id="numActivityWidget" style="max-width: 200px"> -->
+ 
+   <div id="search" class="col-md-12" > 
+<!--        <div id="search-tools-inner">
+ -->        
+     <!-- <div id="search" class="col-4" > -->
+            <input id="keyword" class="js-keyword" type="keyword" placeholder="Search for collector by name...">&nbsp;
+
+            <button id= "searchButton" type="button" class="btn btn-default btn-sm" onclick="setKeyword()"><i class="fas fa-search"></i></button>
+			<!--  <div class="checkboxes"> -->
+               <input type="checkbox" id="resetWidgets"><span> Maintain filters during search</span>
+          <!-- </div> -->
+            <a href="javascript:resetLayerQueryS();">
+              <button type="button" class="btn btn-default btn-sm" style="color: 'white'; float: right;">Reset</button>
+            </a>
+           <div class="dropdown" style="float:right; margin-left:2px;">
+            <button class="btn btn-default btn-sm" style="float: right;">Save Map</button>
+            <div class="dropdown-content">
+            <a onclick="takeScreenShot('png')">PNG</a>
+            <a onclick="takeScreenShot('pdf')">PDF</a>
+            </div>
+          </div>
+          <a href="" id='download'></a>
+   </div>
+
+
     </div> <!-- End Tools -->
 
 
+    
+    
   <script type="sql/html" id="sql_template1">
     WITH 
      data as (

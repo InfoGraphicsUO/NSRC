@@ -1394,6 +1394,11 @@ function setKeyword() {
 	runLayerQuery(keyword);
 };
 
+//RPKI and BMP SEARCH HANDLER//
+RPKIbool = false;
+BMPbool = false;
+
+//functionSet
 
 // trying not to have pan button over the world an regions. no avail.
 stateBorderLayer.bind('featureOver', function(layer) {
