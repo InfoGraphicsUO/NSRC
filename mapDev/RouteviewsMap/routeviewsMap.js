@@ -1230,7 +1230,7 @@ function activityDetails(featureEvent) {
 	//      console.log(this_start_date.toLocaleDateString("en-US"))
 	//date formatting conditional on if start and end dates are the same
 	if (featureEvent.data.start_date_string == featureEvent.data.end_date_string) {
-		popup.setContent("<h4><span style='color:" + thisColor + ";'>Host: " + featureEvent.data.name + "</span></h4>" +"<h5>Installed: "+ featureEvent.data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ featureEvent.data.type + "</span></h5>" + "<h5>IPV4: "+ featureEvent.data.ipv4 + "<br>IPV6: " + featureEvent.data.ipv6 + "</h5> <h5>BMP: " + Boolean(featureEvent.data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(featureEvent.data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + featureEvent.data.ix_speed + "</h5>");
+		popup.setContent("<h4><span style='color:" + thisColor + ";'>Host: " + featureEvent.data.name + "</span></h4>" +"<h5>Installed: "+ featureEvent.data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ featureEvent.data.type + "</span></h5>" + "<h5>Country:" + "<br>Region:" + "</span></h5> <h5>IPV4: "+ featureEvent.data.ipv4 + "<br>IPV6: " + featureEvent.data.ipv6 + "</h5> <h5>BMP: " + Boolean(featureEvent.data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(featureEvent.data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + featureEvent.data.ix_speed + " Mbps" + "</h5>");
 		popup.openOn(map);
 	}
 }
