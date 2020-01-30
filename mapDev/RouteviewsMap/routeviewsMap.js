@@ -101,7 +101,7 @@ var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist wit
 
 var typeColors = [getTypeColor["Cisco"], getTypeColor["FRR"], getTypeColor["Quagga"], '#000000'];
 //region/country colors used for map labels (darker shades) 
-var countryLabelColors = ['#C3ACBA', '#f8c398', '#f0a491', '#edce83', '#edce83', '#a09c57', '#8AC9C1', '#a09c57', 'transparent'];
+var countryLabelColors = ['#C3ACBA', '#f8c398', '#edce83', '#a09c57', '#8AC9C1', 'transparent'];
 
 var regionLabelColors = ['#C3ACBA','#bbb794','#8AC9C1','#EFD492','#F9CCA8'];
 // Regions colors for HighChart
@@ -551,7 +551,7 @@ var regionsChart = new Highcharts.chart({
 	}
 });
 var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, region, registry, hyperlink FROM iana_regions`
-var sqlCountryBound = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, region, country, url FROM country_bound`
+var sqlCountryBound = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, rir_region, country, url FROM country_bound`
 var sqlStateBound = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_admin_1_states`
 var sqlOcean = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_ocean`
 var SQLianapeercountipv4 = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, registry, jan_15_201, feb_15_201, mar_15_201 FROM ianapeercount_pt_2019_ipv4`
@@ -606,7 +606,7 @@ var countryStyle = new carto.style.CartoCSS(`
         #layer::labels[zoom>=4]{
             text-name: [name];
             text-face-name: "Lato Bold";
-           text-fill: ramp([region], (` + countryLabelColors + `), ("Africa", "Europe", "Middle East", "Central America and Caribbean", "South America","Oceania","North America","Asia","Antarctica"), "=");
+           	text-fill: ramp([rir_region], (` + countryLabelColors + `), ("AFRINIC", "RIPE NCC", "LACNIC","APNIC","ARIN","Antarctica"), "=");
             text-opacity: 1;
             text-allow-overlap: false;
             text-wrap-width: 30;
@@ -771,7 +771,7 @@ var countryBorder = new carto.style.CartoCSS(`
         }
      `);
 var countryBoundLayer = new carto.layer.Layer(countryBoundDataset, countryStyle, {
-	featureClickColumns: ['iso_a2', 'country', 'url', 'region']
+	featureClickColumns: ['iso_a2', 'country', 'url', 'rir_region']
 });
 var countryBorderLayer = new carto.layer.Layer(countryBoundDataset, countryBorder);
 //    // can be used to color or report # of Events per countries. not currently being used.
