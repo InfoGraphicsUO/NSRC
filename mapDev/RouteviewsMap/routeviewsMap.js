@@ -1288,8 +1288,10 @@ function runLayerQuery(search = null) {
 	// build the various SQL statements joined by "AND"s
 	if (regionSelectionList.length == 0 && typeSelectionList.length == 0) {
 		var sql = sqlActivities1;
+        // check the RPKI
+        if (RPKIval > -1 ) sql = sql + " WHERE rpki = " + RPKIval; 
 	} else {
-		var sql = sqlActivities1 + ' WHERE ';
+		var sql = sqlActivities1 + " WHERE ";
 		if (regionSelectionList.length > 0 && typeSelectionList.length == 0) {
 			sql = sql + buildRegionQuery();
 			sql = sql;
@@ -1299,6 +1301,8 @@ function runLayerQuery(search = null) {
 		} else if (regionSelectionList.length > 0 && typeSelectionList.length > 0) {
 			sql = sql + buildRegionQuery() + " AND " + buildTypeQuery();
 		}
+        // check the RPKI
+        if (RPKIval > -1 ) sql = sql + " AND rpki = " + RPKIval; 
 	}
 	// if there are start and end dates to date into account:
 	if (calStartDate != null || calEndDate != null) {
@@ -1330,7 +1334,7 @@ function runLayerQuery(search = null) {
 			}
 		});
 	}
-	//console.log(sql);
+	console.log(sql);
 	activityDataset.setQuery(sql + sqlActivities2);
 };
 
@@ -1398,12 +1402,13 @@ function setKeyword() {
 
 
 // Collector type HANDLERS//
-RPKIbool = '*';
-BMPbool = '*';
+RPKIval = '-1';
+BMPval = '-1';
 
 function updateRPKIValue(){
-    var form = document.getElementById("RPKI_switch");
-    console.log(form.elements["RPKI_switch"].value);
+    RPKIval = document.getElementById("RPKI_switch").elements["RPKI_switch"].value;
+    console.log(document.getElementById("RPKI_switch").elements["RPKI_switch"].value);
+    runLayerQuery();
 }
 
 
