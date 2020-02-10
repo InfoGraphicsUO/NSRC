@@ -149,16 +149,23 @@
             <div class="buttonDiv">
                 <a href="javascript:resetLayerQueryA();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
             </div><!-- end button div -->
-            
-             <!-- Rounded switch -->
-            <br> RPKI &nbsp; <label class="switch">
-              <input type="checkbox" id="RPKI_switch">
-              <span class="slider round"></span>
-            </label> <i>In development</i>
-                <br> BMP &nbsp;&nbsp;<label class="switch">
+            <BR>
+             <!-- RPKI switch -->
+            <div class="" id="RPKI_switch">
+               RPKI &nbsp;
+               <label>
+                    <input type="radio" name="options" id="RPKI_All"  checked="checked"/> All </label>
+                <label>
+                    <input type="radio" name="options" id="RPKI_False" /> False</label>
+                <label>
+                    <input type="radio" name="options" id="RPKI_True" /> True</label>
+            </div> 
+               
+
+           </BR> BMP &nbsp;&nbsp;<label class="switch">
               <input type="checkbox" id="BMP_switch">
               <span class="slider round"></span>
-            </label> <i>In development</i>
+                </label> <i>In development</i>
                </div> <!-- End inner widget -->
           </div> <!-- end ActivityTypeWidget -->
 
