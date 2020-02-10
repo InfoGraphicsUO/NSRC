@@ -150,16 +150,13 @@
                 <a href="javascript:resetLayerQueryA();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
             </div><!-- end button div -->
             <BR>
-             <!-- RPKI switch -->
-            <div class="" id="RPKI_switch">
-               RPKI &nbsp;
-               <label>
-                    <input type="radio" name="options" id="RPKI_All"  checked="checked"/> All </label>
-                <label>
-                    <input type="radio" name="options" id="RPKI_False" /> False</label>
-                <label>
-                    <input type="radio" name="options" id="RPKI_True" /> True</label>
-            </div> 
+             <!-- RPKI switch -->        
+            <form id="RPKI_switch">
+                RPKI &nbsp;
+                <label><input type="radio" name="RPKI_switch" value="*" checked  onclick="updateRPKIValue()"> All</label>
+                <label><input type="radio" name="RPKI_switch" value="0" onclick="updateRPKIValue()"> False</label>
+                <label><input type="radio" name="RPKI_switch" value="1" onclick="updateRPKIValue()"> True</label>
+            </form>    
                
 
            </BR> BMP &nbsp;&nbsp;<label class="switch">

@@ -1394,9 +1394,25 @@ function setKeyword() {
 	runLayerQuery(keyword);
 };
 
-//RPKI and BMP SEARCH HANDLER//
-RPKIbool = false;
-BMPbool = false;
+
+
+
+// Collector type HANDLERS//
+RPKIbool = '*';
+BMPbool = '*';
+
+function updateRPKIValue(){
+    var form = document.getElementById("RPKI_switch");
+    console.log(form.elements["RPKI_switch"].value);
+}
+
+
+
+
+
+
+// END Collector type HANDLERS
+
 
 //functionSet
 
