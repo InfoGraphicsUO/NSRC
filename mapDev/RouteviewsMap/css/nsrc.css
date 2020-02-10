@@ -74,6 +74,10 @@ h6 {
   cursor: pointer;
 }
     
+label{
+  font-weight: normal !important;
+}
+
 #widgets {
   /*overflow: auto;*/
 /*  width: 300px;*/
