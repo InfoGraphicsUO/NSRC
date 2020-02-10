@@ -1209,7 +1209,7 @@ if (L.Browser.mobile) { // circle sizes on mobile
 
 var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
 //	featureClickColumns: ['activity', 'language', 'start_date', 'end_date', 'start_date_string', 'end_date_string', 'city', 'country', 'language', 'countrycode'],
-	featureOverColumns:['name','installed', 'installed_string','type','ipv4','ipv6','bmp','rpki','ix_speed']
+	featureOverColumns:['name','installed', 'installed_string', 'type', 'rir_region', 'country', 'ipv4','ipv6','bmp','rpki','ix_speed']
       });
    
 var popup = L.popup({
@@ -1230,7 +1230,7 @@ function activityDetails(featureEvent) {
 	//      console.log(this_start_date.toLocaleDateString("en-US"))
 	//date formatting conditional on if start and end dates are the same
 	if (featureEvent.data.start_date_string == featureEvent.data.end_date_string) {
-		popup.setContent("<h4><span style='color:" + thisColor + ";'>Host: " + featureEvent.data.name + "</span></h4>" +"<h5>Installed: "+ featureEvent.data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ featureEvent.data.type + "</span></h5>" + "<h5>Country:" + "<br>Region:" + "</span></h5> <h5>IPV4: "+ featureEvent.data.ipv4 + "<br>IPV6: " + featureEvent.data.ipv6 + "</h5> <h5>BMP: " + Boolean(featureEvent.data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(featureEvent.data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + featureEvent.data.ix_speed + " Mbps" + "</h5>");
+		popup.setContent("<h4><span style='color:" + thisColor + ";'>Host: " + featureEvent.data.name + "</span></h4>" +"<h5>Installed: "+ featureEvent.data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ featureEvent.data.type + "</span></h5>" + "<h5>Region: " + featureEvent.data.rir_region + " <br>Country: " + featureEvent.data.country + "</span></h5>" + "<h4 style='text-align: center'>" + "<img src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.country.toUpperCase() + ".gif'> <h5>IPV4: "+ featureEvent.data.ipv4 + "<br>IPV6: " + featureEvent.data.ipv6 + "</h5> <h5>BMP: " + Boolean(featureEvent.data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(featureEvent.data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + featureEvent.data.ix_speed + " Mbps" + "</h5>");
 		popup.openOn(map);
 	}
 }
