@@ -60,7 +60,7 @@ function createChart() {
 }
 
 function success(data) {
-  console.log("loaded")
+//  console.log("loaded")
   var name = this.url.match(/(afrinicv4|afrinicv6|apnicv4|apnicv6|arinv4|arinv6|lacnicv4|lacnicv6|ripev4|ripev6|other)/)[0].toUpperCase();
   var i = names.indexOf(name);
 //  var name = this.url.match(/(afrinicv4|afrinicv6)/)[0].toUpperCase();
@@ -69,19 +69,19 @@ function success(data) {
     data: data
   };
 
-  console.log(name)
+//  console.log(name)
 
   // As we're loading the data asynchronously, we don't know what order it
   // will arrive. So we keep a counter and create the chart when all the data is loaded.
   seriesCounter += 1;
-  console.log(seriesCounter)
+//  console.log(seriesCounter)
 
   if (seriesCounter === names.length) {
     createChart();
   }
 }
 
-console.log("1!")
+//console.log("1!")
 Highcharts.getJSON(
   'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/afrinicv4-c.json',
   success

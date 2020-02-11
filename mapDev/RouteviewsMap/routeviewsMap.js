@@ -1141,10 +1141,13 @@ function resetLayerQueryA() {
 function resetLayerQueryS() { // use the top reset button to reset everything
 	// console.log("resetting");
 	$('#keyword').val(''); //replace string in search box
+    RPKIval = '-1';
+    BMPval = '-1';
+    IPval = '-1';
 	// reset everything else
 //	resetLayerQueryT();
 //	resetLayerQueryR();
-//	resetLayerQueryA();
+	resetLayerQueryA();
 	runLayerQuery(); // run the layer query
 };
 
@@ -1288,10 +1291,25 @@ function runLayerQuery(search = null) {
 	// build the various SQL statements joined by "AND"s
 	if (regionSelectionList.length == 0 && typeSelectionList.length == 0) {
 		var sql = sqlActivities1;
-        // check the RPKI
-        if (RPKIval > -1 && BMPval <  0 ) sql = sql + " WHERE rpki = " + RPKIval; 
-        if (RPKIval < 0  && BMPval > -1 ) sql = sql + " WHERE bmp = " + BMPval;
-        if (RPKIval > -1 && BMPval > -1) sql = sql + " WHERE bmp = " + BMPval + " AND rpki = " + RPKIval;
+        //  RPKI only
+        if (RPKIval > -1 && BMPval <  0 && IPval <  0) sql = sql + " WHERE rpki = " + RPKIval; 
+        // BMP only
+        if (RPKIval < 0  && BMPval > -1 && IPval <  0) sql = sql + " WHERE bmp = " + BMPval;
+        // RPKI and BMP
+        if (RPKIval > -1 && BMPval > -1 && IPval <  0) sql = sql + " WHERE bmp = " + BMPval + " AND rpki = " + RPKIval;
+        // all three filters
+        if (RPKIval > -1 && BMPval > -1 && IPval ==  6) sql = sql + " WHERE bmp = " + BMPval + " AND rpki = " + RPKIval + " AND ipv6 LIKE '%:%'";
+        if (RPKIval > -1 && BMPval > -1 && IPval ==  4) sql = sql + " WHERE bmp = " + BMPval + " AND rpki = " + RPKIval + " AND NOT ipv6 LIKE '%:%'";
+        // IP Val only
+        if (RPKIval < 0 && BMPval < 0 && IPval ==  6) sql = sql + " WHERE ipv6 LIKE '%:%'";
+        if (RPKIval < 0 && BMPval < 0 && IPval ==  4) sql = sql + " WHERE NOT ipv6 LIKE '%:%'";
+        
+        // RPKI and IP
+        if (RPKIval > -1 && BMPval < 0 && IPval ==  6) sql = sql + " WHERE rpki = " + RPKIval + " AND ipv6 LIKE '%:%'";
+        if (RPKIval > -1 && BMPval < 0 && IPval ==  4) sql = sql + " WHERE rpki = " + RPKIval + " AND NOT ipv6 LIKE '%:%'";
+        
+        
+        
 	} else {
 		var sql = sqlActivities1 + " WHERE ";
 		if (regionSelectionList.length > 0 && typeSelectionList.length == 0) {
@@ -1307,7 +1325,7 @@ function runLayerQuery(search = null) {
         if (RPKIval > -1 ) sql = sql + " AND rpki = " + RPKIval; 
         if (BMPval > -1 ) sql = sql + " AND bmp = " + BMPval;
         if (IPval == 6) sql = sql + " AND ipv6 LIKE '%:%'";
-        if (IPval == 4) sql = sql + " AND ipv4 LIKE '%.%'";
+        if (IPval == 4) sql = sql + " AND NOT ipv6 LIKE '%:%'";
 	}
 
 
