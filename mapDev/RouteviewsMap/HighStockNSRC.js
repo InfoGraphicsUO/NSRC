@@ -1,7 +1,6 @@
 var seriesOptions = [],
   seriesCounter = 0,
-//  names = ['AFRINICV4','AFRINICV6','APNICV4','APNICV6','ARINV4','ARINV6','LACNICV4','LACNICV6','RIPEV4','RIPEV6','OTHER'];
-  names = ['AFRINICV4','AFRINICV6','APNICV4','APNICV6','ARINV4','ARINV6'];
+  names = ['AFRINICV4','AFRINICV6','APNICV4','APNICV6','ARINV4','ARINV6','LACNICV4','LACNICV6','RIPEV4','RIPEV6','OTHER'];
 
 Highcharts.setOptions({
     colors: ['#C3ACBA', '#866178', '#bbb794', '#6f6b47', '#8AC9C1', '#3b7f77', '#EFD492', '#d9a320', '#F9CCA8', '#ef7819', '#777']
@@ -34,14 +33,25 @@ function createChart() {
 
     plotOptions: {
       series: {
-        compare: 'percent',
+        compare: 'value',
         showInNavigator: true
       }
+    },
+    legend: {
+        enabled: true,
+        align: 'right',
+//        backgroundColor: '#FCFFC5',
+//        borderColor: 'black',
+//        borderWidth: 2,
+       layout: 'vertical',
+        verticalAlign: 'middle'
+//        y: 100,
+//        shadow: true
     },
 
     tooltip: {
       pointFormat: '<span style="color:{series.color}">{series.name}</span>: <b>{point.y}</b><br/>',
-      valueDecimals: 2,
+      valueDecimals: 0,
       split: true
     },
 
@@ -51,8 +61,7 @@ function createChart() {
 
 function success(data) {
   console.log("loaded")
-//  var name = this.url.match(/(afrinicv4|afrinicv6|apnicv4|apnicv6|arinv4|arinv6|lacnicv4|lacnicv6|ripev4|ripev6|other)/)[0].toUpperCase();
-  var name = this.url.match(/(afrinicv4|afrinicv6|apnicv4|apnicv6|arinv4|arinv6)/)[0].toUpperCase();
+  var name = this.url.match(/(afrinicv4|afrinicv6|apnicv4|apnicv6|arinv4|arinv6|lacnicv4|lacnicv6|ripev4|ripev6|other)/)[0].toUpperCase();
   var i = names.indexOf(name);
 //  var name = this.url.match(/(afrinicv4|afrinicv6)/)[0].toUpperCase();
   seriesOptions[i] = {
@@ -97,24 +106,23 @@ Highcharts.getJSON(
    'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/arinv6-c.json',
    success
  );
-// Highcharts.getJSON(
-//   'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/lacnicv4-c.json',
-//   success
-// );
-// Highcharts.getJSON(
-//   'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/lacnicv6-c.json',
-//   success
-// );
-// Highcharts.getJSON(
-//   'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/ripev4-c.json',
-//   success
-// );
-// Highcharts.getJSON(
-//   'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/lacnicv6-c.json',
-//   success
-// );
-// Highcharts.getJSON(
-//   'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/other-c.json',
-//   success
-// );
-//console.log("2!")
+ Highcharts.getJSON(
+   'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/ripev4-c.json',
+   success
+ );
+ Highcharts.getJSON(
+   'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/ripev6-c.json',
+   success
+ );
+ Highcharts.getJSON(
+   'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/lacnicv4-c.json',
+   success
+ );
+ Highcharts.getJSON(
+   'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/lacnicv6-c.json',
+   success
+ );
+ Highcharts.getJSON(
+   'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/other-c.json',
+   success
+ );
