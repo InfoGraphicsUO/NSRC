@@ -53,6 +53,10 @@ h6 {
   pointer-events: none;
 }
 
+.container{
+   width: 965px; /*simulating drupal site */
+}
+
 .col-sm-8{
   margin: 0px;
   padding: 0px;
@@ -362,7 +366,7 @@ roatate pointer
    width: 965px; /*simulating drupal site */
   z-index: 0;
   border-radius: 8px;
-  height: 70vh;
+  height: 60vh;
   max-height: 615px;
   background-color: #fefefe;
 }
@@ -383,7 +387,7 @@ roatate pointer
   cursor: default;
   flex: 1;
   position:absolute;
-  top: 65vh;
+  top: 60vh;
 /*  width: 100%;*/
    width: 965px; /*simulating drupal site */
   z-index: 1;

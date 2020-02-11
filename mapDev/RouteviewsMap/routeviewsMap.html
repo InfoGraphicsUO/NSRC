@@ -101,17 +101,18 @@
             Peering graphs
           </a>
       </li>
-      <!-- <li> -->
-        <!--   <a href="#messages" role="tab" data-toggle="tab">
-            tab 3
+      <li>
+         <a href="#messages" role="tab" data-toggle="tab">
+            Peering graph
           </a>
       </li>
-      <li>
+     <!-- <li>
           <a href="#settings" role="tab" data-toggle="tab">
             tab 4
           </a>
       </li> -->
     </ul>
+        
     
     <!-- Tab panes -->
     <div class="tab-content">
@@ -120,7 +121,7 @@
           <div  class="container-fluid " >   
           <div  id="widgets"  class="col-xs-5 col-sm-8 col-md-3" >
           <div class="widget col-md-12" id="TimeSeriesWidget">
-              <h1>IANA Peers by date</h1>
+              <h1>Collectors by date</h1>
               <i>In development</i>
               <!--Pikaday startDatepicker starts here -->
                <div class="widget" id="Pikaday" style="border-style: none">
@@ -149,7 +150,7 @@
             <div class="buttonDiv">
                 <a href="javascript:resetLayerQueryA();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
             </div><!-- end button div -->
-            <BR>
+            <br/>
             <div class="text-left ">
                  <!-- RPKI switch -->        
                 <form id="RPKI_switch">
@@ -174,14 +175,13 @@
                     <label><input type="radio" name="IP_switch" value="4" onclick="updateIPValue()"> v4 only</label>
                     <label><input type="radio" name="IP_switch" value="6" onclick="updateIPValue()"> v6 only</label>
                 </form>    
-          </div>
-          
-               </div> <!-- End inner widget -->
+              </div>
+            </div> <!-- End inner widget -->
           </div> <!-- end ActivityTypeWidget -->
 
           <div class="col-xs-10 col-sm-5 col-md-5" >
           <div class=" widget col-md-12" id="RegionsWidget">
-            <h1>Collectors by IANA region</h1>
+            <h1>Collectors by RIR region</h1>
             <i>In development</i>
             <div id="regionsChart">
               <!-- chart goes here -->
@@ -198,21 +198,24 @@
     </div> <!-- container fluid -->
 
       </div>
+    
       <div class="tab-pane fade" id="profile">
-          <h2>Profile Content Goes Here <br>
-          <img src="img/ARIN_2019_graph.png" height="200px" width="300px">
-          <img src="img/RIPE NCC_2019_graph.png" height="200px" width="300px"><br>
-          <img src="img/LACNIC_2019_graph.png" height="200px" width="300px">
-          <img src="img/AFRINIC_2019_graph.png" height="200px" width="300px">
-          <img src="img/APNIC_2019_graph.png" height="200px" width="300px">
-        </h2>
+          <h2>
+              <img src="img/ARIN_2019_graph.png" height="200px" width="300px">
+              <img src="img/RIPE NCC_2019_graph.png" height="200px" width="300px"><br>
+              <img src="img/LACNIC_2019_graph.png" height="200px" width="300px">
+              <img src="img/AFRINIC_2019_graph.png" height="200px" width="300px">
+              <img src="img/APNIC_2019_graph.png" height="200px" width="300px">
+          </h2>
       </div>
+
       <div class="tab-pane fade" id="messages">
-          <h2>Messages Content Goes Here</h2>
+           <iframe src="https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/HighStockEx.html" width='100%' height="500px" frameborder='0'></iframe> 
       </div>
-      <div class="tab-pane fade" id="settings">
+<!--      <div class="tab-pane fade" id="settings">
           <h2>Settings Content Goes Here</h2>
       </div>
+-->
     </div>
     
 </div>
