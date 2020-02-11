@@ -102,7 +102,7 @@
           </a>
       </li>
       <li>
-          <a href="#messages" role="tab" data-toggle="tab">
+  <!--         <a href="#messages" role="tab" data-toggle="tab">
             tab 3
           </a>
       </li>
@@ -111,7 +111,7 @@
             tab 4
           </a>
       </li>
-    </ul>
+    </ul> -->
     
     <!-- Tab panes -->
     <div class="tab-content">
@@ -157,14 +157,7 @@
                     <label><input type="radio" name="RPKI_switch" value="-1" checked  onclick="updateRPKIValue()"> all</label>
                     <label><input type="radio" name="RPKI_switch" value="0" onclick="updateRPKIValue()"> false</label>
                     <label><input type="radio" name="RPKI_switch" value="1" onclick="updateRPKIValue()"> true</label>
-                </form>    
-                 <!-- IP switch -->        
-                <form id="IP_switch">
-                    IP &nbsp;
-                    <label><input type="radio" name="IP_switch" value="-1" checked  onclick="updateIPValue()"> all</label>
-                    <label><input type="radio" name="IP_switch" value="0" onclick="updateIPValue()"> v4 only</label>
-                    <label><input type="radio" name="IP_switch" value="1" onclick="updateIPValue()"> v6 only</label>
-                </form>  
+                </form>     
 
                  <!-- BMP switch -->        
                 <form id="BMP_switch">
@@ -172,7 +165,15 @@
                     <label><input type="radio" name="BMP_switch" value="-1" checked  onclick="updateBMPValue()"> all</label>
                     <label><input type="radio" name="BMP_switch" value="0" onclick="updateBMPValue()"> false</label>
                     <label><input type="radio" name="BMP_switch" value="1" onclick="updateBMPValue()"> true</label>
-                </form>   
+                </form>
+
+                 <!-- IP switch, the values for v4 and v6 are 4 and 6 to represent the values. -->        
+                <form id="IP_switch">
+                    IP &nbsp;
+                    <label><input type="radio" name="IP_switch" value="-1" checked  onclick="updateIPValue()"> all</label>
+                    <label><input type="radio" name="IP_switch" value="4" onclick="updateIPValue()"> v4 only</label>
+                    <label><input type="radio" name="IP_switch" value="6" onclick="updateIPValue()"> v6 only</label>
+                </form>    
           </div>
           
                </div> <!-- End inner widget -->

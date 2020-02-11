@@ -1303,9 +1303,11 @@ function runLayerQuery(search = null) {
 		} else if (regionSelectionList.length > 0 && typeSelectionList.length > 0) {
 			sql = sql + buildRegionQuery() + " AND " + buildTypeQuery();
 		}
-        // check the RPKI
+        // checking all of the radio buttons
         if (RPKIval > -1 ) sql = sql + " AND rpki = " + RPKIval; 
         if (BMPval > -1 ) sql = sql + " AND bmp = " + BMPval;
+        if (IPval == 6) sql = sql + " AND ipv6 LIKE '%:%'";
+        if (IPval == 4) sql = sql + " AND ipv4 LIKE '%.%'";
 	}
 
 
