@@ -19,11 +19,11 @@ function createChart() {
     },
 
     yAxis: {
-      labels: {
-        formatter: function () {
-          return (this.value > 0 ? ' + ' : '') + this.value + '%';
-        }
-      },
+//      labels: {
+//        formatter: function () {
+//          return (this.value > 0 ? ' + ' : '') + this.value + '%';
+//        }
+//      },
       plotLines: [{
         value: 0,
         width: 2,
@@ -33,7 +33,7 @@ function createChart() {
 
     plotOptions: {
       series: {
-        compare: 'value',
+//        compare: 'value',
         showInNavigator: true
       }
     },
@@ -44,7 +44,7 @@ function createChart() {
 //        borderColor: 'black',
 //        borderWidth: 2,
        layout: 'vertical',
-        verticalAlign: 'middle'
+       verticalAlign: 'middle'
 //        y: 100,
 //        shadow: true
     },
