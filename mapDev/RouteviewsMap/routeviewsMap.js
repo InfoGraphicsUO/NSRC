@@ -1121,6 +1121,14 @@ function resetLayerQueryA() {
 	$('#keyword').val(''); //replace string in search box
 	//console.log("resetting");
 	typeSelectionList = []; //clear selected list 
+    // reset filters
+    RPKIval = '-1';
+    document.getElementById("RPKI_switch")[0].checked=true;
+    BMPval = '-1';
+    document.getElementById("BMP_switch")[0].checked=true;
+    IPval = '-1';
+    document.getElementById("IP_switch")[0].checked=true;
+    
 	runLayerQuery(); // rerun the query with this list cleared
 	var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
 	//console.log(selectedPoints)
@@ -1136,14 +1144,13 @@ function resetLayerQueryA() {
 		});
 	}
 	activityTypesChart.redraw();
+    
 };
 
 function resetLayerQueryS() { // use the top reset button to reset everything
 	// console.log("resetting");
 	$('#keyword').val(''); //replace string in search box
-    RPKIval = '-1';
-    BMPval = '-1';
-    IPval = '-1';
+
 	// reset everything else
 //	resetLayerQueryT();
 //	resetLayerQueryR();
