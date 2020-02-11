@@ -99,7 +99,7 @@ const getTypeColor = {
 //activity colors array. used by both the chart and the map.
 var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Presentation or Tutorial"], getActivityColor["Technical conference"]];
 
-var typeColors = [getTypeColor["Cisco"], getTypeColor["FRR"], getTypeColor["Quagga"], '#000000'];
+var typeColors = [getTypeColor["FRR"], getTypeColor["Quagga"], getTypeColor["Cisco"], '#000000'];
 //region/country colors used for map labels (darker shades) 
 var countryLabelColors = ['#C3ACBA', '#f8c398', '#edce83', '#a09c57', '#8AC9C1', 'transparent'];
 
@@ -1170,7 +1170,7 @@ if (L.Browser.mobile) { // circle sizes on mobile
 	activityStyle = new carto.style.CartoCSS(`
         #layer {
           marker-width: 5;
-          marker-fill: ramp([type], (` + typeColors + `), ("Cisco", "FRR", "Quagga"), "=");
+          marker-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
@@ -1191,7 +1191,7 @@ if (L.Browser.mobile) { // circle sizes on mobile
 	activityStyle = new carto.style.CartoCSS(`
         #layer {
           marker-width: 9;
-          marker-fill: ramp([type], (` + typeColors + `), ("Cisco", "FRR", "Quagga"), "=");
+          marker-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
