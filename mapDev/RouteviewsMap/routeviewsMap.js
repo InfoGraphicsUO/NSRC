@@ -1289,7 +1289,9 @@ function runLayerQuery(search = null) {
 	if (regionSelectionList.length == 0 && typeSelectionList.length == 0) {
 		var sql = sqlActivities1;
         // check the RPKI
-        if (RPKIval > -1 ) sql = sql + " WHERE rpki = " + RPKIval; 
+        if (RPKIval > -1 && BMPval <  0 ) sql = sql + " WHERE rpki = " + RPKIval; 
+        if (RPKIval < 0  && BMPval > -1 ) sql = sql + " WHERE bmp = " + BMPval;
+        if (RPKIval > -1 && BMPval > -1) sql = sql + " WHERE bmp = " + BMPval + " AND rpki = " + RPKIval;
 	} else {
 		var sql = sqlActivities1 + " WHERE ";
 		if (regionSelectionList.length > 0 && typeSelectionList.length == 0) {
@@ -1303,7 +1305,10 @@ function runLayerQuery(search = null) {
 		}
         // check the RPKI
         if (RPKIval > -1 ) sql = sql + " AND rpki = " + RPKIval; 
+        if (BMPval > -1 ) sql = sql + " AND bmp = " + BMPval;
 	}
+
+
 	// if there are start and end dates to date into account:
 	if (calStartDate != null || calEndDate != null) {
 		if (regionSelectionList.length == 0 && typeSelectionList.length == 0) {
@@ -1404,6 +1409,7 @@ function setKeyword() {
 // Collector type HANDLERS//
 RPKIval = '-1';
 BMPval = '-1';
+IPval = '-1';
 
 function updateRPKIValue(){
     RPKIval = document.getElementById("RPKI_switch").elements["RPKI_switch"].value;
@@ -1411,9 +1417,17 @@ function updateRPKIValue(){
     runLayerQuery();
 }
 
+function updateBMPValue(){
+    BMPval = document.getElementById("BMP_switch").elements["BMP_switch"].value;
+    console.log(document.getElementById("BMP_switch").elements["BMP_switch"].value);
+    runLayerQuery();
+}
 
-
-
+function updateIPValue(){
+    IPval = document.getElementById("IP_switch").elements["IP_switch"].value;
+    console.log(document.getElementById("IP_switch").elements["IP_switch"].value);
+    runLayerQuery();
+}
 
 
 // END Collector type HANDLERS
