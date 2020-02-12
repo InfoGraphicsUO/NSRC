@@ -1240,20 +1240,20 @@ function activityDetails(featureEvent) {
 	//      console.log(this_start_date.toLocaleDateString("en-US"))
 	//date formatting conditional on if start and end dates are the same
 	if (featureEvent.data.start_date_string == featureEvent.data.end_date_string) {
-		popup.setContent("<h4><span style='color:" + thisColor + ";'>Host: " + featureEvent.data.name + "</span></h4>" +"<h5>Installed: "+ featureEvent.data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ featureEvent.data.type + "</span></h5>" + "<h5>Region: " + featureEvent.data.rir_region + " <br>Country: " + featureEvent.data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.country.toUpperCase() + ".gif' height='10px'></h5> <h5>IPV4: "+ featureEvent.data.ipv4 + "<br>IPV6: " + featureEvent.data.ipv6 + "</h5> <h5>BMP: " + Boolean(featureEvent.data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(featureEvent.data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + featureEvent.data.ix_speed + " Mbps" + "</h5>");
+		popup.setContent("<h4><span style='color:" + thisColor + ";'>Host: " + featureEvent.data.name + "</span></h4>" +"<h5>Installed: "+ featureEvent.data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ featureEvent.data.type + "</span></h5>" + "<h5>Region: " + featureEvent.data.rir_region + " <br>Country: " + featureEvent.data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.country.toUpperCase() + ".gif' height='10px'></h5> <h5>Collector:<br> &nbsp;&nbsp;IPV4: "+ featureEvent.data.ipv4 + "<br>&nbsp;&nbsp;IPV6: " + featureEvent.data.ipv6 + "</h5> <h5>BMP: " + Boolean(featureEvent.data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(featureEvent.data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + featureEvent.data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org' target='_blank'>Email to peer</a> </h5>");
 		popup.openOn(map);
 	}
 }
-activityLayer.on('featureOver', function(featureEvent) {
+activityLayer.on('featureClicked', function(featureEvent) {
 	activityDetails(featureEvent);
 });
 // close popup. Note, using this method, you can't roll over the popup because it closes
-activityLayer.on('featureOut', function(featureEvent) {
-	//$("#sidebar").css( "opacity", 1);
-	if (popup && map) {
-		map.closePopup(popup);
-	}
-});
+// activityLayer.on('featureOut', function(featureEvent) {
+// 	//$("#sidebar").css( "opacity", 1);
+// 	if (popup && map) {
+// 		map.closePopup(popup);
+// 	}
+// });
 activityLayer.on('featureClicked', function(featureEvent) {
 	activityDetails(featureEvent);
 });
