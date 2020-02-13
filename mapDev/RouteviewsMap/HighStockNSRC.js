@@ -1,11 +1,12 @@
 var seriesOptions = [],
   seriesCounter = 0,
-  names = ['AFRINICV4']
+  names = ['AFRINICV4','AFRINICV6']
 //  names = ['AFRINICV4','AFRINICV6','APNICV4','APNICV6','ARINV4','ARINV6','LACNICV4','LACNICV6','RIPEV4','RIPEV6','OTHER'];
 
 Highcharts.setOptions({
     colors: ['#C3ACBA', '#866178', '#bbb794', '#6f6b47', '#8AC9C1', '#3b7f77', '#EFD492', '#d9a320', '#F9CCA8', '#ef7819', '#777'],
-    dateFormat: 'YYYY/mm/dd'
+    dateFormat: 'YYYY/mm/dd',
+	useUTC: false
 });
 
 /**
@@ -63,7 +64,7 @@ function createChart() {
 
 function success(data) {
 //  console.log("loaded")
-    var name = this.url.match(/(afrinicv4)/)[0].toUpperCase();
+    var name = this.url.match(/(afrinicv4)|afrinicv6/)[0].toUpperCase();
 //    var name = this.url.match(/(afrinicv4|afrinicv6|apnicv4|apnicv6|arinv4|arinv6|lacnicv4|lacnicv6|ripev4|ripev6|other)/)[0].toUpperCase();
   var i = names.indexOf(name);
   seriesOptions[i] = {
@@ -88,10 +89,10 @@ Highcharts.getJSON(
   'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/afrinicv4-c.json',
   success
 );
-//Highcharts.getJSON(
-//  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/afrinicv6-c.json',
-//  success
-//);
+Highcharts.getJSON(
+  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/afrinicv6-c.json',
+  success
+);
 // Highcharts.getJSON(
 //   'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/apnicv4-c.json',
 //   success
