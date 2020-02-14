@@ -1112,8 +1112,8 @@ function resetLayerQueryR() {
 function resetLayerQueryT() {
 	//console.log("resetting");
 	$('#keyword').val(''); //replace string in search box
-//	calStartDate = null;
-//	calEndDate = null;
+	calStartDate = null;
+	calEndDate = null;
 	runLayerQuery(); // run the layer query (no time involved)
 };
 
@@ -1152,7 +1152,7 @@ function resetLayerQueryS() { // use the top reset button to reset everything
 	$('#keyword').val(''); //replace string in search box
 
 	// reset everything else
-//	resetLayerQueryT();
+	resetLayerQueryT();
 //	resetLayerQueryR();
 	resetLayerQueryA();
 	runLayerQuery(); // run the layer query
@@ -1395,22 +1395,22 @@ var calStartDate = null;
 var calEndDate = null;
 // TIME handlers //
 function buildTimeQuery() {
-//	var sql = "";
-//	if (calStartDate != null && calEndDate != null) {
-//		var thisStartDate = "DATE'" + calStartDate + "'";
-//		// console.log(thisStartDate);
-//		var thisEndDate = "DATE'" + calEndDate + "'";
-//		var sql = " start_date >" + thisStartDate + " AND start_date < " + thisEndDate;
-//		activityDataset.setQuery(sqlActivities);
-//	} else if (calStartDate != null) {
-//		var thisStartDate = "DATE'" + calStartDate + "'";
-//		var sql = " start_date >" + thisStartDate;
-//	} else if (calEndDate != null) {
-//		var thisEndDate = "DATE'" + calEndDate + "'";
-//		var sql = " start_date <" + thisEndDate;
-//	}
-//	// run the query
-//	return sql;
+	var sql = "";
+	if (calStartDate != null && calEndDate != null) {
+		var thisStartDate = "DATE'" + calStartDate + "'";
+		console.log(thisStartDate);
+		var thisEndDate = "DATE'" + calEndDate + "'";
+		var sql = " installed >" + thisStartDate + " AND installed < " + thisEndDate;
+		activityDataset.setQuery(sqlActivities);
+	} else if (calStartDate != null) {
+		var thisStartDate = "DATE'" + calStartDate + "'";
+		var sql = " installed >" + thisStartDate;
+	} else if (calEndDate != null) {
+		var thisEndDate = "DATE'" + calEndDate + "'";
+		var sql = " installed <" + thisEndDate;
+	}
+	// run the query
+	return sql;
 };
 
 //End time handlers //
@@ -1572,7 +1572,7 @@ var aStartDate;
 var start_timepicker = new Pikaday({
 	field: document.getElementById('startdatetimepicker'),
 	//            defaultDate: moment().toDate(), // uses today
-	defaultDate: new Date('1990, 01, 01'),
+	defaultDate: new Date('2010, 01, 01'),
 	firstDay: 0,
 	setDefaultDate: true,
 	//minDate: moment().toDate(),  // uses today
@@ -1596,11 +1596,12 @@ var start_timepicker = new Pikaday({
 var aEndDate;
 var end_timepicker = new Pikaday({
 	field: document.getElementById('enddatetimepicker'),
-	defaultDate: new Date('2050,12,31'),
+	defaultDate: moment().toDate(),  // uses today,
 	firstDay: 0,
 	setDefaultDate: true,
 	minDate: new Date('1980,12,31'),
-	maxDate: new Date('2100, 12, 31'),
+    maxDate: moment().toDate(),  // uses today
+	//maxDate: new Date('2100, 12, 31'),
 	yearRange: [1980, 2100],
 	showTime: false,
 	format: 'MMMM Do, YYYY',
