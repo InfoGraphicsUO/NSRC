@@ -328,9 +328,10 @@ if (thisBRowser > 0 && ver == 64) {
 	circle.bindPopup("<h4>It looks like your Firefox is out of date. The map filter tools may not work correctly.<br>Please restart Firefox to update to the latest version.</h4>").openPopup();
 } else {
 	circle.bindPopup("<h3>Map info and instructions</h3><h4><p>This map is interactive. Zoom using a mouse or the zoom buttons.</p><p><b>Hover</b> over the small points for individual collector details.</p><p><b>Click</b> on the large circles to see the IANA 2019 peer counts</p><p><b>Filter</b> collectors shown on the map by clicking on the <b>Type of collector</b> graph bars. To select multiple, hold down <small><b>SHIFT</b></small> then click multiple bars from the graph.</p> <p><b>Search</b> for collectors by name (such as <i>gixa</i>).</p><p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>", customOptions)
-	if (!L.Browser.mobile) { // open the welcome window on desktop only
-		circle.openPopup();
-	}
+    //info window not open by default
+//	if (!L.Browser.mobile) { // open the welcome window on desktop only
+//		circle.openPopup();
+//	}
 }
 
 function openInfo() {
