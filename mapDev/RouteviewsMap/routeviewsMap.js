@@ -104,8 +104,6 @@ var typeColors = [getTypeColor["FRR"], getTypeColor["Quagga"], getTypeColor["Cis
 var countryLabelColors = ['#C3ACBA', '#f8c398', '#edce83', '#a09c57', '#8AC9C1', 'transparent'];
 
 var regionLabelColors = ['#C3ACBA','#bbb794','#8AC9C1','#EFD492','#F9CCA8'];
-// Regions colors for HighChart
-var regionsColors = ['#C3ACBA', '#b3ae81', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177'];
 
 const getRegionColor = {
 	"AFRINIC": '#C3ACBA',
@@ -114,6 +112,11 @@ const getRegionColor = {
 	"LACNIC": '#EFD492',
 	"RIPE NCC": '#F9CCA8'
 };
+
+// Regions colors for HighChart
+var regionsColors = [getRegionColor["ARIN"], getRegionColor["LACNIC"], getRegionColor["APNIC"], getRegionColor["AFRINIC"], getRegionColor["RIPE NCC"]];
+
+
 // Highcharts code
 var typeSelectionList = [];
 var regionSelectionList = [];
@@ -459,12 +462,12 @@ var regionsChart = new Highcharts.chart({
 						$('#keyword').val(''); //replace string in search box
 						if (e.shiftKey || e.ctrlKey) { //Shift-Click       
 							// check if it was already selected.
-							var index = regionSelectionList.indexOf(this.name);
+							var index = regionSelectionList.indexOf(this.name.trim());
 							if (index !== -1) {
 								// if it was already selected, remove it from the selection
 								regionSelectionList.splice(index, 1);
 							} else { // otherwise add to list
-								regionSelectionList.push(this.name);
+								regionSelectionList.push(this.name.trim());
 							}
 						} else { //  regular click
 							//check if any are already selected
@@ -477,13 +480,13 @@ var regionsChart = new Highcharts.chart({
 								for (var i = 0; i < series.data.length; i++) {
 									var point = series.data[i];
 									point.update({
-										color: getRegionColor[point.name]
+										color: getRegionColor[point.name.trim()] // trim clears whitespace
 									}); // other get color
 								}
 								//              }
 							} else {
 								// one or none are selected
-								var index = regionSelectionList.indexOf(this.name);
+								var index = regionSelectionList.indexOf(this.name.trim());
 								if (index !== -1) {
 									// if it was already selected, remove it from the selection
 									regionSelectionList.splice(index, 1);
@@ -493,13 +496,13 @@ var regionsChart = new Highcharts.chart({
 									for (var i = 0; i < series.data.length; i++) {
 										var point = series.data[i];
 										point.update({
-											color: getRegionColor[point.name]
+											color: getRegionColor[point.name.trim()]
 										}); // other get color
 									}
 									//                }
 								} else {
 									// if it wasn't, it is the new selection
-									regionSelectionList = [this.name];
+									regionSelectionList = [this.name.trim()];
 								}
 							}
 						}
@@ -510,19 +513,19 @@ var regionsChart = new Highcharts.chart({
 							var series = this.series;
 							for (var i = 0; i < series.data.length; i++) {
 								var point = series.data[i];
-								if (!regionSelectionList.includes(point.name)) { // if not selected
+								if (!regionSelectionList.includes(point.name.trim())) { // if not selected
 									point.update({
 										color: '#CCCCCC'
 									}); // make grey
 								} else {
 									point.update({
-										color: getRegionColor[point.name]
+										color: getRegionColor[point.name.trim()]
 									}); // other get color
 								}
 							}
 						}
 						//        }
-						//console.log(typeSelectionList);
+						console.log(typeSelectionList);
 						runLayerQuery();
 					}
 				}
@@ -1066,46 +1069,46 @@ var regionsLabelLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regio
 
 // regions chart dataview
 var regionsDatasetForWidget = new carto.source.SQL(sqlActivities);
-var regionsDataview = new carto.dataview.Category(regionsDatasetForWidget, 'region', {
+var regionsDataview = new carto.dataview.Category(regionsDatasetForWidget, 'rir_region', {
 	limit: 100
 });
-var numberOfRegions = new carto.dataview.Formula(activityDataset, 'region', {
+var numberOfRegions = new carto.dataview.Formula(activityDataset, 'rir_region', {
 	operation: carto.operation.COUNT
 });
 regionsDataview.on('dataChanged', function(newData) {
-	//console.log("here 7");
+	console.log("here 7");
 	var regionsVar = newData.categories.map(function(category) {
 		return [category.name, category.value];
 	}).sort(function(a, b) {
 		return b[1] - a[1]
 	});
 	refreshRegionsWidget(regionsVar);
-	//console.log("here 6");
+	console.log("here 6");
 });
 
 function refreshRegionsWidget(regionsVar) {
 	regionsChart.series[0].setData(regionsVar, true);
-	// console.log("here 3");
+	 console.log("here 3");
 };
 
 function resetLayerQueryR() {
 	$('#keyword').val(''); //replace string in search box
-//	//console.log("resetting");
-//	regionSelectionList = []; //clear selected list 
-//	runLayerQuery(); // rerun the query with this list cleared
-//	var selectedPoints = regionsChart.getSelectedPoints(); // find what currently selected in the chart 
-//	$.each(selectedPoints, function(i, p) {
-//		//          console.log("selected point" + p.name);
-//		p.select(false); //Set the selection state of the unidentified points to "false"
-//	});
-//	// RESET COLORS 
-//	var series = regionsChart.series[0];
-//	for (var i = 0; i < series.data.length; i++) {
-//		var point = series.data[i];
-//		point.update({
-//			color: getRegionColor[point.name]
-//		});
-//	}
+	console.log("resetting");
+	regionSelectionList = []; //clear selected list 
+	runLayerQuery(); // rerun the query with this list cleared
+	var selectedPoints = regionsChart.getSelectedPoints(); // find what currently selected in the chart 
+	$.each(selectedPoints, function(i, p) {
+		//          console.log("selected point" + p.name);
+		p.select(false); //Set the selection state of the unidentified points to "false"
+	});
+	// RESET COLORS 
+	var series = regionsChart.series[0];
+	for (var i = 0; i < series.data.length; i++) {
+		var point = series.data[i];
+		point.update({
+			color: getRegionColor[point.name]
+		});
+	}
 	regionsChart.redraw(); // redraw the chart now that is has no selection
 };
 
@@ -1153,7 +1156,7 @@ function resetLayerQueryS() { // use the top reset button to reset everything
 
 	// reset everything else
 	resetLayerQueryT();
-//	resetLayerQueryR();
+	resetLayerQueryR();
 	resetLayerQueryA();
 	runLayerQuery(); // run the layer query
 };
@@ -1372,10 +1375,10 @@ function runLayerQuery(search = null) {
 
 function buildRegionQuery() {
 	// build the region SQL statements joined by "OR"s
-	var sql = "(region = '" + regionSelectionList[0] + "'";
+	var sql = "(rir_region = '" + regionSelectionList[0] + "'";
 	if (regionSelectionList.length > 1) {
 		for (i = 1; i < regionSelectionList.length; i++) {
-			sql = sql + " OR region = '" + regionSelectionList[i] + "'";
+			sql = sql + " OR rir_region = '" + regionSelectionList[i] + "'";
 		}
 	}
 	return sql + ")";
