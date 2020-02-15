@@ -1281,9 +1281,9 @@ activityTypesDataview.on('dataChanged', function(newData) {
 	//console.log(activityTypes);
 	refreshActivityTypesWidget(activityTypes);
 });
-//numberOfActivities.on('dataChanged', function(newData) {
-//	refreshNumberOfActivitiesWidget(newData.result);
-//});
+numberOfActivities.on('dataChanged', function(newData) {
+	refreshNumberOfActivitiesWidget(newData.result);
+});
 // End Activity listeners //  
 
 //// Widget functions   
@@ -1291,6 +1291,7 @@ var refreshNumberOfActivitiesWidget = function(numActivities) {
 	var widget = document.querySelector('#numActivityWidget');
 	$("#activity-count-result").text(Math.floor(numActivities));
 	console.log("Number = " + numActivities);
+    numActivities == 1 ? $("#activity-count-tense").text("collector") : $("#activity-count-tense").text("collectors"); 
 };
 
 function refreshActivityTypesWidget(activityTypes) {
