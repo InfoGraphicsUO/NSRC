@@ -327,7 +327,7 @@ var ver = match ? parseInt(match[1]) : 0;
 if (thisBRowser > 0 && ver == 64) {
 	circle.bindPopup("<h4>It looks like your Firefox is out of date. The map filter tools may not work correctly.<br>Please restart Firefox to update to the latest version.</h4>").openPopup();
 } else {
-	circle.bindPopup("<h3>Map info and instructions</h3><h4><p>This map is interactive. Zoom using a mouse or the zoom buttons.</p><p><b>Hover</b> over the small points for individual collector details.</p><p><b>Click</b> on the large circles to see the IANA 2019 peer counts</p><p><b>Filter</b> collectors shown on the map by clicking on the <b>Type of collector</b> graph bars. To select multiple, hold down <small><b>SHIFT</b></small> then click multiple bars from the graph.</p> <p><b>Search</b> for collectors by name (such as <i>gixa</i>).</p><p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>", customOptions)
+	circle.bindPopup("<h3>Map info and instructions</h3><h4><p>This map is interactive. Zoom using a mouse or the zoom buttons.</p><p><b>Click</b> over the small points for individual collector details.</p><p><b>Filter</b> collectors shown on the map by interacting with the <b>Filter collectors</b> tab. To select multiple, hold down <small><b>SHIFT</b></small> then click multiple bars from the graph.</p> <p><b>Interact</b> with the historical timelines in <b>Peering graph</b>. Customize the extent at the bottom of the chart or filter the zoom and years presented manually.</p> <p><b>Search</b> for collectors by name (such as <i>gixa</i>).</p><p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>", customOptions)
     //info window not open by default
 //	if (!L.Browser.mobile) { // open the welcome window on desktop only
 //		circle.openPopup();
@@ -1077,19 +1077,19 @@ var numberOfRegions = new carto.dataview.Formula(activityDataset, 'rir_region', 
 	operation: carto.operation.COUNT
 });
 regionsDataview.on('dataChanged', function(newData) {
-	console.log("here 7");
+	// console.log("here 7");
 	var regionsVar = newData.categories.map(function(category) {
 		return [category.name, category.value];
 	}).sort(function(a, b) {
 		return b[1] - a[1]
 	});
 	refreshRegionsWidget(regionsVar);
-	console.log("here 6");
+	// console.log("here 6");
 });
 
 function refreshRegionsWidget(regionsVar) {
 	regionsChart.series[0].setData(regionsVar, true);
-	 console.log("here 3");
+	 // console.log("here 3");
 };
 
 function resetLayerQueryR() {
@@ -1235,6 +1235,10 @@ var popup2 = L.popup({
 	closeButon: false
 });
 
+var emailTo = "@rv.com"
+var emailSub = ''
+var emailBod
+
 //open popup - note featureover is a carto.js function, not a leaflet function.
 function activityDetails(featureEvent) {
 	popup.setLatLng(featureEvent.latLng);
@@ -1244,7 +1248,7 @@ function activityDetails(featureEvent) {
 	//      console.log(this_start_date.toLocaleDateString("en-US"))
 	//date formatting conditional on if start and end dates are the same
 	if (featureEvent.data.start_date_string == featureEvent.data.end_date_string) {
-		popup.setContent("<h4><span style='color:" + thisColor + ";'>Host: " + featureEvent.data.name + "</span></h4>" +"<h5>Installed: "+ featureEvent.data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ featureEvent.data.type + "</span></h5>" + "<h5>Region: " + featureEvent.data.rir_region + " <br>Country: " + featureEvent.data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.country.toUpperCase() + ".gif' height='10px'></h5> <h5>Collector:<br> &nbsp;&nbsp;IPV4: "+ featureEvent.data.ipv4 + "<br>&nbsp;&nbsp;IPV6: " + featureEvent.data.ipv6 + "</h5> <h5>BMP: " + Boolean(featureEvent.data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(featureEvent.data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + featureEvent.data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org' target='_blank'>Email to peer</a> </h5>");
+		popup.setContent("<h4><span style='color:" + thisColor + ";'>Host: " + featureEvent.data.name + "</span></h4>" +"<h5>Installed: "+ featureEvent.data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ featureEvent.data.type + "</span></h5>" + "<h5>Region: " + featureEvent.data.rir_region + " <br>Country: " + featureEvent.data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.country.toUpperCase() + ".gif' height='10px'></h5> <h5>Collector:<br> &nbsp;&nbsp;IPV4: "+ featureEvent.data.ipv4 + "<br>&nbsp;&nbsp;IPV6: " + featureEvent.data.ipv6 + "</h5> <h5>BMP: " + Boolean(featureEvent.data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(featureEvent.data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + featureEvent.data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org" +  emailTo +"' target='_blank'>Email to peer</a> </h5>");
 		popup.openOn(map);
 	}
 }
@@ -1283,11 +1287,11 @@ activityTypesDataview.on('dataChanged', function(newData) {
 // End Activity listeners //  
 
 //// Widget functions   
-//var refreshNumberOfActivitiesWidget = function(numActivities) {
-//	//var widget = document.querySelector('#numActivityWidget');
-//	$("#activity-count-result").text(Math.floor(numActivities));
-//	//console.log("Number = " + numActivities);
-//};
+var refreshNumberOfActivitiesWidget = function(numActivities) {
+	var widget = document.querySelector('#numActivityWidget');
+	$("#activity-count-result").text(Math.floor(numActivities));
+	console.log("Number = " + numActivities);
+};
 
 function refreshActivityTypesWidget(activityTypes) {
 	//console.log(activityTypes);
@@ -1352,9 +1356,9 @@ function runLayerQuery(search = null) {
 	if (search != null) {
 		keyword = search;
 		if ((calStartDate == null || calEndDate == null) && (regionSelectionList.length == 0 && typeSelectionList.length == 0)) {
-			var sql = sql + " WHERE name LIKE '%" + keyword +"%'"; // search uses wild card on a single field
+			var sql = sql + " WHERE upper(name) LIKE '%" + keyword.toUpperCase() +"%' OR ipv4 LIKE '%" + keyword +"%' OR ipv6 LIKE '%" + keyword +"%'"; // search uses wild card on a single field
 		} else {
-			var sql = sql + " AND name LIKE '%" + keyword +"%'"; // search uses wild card on a single field
+			var sql = sql + " AND (name LIKE '%" + keyword +"%' OR ipv4 LIKE '%" + keyword +"%' OR ipv6 LIKE '%" + keyword +"%')"; // search uses wild card on a single field
 		}
 //		console.log(sql);
 
