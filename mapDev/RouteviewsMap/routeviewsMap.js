@@ -1235,22 +1235,21 @@ var popup2 = L.popup({
 	closeButon: false
 });
 
-var emailTo = "@rv.com"
-var emailSub = ''
-var emailBod
 
 //open popup - note featureover is a carto.js function, not a leaflet function.
 function activityDetails(featureEvent) {
 	popup.setLatLng(featureEvent.latLng);
 	const thisColor = getTypeColor[featureEvent.data.type];
-//    const bmpBool = ;
-	//      var this_start_date= featureEvent.data.start_date;
-	//      console.log(this_start_date.toLocaleDateString("en-US"))
-	//date formatting conditional on if start and end dates are the same
+	// set up email content
+	var emailTo = "help@routeviewer.com"
+	var emailSub = 'RouteViews Peering Request'
+	var emailBod = 'Peer Request: ' + featureEvent.data.name + '%0A%0A Collector IPv4: ' + featureEvent.data.ipv4 + '%0A Collector IPv6: ' + featureEvent.data.ipv6 + '%0A%0A ---Requester Information---' + '%0A%0A Organization Name: ' + '%0A AS#: ' + '%0A IPv4: ' + '%0A IPv6: '
+
 	if (featureEvent.data.start_date_string == featureEvent.data.end_date_string) {
-		popup.setContent("<h4><span style='color:" + thisColor + ";'>Host: " + featureEvent.data.name + "</span></h4>" +"<h5>Installed: "+ featureEvent.data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ featureEvent.data.type + "</span></h5>" + "<h5>Region: " + featureEvent.data.rir_region + " <br>Country: " + featureEvent.data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.country.toUpperCase() + ".gif' height='10px'></h5> <h5>Collector:<br> &nbsp;&nbsp;IPV4: "+ featureEvent.data.ipv4 + "<br>&nbsp;&nbsp;IPV6: " + featureEvent.data.ipv6 + "</h5> <h5>BMP: " + Boolean(featureEvent.data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(featureEvent.data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + featureEvent.data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org" +  emailTo +"' target='_blank'>Email to peer</a> </h5>");
+		popup.setContent("<h4><span style='color:" + thisColor + ";'>Host: " + featureEvent.data.name + "</span></h4>" +"<h5>Installed: "+ featureEvent.data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ featureEvent.data.type + "</span></h5>" + "<h5>Region: " + featureEvent.data.rir_region + " <br>Country: " + featureEvent.data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.country.toUpperCase() + ".gif' height='10px'" + "<br><br>Popup: " + "</h5>" + "<h5>Collector:<br> &nbsp;&nbsp;IPV4: "+ featureEvent.data.ipv4 + "<br>&nbsp;&nbsp;IPV6: " + featureEvent.data.ipv6 + "</h5> <h5>BMP: " + Boolean(featureEvent.data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(featureEvent.data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + featureEvent.data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org?subject=" + emailSub + '&body=' + emailBod + "' target='_blank'>Email to peer</a> </h5>");
 		popup.openOn(map);
 	}
+	console.log(emailBod)
 }
 activityLayer.on('featureClicked', function(featureEvent) {
 	activityDetails(featureEvent);
