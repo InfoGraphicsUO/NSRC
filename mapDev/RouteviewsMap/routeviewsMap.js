@@ -1362,10 +1362,11 @@ function runLayerQuery(search = null) {
 
 	// if there are start and end dates to date into account:
 	if (calStartDate != null || calEndDate != null) {
-		if (regionSelectionList.length == 0 && typeSelectionList.length == 0) {
-			sql = sql + " WHERE " + buildTimeQuery(); // If there are only date filters add a WHERE
+		if (sql.includes("WHERE")) {
+			sql = sql + " AND " + buildTimeQuery(); // if there is a where already, add an AND
 		} else {
-			sql = sql + " AND " + buildTimeQuery(); // if there region or type filters, add an AND
+			
+            sql = sql + " WHERE " + buildTimeQuery(); // If there are only date filters add a WHERE
 		}
 		// console.log(sql);
 	}
