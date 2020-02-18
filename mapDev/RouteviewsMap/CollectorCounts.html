@@ -6,15 +6,25 @@
 	<script src="https://code.highcharts.com/stock/modules/exporting.js"></script>
     <script src="https://code.highcharts.com/stock/modules/data.js"></script>
 	<script src="https://code.highcharts.com/stock/modules/export-data.js"></script>
-          <!--  jquery  for button to change data --> 
-   <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script> 
-	<!-- <script src="HighStockEx.js"></script> -->
-	<script src="CollectorCounts.js"></script>
+
 
 </head>
 
 <body>
 	<div id="container" style="height: 475px; min-width: 310px"></div>
-    <button id="button" class="autocompare" onclick="changeData()">Set new data</button>
+    <select id="list">
+        <option VALUE="0">All collectors</option>
+        <option VALUE="1">Collector 1</option>
+<!--
+        <option VALUE="C">Data Set C</option>
+        <option VALUE="D">Data Set D</option>    
+-->
+    </select>
+
+    
+    <!--  jquery  for button to change data --> 
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script> 
+	<!-- <script src="HighStockEx.js"></script> -->
+	<script src="CollectorCounts.js"></script>
 </body>
 </html>

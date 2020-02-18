@@ -113,15 +113,26 @@ function success2(data) {
 
 
 console.log("hi");
-// the button action
-function changeData() {
-    console.log("click");
-    collcterChart.series[0].update({name:series1Options[0]["name"]});
-    collcterChart.series[0].setData(series1Options[0]["data"]);
+// the list action
+$("#list").on('change', function(){
+    console.log("redraw");
+    //alert('f')
+    var selVal = $("#list").val();
+    if(selVal == "0" || selVal == '')
+    {
+        collcterChart.series[0].update({name:seriesOptions[0]["name"]});
+        collcterChart.series[0].setData(seriesOptions[0]["data"]);
+        collcterChart.redraw();
+    }
+    else if(selVal == "1")
+    {
+        collcterChart.series[0].update({name:series1Options[0]["name"]});
+        collcterChart.series[0].setData(series1Options[0]["data"]);
+        collcterChart.redraw();
+    }
     collcterChart.redraw();
-}
-
-
+    console.log("redraw");
+});
 
 // ** Load data ** //
 //console.log("1!")
