@@ -779,10 +779,10 @@ var countryBoundLayer = new carto.layer.Layer(countryBoundDataset, countryStyle,
 });
 var countryBorderLayer = new carto.layer.Layer(countryBoundDataset, countryBorder);
 //    // can be used to color or report # of Events per countries. not currently being used.
-//      var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
-//      operation: carto.operation.COUNT
-//    });
-//    //console.log(typeof activityBycountry);
+     var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
+     operation: carto.operation.COUNT
+   });
+   //console.log(typeof activityBycountry);
 // pop up for country values 
 // if (!L.Browser.mobile) { // show providers on desktop only
 // 	const popupCountry = L.popup(countryBoundLayer);
@@ -790,7 +790,7 @@ var countryBorderLayer = new carto.layer.Layer(countryBoundDataset, countryBorde
 // 	countryBoundLayer.on('featureClicked', function(featureEvent) {
 // 		popupCountry.setLatLng(featureEvent.latLng);
 // 		if (!popupCountry.isOpen()) {
-// 			popupCountry.setContent("<h5>View <a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + "' target='_blank'> NSRC Connectivity Providers Database for <b>" + featureEvent.data.country + "</b></a>.<br><br>View <a href='https://nsrc.org//" + featureEvent.data.url + "' target='_blank'> list of countries in the <b>" + featureEvent.data.region + "</b> region</a>.</h5>");
+// 			popupCountry.setContent("<h5>country: " + featureEvent.data.country + "</b></a><br><br>rir_region: " + featureEvent.data.rir_region  + "</b></a></h5>");
 // 			popupCountry.openOn(map);
 // 		}
 // 	});
