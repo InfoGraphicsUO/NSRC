@@ -295,7 +295,7 @@ var map = L.map('map', {
 	zoomControl: false,
 	attributionControl: false,
 	dragging: !L.Browser.mobile,
-	zoomSnap: 0.5
+	zoomSnap: 1
 }).setView([lat, lng], zoom); // uses a custom zoom control
 // map initialization, set limits if NOT on mobile
 if (!L.Browser.mobile) {
@@ -303,7 +303,7 @@ if (!L.Browser.mobile) {
 		[-90, -225],
 		[80, 225]
 	]);
-	map.setMinZoom(1);
+	map.setMinZoom(2);
 	map.setMaxZoom(5);
 }
 //centroid for the welcome popup
@@ -779,22 +779,22 @@ var countryBoundLayer = new carto.layer.Layer(countryBoundDataset, countryStyle,
 });
 var countryBorderLayer = new carto.layer.Layer(countryBoundDataset, countryBorder);
 //    // can be used to color or report # of Events per countries. not currently being used.
-//      var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
-//      operation: carto.operation.COUNT
-//    });
-//    //console.log(typeof activityBycountry);
+     var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
+     operation: carto.operation.COUNT
+   });
+   //console.log(typeof activityBycountry);
 // pop up for country values 
-if (!L.Browser.mobile) { // show providers on desktop only
-	var popupCountry = L.popup(countryBoundLayer);
-	//open popup - note featureover is a carto.js function, not a leaflet function.
-//	countryBoundLayer.on('featureClicked', function(featureEvent) {
-//		popupCountry.setLatLng(featureEvent.latLng);
-//		if (!popupCountry.isOpen()) {
-//			popupCountry.setContent("<h5>View <a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + "' target='_blank'> NSRC Connectivity Providers Database for <b>" + featureEvent.data.country + "</b></a>.<br><br>View <a href='https://nsrc.org//" + featureEvent.data.url + "' target='_blank'> list of countries in the <b>" + featureEvent.data.region + "</b> region</a>.</h5>");
-//			popupCountry.openOn(map);
-//		}
-//	});
-}
+// if (!L.Browser.mobile) { // show providers on desktop only
+// 	const popupCountry = L.popup(countryBoundLayer);
+// 	// //open popup - note featureover is a carto.js function, not a leaflet function.
+// 	countryBoundLayer.on('featureClicked', function(featureEvent) {
+// 		popupCountry.setLatLng(featureEvent.latLng);
+// 		if (!popupCountry.isOpen()) {
+// 			popupCountry.setContent("<h5>country: " + featureEvent.data.country + "</b></a><br><br>rir_region: " + featureEvent.data.rir_region  + "</b></a></h5>");
+// 			popupCountry.openOn(map);
+// 		}
+// 	});
+// }
 
 
 
@@ -1203,8 +1203,9 @@ if (L.Browser.mobile) { // circle sizes on mobile
       `);
 } else { // circle sizes on desktop
 	activityStyle = new carto.style.CartoCSS(`
+
         #layer {
-          marker-width: 9;
+          marker-width: 10;
           marker-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
@@ -1212,43 +1213,56 @@ if (L.Browser.mobile) { // circle sizes on mobile
           marker-line-color: #FFFFFF;
           marker-line-opacity: 0.5;
           [zoom > 3] {
-            marker-width: 15;
+            marker-width: 18;
           }
-          [zoom > 6] {
-            marker-width: 20;
+          [zoom > 5] {
+            marker-width: 24;
           }
         }
+
       `);
 }
+ // HALO code for above CartoCSS if we want to put it back...
+        // #layer::halo {
+        //   marker-width: 25;
+        //   marker-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
+        //   marker-fill-opacity: 0.15;
+        //   marker-line-opacity: 0;
+        //   marker-allow-overlap: true;
+        //   [zoom > 3] {
+        //     marker-width: 30;
+        //   }
+        //   [zoom > 5] {
+        //     marker-width: 36;
+        //   }
+        // }
 
 var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
 //	featureClickColumns: ['activity', 'language', 'start_date', 'end_date', 'start_date_string', 'end_date_string', 'city', 'country', 'language', 'countrycode'],
 	featureOverColumns:['name','installed', 'installed_string', 'type', 'rir_region', 'country', 'ipv4','ipv6','bmp','rpki','ix_speed']
       });
    
-var popup = L.popup({
+const popup = L.popup({
 	closeButon: false
 });
 
    
-var popup2 = L.popup({
+const popup2 = L.popup({
 	closeButon: false
 });
 
-var emailTo = "@rv.com"
-var emailSub = ''
-var emailBod
 
 //open popup - note featureover is a carto.js function, not a leaflet function.
 function activityDetails(featureEvent) {
 	popup.setLatLng(featureEvent.latLng);
 	const thisColor = getTypeColor[featureEvent.data.type];
-//    const bmpBool = ;
-	//      var this_start_date= featureEvent.data.start_date;
-	//      console.log(this_start_date.toLocaleDateString("en-US"))
-	//date formatting conditional on if start and end dates are the same
+	// set up email content
+	var emailTo = "help@routeviewer.com"
+	var emailSub = 'RouteViews Peering Request'
+	var emailBod = 'Peer Request: ' + featureEvent.data.name + '%0A%0A Collector IPv4: ' + featureEvent.data.ipv4 + '%0A Collector IPv6: ' + featureEvent.data.ipv6 + '%0A%0A ---Requester Information---' + '%0A%0A Organization Name: ' + '%0A AS#: ' + '%0A IPv4: ' + '%0A IPv6: '
+
 	if (featureEvent.data.start_date_string == featureEvent.data.end_date_string) {
-		popup.setContent("<h4><span style='color:" + thisColor + ";'>Host: " + featureEvent.data.name + "</span></h4>" +"<h5>Installed: "+ featureEvent.data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ featureEvent.data.type + "</span></h5>" + "<h5>Region: " + featureEvent.data.rir_region + " <br>Country: " + featureEvent.data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.country.toUpperCase() + ".gif' height='10px'></h5> <h5>Collector:<br> &nbsp;&nbsp;IPV4: "+ featureEvent.data.ipv4 + "<br>&nbsp;&nbsp;IPV6: " + featureEvent.data.ipv6 + "</h5> <h5>BMP: " + Boolean(featureEvent.data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(featureEvent.data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + featureEvent.data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org" +  emailTo +"' target='_blank'>Email to peer</a> </h5>");
+		popup.setContent("<h4><span style='color:" + thisColor + ";'>Host: " + featureEvent.data.name + "</span></h4>" +"<h5>Installed: "+ featureEvent.data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ featureEvent.data.type + "</span></h5>" + "<h5>Region: " + featureEvent.data.rir_region + " <br>Country: " + featureEvent.data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.country.toUpperCase() + ".gif' height='10px'" + "</h5>" + "<h5>Collector:<br> &nbsp;&nbsp;IPV4: "+ featureEvent.data.ipv4 + "<br>&nbsp;&nbsp;IPV6: " + featureEvent.data.ipv6 + "</h5> <h5>BMP: " + Boolean(featureEvent.data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(featureEvent.data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + featureEvent.data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org?subject=" + emailSub + '&body=' + emailBod + "' target='_blank'>Email to peer</a> </h5>");
 		popup.openOn(map);
 	}
 }
