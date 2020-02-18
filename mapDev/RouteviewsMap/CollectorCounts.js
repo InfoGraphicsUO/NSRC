@@ -1,6 +1,9 @@
 var seriesOptions = [],
   seriesCounter = 0,
-  names = ['COLLECTOR_ALL_IPV6_PEER_COUNT'];
+  namesAll = ['COLLECTOR_ALL_IPV6_PEER_COUNT'],
+  series1Options = [],
+  series1Counter = 0,
+  names1 = ['COLLECTOR_1_IPV6_PEER_COUNT'];
 
 var collcterChart;
 
@@ -65,79 +68,59 @@ function createChart() {
 
 function success(data) {
 //  console.log("loaded")
-    var name = this.url.match(/(collector_all_ipv6_peer_count)/)[0].toUpperCase();
-  var i = names.indexOf(name);
+  var name = this.url.match(/(collector_all_ipv6_peer_count)/)[0].toUpperCase();
+  var label =  name.replace(/\_/g, ' ') // remove the underscores from the series name  
+  var i = namesAll.indexOf(name);
   seriesOptions[i] = {
-    name: name,
+    name: label, 
     data: data
   };
-
-//  console.log(name)
+    
+  console.log(label)
 
   // As we're loading the data asynchronously, we don't know what order it
   // will arrive. So we keep a counter and create the chart when all the data is loaded.
   seriesCounter += 1;
 //  console.log(seriesCounter)
 
-  if (seriesCounter === names.length) {
+  if (seriesCounter === namesAll.length) {
     createChart();
   }
-    
 }
+
+function success2(data) {
+//  console.log("loaded")
+  var name = this.url.match(/(collector_1_ipv6_peer_count)/)[0].toUpperCase();
+  var label = name.replace(/\_/g, ' ') // remove the underscores from the series name  
+  var i = names1.indexOf(name);
+  series1Options[i] = {
+    name: label,
+    data: data
+  };
+    
+  console.log("i:"+i)
+  console.log(series1Options[i]["name"])
+
+  // As we're loading the data asynchronously, we don't know what order it
+  // will arrive. So we keep a counter and create the chart when all the data is loaded.
+  series1Counter += 1;
+//  console.log(seriesCounter)
+
+//  if (seriesCounter === namesAll.length) {
+//    createChart();
+//  }
+}
+
+
 console.log("hi");
 // the button action
 function changeData() {
     console.log("click");
-    collcterChart.series[0].update({name:"new"});
-    collcterChart.series[0].setData([[1349049600000,9],
-                            [1349136000000,9],
-                            [1349222400000,9],
-                            [1349308800000,10],
-                            [1349395200000,10],
-                            [1349481600000,10],
-                            [1349568000000,10],
-                            [1349654400000,10],
-                            [1349740800000,10],
-                            [1349827200000,10],
-                            [1349913600000,10],
-                            [1350000000000,10],
-                            [1350086400000,10],
-                            [1350172800000,10],
-                            [1350259200000,10],
-                            [1350345600000,10],
-                            [1350432000000,10],
-                            [1350518400000,10],
-                            [1350604800000,10],
-                            [1350691200000,10],
-                            [1350777600000,10],
-                            [1350864000000,10],
-                            [1350950400000,10],
-                            [1351036800000,10],
-                            [1351123200000,10],
-                            [1351209600000,10],
-                            [1351296000000,10],
-                            [1351382400000,10],
-                            [1351468800000,10],
-                            [1351555200000,10],
-                            [1351641600000,10],
-                            [1351728000000,27],
-                            [1351814400000,39],
-                            [1351900800000,39],
-                            [1351987200000,39],
-                            [1352073600000,39],
-                            [1352160000000,39],
-                            [1352246400000,39],
-                            [1352332800000,39],
-                            [1352419200000,39],
-                            [1352505600000,40],
-                            [1352592001000,40],
-                            [1352678400000,40],
-                            [1352764800000,40],
-                            [1352851200000,40],
-                            [1352937600000,40],
-                            [1353024000000,40]]);
+    collcterChart.series[0].update({name:series1Options[0]["name"]});
+    collcterChart.series[0].setData(series1Options[0]["data"]);
     collcterChart.redraw();
 }
+
 
 
 // ** Load data ** //
@@ -146,6 +129,12 @@ Highcharts.getJSON(
   'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collector_all_ipv6_peer_count-c.json',
   success
 );
+
+Highcharts.getJSON(
+  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collector_1_ipv6_peer_count-c.json',
+  success2
+);
+
 //Highcharts.getJSON(
 //  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/afrinicv6-c.json',
 //  success
