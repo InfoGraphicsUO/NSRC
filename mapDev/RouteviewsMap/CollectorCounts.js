@@ -1,9 +1,9 @@
 var seriesOptions = [],
   seriesCounter = 0,
-  namesAll = ['COLLECTOR_ALL_IPV6_PEER_COUNT'],
-  series1Options = [],
-  series1Counter = 0,
-  names1 = ['COLLECTOR_1_IPV6_PEER_COUNT'];
+  namesAll = ['COLLECTOR_ALL_IPV6_PEER_COUNT','COLLECTOR_ALL_IPV4_PEER_COUNT'],
+  seriesOptions1 = [],
+  seriesCounter1 = 0,
+  names1 = ['COLLECTOR_1_IPV6_PEER_COUNT','COLLECTOR_1_IPV4_PEER_COUNT'];
 
 var collcterChart;
 
@@ -68,7 +68,7 @@ function createChart() {
 
 function success(data) {
 //  console.log("loaded")
-  var name = this.url.match(/(collector_all_ipv6_peer_count)/)[0].toUpperCase();
+  var name = this.url.match(/(collector_all_ipv6_peer_count|collector_all_ipv4_peer_count)/)[0].toUpperCase();
   var label =  name.replace(/\_/g, ' ') // remove the underscores from the series name  
   var i = namesAll.indexOf(name);
   seriesOptions[i] = {
@@ -81,7 +81,7 @@ function success(data) {
   // As we're loading the data asynchronously, we don't know what order it
   // will arrive. So we keep a counter and create the chart when all the data is loaded.
   seriesCounter += 1;
-//  console.log(seriesCounter)
+  console.log(seriesCounter)
 
   if (seriesCounter === namesAll.length) {
     createChart();
@@ -90,21 +90,21 @@ function success(data) {
 
 function success2(data) {
 //  console.log("loaded")
-  var name = this.url.match(/(collector_1_ipv6_peer_count)/)[0].toUpperCase();
+  var name = this.url.match(/(collector_1_ipv6_peer_count|collector_1_ipv4_peer_count)/)[0].toUpperCase();
   var label = name.replace(/\_/g, ' ') // remove the underscores from the series name  
   var i = names1.indexOf(name);
-  series1Options[i] = {
+  seriesOptions1[i] = {
     name: label,
     data: data
   };
     
   console.log("i:"+i)
-  console.log(series1Options[i]["name"])
+  console.log(seriesOptions1[i]["name"])
 
   // As we're loading the data asynchronously, we don't know what order it
   // will arrive. So we keep a counter and create the chart when all the data is loaded.
-  series1Counter += 1;
-//  console.log(seriesCounter)
+  seriesCounter1 += 1;
+  console.log(seriesCounter1)
 
 //  if (seriesCounter === namesAll.length) {
 //    createChart();
@@ -122,12 +122,16 @@ $("#list").on('change', function(){
     {
         collcterChart.series[0].update({name:seriesOptions[0]["name"]});
         collcterChart.series[0].setData(seriesOptions[0]["data"]);
+        collcterChart.series[1].update({name:seriesOptions[1]["name"]});
+        collcterChart.series[1].setData(seriesOptions[1]["data"]);
         collcterChart.redraw();
     }
     else if(selVal == "1")
     {
-        collcterChart.series[0].update({name:series1Options[0]["name"]});
-        collcterChart.series[0].setData(series1Options[0]["data"]);
+        collcterChart.series[0].update({name:seriesOptions1[0]["name"]});
+        collcterChart.series[0].setData(seriesOptions1[0]["data"]);
+        collcterChart.series[1].update({name:seriesOptions1[1]["name"]});
+        collcterChart.series[1].setData(seriesOptions1[1]["data"]);
         collcterChart.redraw();
     }
     collcterChart.redraw();
@@ -142,18 +146,19 @@ Highcharts.getJSON(
 );
 
 Highcharts.getJSON(
+  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collector_all_ipv4_peer_count-c.json',
+  success
+);
+Highcharts.getJSON(
   'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collector_1_ipv6_peer_count-c.json',
   success2
 );
 
-//Highcharts.getJSON(
-//  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/afrinicv6-c.json',
-//  success
-//);
-//Highcharts.getJSON(
-//  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/apnicv4-c.json',
-//  success
-//);
+Highcharts.getJSON(
+  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collector_1_ipv4_peer_count-c.json',
+  success2
+);
+
 //Highcharts.getJSON(
 //  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/apnicv6-c.json',
 //  success
