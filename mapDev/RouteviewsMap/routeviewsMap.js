@@ -1322,24 +1322,41 @@ function runLayerQuery(search = null) {
 	// build the various SQL statements joined by "AND"s
 	if (regionSelectionList.length == 0 && typeSelectionList.length == 0) {
 		var sql = sqlActivities1;
-        //  RPKI only
-        if (RPKIval > -1 && BMPval <  0 && IPval <  0) sql = sql + " WHERE rpki = " + RPKIval; 
-        // BMP only
-        if (RPKIval < 0  && BMPval > -1 && IPval <  0) sql = sql + " WHERE bmp = " + BMPval;
-        // RPKI and BMP
-        if (RPKIval > -1 && BMPval > -1 && IPval <  0) sql = sql + " WHERE bmp = " + BMPval + " AND rpki = " + RPKIval;
-        // all three filters
-        if (RPKIval > -1 && BMPval > -1 && IPval ==  6) sql = sql + " WHERE bmp = " + BMPval + " AND rpki = " + RPKIval + " AND ipv6 LIKE '%:%'";
-        if (RPKIval > -1 && BMPval > -1 && IPval ==  4) sql = sql + " WHERE bmp = " + BMPval + " AND rpki = " + RPKIval + " AND NOT ipv6 LIKE '%:%'";
-        // IP Val only
-        if (RPKIval < 0 && BMPval < 0 && IPval ==  6) sql = sql + " WHERE ipv6 LIKE '%:%'";
-        if (RPKIval < 0 && BMPval < 0 && IPval ==  4) sql = sql + " WHERE NOT ipv6 LIKE '%:%'";
-        
-        // RPKI and IP
-        if (RPKIval > -1 && BMPval < 0 && IPval ==  6) sql = sql + " WHERE rpki = " + RPKIval + " AND ipv6 LIKE '%:%'";
-        if (RPKIval > -1 && BMPval < 0 && IPval ==  4) sql = sql + " WHERE rpki = " + RPKIval + " AND NOT ipv6 LIKE '%:%'";
-        
-        
+		// RPKI 
+		if (RPKIval > -1) {
+			if (sql.includes("WHERE")) {
+				sql = sql + " AND rpki = " + RPKIval; // if there is a where already, add an AND
+			} else {
+	            sql = sql + " WHERE rpki = " + RPKIval; // If there are only date filters add a WHERE
+			}
+		}
+
+		if (BMPval > -1) {
+			if (sql.includes("WHERE")) {
+				sql = sql + " AND bmp = " + BMPval; // if there is a where already, add an AND
+			} else {
+	            sql = sql + " WHERE bmp = " + BMPval; // If there are only date filters add a WHERE
+			}
+		}
+
+		if (IPval > -1) {
+			if(IPval == 4){
+				if (sql.includes("WHERE")) {
+					sql = sql + " AND NOT ipv6 LIKE '%:%'"; // if there is a where already, add an AND
+				} else {
+		            sql = sql + " WHERE NOT ipv6 LIKE '%:%'"; // If there are only date filters add a WHERE
+				}
+			}else if(IPval == 6){
+				if (sql.includes("WHERE")) {
+					sql = sql + " AND ipv6 LIKE '%:%'"; // if there is a where already, add an AND
+				} else {
+		            sql = sql + " WHERE ipv6 LIKE '%:%'"; // If there are only date filters add a WHERE
+				}
+			}
+			
+		} 
+
+
         
 	} else {
 		var sql = sqlActivities1 + " WHERE ";
