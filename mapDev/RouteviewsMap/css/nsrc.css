@@ -57,6 +57,7 @@ h6 {
    width: 965px; /*simulating drupal site */
 }
 
+/*
 .col-sm-8{
   margin: 0px;
   padding: 0px;
@@ -64,6 +65,16 @@ h6 {
 .col-sm-12{
   margin: 0px;
   padding: 0px;
+}
+*/
+
+#TimeSeriesWidget{
+  margin: 0px;
+  padding: 10px;
+}
+
+#this{
+    border:0px;
 }
 
 /* ???
@@ -369,7 +380,7 @@ roatate pointer
   z-index: 0;
   border-radius: 8px;
   height: 60vh;
-  max-height: 615px;
+  max-height: 600px;
   background-color: #fefefe;
 }
 
@@ -489,7 +500,7 @@ background-color: rgba(255, 250, 250, .85);
 #Pikaday input{
   margin-left: 0px;
   margin-top: 5px;
-  max-width: 140px
+  max-width: 130px
 }
 
 
