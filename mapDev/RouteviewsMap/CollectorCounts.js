@@ -106,7 +106,6 @@ function success(data) {
          //console.log(urls[i]);
         
           thisRegEx = new RegExp(urls[i])
-          thisRegEx = new RegExp(urls[i])
           console.log(thisRegEx);
 
 //          var name = this.url.match(/(collector\_all\_ipv6\_peer\_count|collector\_all\_ipv4\_peer\_count)/)[0].toUpperCase();

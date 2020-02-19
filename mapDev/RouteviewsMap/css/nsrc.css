@@ -599,28 +599,15 @@ a {
   z-index: 9999;
    font-family: Lato, "Open sans", Helvetica, Arial, sans-serif;
 }
-/*
 
 
-/*the button when the panel is closed*/
-/*.toggle-side{
-  display: none;  
-  position: absolute;
-  padding: 0px;  
-  width: 40px;
-  height: 30px;
-  position: fixed;
-  background-color:rgb(255,255,255,1)!important; 
-  border: rgba(0,0,0,0.2) 2px solid;
-  margin: 10px !important;
-  z-index: 999999 !important;
+
+iframe {
+    display: block; 
+    width: 100%; 
+    height: calc(40vh - 120px); 
+    border: none;
 }
-*/
-
-/*text alignment within the open panel button*/
-/*.toggle-side .fas{
-    vertical-align: bottom; 
-}*/
 
 
 .leaflet-bottom .leaflet-left{
@@ -643,20 +630,6 @@ a {
 }
 
 
-
-/*the button when the panel is open*/
-/*.close-side{
-  position:absolute; 
-  margin: 7px;
-  z-index: 9999;
-  padding: 4px;
-  padding-top: 2px;
-  padding-bottom: 2px;
-  color: #2c292a;
-  vertical-align: top;
-  background-color: white;
-}
-*/
 .legend {
     font-family: Lato, "Open sans", Helvetica, Arial, sans-serif;
     line-height: 18px;
