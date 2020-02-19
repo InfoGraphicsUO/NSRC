@@ -1,7 +1,7 @@
 // **  Adapted from  https://www.highcharts.com/stock/demo/compare **//
-
-const inputList = ["ALL","1","2","3","4"];
-var urls = ["all","1","2","3","4"]; // url list regec. need one per input
+var chartCreated = false;
+const inputList = ["ALL","1","2","3","4","5","6","7"];
+var urls = ["all","1","2","3","4","5","6","7"]; // url list regec. need one per input
 
 var seriesOptions =  [...Array(inputList.length)].map(e => Array(2)), // empty array 3x2. Need one pair per input.
   seriesCounter = [],
@@ -103,25 +103,25 @@ function success(data) {
     
     // check each series
     for (var i = 0; i < urls.length; i++) {
-         console.log("this url is " + this.url);
+//         console.log("this url is " + this.url);
          //console.log(urls[i]);
         
           thisRegEx = new RegExp(urls[i])
-          console.log(thisRegEx);
+//          console.log(thisRegEx);
 
 //          var name = this.url.match(/(collector\_all\_ipv6\_peer\_count|collector\_all\_ipv4\_peer\_count)/)[0].toUpperCase();
           var match = this.url.match(thisRegEx)
-          console.log(match);
+//          console.log(match);
         
           if (match == null) continue; // no match move on
         
           var name = match[0].toUpperCase();
-          console.log("name: " + name);
+//          console.log("name: " + name);
           var j = names[i].indexOf(name);
-          console.log(j);
+//          console.log(j);
         
           var label =  name.replace(/\_/g, ' ') // remove the underscores from the series name  (g for global to replace all) 
-          console.log(label);
+//          console.log(label);
 
           seriesOptions[i][j] = {
             name: label, 
@@ -132,10 +132,11 @@ function success(data) {
           // As we're loading the data asynchronously, we don't know what order it
           // will arrive. So we keep a counter and create the chart when all the data is loaded.
           seriesCounter[i] += 1;
-          console.log(seriesCounter[i])
+//          console.log(seriesCounter[i])
 
-          if (seriesCounter[0] === names[i].length) {
-            createChart();
+          if (seriesCounter[0] === names[i].length && chartCreated === false) {
+              createChart();
+              chartCreated = true;
           }
 
           if (name) break; // if we found a match, stop looking
@@ -152,13 +153,13 @@ function success1(data) {
     data: data
   };
     
-  console.log("i:"+i)
-  console.log(seriesOptions1[i]["name"])
+//  console.log("i:"+i)
+//  console.log(seriesOptions1[i]["name"])
 
   // As we're loading the data asynchronously, we don't know what order it
   // will arrive. So we keep a counter and create the chart when all the data is loaded.
   seriesCounter1 += 1;
-  console.log(seriesCounter1)
+//  console.log(seriesCounter1)
 
 //  if (seriesCounter === namesAll.length) {
 //    createChart();
@@ -166,7 +167,6 @@ function success1(data) {
 }
 
 
-console.log("hi");
 // the list action
 $("#list").on('change', function(){
     console.log("redraw");
