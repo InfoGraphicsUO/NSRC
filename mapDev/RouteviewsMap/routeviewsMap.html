@@ -97,12 +97,12 @@
           </a>
       </li>
       <li><a href="#profile" role="tab" data-toggle="tab">
-            Peering graphs
+            Collectors Graphs
           </a>
       </li>
       <li>
          <a href="#messages" role="tab" data-toggle="tab">
-            Peering graph
+            Regional Graph
           </a>
       </li>
      <!-- <li>
@@ -153,13 +153,14 @@
             </div><!-- end button div -->
             <br/>
             <div class="text-left ">
-                 <!-- RPKI switch -->        
-                <form id="RPKI_switch">
-                    RPKI &nbsp;
-                    <label><input type="radio" name="RPKI_switch" value="-1" checked  onclick="updateRPKIValue()"> all</label>
-                    <label><input type="radio" name="RPKI_switch" value="0" onclick="updateRPKIValue()"> false</label>
-                    <label><input type="radio" name="RPKI_switch" value="1" onclick="updateRPKIValue()"> true</label>
-                </form>     
+
+                <!-- IP switch, the values for v4 and v6 are 4 and 6 to represent the values. -->        
+                <form id="IP_switch">
+                    Collector IP &nbsp;
+                    <label><input type="radio" name="IP_switch" value="-1" checked  onclick="updateIPValue()"> all</label>
+                    <label><input type="radio" name="IP_switch" value="4" onclick="updateIPValue()"> v4 only</label>
+                    <label><input type="radio" name="IP_switch" value="6" onclick="updateIPValue()"> v4 & v6</label>
+                </form>
 
                  <!-- BMP switch -->        
                 <form id="BMP_switch">
@@ -169,13 +170,15 @@
                     <label><input type="radio" name="BMP_switch" value="1" onclick="updateBMPValue()"> true</label>
                 </form>
 
-                 <!-- IP switch, the values for v4 and v6 are 4 and 6 to represent the values. -->        
-                <form id="IP_switch">
-                    Collector IP &nbsp;
-                    <label><input type="radio" name="IP_switch" value="-1" checked  onclick="updateIPValue()"> v4 and v6</label>
-                    <label><input type="radio" name="IP_switch" value="4" onclick="updateIPValue()"> v4 only</label>
-                    <!-- <label><input type="radio" name="IP_switch" value="6" onclick="updateIPValue()"> v6 only</label> -->
-                </form>    
+                 <!-- RPKI switch -->        
+                <form id="RPKI_switch">
+                    RPKI &nbsp;
+                    <label><input type="radio" name="RPKI_switch" value="-1" checked  onclick="updateRPKIValue()"> all</label>
+                    <label><input type="radio" name="RPKI_switch" value="0" onclick="updateRPKIValue()"> false</label>
+                    <label><input type="radio" name="RPKI_switch" value="1" onclick="updateRPKIValue()"> true</label>
+                </form>     
+
+        
               </div>
             </div> <!-- End inner widget -->
           </div> <!-- end ActivityTypeWidget -->
