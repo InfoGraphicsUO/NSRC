@@ -185,55 +185,12 @@ $("#list").on('change', function(){
 });
 
 // ** Load data ** //
-//console.log("1!")
-Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_all_ipv6_peer_count-c.json',
-  success
-);
-//
-Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_all_ipv4_peer_count-c.json',
-  success
-);
-Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_1_ipv6_peer_count-c.json',
-  success
-);
-
-Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_1_ipv4_peer_count-c.json',
-  success
-);
-Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_2_ipv6_peer_count-c.json',
-  success
-);
-
-Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_2_ipv4_peer_count-c.json',
-  success
-);
-
-Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_3_ipv6_peer_count-c.json',
-  success
-);
-
-Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_3_ipv4_peer_count-c.json',
-  success
-);
-
-
-Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_4_ipv6_peer_count-c.json',
-  success
-);
-
-Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_4_ipv4_peer_count-c.json',
-  success
-);
-
-
+    for (var i = 0; i < inputList.length; i++) {
+        var ipv6Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv6_peer_count-c.json';
+        var ipv4Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv4_peer_count-c.json';
+        
+        Highcharts.getJSON(ipv6Str,success);
+        Highcharts.getJSON(ipv4Str,success);
+        
+    }
 
