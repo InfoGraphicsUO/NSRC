@@ -1,7 +1,11 @@
 // **  Adapted from  https://www.highcharts.com/stock/demo/compare **//
 var chartCreated = false;
-const inputList = ["ALL","1","2","3","4","5","6","7"];
-var urls = ["all","1","2","3","4","5","6","7"]; // url list regec. need one per input
+//inputList = ["ALL","1","2","3","4",..."33"];
+var inputList = Array.from(Array(33).keys()).map(String);
+inputList[0] = "ALL";
+//urls = ["all","1","2","3","4",..."10"];
+var urls = inputList.slice(); // url list (a copy of the inputlist, but with lowercase) regex needs one per input
+urls[0] = "all";
 
 var seriesOptions =  [...Array(inputList.length)].map(e => Array(2)), // empty array 3x2. Need one pair per input.
   seriesCounter = [],
