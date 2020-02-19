@@ -1,9 +1,9 @@
 // **  Adapted from  https://www.highcharts.com/stock/demo/compare **//
 
-const inputList = ["ALL","1","2"];
-var urls = ["all","1","2"]; // url list regec. need one per input
+const inputList = ["ALL","1","2","3","4"];
+var urls = ["all","1","2","3","4"]; // url list regec. need one per input
 
-var seriesOptions =  [...Array(3)].map(e => Array(2)), // empty array 3x2. Need one pair per input.
+var seriesOptions =  [...Array(inputList.length)].map(e => Array(2)), // empty array 3x2. Need one pair per input.
   seriesCounter = [],
   names = [...Array(inputList.length)].map(e => Array(2)); // empty array 3x2. Need one pair per input.
 
@@ -77,12 +77,13 @@ function createChart() {
     },
     legend: {
         enabled: true,
-//        align: 'middle',
-//        backgroundColor: '#FCFFC5',
+        align: 'right',
+        backgroundColor: 'rgba(245,245,245,1)',
+//        backgroundColor: '#FF0',
 //        borderColor: 'black',
 //        borderWidth: 2,
-//       layout: 'vertical',
-//       verticalAlign: 'top'
+       layout: 'vertical',
+       verticalAlign: 'middle'
 //        y: 100,
 //        shadow: true
     },
@@ -109,7 +110,12 @@ function success(data) {
           console.log(thisRegEx);
 
 //          var name = this.url.match(/(collector\_all\_ipv6\_peer\_count|collector\_all\_ipv4\_peer\_count)/)[0].toUpperCase();
-          var name = this.url.match(thisRegEx)[0].toUpperCase();
+          var match = this.url.match(thisRegEx)
+          console.log(match);
+        
+          if (match == null) continue; // no match move on
+        
+          var name = match[0].toUpperCase();
           console.log("name: " + name);
           var j = names[i].indexOf(name);
           console.log(j);
@@ -123,17 +129,17 @@ function success(data) {
 
             }
 
-      // As we're loading the data asynchronously, we don't know what order it
-      // will arrive. So we keep a counter and create the chart when all the data is loaded.
-      seriesCounter[i] += 1;
-      console.log(seriesCounter[i])
+          // As we're loading the data asynchronously, we don't know what order it
+          // will arrive. So we keep a counter and create the chart when all the data is loaded.
+          seriesCounter[i] += 1;
+          console.log(seriesCounter[i])
 
-      if (seriesCounter[0] === names[i].length) {
-        createChart();
-      }
+          if (seriesCounter[0] === names[i].length) {
+            createChart();
+          }
 
-      if (name) break; // if we found a match, stop looking
-    }
+          if (name) break; // if we found a match, stop looking
+        }
 }
 
 function success1(data) {
@@ -166,22 +172,14 @@ $("#list").on('change', function(){
     console.log("redraw");
     //alert('f')
     var selVal = $("#list").val();
-    if(selVal == "0" || selVal == '')
-    {
-        collcterChart.series[0].update({name:seriesOptions[0]["name"]});
-        collcterChart.series[0].setData(seriesOptions[0]["data"]);
-        collcterChart.series[1].update({name:seriesOptions[1]["name"]});
-        collcterChart.series[1].setData(seriesOptions[1]["data"]);
+//    if(selVal == "0" || selVal == '')
+//    {
+        collcterChart.series[0].update({name:seriesOptions[selVal][0]["name"]});
+        collcterChart.series[0].setData(seriesOptions[selVal][0]["data"]);
+        collcterChart.series[1].update({name:seriesOptions[selVal][1]["name"]});
+        collcterChart.series[1].setData(seriesOptions[selVal][1]["data"]);
         collcterChart.redraw();
-    }
-    else if(selVal == "1")
-    {
-        collcterChart.series[0].update({name:seriesOptions1[0]["name"]});
-        collcterChart.series[0].setData(seriesOptions1[0]["data"]);
-        collcterChart.series[1].update({name:seriesOptions1[1]["name"]});
-        collcterChart.series[1].setData(seriesOptions1[1]["data"]);
-        collcterChart.redraw();
-    }
+//}
     collcterChart.redraw();
     console.log("redraw");
 });
@@ -189,32 +187,53 @@ $("#list").on('change', function(){
 // ** Load data ** //
 //console.log("1!")
 Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collector_all_ipv6_peer_count-c.json',
+  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_all_ipv6_peer_count-c.json',
   success
 );
 //
 Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collector_all_ipv4_peer_count-c.json',
+  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_all_ipv4_peer_count-c.json',
   success
 );
-//Highcharts.getJSON(
-//  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collector_1_ipv6_peer_count-c.json',
-//  success
-//);
-//
-//Highcharts.getJSON(
-//  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collector_1_ipv4_peer_count-c.json',
-//  success
-//);
-//Highcharts.getJSON(
-//  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collector_1_ipv6_peer_count-c.json',
-//  success
-//);
-//
-//Highcharts.getJSON(
-//  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collector_1_ipv4_peer_count-c.json',
-//  success
-//);
+Highcharts.getJSON(
+  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_1_ipv6_peer_count-c.json',
+  success
+);
+
+Highcharts.getJSON(
+  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_1_ipv4_peer_count-c.json',
+  success
+);
+Highcharts.getJSON(
+  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_2_ipv6_peer_count-c.json',
+  success
+);
+
+Highcharts.getJSON(
+  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_2_ipv4_peer_count-c.json',
+  success
+);
+
+Highcharts.getJSON(
+  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_3_ipv6_peer_count-c.json',
+  success
+);
+
+Highcharts.getJSON(
+  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_3_ipv4_peer_count-c.json',
+  success
+);
+
+
+Highcharts.getJSON(
+  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_4_ipv6_peer_count-c.json',
+  success
+);
+
+Highcharts.getJSON(
+  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_4_ipv4_peer_count-c.json',
+  success
+);
 
 
 
