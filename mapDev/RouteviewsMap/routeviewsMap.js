@@ -1268,6 +1268,15 @@ function activityDetails(featureEvent) {
 		popup.openOn(map);
 	}
 }
+
+activityLayer.on('featureOver', function(featureEvent) {
+	 $('#map').css('cursor', 'pointer', 'important');
+});
+
+activityLayer.on('featureOut', function(featureEvent) {
+	 $('#map').css('cursor', 'all-scroll', 'important');
+});
+
 activityLayer.on('featureClicked', function(featureEvent) {
 	activityDetails(featureEvent);
 });
