@@ -280,7 +280,7 @@ var activityTypesChart = new Highcharts.chart({
                 maxWidth: 200
             }
         }]
-	}
+    }
 });
 
 // end high charts
@@ -311,7 +311,7 @@ if (!L.Browser.mobile) {
 		[80, 225]
 	]);
 	map.setMinZoom(2);
-	map.setMaxZoom(5);
+	map.setMaxZoom(6);
 }
 //centroid for the welcome popup
 var circle = L.circle([-25, 0], {
@@ -567,7 +567,7 @@ var regionsChart = new Highcharts.chart({
                 maxWidth: 250
             }
         }]
-	}
+    }
 });
 var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, region, registry, hyperlink FROM iana_regions`
 var sqlCountryBound = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, rir_region, country, url FROM country_bound`
@@ -1241,7 +1241,7 @@ if (L.Browser.mobile) { // circle sizes on mobile
             marker-width: 18;
           }
           [zoom > 5] {
-            marker-width: 24;
+            marker-width: 22;
           }
         }
         #layer::labels {
@@ -1262,8 +1262,8 @@ if (L.Browser.mobile) { // circle sizes on mobile
               text-dx: 10;
           }
           [zoom > 5] {
-                text-dy: 5.5;
-                text-dx: 5.5;
+                text-dy: 14;
+                text-dx: 14;
           }
             
         }
@@ -1294,6 +1294,10 @@ const popup = L.popup({
 	closeButon: false
 });
 
+//const labelopup = L.popup({
+//    closeButon: false
+//});
+
    
 const popup2 = L.popup({
 	closeButon: false
@@ -1316,8 +1320,23 @@ function activityDetails(featureEvent) {
 	}
 }
 
+var tooltipSpan = document.getElementById('tooltip-span');
+//
+//window.onmousemove = function (e) {
+//    var x = e.clientX,
+//        y = e.clientY;
+//    tooltipSpan.style.top = (y + 20) + 'px';
+//    tooltipSpan.style.left = (x + 20) + 'px';
+//};
+
 activityLayer.on('featureOver', function(featureEvent) {
 	 $('#map').css('cursor', 'pointer', 'important');
+    // for possible tooltip
+//        var x = featureEvent.position.x,
+//            y = featureEvent.position.y;
+//     console.log(x)
+//        tooltipSpan.style.top = (y + 20) + 'px';
+//        tooltipSpan.style.left = (x + 20) + 'px';
 });
 
 activityLayer.on('featureOut', function(featureEvent) {

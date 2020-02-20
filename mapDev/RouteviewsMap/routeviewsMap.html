@@ -55,7 +55,7 @@
   <link rel="stylesheet" href="css/nsrc.css">
 
 
-  
+<!--      <div  class="tooltip"><span id="tooltip-span">TEST</span></div>-->
 </head>
 
 <body>
@@ -81,7 +81,7 @@
 
     <div id="map">
     </div>
-
+    
     
     
 <div id="tools">
@@ -138,7 +138,7 @@
                     <div class="container-fluid ">
                         <div id="widgets" class="col-xs-3 col-sm-3 col-md-3">
                             <div class="widget col-md-12" id="TimeSeriesWidget">
-                                <h1>Collectors by date</h1>
+                                <h1>Installed date</h1>
                                 <!--Pikaday startDatepicker starts here -->
                                 <div class="widget" id="Pikaday" style="border-style: none">
                                     <span style="padding-left: 5px">
@@ -204,7 +204,7 @@
                             </div> <!-- End inner widget -->
                         </div> <!-- end ActivityTypeWidget -->
 
-                        <div class="col-xs-10 col-sm-5 col-md-5">
+                        <div class="col-xs-5 col-sm-5 col-md-5">
                             <div class=" widget col-md-12" id="RegionsWidget">
                                 <h1>Collectors by RIR region</h1>
                                 <div id="regionsChart">
@@ -245,10 +245,7 @@
     </div>
 
 </div> <!-- End Tools -->
-
-
-    
-    
+  
   <script type="sql/html" id="sql_template1">
     WITH 
      data as (

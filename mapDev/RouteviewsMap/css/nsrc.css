@@ -886,3 +886,27 @@ input:checked + .slider:before {
     text-align: center;
     padding: 10px;
 }
+
+/* Label tooltip */
+.tooltip {
+    text-decoration:none;
+    position:absolute;
+    top:0;
+    z-index: 9999999;
+    color:red;
+    background-color: aqua;
+}
+
+.tooltip span {
+    display:none;
+    display:block;
+    color:red;
+    background-color: aqua;
+}
+
+/*
+.tooltip:hover span {
+    display:block;
+    position:fixed;
+    overflow:hidden;
+}*/
