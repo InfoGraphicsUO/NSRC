@@ -139,7 +139,7 @@ var activityTypesChart = new Highcharts.chart({
 		renderTo: 'activityTypesChart',
 		type: 'bar',
 		height: 130,
-		width: 270,
+//		width: 270,
 		spacingBottom: 0,
 		// spacingTop: 0,
 		fontFamily: 'Lato',
@@ -273,6 +273,13 @@ var activityTypesChart = new Highcharts.chart({
 	}],
 	exporting: {
 		enabled: false
+	},
+    responsive: {
+        rules: [{
+            condition: {
+                maxWidth: 200
+            }
+        }]
 	}
 });
 
@@ -423,7 +430,7 @@ var regionsChart = new Highcharts.chart({
 		renderTo: 'regionsChart',
 		type: 'bar',
 		height: 172,
-        width: 300,
+//        width: 300, // now responsive
 		spacingBottom: 0,
 		fontFamily: 'Lato',
 		spacingLeft: 0,
@@ -553,6 +560,13 @@ var regionsChart = new Highcharts.chart({
 	}],
 	exporting: {
 		enabled: false
+	},
+    responsive: {
+        rules: [{
+            condition: {
+                maxWidth: 250
+            }
+        }]
 	}
 });
 var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, region, registry, hyperlink FROM iana_regions`
