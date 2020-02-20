@@ -1124,9 +1124,11 @@ function resetLayerQueryR() {
 
 function resetLayerQueryT() {
 	//console.log("resetting");
-	$('#keyword').val(''); //replace string in search box
+//	$('#keyword').val(''); //replace string in search box
 	calStartDate = null;
 	calEndDate = null;
+    start_timepicker.setDate('1997, 01, 01');
+    end_timepicker.setDate(moment().toDate());
 	runLayerQuery(); // run the layer query (no time involved)
 };
 
