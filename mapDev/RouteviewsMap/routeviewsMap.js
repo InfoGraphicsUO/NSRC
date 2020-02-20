@@ -559,7 +559,7 @@ var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator
 var sqlCountryBound = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, rir_region, country, url FROM country_bound`
 var sqlStateBound = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_admin_1_states`
 var sqlOcean = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_ocean`
-var SQLianapeercountipv4 = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, registry, jan_15_201, feb_15_201, mar_15_201 FROM ianapeercount_pt_2019_ipv4`
+//var SQLianapeercountipv4 = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, registry, jan_15_201, feb_15_201, mar_15_201 FROM ianapeercount_pt_2019_ipv4`
 // background ocean layer 
 var oceansData = new carto.source.SQL(sqlOcean);
 var oceanStyle = new carto.style.CartoCSS(`
@@ -802,49 +802,49 @@ var countryBorderLayer = new carto.layer.Layer(countryBoundDataset, countryBorde
 
 // End country layer
 
-//iana peer count ipV4
-var ianaPV_IV4Dataset = new carto.source.SQL(SQLianapeercountipv4);
-var ianaPV_IV4Style = new carto.style.CartoCSS(`
-        #layer {
-          marker-width: 20;
-          marker-fill: ramp([registry], (` + regionLabelColors + `), ("AFRINIC", "APNIC", "ARIN", "LACNIC", "RIPE NCC"), "=");
-          marker-fill-opacity: 0.7;
-          marker-allow-overlap: true;
-          marker-line-color:  ramp([registry], (` + regionLabelColors + `), ("AFRINIC", "APNIC", "ARIN", "LACNIC", "RIPE NCC"), "=");
-          marker-line-opacity: 1;
-        }
-     `);
-
-var ianaPV_IV4Layer = new carto.layer.Layer(ianaPV_IV4Dataset, ianaPV_IV4Style, {
-	featureClickColumns: ['registry', 'jan_15_201', 'feb_15_201', 'mar_15_201']
-});
-
-//open popup - note featureover is a carto.js function, not a leaflet function.
-function ianaPV_IV4Details(featureEvent) {
-	popup2.setLatLng(featureEvent.latLng);
-	const thisColor = getRegionColor[featureEvent.data.registry];
-//    const bmpBool = ;
-	//      var this_start_date= featureEvent.data.start_date;
-	//      console.log(this_start_date.toLocaleDateString("en-US"))
-	//date formatting conditional on if start and end dates are the same
-	if (featureEvent.data.start_date_string == featureEvent.data.end_date_string) {
-		popup2.setContent("<h4><span style='color:" + thisColor + ";'>" + featureEvent.data.registry + " 2019 peers</span></h4> <img src='img/"+featureEvent.data.registry+"_2019_graph.png' width='250'>");
-                        
-		popup2.openOn(map);
-	}
-}
-ianaPV_IV4Layer.on('featureClicked', function(featureEvent) {
-	ianaPV_IV4Details(featureEvent);
-});
-// close popup. Note, using this method, you can't roll over the popup because it closes
-//ianaPV_IV4Layer.on('featureOut', function(featureEvent) {
-//	//$("#sidebar").css( "opacity", 1);
-//	if (popup2 && map) {
-//		map.closePopup(popup2);
-//	}
+// **  iana peer count ipV4  **
+//var ianaPV_IV4Dataset = new carto.source.SQL(SQLianapeercountipv4);
+//var ianaPV_IV4Style = new carto.style.CartoCSS(`
+//        #layer {
+//          marker-width: 20;
+//          marker-fill: ramp([registry], (` + regionLabelColors + `), ("AFRINIC", "APNIC", "ARIN", "LACNIC", "RIPE NCC"), "=");
+//          marker-fill-opacity: 0.7;
+//          marker-allow-overlap: true;
+//          marker-line-color:  ramp([registry], (` + regionLabelColors + `), ("AFRINIC", "APNIC", "ARIN", "LACNIC", "RIPE NCC"), "=");
+//          marker-line-opacity: 1;
+//        }
+//     `);
+//
+//var ianaPV_IV4Layer = new carto.layer.Layer(ianaPV_IV4Dataset, ianaPV_IV4Style, {
+//	featureClickColumns: ['registry', 'jan_15_201', 'feb_15_201', 'mar_15_201']
 //});
-
-// end ianapeercount ipV4 layer 
+//
+////open popup - note featureover is a carto.js function, not a leaflet function.
+//function ianaPV_IV4Details(featureEvent) {
+//	popup2.setLatLng(featureEvent.latLng);
+//	const thisColor = getRegionColor[featureEvent.data.registry];
+////    const bmpBool = ;
+//	//      var this_start_date= featureEvent.data.start_date;
+//	//      console.log(this_start_date.toLocaleDateString("en-US"))
+//	//date formatting conditional on if start and end dates are the same
+//	if (featureEvent.data.start_date_string == featureEvent.data.end_date_string) {
+//		popup2.setContent("<h4><span style='color:" + thisColor + ";'>" + featureEvent.data.registry + " 2019 peers</span></h4> <img src='img/"+featureEvent.data.registry+"_2019_graph.png' width='250'>");
+//                        
+//		popup2.openOn(map);
+//	}
+//}
+//ianaPV_IV4Layer.on('featureClicked', function(featureEvent) {
+//	ianaPV_IV4Details(featureEvent);
+//});
+//// close popup. Note, using this method, you can't roll over the popup because it closes
+////ianaPV_IV4Layer.on('featureOut', function(featureEvent) {
+////	//$("#sidebar").css( "opacity", 1);
+////	if (popup2 && map) {
+////		map.closePopup(popup2);
+////	}
+////});
+//
+//// end ianapeercount ipV4 layer 
 
 // Regions lablels
 //background regions
@@ -1540,7 +1540,8 @@ oceanLayer.bind('featureOver', function(layer) {
 
 //  Second client that doesn't refresh, just for base layers
 // Add all the layers to the client in the desired order
-client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, ianaPV_IV4Layer, regionsLabelLayer]);
+//client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, ianaPV_IV4Layer, regionsLabelLayer]);
+client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer]);
 
 //    showCities(); // check if cities should be visible or not
 showRegionsF(); // check if regions should be visible or not
