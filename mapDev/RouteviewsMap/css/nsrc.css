@@ -62,11 +62,19 @@ h6 {
   margin: 0px;
   padding: 0px;
 }
-.col-sm-12{
+*/
+
+.col-md-3, .col-md-4, .col-md-5,.container{
   margin: 0px;
   padding: 0px;
 }
-*/
+.col-md-12{
+  margin: 2px;
+  padding: 0px;
+    width: calc(100% - 8px);
+}
+
+
 
 #TimeSeriesWidget{
   margin: 0px 0px 10px 0px;
@@ -329,10 +337,7 @@ roatate pointer
 
 
 #regions_c {
-  vertical-align: middle;
-  margin-top: .6em;
-  padding-bottom: 1em;
-  float: right;
+  padding-bottom: 0.5em;
   font-size: .75em;
 }
 
@@ -342,6 +347,7 @@ roatate pointer
 
 #regionsChart {
   margin-bottom:0;
+  padding-left: 15px;
 }
 
 /*stlye for selected bar on chart*/
@@ -366,7 +372,7 @@ roatate pointer
    width: 965px; /*simulating drupal site */
   z-index: 0;
   border-radius: 8px;
-  height: 60vh;
+  height: 55vh;
   max-height: 600px;
   background-color: #fefefe;
 }
@@ -387,14 +393,14 @@ roatate pointer
   cursor: default;
   flex: 1;
   position:absolute;
-  top: 60vh;
+  top: 55vh;
 /*  width: 100%;*/
    width: 965px; /*simulating drupal site */
   z-index: 1;
   border-radius: 8px;
-  /*height: 30vh;*/
+  height: 45vh;
 /*  max-height: 615px;*/
-*//*  background-color: #fefefe;
+/*  background-color: #fefefe;
 */}
 
 .leaflet-bar a {
@@ -463,13 +469,10 @@ background-color: rgba(255, 250, 250, .85);
   float: left;
   margin-bottom: 0;
   margin-left: 0;
-/*  margin-top:12px;*/
-/*  position: relative;*/
   right: 0;
   top: 0px;
-  padding: 5px 15px;
+  padding: 0px 0px 0px 15px;
   border: none;
-/*  background: rgba(255, 255, 255, 1);*/
 }
 
 
@@ -482,6 +485,21 @@ background-color: rgba(255, 250, 250, .85);
   border-radius: 4px;
   border-color: #ccc;
   vertical-align: bottom;
+}
+
+#search button {
+  height: 26px;
+  margin: 0px 2px;
+ 
+}
+
+#search-toggle-text{
+    line-height:0.9;
+    margin: 0px 12px 0px 2px;
+}
+
+form{
+    padding-left: 15px;
 }
 
 #Pikaday input{
@@ -513,25 +531,14 @@ background-color: rgba(255, 250, 250, .85);
   pointer-events: auto;
 
 }
-/*
-.checkboxes span {
-  vertical-align: top;
-}
-*/
 
-#search {
-    pointer-events: auto;
-}
+input[type=checkbox], input[type=radio]{
+    margin: 0px;
+} 
 
-#search button {
-  height: 26px;
-  margin-top: 2px;
-  margin-left: 0px;
- 
-}
 
 .row {
-   position: relative;
+  position: relative;
   margin-left: 0px!important;
   margin-right: 0px!important;
 }
@@ -584,8 +591,19 @@ a {
   box-shadow: 0 0 15px rgba(255,255,250,0.6);
   border-radius: 3px;
   z-index: 9999;
-   font-family: Lato, "Open sans", Helvetica, Arial, sans-serif;
+  font-family: Lato, "Open sans", Helvetica, Arial, sans-serif;
+}  
+
+
+
+#attribution{
+    font-size: smaller;
+
 }
+
+
+
+
 
 
 
@@ -826,17 +844,29 @@ input:checked + .slider:before {
 .nav-tabs {
     margin: 0;
     padding: 0;
-    border: 0;    
+    border: 0px;    
 }
 .nav-tabs > li > a {
     background: #DADADA;
     border-radius: 0;
-/*    box-shadow: inset 0 -8px 7px -9px rgba(0,0,0,.4),-2px -2px 5px -2px rgba(0,0,0,.4);*/
+    border: 1px; 
+    border-color: transparent;
+    border-bottom-color: #DADADA;
+    padding: 5px;
 }
 .nav-tabs > li.active > a,
-.nav-tabs > li.active > a:hover {
+.nav-tabs > li.active > a:focus{
     background: #F5F5F5;
-/*    box-shadow: inset 0 0 0 0 rgba(0,0,0,.4),-2px -3px 5px -2px rgba(0,0,0,.4);*/
+    border: 1px; 
+    border-color: transparent;
+    border-bottom-color: #F5F5F5;
+}
+
+.nav-tabs > li.active > a:hover{
+    background: #DADADA;
+    border: 1px; 
+    border-color: transparent;
+    border-bottom-color: #DADADA;
 }
 
 /* Tab Content */

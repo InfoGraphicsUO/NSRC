@@ -84,169 +84,167 @@
 
     
     
-<div  id="tools"> <!-- Start TOOLS -->
-    
-    
+<div id="tools">
+    <!-- Start TOOLS -->
+
+
     <div class="container">
-    
-    <!-- Nav tabs -->
-    <ul class="nav nav-tabs" role="tablist">
-      <li class="active">
-          <a href="#home" role="tab" data-toggle="tab">
-            Filter collectors
-          </a>
-      </li>
-      <li><a href="#profile" role="tab" data-toggle="tab">
-            Collectors Graphs
-          </a>
-      </li>
-      <li>
-         <a href="#messages" role="tab" data-toggle="tab">
-            Regional Graph
-          </a>
-      </li>
-     <!-- <li>
-          <a href="#settings" role="tab" data-toggle="tab">
-            tab 4
-          </a>
-      </li> -->
-    </ul>
-        
-    
-    <!-- Tab panes -->
-    <div class="tab-content">
-      <div class="tab-pane fade active in" id="home">
-          <div class="widget" id="this" >
-          <div  class="container-fluid " >   
-          <div  id="widgets"  class="col-xs-3 col-sm-3 col-md-3" >
-          <div class="widget col-md-12" id="TimeSeriesWidget">
-              <h1>Collectors by date</h1>
-              <!--Pikaday startDatepicker starts here -->
-               <div class="widget" id="Pikaday" style="border-style: none">
-                  <span style="padding-left: 5px">
-                  <label for="startdatetimepicker">From:</label>
-                  <input type="text" id="startdatetimepicker"> </span>
-               </div>      <!--Pikaday startDatepicker ends here -->        
 
-                <!--Pikaday endDatepicker starts here -->
-                <div class="widget" id="Pikaday" style="border-style: none">
-                        <span style="padding-left: 5px"></span>
-                        <label for="enddatetimepicker" style="margin-right: 18px">To:</label>
-                        <input type="text" id="enddatetimepicker">
-                </div> <!--Pikaday endDatepicker end here -->
-              </div> <!-- End Time Series Widget -->
-             
-            <div class="widget col-md-12" id="activity-count-widget">
-              <h1><span class="activity-count" id="activity-count-result">X</span> visible <span class="js-activity-count" id="activity-count-tense">collectors</span>
-              </h1>
+        <div id="search" class="pull-right">
+            <div class="dropdown pull-right">
+                <button class="btn btn-default btn-sm" style="float: right;">Save Map</button>
+                <div class="dropdown-content">
+                    <a onclick="takeScreenShot('png')">PNG</a>
+                    <a onclick="takeScreenShot('pdf')">PDF</a>
+                </div> &nbsp;
+
+            </div>
+            <a href="javascript:resetLayerQueryS();">
+                <button type="button" class="btn btn-default btn-sm pull-right" style="color:'white';">Reset</button>
+            </a>
+
+            <span class="pull-right" id="search-toggle-text"> Maintain filters<br>during search </span>
+            <input type="checkbox" id="resetWidgets" class="pull-right">
+
+            <button id="searchButton" type="button" class="btn btn-default btn-sm pull-right" onclick="setKeyword()"><i class="fas fa-search"></i></button>
+
+            <input id="keyword" class="js-keyword pull-right" type="keyword" placeholder="Search collectors by name or IP...">&nbsp;
+
+        </div>
+
+
+        <!-- Nav tabs -->
+        <ul class="nav nav-tabs" role="tablist">
+            <li class="active">
+                <a href="#home" role="tab" data-toggle="tab">
+                    Filter collectors
+                </a>
+            </li>
+            <li><a href="#profile" role="tab" data-toggle="tab">
+                    Collectors graphs
+                </a>
+            </li>
+            <li>
+                <a href="#messages" role="tab" data-toggle="tab">
+                    Regional graph
+                </a>
+            </li>
+        </ul>
+
+        <!-- Tab panes -->
+        <div class="tab-content">
+            <div class="tab-pane fade active in" id="home">
+                <div class="widget" id="this">
+                    <div class="container-fluid ">
+                        <div id="widgets" class="col-xs-3 col-sm-3 col-md-3">
+                            <div class="widget col-md-12" id="TimeSeriesWidget">
+                                <h1>Collectors by date</h1>
+                                <!--Pikaday startDatepicker starts here -->
+                                <div class="widget" id="Pikaday" style="border-style: none">
+                                    <span style="padding-left: 5px">
+                                        <label for="startdatetimepicker">From:</label>
+                                        <input type="text" id="startdatetimepicker"> </span>
+                                </div>
+                                <!--Pikaday startDatepicker ends here -->
+
+                                <!--Pikaday endDatepicker starts here -->
+                                <div class="widget" id="Pikaday" style="border-style: none">
+                                    <span style="padding-left: 5px"></span>
+                                    <label for="enddatetimepicker" style="margin-right: 18px">To:</label>
+                                    <input type="text" id="enddatetimepicker">
+                                </div>
+                                <!--Pikaday endDatepicker end here -->
+                            </div> <!-- End Time Series Widget -->
+
+                            <div class="widget col-md-12" id="activity-count-widget">
+                                <h1><span class="activity-count" id="activity-count-result">X</span><br> visible <span class="js-activity-count" id="activity-count-tense">collectors</span>
+                                </h1>
+                            </div>
+                        </div>
+
+
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class=" widget col-md-12" id="ActivityTypeWidget">
+                                <h1>Type of collector</h1>
+                                <div id="activityTypesChart">
+                                    <!-- chart goes here -->
+                                </div>
+                                <div class="buttonDiv">
+                                    <a href="javascript:resetLayerQueryA();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
+                                </div><!-- end button div -->
+                                <br />
+                                <div class="text-left">
+
+                                    <!-- IP switch, the values for v4 and v6 are 4 and 6 to represent the values. -->
+                                    <form id="IP_switch">
+                                        Collector IP &nbsp;
+                                        <label><input type="radio" name="IP_switch" value="-1" checked onclick="updateIPValue()"> all</label>
+                                        <label><input type="radio" name="IP_switch" value="4" onclick="updateIPValue()"> v4 only</label>
+                                        <label><input type="radio" name="IP_switch" value="6" onclick="updateIPValue()"> v6 available</label>
+                                    </form>
+
+                                    <!-- BMP switch -->
+                                    <form id="BMP_switch">
+                                        BMP &nbsp;
+                                        <label><input type="radio" name="BMP_switch" value="-1" checked onclick="updateBMPValue()"> all</label>
+                                        <label><input type="radio" name="BMP_switch" value="0" onclick="updateBMPValue()"> false</label>
+                                        <label><input type="radio" name="BMP_switch" value="1" onclick="updateBMPValue()"> true</label>
+                                    </form>
+
+                                    <!-- RPKI switch -->
+                                    <form id="RPKI_switch">
+                                        RPKI &nbsp;
+                                        <label><input type="radio" name="RPKI_switch" value="-1" checked onclick="updateRPKIValue()"> all</label>
+                                        <label><input type="radio" name="RPKI_switch" value="0" onclick="updateRPKIValue()"> false</label>
+                                        <label><input type="radio" name="RPKI_switch" value="1" onclick="updateRPKIValue()"> true</label>
+                                    </form>
+
+
+                                </div>
+                            </div> <!-- End inner widget -->
+                        </div> <!-- end ActivityTypeWidget -->
+
+                        <div class="col-xs-10 col-sm-5 col-md-5">
+                            <div class=" widget col-md-12" id="RegionsWidget">
+                                <h1>Collectors by RIR region</h1>
+                                <div id="regionsChart">
+                                    <!-- chart goes here -->
+                                </div>
+                                <div class="buttonDiv">
+                                    <a href="javascript:resetLayerQueryR();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
+                                </div>
+                                <div class="bottomleft" id="regions_c">
+                                    <input checked="true" id="showRegions" name="showRegions" onclick="showRegionsF();" type="checkbox"> Toggle regions
+                                </div>
+                                                        
+                            </div> <!-- End inner widget -->
+                            <div id="attribution"><br><br>Interactive map created by <a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab</a> <br>Powered by <a href="https://carto.com/developers/carto-js/v3/">CARTO</a> | <a href="https://www.highcharts.com/">HighCharts</a> | <a href="https://leafletjs.com/">Leaflet</a>
+                        </div>
+
+                        </div><!-- End RegionsWidget -->
+                                                    
+                    </div><!-- End Widgets -->
+
+                </div> <!-- container fluid -->
+
             </div>
 
-          </div>  
-                            
-        
-
-          <div class="col-xs-4 col-sm-4 col-md-4" >
-           <div class=" widget col-md-12" id="ActivityTypeWidget">
-            <h1>Type of collector</h1>
-            <div id="activityTypesChart">
-              <!-- chart goes here -->
+            <div class="tab-pane fade" id="profile">
+                <iframe src="CollectorCounts.html" frameborder='0'></iframe>
             </div>
-            <div class="buttonDiv">
-                <a href="javascript:resetLayerQueryA();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
-            </div><!-- end button div -->
-            <br/>
-            <div class="text-left ">
 
-                <!-- IP switch, the values for v4 and v6 are 4 and 6 to represent the values. -->        
-                <form id="IP_switch">
-                    Collector IP &nbsp;
-                    <label><input type="radio" name="IP_switch" value="-1" checked  onclick="updateIPValue()"> all</label>
-                    <label><input type="radio" name="IP_switch" value="4" onclick="updateIPValue()"> v4 only</label>
-                    <label><input type="radio" name="IP_switch" value="6" onclick="updateIPValue()"> v4 & v6</label>
-                </form>
-
-                 <!-- BMP switch -->        
-                <form id="BMP_switch">
-                    BMP &nbsp;
-                    <label><input type="radio" name="BMP_switch" value="-1" checked  onclick="updateBMPValue()"> all</label>
-                    <label><input type="radio" name="BMP_switch" value="0" onclick="updateBMPValue()"> false</label>
-                    <label><input type="radio" name="BMP_switch" value="1" onclick="updateBMPValue()"> true</label>
-                </form>
-
-                 <!-- RPKI switch -->        
-                <form id="RPKI_switch">
-                    RPKI &nbsp;
-                    <label><input type="radio" name="RPKI_switch" value="-1" checked  onclick="updateRPKIValue()"> all</label>
-                    <label><input type="radio" name="RPKI_switch" value="0" onclick="updateRPKIValue()"> false</label>
-                    <label><input type="radio" name="RPKI_switch" value="1" onclick="updateRPKIValue()"> true</label>
-                </form>     
-
-        
-              </div>
-            </div> <!-- End inner widget -->
-          </div> <!-- end ActivityTypeWidget -->
-
-          <div class="col-xs-10 col-sm-5 col-md-5" >
-          <div class=" widget col-md-12" id="RegionsWidget">
-            <h1>Collectors by RIR region</h1>
-            <div id="regionsChart">
-              <!-- chart goes here -->
+            <div class="tab-pane fade" id="messages">
+                <iframe src="HighStockEx.html" frameborder='0'></iframe>
             </div>
-            <div class="buttonDiv">
-              <a href="javascript:resetLayerQueryR();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
-            </div>
-            <div class="bottomleft" id="regions_c">
-              <input checked="true" id="showRegions" name="showRegions" onclick="showRegionsF();" type="checkbox"> Toggle regions 
-            </div>
-            </div> <!-- End inner widget -->
-          </div><!-- End RegionsWidget -->
-        </div><!-- End Widgets -->
-    </div> <!-- container fluid -->
-
-      </div>
-    
-      <div class="tab-pane fade" id="profile">
-          <iframe src="CollectorCounts.html" frameborder='0'></iframe> 
-      </div>
-
-      <div class="tab-pane fade" id="messages">
-           <iframe src="HighStockEx.html" frameborder='0'></iframe> 
-      </div>
-<!--      <div class="tab-pane fade" id="settings">
+            <!--      <div class="tab-pane fade" id="settings">
           <h2>Settings Content Goes Here</h2>
       </div>
 -->
+        </div>
+
     </div>
-    
-</div>
-    
-	 <!-- <div class="widget widget-formula" id="numActivityWidget" style="max-width: 200px"> -->
- 
-   <div id="search" class="col-md-12" > 
-<!--        <div id="search-tools-inner">
- -->        
-     <!-- <div id="search" class="col-4" > -->
-            <input id="keyword" class="js-keyword" type="keyword" placeholder="Search collectors by name or IP...">&nbsp;
 
-            <button id= "searchButton" type="button" class="btn btn-default btn-sm" onclick="setKeyword()"><i class="fas fa-search"></i></button>
-			<!--  <div class="checkboxes"> -->
-               <input type="checkbox" id="resetWidgets"><span> Maintain filters during search</span>
-          <!-- </div> -->
-            <a href="javascript:resetLayerQueryS();">
-              <button type="button" class="btn btn-default btn-sm" style="color: 'white'; float: right;">Reset</button>
-            </a>
-           <div class="dropdown" style="float:right; margin-left:2px;">
-            <button class="btn btn-default btn-sm" style="float: right;">Save Map</button>
-            <div class="dropdown-content">
-            <a onclick="takeScreenShot('png')">PNG</a>
-            <a onclick="takeScreenShot('pdf')">PDF</a>
-            </div>
-          </div>
-          <a href="" id='download'></a>
-   </div>
-
-
-    </div> <!-- End Tools -->
+</div> <!-- End Tools -->
 
 
     

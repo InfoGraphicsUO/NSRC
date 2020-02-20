@@ -410,12 +410,13 @@ var client2 = new carto.Client({
 var attr = L.control({
 	position: 'bottomright'
 });
-attr.onAdd = function(map) {
-	var div = L.DomUtil.create('attr', 'attr');
-	div.innerHTML = 'Interactive map created by <a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab, Department of Geography</a> | <a href="https://carto.com/developers/carto-js/v3/">CARTO.js</a> | <a href="https://www.highcharts.com/">HighCharts</a> | <a href="https://leafletjs.com/">Leaflet</a>'
-	return div;
-};
-attr.addTo(map);
+// Map attribution
+//attr.onAdd = function(map) {
+//	var div = L.DomUtil.create('attr', 'attr');
+//	div.innerHTML = 'Interactive map created by <a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab, Department of Geography</a> | <a href="https://carto.com/developers/carto-js/v3/">CARTO.js</a> | <a href="https://www.highcharts.com/">HighCharts</a> | <a href="https://leafletjs.com/">Leaflet</a>'
+//	return div;
+//};
+//attr.addTo(map);
 var regionsChart = new Highcharts.chart({
 	chart: {
 		reflow: false,
