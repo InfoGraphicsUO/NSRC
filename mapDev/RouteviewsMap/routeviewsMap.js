@@ -644,6 +644,15 @@ var countryStyle = new carto.style.CartoCSS(`
                       text-line-spacing:3;
                     }
             }
+            [name="United States of America"]{
+                [zoom>=4]{
+                        text-wrap-width: 70;
+                        text-label-position-tolerance: 100;
+                        text-placement-type: dummy;
+                        text-dy: -35;
+                        text-dx: 0;
+                    }
+            }
             [name="Brazil"]{
                text-placement-type: dummy;
                text-dy: -20;
@@ -890,7 +899,6 @@ regionsLabelStyle = new carto.style.CartoCSS(`
                 text-dx: -1060;
               }
              [zoom >= 5]{
-                 text-size: 17;
                 text-dy: -2700;
                 text-dx: -2160;
               }
@@ -1219,6 +1227,29 @@ if (L.Browser.mobile) { // circle sizes on mobile
           [zoom > 5] {
             marker-width: 24;
           }
+        }
+        #layer::labels {
+          text-name: [label];
+          text-face-name: 'DejaVu Sans Book';
+          text-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
+          text-size: 12;
+          text-halo-radius: 0.75;
+          text-halo-fill:white ;
+          text-placement-type: simple;
+          text-placements: "NW,SW,NE,SE,N,S,E,W";
+          text-label-position-tolerance: 50;
+          text-dy: 5.5;
+          text-dx: 5.5;
+          [zoom > 3] {
+              text-size: 14;
+              text-dy: 10;
+              text-dx: 10;
+          }
+          [zoom > 5] {
+                text-dy: 5.5;
+                text-dx: 5.5;
+          }
+            
         }
 
       `);
