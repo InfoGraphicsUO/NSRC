@@ -1,8 +1,8 @@
 var takeScreenShot = function(fileType) {
 	// of dates are untouched they are null
 	if (calStartDate == null || calEndDate == null) {
-		calStartDate = 1990;
-		calEndDate = 2019;
+		calStartDate = 1996;
+		calEndDate = 2030;
 	}
 	//region string
 	var regions = '';
@@ -1614,7 +1614,7 @@ var aStartDate;
 var start_timepicker = new Pikaday({
 	field: document.getElementById('startdatetimepicker'),
 	//            defaultDate: moment().toDate(), // uses today
-	defaultDate: new Date('2010, 01, 01'),
+	defaultDate: new Date('1997, 01, 01'),
 	firstDay: 0,
 	setDefaultDate: true,
 	//minDate: moment().toDate(),  // uses today

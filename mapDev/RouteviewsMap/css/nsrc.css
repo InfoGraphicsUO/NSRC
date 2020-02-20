@@ -69,8 +69,9 @@ h6 {
 */
 
 #TimeSeriesWidget{
-  margin: 0px;
-  padding: 10px;
+  margin: 0px 0px 10px 0px;
+  padding: 0px 10px 0px 10px;
+    
 }
 
 #this{
@@ -109,13 +110,6 @@ label{
   background: rgb(244, 244, 244);
     margin-bottom: 5px;
     pointer-events:visible;
-/*    z-index: 0;*/
-
-/*
-  margin-bottom: 5px;
-  margin-left: 5px;
-*/
-/*  margin-left: 25px;*/
   border: 1px solid #ddd;
   position: relative;
 }
@@ -124,18 +118,6 @@ label{
   position:static ;
 }
   
-/*
-#RegionsWidget h1 {
-  margin: .5em;
-  font-weight: 700;
-}
-
-#TimeSeriesWidget h1 {
-  margin: .5em;
-  font-weight: 700;
-}
-*/
-
 #search h1 {
   margin-bottom: .1em;
   font-weight: 700;
@@ -171,7 +153,7 @@ label{
 }
   
 
-#numActivityWidget{
+#numActivityWidget, #activity-count-widget{
   border-radius: 8px;
   color: #222222;
   text-align: center;
@@ -226,9 +208,14 @@ label{
 }
 */
 
-#activity-count{
-  font-size: 2em;
-  margin-bottom: .25em;
+#activity-count-result{
+  font-size: 1.5em;
+  margin: 2em !important;
+  padding-bottom: 10px !important;
+}
+
+#activity-count-widget{
+  padding-bottom: 10px !important;
 }
 
 #numActivityWidget {
@@ -726,10 +713,6 @@ and (max-device-width : 480px){
     #map {
       height: 60vh;
     }
-    
-/*    .widget{
-        background: rgba(255, 250, 250, .95);
-    }*/
 }
 
 

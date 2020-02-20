@@ -121,7 +121,6 @@
           <div  id="widgets"  class="col-xs-3 col-sm-3 col-md-3" >
           <div class="widget col-md-12" id="TimeSeriesWidget">
               <h1>Collectors by date</h1>
-              <i>Note: collectors currently use 'dummy data' from 2010-2019</i>
               <!--Pikaday startDatepicker starts here -->
                <div class="widget" id="Pikaday" style="border-style: none">
                   <span style="padding-left: 5px">
@@ -136,10 +135,14 @@
                         <input type="text" id="enddatetimepicker">
                 </div> <!--Pikaday endDatepicker end here -->
               </div> <!-- End Time Series Widget -->
-              <h1><span class="js-activity-count" id="activity-count-result">X</span> visible <span class="js-activity-count" id="activity-count-tense">collectors</span>
+             
+            <div class="widget col-md-12" id="activity-count-widget">
+              <h1><span class="activity-count" id="activity-count-result">X</span> visible <span class="js-activity-count" id="activity-count-tense">collectors</span>
               </h1>
+            </div>
 
           </div>  
+                            
         
 
           <div class="col-xs-4 col-sm-4 col-md-4" >
