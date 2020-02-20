@@ -115,7 +115,7 @@ label{
 }
     
 .widget {
-  background: rgb(244, 244, 244);
+  background: white;
   margin-bottom: 5px;
   pointer-events:visible;
   border: 1px solid #ddd;
@@ -401,7 +401,7 @@ roatate pointer
   border-radius: 8px;
   height: 45vh;
 /*  max-height: 615px;*/
-  background-color: #f4f4f4;
+  background-color: white;
 }
 
 .container{
@@ -498,9 +498,15 @@ background-color: rgba(255, 250, 250, .85);
  
 }
 
+#resetWidgets{
+        margin: 4px 0 0;
+}
+
 #search-toggle-text{
+    font-size: small;
     line-height:0.9;
     margin: 0px 25px 0px 2px;
+    color: dimgray;
 }
 
 form{
@@ -531,7 +537,7 @@ form{
 }
 
 .checkboxes input {
-  vertical-align: top;
+  vertical-align: middle;
   padding: 0px;
   pointer-events: auto;
 
@@ -848,7 +854,7 @@ input:checked + .slider:before {
     
 }
 .nav-tabs > li > a {
-    background: #DADADA;
+    background: #f4f4f4;
     border-radius: 0;
     border: 1px; 
     border-color: transparent;
@@ -857,22 +863,22 @@ input:checked + .slider:before {
 }
 .nav-tabs > li.active > a,
 .nav-tabs > li.active > a:focus{
-    background: #F5F5F5;
+    background: white;
     border: 1px; 
     border-color: transparent;
-    border-bottom-color: #F5F5F5;
+    border-bottom-color: white;
 }
 
 .nav-tabs > li.active > a:hover{
-    background: #DADADA;
+    background: #f4f4f4;
     border: 1px; 
     border-color: transparent;
-    border-bottom-color: #DADADA;
+    border-bottom-color: #f4f4f4;
 }
 
 /* Tab Content */
 .tab-pane {
-    background: #F5F5F5;
+    background: white;
 /*    box-shadow: 0 0 4px rgba(0,0,0,.4);*/
     border-radius: 0;
     text-align: center;
