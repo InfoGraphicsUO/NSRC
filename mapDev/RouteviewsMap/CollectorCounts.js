@@ -43,7 +43,7 @@ for (var i = 0; i < names.length; i++) {
 
 
 Highcharts.setOptions({
-//    colors: ['#C3ACBA', '#866178', '#bbb794', '#6f6b47', '#8AC9C1', '#3b7f77', '#EFD492', '#d9a320', '#F9CCA8', '#ef7819', '#777'],
+    colors: ['#c40233','#2437c6' ],
     dateFormat: 'YYYY/mm/dd',
 	useUTC: false
 });
