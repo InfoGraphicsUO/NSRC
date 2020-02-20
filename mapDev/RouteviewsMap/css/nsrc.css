@@ -116,8 +116,8 @@ label{
     
 .widget {
   background: rgb(244, 244, 244);
-    margin-bottom: 5px;
-    pointer-events:visible;
+  margin-bottom: 5px;
+  pointer-events:visible;
   border: 1px solid #ddd;
   position: relative;
 }
@@ -129,11 +129,6 @@ label{
 #search h1 {
   margin-bottom: .1em;
   font-weight: 700;
-}
-
-
-.widget-formula .result {
-  font-size: 2em;
 }
 
 .btn .btn-default .btn-sm{
@@ -225,22 +220,22 @@ label{
 #activity-count-widget{
   padding-bottom: 10px !important;
 }
+/*
 
 #numActivityWidget {
-  /*max-height: 4.4em;*/
-/*
-  padding: 10px 10px;
-  padding-top: 15px;
-*/
   z-index: 1000!important;
 }
+*/
 
-#numActivityWidget p {
-  margin-top: -.5em;
+#infoWidget{
+  pointer-events:visible;
+  position: relative;
+  z-index: 1000!important;
+  width: 200px;  
+  
 }
 
 /* info button */ 
-
 .infoButton {
     background-color: transparent;
     color: darkgray !important;
@@ -361,6 +356,12 @@ roatate pointer
 .leaflet-control {
   float: left;
   clear: both;
+
+}
+
+.leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar {
+    border: 1px solid rgba(0,0,0,0.2);
+    border-radius: 3px;
 }
 
 #map {
@@ -400,8 +401,12 @@ roatate pointer
   border-radius: 8px;
   height: 45vh;
 /*  max-height: 615px;*/
-/*  background-color: #fefefe;
-*/}
+  background-color: #f4f4f4;
+}
+
+.container{
+   height: 45vh; 
+}
 
 .leaflet-bar a {
   display: inline-block!important;
@@ -495,7 +500,7 @@ background-color: rgba(255, 250, 250, .85);
 
 #search-toggle-text{
     line-height:0.9;
-    margin: 0px 12px 0px 2px;
+    margin: 0px 25px 0px 2px;
 }
 
 form{
@@ -601,16 +606,10 @@ a {
 
 }
 
-
-
-
-
-
-
 iframe {
     display: block; 
     width: 100%; 
-    height: calc(40vh - 120px); 
+    height: calc(45vh); 
     border: none;
 }
 
@@ -729,7 +728,7 @@ and (max-device-width : 480px){
     }
     
     #map {
-      height: 60vh;
+      height: 40vh;
     }
 }
 
@@ -844,7 +843,9 @@ input:checked + .slider:before {
 .nav-tabs {
     margin: 0;
     padding: 0;
-    border: 0px;    
+    border: 0px;  
+    background-color: white;
+    
 }
 .nav-tabs > li > a {
     background: #DADADA;
