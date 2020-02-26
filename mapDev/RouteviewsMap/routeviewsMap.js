@@ -334,11 +334,11 @@ var ver = match ? parseInt(match[1]) : 0;
 if (thisBRowser > 0 && ver == 64) {
 	circle.bindPopup("<h4>It looks like your Firefox is out of date. The map filter tools may not work correctly.<br>Please restart Firefox to update to the latest version.</h4>").openPopup();
 } else {
-	circle.bindPopup("<h3>Map info and instructions</h3><h4><p>This map is interactive. Zoom using a mouse or the zoom buttons.</p><p><b>Click</b> the small points for individual collector details.</p><p><b>Filter</b> collectors shown on the map by interacting with the <b>Filter collectors</b> tab. To select multiple, hold down <small><b>SHIFT</b></small> then click multiple bars from the graph.</p><p><b>Search</b> for collectors by name (such as <i>gixa</i>).</p> <p><b>Interact</b> with the historical timelines in <b>Collectors graphs</b> and <b>Regional graph</b> tabs. Customize the extent at the bottom of the graph or filter the zoom and years presented manually.</p> <p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>", customOptions)
+	circle.bindPopup("<h3>Map info and instructions</h3><h4><p>This map is interactive. Zoom using a mouse or the zoom buttons.</p><p><b>Click</b> individual collectors for details.</p><p><b>Filter</b> collectors shown on the map by clicking the graphs or selecting toggles on the <b>Filter collectors</b> tab. To select multiple graph values, hold down <small><b>SHIFT</b></small> then click multiple bars.</p><p><b>Search</b> for collectors by IP or name (such as <i>gixa</i>).</p> <p>Interact with the historical timelines in <b>Collectors graphs</b> and <b>Regional graph</b> tabs. Customize the extent at the bottom of the graph or filter the zoom and dates presented manually.</p> <p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>", customOptions)
     //info window not open by default
-//	if (!L.Browser.mobile) { // open the welcome window on desktop only
-//		circle.openPopup();
-//	}
+	if (!L.Browser.mobile) { // open the welcome window on desktop only
+		circle.openPopup();
+	}
 }
 
 function openInfo() {
@@ -1309,15 +1309,15 @@ function activityDetails(featureEvent) {
 	popup.setLatLng(featureEvent.latLng);
 	const thisColor = getTypeColor[featureEvent.data.type];
     var data = featureEvent.data;
-	// set up email content
-	var emailTo = "help@routeviewer.com"
-	var emailSub = 'RouteViews Peering Request'
-	var emailBod = 'Hello RouteViews,%0A%0AWe would like to peer with you at ' + data.name + '%0A%0A---Peering Information---' + '%0AOrganization Name: '+ '%0AEmail address: ' + '%0AAS%23: ' + '%0AIPv4: ' + '%0AIPv6: ' +'%0A%0A---RouteViews Collector Information---' + '%0ARouteViews AS%23: 6477 ' + '%0APeeringDB Entry: https://www.peeringdb.com/net/3367' + '%0ACollector IPv4: ' + data.ipv4 + '%0ACollector IPv6: ' + data.ipv6 
 
-	if (data.start_date_string == data.end_date_string) {
-		popup.setContent("<h4><span style='color:" + thisColor + ";'>Host: " + data.name + "</span></h4>" +"<h5>Installed: "+ data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ data.type + "</span></h5>" + "<h5>Region: " + data.rir_region + " <br>Country: " + data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif' height='10px'" + "</h5>" + "<h5>Collector:<br> &nbsp;&nbsp;IPV4: "+ data.ipv4 + "<br>&nbsp;&nbsp;IPV6: " + data.ipv6 + "</h5> <h5>BMP: " + Boolean(data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org?subject=" + emailSub + '&body=' + emailBod + "' target='_blank'>Send custom peer request</a> </h5>");
-		popup.openOn(map);
-	}
+    var BGPlink = "<a href='http://archive.routeviews.org/" + data.name + "/bgpdata/' target='_blank' title='Open BGPdata page'>"+ data.name +"</a>";
+	// set up email content
+	var emailTo = "help@routeviewer.com";
+	var emailSub = 'RouteViews Peering Request';
+	var emailBod = 'Hello RouteViews,%0A%0AWe would like to peer with you at ' + data.name + '%0A%0A---Peering Information---' + '%0AOrganization Name: '+ '%0AEmail address: ' + '%0AAS%23: ' + '%0AIPv4: ' + '%0AIPv6: ' +'%0A%0A---RouteViews Collector Information---' + '%0ARouteViews AS%23: 6477 ' + '%0APeeringDB Entry: https://www.peeringdb.com/net/3367' + '%0ACollector IPv4: ' + data.ipv4 + '%0ACollector IPv6: ' + data.ipv6;
+
+	popup.setContent("<h4>Host: " + BGPlink + "</span></h4>" +"<h5>Installed: "+ data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ data.type + "</span></h5>" + "<h5>Region: " + data.rir_region + " <br>Country: " + data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif' height='10px'" + "</h5>" + "<h5>Collector:<br> &nbsp;&nbsp;IPV4: "+ data.ipv4 + "<br>&nbsp;&nbsp;IPV6: " + data.ipv6 + "</h5> <h5>BMP: " + Boolean(data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org?subject=" + emailSub + '&body=' + emailBod + "' target='_blank'>Send custom peer request</a> </h5>");
+	popup.openOn(map);
 }
 
 var tooltipSpan = document.getElementById('tooltip-span');
