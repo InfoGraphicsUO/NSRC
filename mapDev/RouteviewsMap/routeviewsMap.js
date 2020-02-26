@@ -310,23 +310,28 @@ if (!L.Browser.mobile) {
 		[-90, -225],
 		[80, 225]
 	]);
-	map.setMinZoom(2);
+	map.setMinZoom(1);
 	map.setMaxZoom(6);
 }
-//centroid for the welcome popup
-var circle = L.circle([-25, 0], {
-	color: 'transparent',
-	fillColor: 'transparent',
-	fillOpacity: 0,
-	radius: 1
-}).addTo(map);
-var customOptions = {
-	autoClose: false,
-	className: 'welcomePopup'
-}
+
 // new pane so welcome popups tays over other popups
 map.createPane('welcome');
 map.getPane('welcome').style.zIndex = 999999; // standard popup pane in Z-index 700
+
+//centroid for the welcome popup
+var circle = L.circle([-35, 0], {
+	color: 'transparent',
+	fillColor: 'transparent',
+	fillOpacity: 0,
+	radius: 1,
+	pane: 'welcome'
+}).addTo(map);
+var customOptions = {
+	autoClose: false,
+	className: 'welcomePopup',
+	pane: 'welcome'
+}
+
 // get firefox version to check for 
 var thisBRowser = navigator.userAgent.indexOf("Firefox");
 var match = navigator.userAgent.match(/Firefox\/([0-9]+)\./);
@@ -1597,17 +1602,13 @@ regionsLayer.bind('featureOver', function(layer) {
 	$('#map').css('cursor', 'all-scroll');
 });
 
-
-
 countryBoundLayer.bind('featureOver', function(layer) {
 	$('#map').css('cursor', 'all-scroll');
 });
 
-
 countryBorderLayer.bind('featureOver', function(layer) {
 	$('#map').css('cursor', 'all-scroll');
 });
-
 
 oceanLayer.bind('featureOver', function(layer) {
 	$('#map').css('cursor', 'all-scroll');
