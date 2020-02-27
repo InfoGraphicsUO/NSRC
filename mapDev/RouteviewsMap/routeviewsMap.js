@@ -135,7 +135,7 @@ var username = 'infographics';
 var previousPoint = null;
 var activityTypesChart = new Highcharts.chart({
 	chart: {
-		reflow: false,
+		reflow: true,
 		renderTo: 'activityTypesChart',
 		type: 'bar',
 		height: 130,
@@ -431,7 +431,7 @@ var attr = L.control({
 //attr.addTo(map);
 var regionsChart = new Highcharts.chart({
 	chart: {
-		reflow: false,
+		// reflow: false,
 		renderTo: 'regionsChart',
 		type: 'bar',
 		height: 172,
