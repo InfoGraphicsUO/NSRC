@@ -26,6 +26,10 @@ function createChart() {
 //          return (this.value > 0 ? ' + ' : '') + this.value + '%';
 //        }
 //      },
+      title: {
+            enabled: true,
+            text: 'Peer count'
+            },
       plotLines: [{
         value: 0,
         width: 2,
@@ -46,7 +50,10 @@ function createChart() {
 //        borderColor: 'black',
 //        borderWidth: 2,
        layout: 'vertical',
-       verticalAlign: 'middle'
+       verticalAlign: 'middle',
+       itemStyle: {
+            fontFamily: 'Montserrat'
+        }
 //        y: 100,
 //        shadow: true
     },

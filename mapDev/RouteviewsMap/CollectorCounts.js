@@ -66,6 +66,11 @@ function createChart() {
 //          return (this.value > 0 ? ' + ' : '') + this.value + '%';
 //        }
 //      },
+      title: {
+            enabled: true,
+            text: 'Peer count'
+            },
+      allowDecimals: false,
       plotLines: [{
         value: 0,
         width: 2,
@@ -87,7 +92,11 @@ function createChart() {
 //        borderColor: 'black',
 //        borderWidth: 2,
        layout: 'vertical',
-       verticalAlign: 'middle'
+       verticalAlign: 'middle',
+       reversed: true,
+       itemStyle: {
+            fontFamily: 'Montserrat'
+        }
 //        y: 100,
 //        shadow: true
     },
@@ -125,13 +134,15 @@ function success(data) {
 //          console.log(j);
         
           var label =  name.replace(/\_/g, ' ') // remove the underscores from the series name  (g for global to replace all) 
+          label =  label.replace(/\PEER COUNT/g, '') // shorten the label (remove "PEER COUNT")
+          label =  label.replace(/\COLLECTOR ALL/g, 'ALL COLLECTORS') // shorten the label (remove "PEER COUNT")
 //          console.log(label);
 
           seriesOptions[i][j] = {
             name: label, 
             data: data
 
-            }
+          }
 
           // As we're loading the data asynchronously, we don't know what order it
           // will arrive. So we keep a counter and create the chart when all the data is loaded.
@@ -190,8 +201,8 @@ $("#list").on('change', function(){
 
 // ** Load data ** //
     for (var i = 0; i < inputList.length; i++) {
-        var ipv6Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv6_peer_count-c.json';
         var ipv4Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv4_peer_count-c.json';
+        var ipv6Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv6_peer_count-c.json';
         
         Highcharts.getJSON(ipv6Str,success);
         Highcharts.getJSON(ipv4Str,success);

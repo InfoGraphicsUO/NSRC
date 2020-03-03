@@ -138,7 +138,7 @@ var activityTypesChart = new Highcharts.chart({
 		reflow: true,
 		renderTo: 'activityTypesChart',
 		type: 'bar',
-		height: 130,
+		height: 120,
 //		width: 270,
 		spacingBottom: 0,
 		// spacingTop: 0,
@@ -434,7 +434,7 @@ var regionsChart = new Highcharts.chart({
 		// reflow: false,
 		renderTo: 'regionsChart',
 		type: 'bar',
-		height: 172,
+		height: 150,
 //        width: 300, // now responsive
 		spacingBottom: 0,
 		fontFamily: 'Lato',
@@ -1585,7 +1585,7 @@ function updateIPValue(){
 
 //functionSet
 
-// trying not to have pan button over the world an regions. no avail.
+// trying to have pan button over the world an regions. no avail.
 stateBorderLayer.bind('featureOver', function(layer) {
 	$('#map').css('cursor', 'all-scroll');
 });
@@ -1700,7 +1700,7 @@ var start_timepicker = new Pikaday({
 	maxDate: new Date('2100, 12, 31'),
 	yearRange: [1980, 2100],
 	showTime: true,
-	format: 'MMMM Do, YYYY',
+	format: 'MMM Do, YYYY',
 	autoClose: false,
 	use24hour: false,
 	onSelect: function() {
@@ -1724,7 +1724,7 @@ var end_timepicker = new Pikaday({
 	//maxDate: new Date('2100, 12, 31'),
 	yearRange: [1980, 2100],
 	showTime: false,
-	format: 'MMMM Do, YYYY',
+	format: 'MMM Do, YYYY',
 	autoClose: false,
 	use24hour: false,
 	onSelect: function() {
