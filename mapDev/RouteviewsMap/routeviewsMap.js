@@ -130,7 +130,7 @@ var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
 
 //** BOUNDS **// 
 // bounds example: https://bl.ocks.org/ivanmalagon/4c6607df493cca652624e094568593ec  from https://gis.stackexchange.com/questions/274352/fitting-bounds-with-carto-js
-var apiKey = '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9'; // MASTER KEY CHANGE ME!!!!!
+var apiKey = 'ILuEJvouy3Wd4jDOvP4ARA'; // RouteviewsKey
 var username = 'infographics';
 var previousPoint = null;
 var activityTypesChart = new Highcharts.chart({
@@ -410,12 +410,12 @@ var zoomHome = new L.Control.zoomHome();
 zoomHome.addTo(map);
 // activity layer
 var client = new carto.Client({
-	apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9', // MASTER CHANGE ME
+	apiKey: 'ILuEJvouy3Wd4jDOvP4ARA', // RouteviewsKey
 	username: 'infographics'
 });
 // base layers
 var client2 = new carto.Client({
-	apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9', // MASTER CHANGE ME
+	apiKey: 'ILuEJvouy3Wd4jDOvP4ARA', // RouteviewsKey
 	username: 'infographics'
 });
 
