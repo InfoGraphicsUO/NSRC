@@ -111,7 +111,7 @@
         </div>
 
 
-        <!-- Nav tabs -->
+        <!-- Nav tabs (counted from left-right) -->
         <ul class="nav nav-tabs" role="tablist">
             <li class="active">
                 <a href="#tab1" role="tab" data-toggle="tab">
@@ -185,7 +185,7 @@
                                         <label><input type="radio" name="IP_switch" value="6" onclick="updateIPValue()"> v6 available</label>
                                     </form>
 
-                                    <!-- BMP switch -->
+                                    <!-- BMP toggles -->
                                     <form id="BMP_switch" title='BGP Monitoring Protocol'>
                                         BMP &nbsp;
                                         <label><input type="radio" name="BMP_switch" value="-1" checked onclick="updateBMPValue()"> all</label>
@@ -193,7 +193,7 @@
                                         <label><input type="radio" name="BMP_switch" value="1" onclick="updateBMPValue()"> true</label>
                                     </form>
 
-                                    <!-- RPKI switch -->
+                                    <!-- RPKI toggles -->
                                     <form id="RPKI_switch" title='Resource Public Key Infrastructure'>
                                         RPKI &nbsp;
                                         <label><input type="radio" name="RPKI_switch" value="-1" checked onclick="updateRPKIValue()"> all</label>
@@ -202,13 +202,11 @@
                                         <!--COMING SOON! <label><input type="radio" name="Scamper_switch" value="1" onclick="updateScamperValue()"> true</label>-->
                                     </form>
                                     
-                                    <!-- Scamper switch -->
+                                    <!-- Scamper toggles -->
                                     <form id="Scamper_switch" title='Scalable and Extensive Packet Prober for Active Measurement of the Internet'>
                                         Scamper IN DEVELOPMENT &nbsp;
-                                        <label><input type="radio" name="Scamper_switch" value="-1" checked onclick="updateRPKIValue()"> all</label>
-                                        <label><input type="radio" name="Scamper_switch" value="0" onclick="updateRPKIValue()"> false</label>
-                                        <!--<label><input type="radio" name="Scamper_switch" value="1" onclick="updateRPKIValue()"> true</label> 
-                                        ---might be useful later-->
+                                        <label><input type="radio" name="Scamper_switch" value="-1" checked onclick="updateScamperValue()"> all</label>
+                                        <label><input type="radio" name="Scamper_switch" value="0" onclick="updateScamperValue()"> false</label>
                                         <label><input type="radio" name="Scamper_switch" value="1" onclick="updateScamperValue()"> true</label>
                                     </form>
 
