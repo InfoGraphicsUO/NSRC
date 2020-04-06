@@ -15,9 +15,9 @@ var collcterChart;
 
 // make names lists
 //  EG
-//names[0] = ['COLLECTOR_ALL_IPV6_PEER_COUNT','COLLECTOR_ALL_IPV4_PEER_COUNT'];
-//names[1] = ['COLLECTOR_1_IPV6_PEER_COUNT','COLLECTOR_1_IPV4_PEER_COUNT'];
-//names[2] = ['COLLECTOR_2_IPV6_PEER_COUNT','COLLECTOR_2_IPV4_PEER_COUNT'];
+//names[0] = ['COLLECTOR_ALL_IPV6_RIB_COUNT','COLLECTOR_ALL_IPV4_RIB_Count'];
+//names[1] = ['COLLECTOR_1_IPV6_RIB_COUNT','COLLECTOR_1_IPV4_RIB_COUNT'];
+//names[2] = ['COLLECTOR_2_IPV6_RIB_COUNT','COLLECTOR_2_IPV4_RIB_COUNT'];
 for (var i = 0; i < inputList.length; i++) {
 //    console.log(inputList[i]);
     var str = ""; // start with an empty string
@@ -27,11 +27,11 @@ for (var i = 0; i < inputList.length; i++) {
 
 // make url lists regex
 // EG 
-//  "/(collector_all_ipv6_peer_count|collector_all_ipv4_peer_count)/"
+//  "/(collector_all_ipv6_rib_count|COLLECTOR_ALL_IPV4_RIB_Count_count)/"
 for (var i = 0; i < inputList.length; i++) {
    //console.log(inputList[i]);
    var str = ""; // start with an empty string
-   var newString = str.concat('collector_',inputList[i].toLowerCase(),'_ipv6_peer_count|collector_',inputList[i].toLowerCase(),'_ipv4_peer_count');
+   var newString = str.concat('collector_',inputList[i].toLowerCase(),'_ipv6_rib_count|collector_',inputList[i].toLowerCase(),'_ipv4_rib_count');
    urls[i] = newString;
 //   console.log(urls[i]);
 }
@@ -160,7 +160,7 @@ function success(data) {
 
 function success1(data) {
 //  console.log("loaded")
-  var name = this.url.match(/(collector_1_ipv6_peer_count|collector_1_ipv4_peer_count)/)[0].toUpperCase();
+  var name = this.url.match(/(collector_1_ipv6_rib_count|collector_1_ipv4_rib_count)/)[0].toUpperCase();
   var label = name.replace(/\_/g, ' ') // remove the underscores from the series name  (g for global to replace all)
   var i = names1.indexOf(name);
   seriesOptions1[i] = {
@@ -201,8 +201,8 @@ $("#list").on('change', function(){
 
 // ** Load data ** //
     for (var i = 0; i < inputList.length; i++) {
-        var ipv4Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv4_peer_count-c.json';
-        var ipv6Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv6_peer_count-c.json';
+        var ipv4Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv4_rib_count-c.json';
+        var ipv6Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv6_rib_count-c.json';
         
         Highcharts.getJSON(ipv6Str,success);
         Highcharts.getJSON(ipv4Str,success);
