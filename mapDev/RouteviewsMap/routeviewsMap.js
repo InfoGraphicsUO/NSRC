@@ -1162,6 +1162,9 @@ function resetLayerQueryA() {
     document.getElementById("BMP_switch")[0].checked=true;
     IPval = '-1';
     document.getElementById("IP_switch")[0].checked=true;
+    ScamperVal = '-1';
+    document.getElementById("Scamper_switch")[0].checked=true;
+    
     
 	runLayerQuery(); // rerun the query with this list cleared
 	var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
@@ -1560,7 +1563,7 @@ function setKeyword() {
 RPKIval = '-1';
 BMPval = '-1';
 IPval = '-1';
-
+ScamperVal = '-1';
 function updateRPKIValue(){
     RPKIval = document.getElementById("RPKI_switch").elements["RPKI_switch"].value;
     console.log(document.getElementById("RPKI_switch").elements["RPKI_switch"].value);
@@ -1577,6 +1580,12 @@ function updateIPValue(){
     IPval = document.getElementById("IP_switch").elements["IP_switch"].value;
     console.log(document.getElementById("IP_switch").elements["IP_switch"].value);
     runLayerQuery();
+}
+
+function updateScamperValue(){
+    ScamperVal = document.getElementById("Scamper_switch").elements["Scamper_switch"].value;
+    console.log(document.getElementById("Scamper_switch").elements["Scamper_switch"].value);
+    //runLayerQuery();
 }
 
 
