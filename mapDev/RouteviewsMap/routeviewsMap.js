@@ -126,6 +126,7 @@ var sqlActivities1 = $('#sql_template1').html();
 var sqlActivities2 = $('#sql_template2').html();
 var sqlActivities = sqlActivities1 + sqlActivities2;
 var activityDataset = new carto.source.SQL(sqlActivities);
+var activityDataset2 = new carto.source.SQL(sqlActivities);
 var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
 
 //** BOUNDS **// 
@@ -1315,7 +1316,7 @@ var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
 //	featureClickColumns: ['activity', 'language', 'start_date', 'end_date', 'start_date_string', 'end_date_string', 'city', 'country', 'language', 'countrycode'],
 	featureOverColumns:['name','installed', 'installed_string', 'type', 'rir_region', 'country', 'ipv4','ipv6','bmp','rpki','ix_speed']
       });
-var activityLayerGrey = new carto.layer.Layer(activityDataset, activityStyleGrey );
+var activityLayerGrey = new carto.layer.Layer(activityDataset2, activityStyleGrey );
 
 const popup = L.popup({
 	closeButon: false
