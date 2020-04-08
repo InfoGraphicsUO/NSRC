@@ -1277,6 +1277,48 @@ if (L.Browser.mobile) { // circle sizes on mobile
         }
 
       `);
+   	activityStyleGrey = new carto.style.CartoCSS(`
+
+        #layer {
+          marker-width: 10;
+          marker-fill: #CCCCCC;
+          marker-fill-opacity: 1;
+          marker-allow-overlap: true;
+          marker-line-width: 0.5;
+          marker-line-color: #CCCCCC;
+          marker-line-opacity: 0.5;
+          [zoom > 3] {
+            marker-width: 18;
+          }
+          [zoom > 5] {
+            marker-width: 22;
+          }
+        }
+        #layer::labels {
+          text-name: [label];
+          text-face-name: 'DejaVu Sans Book';
+          text-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
+          text-size: 12;
+          text-halo-radius: 0.75;
+          text-halo-fill:white ;
+          text-placement-type: simple;
+          text-placements: "NW,SW,NE,SE,N,S,E,W";
+          text-label-position-tolerance: 50;
+          text-dy: 5.5;
+          text-dx: 5.5;
+          [zoom > 3] {
+              text-size: 14;
+              text-dy: 10;
+              text-dx: 10;
+          }
+          [zoom > 5] {
+                text-dy: 14;
+                text-dx: 14;
+          }
+            
+        }
+
+      `);
 }
  // HALO code for above CartoCSS if we want to put it back...
         // #layer::halo {
@@ -1297,7 +1339,8 @@ var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
 //	featureClickColumns: ['activity', 'language', 'start_date', 'end_date', 'start_date_string', 'end_date_string', 'city', 'country', 'language', 'countrycode'],
 	featureOverColumns:['name','installed', 'installed_string', 'type', 'rir_region', 'country', 'ipv4','ipv6','bmp','rpki','ix_speed']
       });
-   
+var activityLayerGrey = new carto.layer.Layer(activityDataset, activityStyleGrey );
+
 const popup = L.popup({
 	closeButon: false
 });
@@ -1626,7 +1669,7 @@ oceanLayer.bind('featureOver', function(layer) {
 //  Second client that doesn't refresh, just for base layers
 // Add all the layers to the client in the desired order
 //client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, ianaPV_IV4Layer, regionsLabelLayer]);
-client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer]);
+client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer, activityLayerGrey]);
 
 //    showCities(); // check if cities should be visible or not
 showRegionsF(); // check if regions should be visible or not
