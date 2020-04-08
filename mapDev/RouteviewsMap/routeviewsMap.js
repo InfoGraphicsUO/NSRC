@@ -1294,30 +1294,6 @@ if (L.Browser.mobile) { // circle sizes on mobile
             marker-width: 22;
           }
         }
-        #layer::labels {
-          text-name: [label];
-          text-face-name: 'DejaVu Sans Book';
-          text-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
-          text-size: 12;
-          text-halo-radius: 0.75;
-          text-halo-fill:white ;
-          text-placement-type: simple;
-          text-placements: "NW,SW,NE,SE,N,S,E,W";
-          text-label-position-tolerance: 50;
-          text-dy: 5.5;
-          text-dx: 5.5;
-          [zoom > 3] {
-              text-size: 14;
-              text-dy: 10;
-              text-dx: 10;
-          }
-          [zoom > 5] {
-                text-dy: 14;
-                text-dx: 14;
-          }
-            
-        }
-
       `);
 }
  // HALO code for above CartoCSS if we want to put it back...
