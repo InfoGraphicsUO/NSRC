@@ -1408,6 +1408,23 @@ numberOfActivities.on('dataChanged', function(newData) {
 // End Activity listeners //  
 
 //// Widget functions   
+
+//fullscreen button
+function expandTools(){
+    //Hardcoded vh values, could use attributes to keep styling dynamic instead
+    if ($('#tools').css('top') == '0px') {
+        $('#tools').css('top', '55vh');
+        $('#tools').css('height', '45vh');
+        //$('tools').css('z-index', 1);
+    } else {
+        $('#tools').css('top', '5vh');
+        $('#tools').css('height', '100vh');
+        //$('tools').css('z-index', 100000000);
+    }
+    
+
+}
+
 var refreshNumberOfActivitiesWidget = function(numActivities) {
 	var widget = document.querySelector('#numActivityWidget');
 	$("#activity-count-result").text(Math.floor(numActivities));
@@ -1481,6 +1498,7 @@ function runLayerQuery(search = null) {
         if (IPval == 6) sql = sql + " AND ipv6 LIKE '%:%'";
         if (IPval == 4) sql = sql + " AND NOT ipv6 LIKE '%:%'";
 	}
+    
 
 
 	// if there are start and end dates to date into account:
@@ -1541,6 +1559,8 @@ function buildTypeQuery() {
 }
 var calStartDate = null;
 var calEndDate = null;
+
+
 // TIME handlers //
 function buildTimeQuery() {
 	var sql = "";
@@ -1560,6 +1580,7 @@ function buildTimeQuery() {
 	// run the query
 	return sql;
 };
+
 
 //End time handlers //
 //TEXT SEARCH HANDLER//
