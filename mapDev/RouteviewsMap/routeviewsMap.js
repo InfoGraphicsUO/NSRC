@@ -342,9 +342,9 @@ if (thisBRowser > 0 && ver == 64) {
 } else {
 	circle.bindPopup("<h3>Map info and instructions</h3><h4><p>This map is interactive. Zoom using a mouse or the zoom buttons.</p><p><b>Click</b> individual collectors for details.</p><p><b>Filter</b> collectors shown on the map by clicking the graphs or selecting toggles on the <b>Filter collectors</b> tab. To select multiple graph values, hold down <small><b>SHIFT</b></small> then click multiple bars.</p><p><b>Search</b> for collectors by IP or name (such as <i>gixa</i>).</p> <p>Interact with the historical timelines in <b>Collectors graphs</b> and <b>Regional graph</b> tabs. Customize the extent at the bottom of the graph or filter the zoom and dates presented manually.</p> <p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>", customOptions)
     //info window not open by default
-	if (!L.Browser.mobile) { // open the welcome window on desktop only
-		circle.openPopup();
-	}
+	// if (!L.Browser.mobile) { // open the welcome window on desktop only
+	// 	circle.openPopup();
+	// }
 }
 
 function openInfo() {
