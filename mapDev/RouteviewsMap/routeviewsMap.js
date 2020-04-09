@@ -1720,8 +1720,8 @@ function parseExtent(extent) {
     });
 
 // set initial total number of collectors
-$("#activity-count-total").text.numberOfActivities.result;
-console.log(numberOfActivities.result)
+// $("#activity-count-total").text.numberOfActivities.result;
+// console.log(numberOfActivities.result)
 
 
 /// working with Pikaday date picker    https://github.com/Pikaday/Pikaday
