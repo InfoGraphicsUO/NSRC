@@ -1412,12 +1412,13 @@ numberOfActivities.on('dataChanged', function(newData) {
 //fullscreen button
 function expandTools(){
     //Hardcoded vh values, could use attributes to keep styling dynamic instead
+    //collision with map info div, z-index not working as fix
     if ($('#tools').css('top') == '0px') {
         $('#tools').css('top', '55vh');
         $('#tools').css('height', '45vh');
         //$('tools').css('z-index', 1);
     } else {
-        $('#tools').css('top', '5vh');
+        $('#tools').css('top', '0vh');
         $('#tools').css('height', '100vh');
         //$('tools').css('z-index', 100000000);
     }
