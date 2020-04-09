@@ -1390,6 +1390,8 @@ var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidg
 var numberOfActivities = new carto.dataview.Formula(activityDataset, 'type', {
 	operation: carto.operation.COUNT
 });
+
+
 // Activity listeners  // 
 activityTypesDataview.on('dataChanged', function(newData) {
 	var activityTypes = newData.categories.map(function(category) {
@@ -1716,6 +1718,12 @@ function parseExtent(extent) {
         zoomLev = map.getZoom();
         console.log(zoomLev);
     });
+
+// set initial total number of collectors
+$("#activity-count-total").text.numberOfActivities.result;
+console.log(numberOfActivities.result)
+
+
 /// working with Pikaday date picker    https://github.com/Pikaday/Pikaday
 var aStartDate;
 var start_timepicker = new Pikaday({
