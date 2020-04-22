@@ -1425,7 +1425,10 @@ function expandTools(){
     
 
 }
-
+//Script info select button
+function selectInfo(){
+    alert("beepbooop")
+}
 var refreshNumberOfActivitiesWidget = function(numActivities) {
 	var widget = document.querySelector('#numActivityWidget');
 	$("#activity-count-result").text(Math.floor(numActivities));

@@ -89,6 +89,8 @@
     <div class="container">
 
         <div id="search" class="pull-right">
+            <button id="expandToolsButton" type="button" class="btn btn-default btn-sm pull-right" onclick="expandTools()"><i class="fas fa-expand-arrows-alt"></i></button>
+<!--            fontAwesome "expand-alt" not working at the moment-->
             <div class="dropdown pull-right">
                 <button class="btn btn-default btn-sm" style="float: right; margin-right: 15px">Save Map</button>
                 <div class="dropdown-content">
@@ -97,6 +99,9 @@
                 </div> &nbsp;
 
             </div>
+            
+            <button id="selectInfoButton" type="button" class="btn btn-default btn-sm pull-right"onclick="selectInfo()">Get Info</button> 
+           
             <a href="javascript:resetLayerQueryS();">
                 <button type="button" class="btn btn-default btn-sm pull-right" style="color:'white';">Reset</button>
             </a>
@@ -107,8 +112,6 @@
             <button id="searchButton" type="button" class="btn btn-default btn-sm pull-right" onclick="setKeyword()"><i class="fas fa-search"></i></button>
 
             
-            <button id="expandToolsButton" type="button" class="btn btn-default btn-sm pull-right" onclick="expandTools()"><i class="fas fa-expand-arrows-alt"></i></button>
-<!--            fontAwesome "expand-alt" not working at the moment-->
             <input id="keyword" class="js-keyword pull-right" type="keyword" placeholder="Search collectors by name or IP">&nbsp;
 
         </div>
