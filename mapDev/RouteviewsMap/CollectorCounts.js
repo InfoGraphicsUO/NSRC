@@ -208,4 +208,12 @@ $("#list").on('change', function(){
         Highcharts.getJSON(ipv4Str,success);
         
     }
-
+//Script info select button
+function selectInfo(){
+    var min = collcterChart.xAxis[0].getExtremes().min;
+    var max = collcterChart.xAxis[0].getExtremes().max;
+    
+    var listItem = document.getElementById("list");
+    var textListItem = listItem.options[listItem.selectedIndex].text;
+    alert(Highcharts.dateFormat('%d-%m-%Y',min) +'-'+  Highcharts.dateFormat('%d-%m-%Y',max)+ '\xa0'+ textListItem);
+}

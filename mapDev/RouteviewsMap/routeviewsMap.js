@@ -1412,23 +1412,23 @@ numberOfActivities.on('dataChanged', function(newData) {
 //fullscreen button
 function expandTools(){
     //Hardcoded vh values, could use attributes to keep styling dynamic instead
-    //collision with map info div, z-index not working as fix
-    if ($('#tools').css('top') == '0px') {
+    if ($('#tools').css('top') == '0px') 
+    {
+        $('#infoWidget').css('z-index', '1000');
         $('#tools').css('top', '55vh');
         $('#tools').css('height', '45vh');
-        //$('tools').css('z-index', 1);
+        $('iframe').css('height', '45vh');
     } else {
+        $('#infoWidget').css('z-index', '');
         $('#tools').css('top', '0vh');
         $('#tools').css('height', '100vh');
-        //$('tools').css('z-index', 100000000);
+        $('#infoWidget').css('z-index', '0');
+        $('iframe').css('height', '100vh');
     }
     
 
 }
-//Script info select button
-function selectInfo(){
-    alert("beepbooop")
-}
+
 var refreshNumberOfActivitiesWidget = function(numActivities) {
 	var widget = document.querySelector('#numActivityWidget');
 	$("#activity-count-result").text(Math.floor(numActivities));

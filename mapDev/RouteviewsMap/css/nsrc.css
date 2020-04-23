@@ -233,7 +233,7 @@ label{
 #infoWidget{
   pointer-events:visible;
   position: relative;
-  z-index: 1000!important;
+  z-index: 1000;
   width: 200px;  
   
 }
@@ -411,6 +411,7 @@ roatate pointer
 
 #tools {
   cursor: default;
+  padding: 20px;
   flex: 1;
   position:absolute;
   top: 55vh;
