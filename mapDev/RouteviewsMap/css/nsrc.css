@@ -927,3 +927,17 @@ input:checked + .slider:before {
     position:fixed;
     overflow:hidden;
 }*/
+
+#collectorList{
+  position: absolute;
+  right:10px; 
+  top: 65px; 
+  z-index:99
+}
+
+#BGPInfoButton{
+  position: absolute;
+  right:10px; 
+  top: 95px; 
+  z-index:99
+}
