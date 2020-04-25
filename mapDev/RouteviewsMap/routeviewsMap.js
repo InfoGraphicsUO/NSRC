@@ -160,11 +160,17 @@ var activityTypesChart = new Highcharts.chart({
 		min: 0,
 		title: {
 			text: 'Number of collectors'
-		}
+
+		},
+		 labels: {
+            enabled: false
+        }
 	},
 	tooltip: {
-		enabled: false,
-		valueSuffix: ' millions'
+		enabled: true,
+		headerFormat: 'Click to filter map to <small>{point.key}</small>',
+        pointFormat: '',
+        followPointer: true
 	},
 	plotOptions: {
 		bar: {
@@ -455,11 +461,16 @@ var regionsChart = new Highcharts.chart({
 		min: 0,
 		title: {
 			text: 'Number of collectors'
-		}
+		},
+		labels: {
+            enabled: false
+        }
 	},
 	tooltip: {
-		enabled: false,
-		valueSuffix: ' millions'
+		enabled: true,
+		headerFormat: 'Click to filter map to <small>{point.key}</small>',
+        pointFormat: '',
+        followPointer: true
 	},
 	plotOptions: {
 		bar: {
@@ -1416,11 +1427,13 @@ function expandTools(){
     {
         $('#infoWidget').css('z-index', '1000');
         $('#tools').css('top', '55vh');
+        $('#tools').css('padding-top', '0px');
         $('#tools').css('height', '45vh');
         $('iframe').css('height', '45vh');
     } else {
         $('#infoWidget').css('z-index', '');
         $('#tools').css('top', '0vh');
+        $('#tools').css('padding-top', '20px');
         $('#tools').css('height', '100vh');
         $('#infoWidget').css('z-index', '0');
         $('iframe').css('height', '100vh');
