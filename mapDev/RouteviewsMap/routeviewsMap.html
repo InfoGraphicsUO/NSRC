@@ -101,13 +101,13 @@
             </div>
            
             <a href="javascript:resetLayerQueryS();">
-                <button type="button" class="btn btn-default btn-sm pull-right" style="color:'white';">Reset</button>
+                <button type="button" class="btn btn-default btn-sm pull-right" title="Reset all filters"style="color:'white';">Reset</button>
             </a>
 
             <span class="pull-right" id="search-toggle-text"> Maintain filters<br>during search </span>
             <input type="checkbox" id="resetWidgets" class="pull-right">
 
-            <button id="searchButton" type="button" class="btn btn-default btn-sm pull-right" onclick="setKeyword()"><i class="fas fa-search"></i></button>
+            <button id="searchButton" type="button" class="btn btn-default btn-sm pull-right" title="Click or use 'return' to search" onclick="setKeyword()"><i class="fas fa-search"></i></button>
 
             
             <input id="keyword" class="js-keyword pull-right" type="keyword" placeholder="Search collectors by name or IP">&nbsp;
@@ -177,7 +177,7 @@
                                     <!-- chart goes here -->
                                 </div>
                                 <div class="buttonDiv">
-                                    <a href="javascript:resetLayerQueryA();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
+                                    <a href="javascript:resetLayerQueryA();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" title="Reset collector filters" type="button">Reset</button></a>
                                 </div><!-- end button div -->
                            <!--      <div class="container-fluid"> -->
                                 <div class="row text-left" style="padding-top:5px">
@@ -230,7 +230,7 @@
                                     <!-- chart goes here -->
                                 </div>
                                 <div class="buttonDiv">
-                                    <a href="javascript:resetLayerQueryR();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
+                                    <a href="javascript:resetLayerQueryR();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" title="Reset region filters" type="button">Reset</button></a>
                                 </div>
                                 <div class="bottomleft" id="regions_c">
                                     <input checked="true" id="showRegions" name="showRegions" onclick="showRegionsF();" type="checkbox"> Toggle regions

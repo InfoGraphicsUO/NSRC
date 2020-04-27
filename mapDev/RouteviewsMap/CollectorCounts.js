@@ -86,13 +86,14 @@ function createChart() {
     },
     legend: {
         enabled: true,
-        align: 'right',
+        floating:true,
+        align: 'center',
         backgroundColor: 'rgba(245,245,245,1)',
 //        backgroundColor: '#FF0',
 //        borderColor: 'black',
 //        borderWidth: 2,
        layout: 'vertical',
-       verticalAlign: 'middle',
+       verticalAlign: 'top',
        reversed: true,
        itemStyle: {
             fontFamily: 'Montserrat'
