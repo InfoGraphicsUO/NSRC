@@ -216,6 +216,6 @@ function selectInfo(){
     
     var listItem = document.getElementById("collectorList");
     var textListItem = listItem.options[listItem.selectedIndex].text;
-    alert(Highcharts.dateFormat('%d-%m-%Y',min) +'-'+  Highcharts.dateFormat('%d-%m-%Y',max)+ '\xa0'+ textListItem);
+    alert(textListItem + '\n' + Highcharts.dateFormat('%d-%m-%Y',min) +' to '+  Highcharts.dateFormat('%d-%m-%Y',max) );
 }
 
