@@ -89,7 +89,7 @@
     <div class="container">
 
         <div id="search" class="pull-right" style="float: right; margin-right: 5px">
-            <button id="expandToolsButton" type="button" class="btn btn-default btn-sm pull-right" title="Expand to fullscreen" onclick="expandTools()"><i class="fas fa-expand-arrows-alt"></i></button>
+            <button id="expandToolsButton" type="button" class="btn btn-default btn-sm pull-right" onclick="expandTools()" title="Expand lower panel"><i class="fas fa-expand-arrows-alt"></i></button>
 <!--            fontAwesome "expand-alt" not working at the moment-->
             <div class="dropdown pull-right">
                 <button class="btn btn-default btn-sm" >Save Map</button>
@@ -195,8 +195,8 @@
                                     <form id="Scamper_switch" title='Scalable and Extensive Packet Prober for Active Measurement of the Internet'>
                                         <b>Scamper</b>&nbsp;
                                         <label><input type="radio" name="Scamper_switch" value="-1" checked onclick="updateScamperValue()"> all</label>
-                                        <label><input type="radio" name="Scamper_switch" value="0" onclick="updateScamperValue()"> false</label>
-                                        <label><input type="radio" name="Scamper_switch" value="1" onclick="updateScamperValue()"> true</label>
+                                        <label><input type="radio" name="Scamper_switch" value="0" onclick="updateScamperValue()" disabled> false</label>
+                                        <label><input type="radio" name="Scamper_switch" value="1" onclick="updateScamperValue()" disabled> true</label>
                                     </form>
                                   </div> <!-- end leftCol -->
                                   <div class="col-sm-6 col-md-6" id='rightCol'>
