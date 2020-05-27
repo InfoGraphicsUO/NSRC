@@ -1248,20 +1248,21 @@ if (L.Browser.mobile) { // circle sizes on mobile
       `);
 } else { // circle sizes on desktop
 	activityStyle = new carto.style.CartoCSS(`
-
         #layer {
-          marker-width: 10;
-          marker-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
+          marker-width: [num_peers]*5;
+          marker-fill: '#3A9F1D';
+          marker-file: url(https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Green_equilateral_triangle_point_up.svg/1200px-Green_equilateral_triangle_point_up.svg.png);
+          marker-transform: rotate([cartodb_id]*10);
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
           marker-line-color: #FFFFFF;
           marker-line-opacity: 0.5;
           [zoom > 3] {
-            marker-width: 18;
+            marker-width: [num_peers]*6;
           }
           [zoom > 5] {
-            marker-width: 22;
+            marker-width: [num_peers]*7;
           }
         }
         #layer::labels {
@@ -1294,7 +1295,7 @@ if (L.Browser.mobile) { // circle sizes on mobile
         #layer {
           marker-width: 10;
           marker-fill: #A9A9A9;
-          marker-fill-opacity: 1;
+          marker-fill-opacity: 0;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
           marker-line-color: #CCCCCC;
