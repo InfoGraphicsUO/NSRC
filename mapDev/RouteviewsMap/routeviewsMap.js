@@ -291,7 +291,7 @@ var activityTypesChart = new Highcharts.chart({
 
 // home extent  
 var lat = 0;
-var lng = 0; // -40 for ativity map
+var lng = 0; // -40 for activity map
 var zoom = 2;
 if (L.Browser.mobile) {
 	var lng = 0;
@@ -314,7 +314,7 @@ if (!L.Browser.mobile) {
 	map.setMaxZoom(6);
 }
 
-// new pane so welcome popups tays over other popups
+// new pane so welcome popups stays over other popups
 map.createPane('welcome');
 map.getPane('welcome').style.zIndex = 999999; // standard popup pane in Z-index 700
 
@@ -1334,19 +1334,23 @@ var tooltipSpan = document.getElementById('tooltip-span');
 //    tooltipSpan.style.left = (x + 20) + 'px';
 //};
 
-activityLayer.on('featureOver', function(featureEvent) {
-	 $('#map').css('cursor', 'pointer', 'important');
-    // for possible tooltip
-//        var x = featureEvent.position.x,
-//            y = featureEvent.position.y;
-//     console.log(x)
-//        tooltipSpan.style.top = (y + 20) + 'px';
-//        tooltipSpan.style.left = (x + 20) + 'px';
-});
+//activityLayer.on('featureOver', function(featureEvent) {
+//	 $('#map').css('cursor', 'pointer', '!important');
+//    // for possible tooltip
+////        var x = featureEvent.position.x,
+////            y = featureEvent.position.y;
+////     console.log(x)
+////        tooltipSpan.style.top = (y + 20) + 'px';
+////        tooltipSpan.style.left = (x + 20) + 'px';
+//});
+//
+//activityLayer.on('featureOut', function(featureEvent) {
+//	 $('#map').css('cursor', 'all-scroll', '!important');
+//});
 
-activityLayer.on('featureOut', function(featureEvent) {
-	 $('#map').css('cursor', 'all-scroll', 'important');
-});
+activityLayer.bind('featureOver', function(layer) {
+	$('#map').css('cursor', 'pointer', '!important');
+})
 
 activityLayer.on('featureClicked', function(featureEvent) {
 	activityDetails(featureEvent);
