@@ -86,13 +86,14 @@ function createChart() {
     },
     legend: {
         enabled: true,
-        align: 'right',
+        floating:true,
+        align: 'center',
         backgroundColor: 'rgba(245,245,245,1)',
 //        backgroundColor: '#FF0',
 //        borderColor: 'black',
 //        borderWidth: 2,
        layout: 'vertical',
-       verticalAlign: 'middle',
+       verticalAlign: 'top',
        reversed: true,
        itemStyle: {
             fontFamily: 'Montserrat'
@@ -183,10 +184,10 @@ function success1(data) {
 
 
 // the list action
-$("#list").on('change', function(){
+$("#collectorList").on('change', function(){
     console.log("redraw");
     //alert('f')
-    var selVal = $("#list").val();
+    var selVal = $("#collectorList").val();
 //    if(selVal == "0" || selVal == '')
 //    {
         collcterChart.series[0].update({name:seriesOptions[selVal][0]["name"]});
@@ -208,4 +209,12 @@ $("#list").on('change', function(){
         Highcharts.getJSON(ipv4Str,success);
         
     }
-
+//Script info select button
+function selectInfo(){
+    var min = collcterChart.xAxis[0].getExtremes().min;
+    var max = collcterChart.xAxis[0].getExtremes().max;
+    
+    var listItem = document.getElementById("collectorList");
+    var textListItem = listItem.options[listItem.selectedIndex].text;
+    alert(Highcharts.dateFormat('%d-%m-%Y',min) +' to '+  Highcharts.dateFormat('%d-%m-%Y',max)+ '\xa0'+ textListItem);
+}

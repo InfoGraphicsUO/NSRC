@@ -7,8 +7,8 @@
 html {
   box-sizing: border-box;
   height: 100%;
-    width: 100%;
-/*  width: 590px; simulating drupal site */
+  width: 100%;
+  max-width: 1080px; /*simulating drupal site */
 
 }    
     
@@ -17,7 +17,6 @@ body {
   height: 100%;
 /*  max-height:750px;*/
   font-family: "Open sans", Helvetica, Arial, sans-serif;
-
 }
 
 h4 {
@@ -67,7 +66,7 @@ h6 {
 }
 */
 
-.col-md-3, .col-md-4, .col-md-5,.container{
+.col-xs-2, .col-sm-2, .col-md-2, .col-md-2, .col-md-3, .col-md-4,.col-sm-5, .col-md-5,.col-sm-6,.col-md-6,.col-sm-7, .col-md-7,.container{
   margin: 0px;
   padding: 0px;
 }
@@ -127,6 +126,7 @@ label{
 
 #this{
   position:static ;
+  padding-top: 10px;
 }
   
 #search h1 {
@@ -233,7 +233,7 @@ label{
 #infoWidget{
   pointer-events:visible;
   position: relative;
-  z-index: 1000!important;
+  z-index: 1000;
   width: 200px;  
   
 }
@@ -411,6 +411,7 @@ roatate pointer
 
 #tools {
   cursor: default;
+  padding: 0px 20px;
   flex: 1;
   position:absolute;
   top: 55vh;
@@ -505,17 +506,26 @@ background-color: rgba(255, 250, 250, .85);
   border: none;
 }
 
-
+input{
+  border: 1px solid #ddd;
+  background: rgba(255, 255, 255, 1);
+  border-radius: 3px;
+  border-color: #ccc;
+}
 
 #search input[type=keyword] {
-  border: 1px solid #ddd;
-  padding: 2px;
-  background: rgba(255, 255, 255, 1);
+  padding: 4px 2px;
   width: 200px;
-  border-radius: 4px;
-  border-color: #ccc;
   vertical-align: bottom;
 }
+
+#Pikaday input{
+  margin-left: 0px;
+  max-width: 100%;
+  padding: 0px 2px;
+}
+
+
 
 #search button {
   height: 26px;
@@ -535,15 +545,20 @@ background-color: rgba(255, 250, 250, .85);
 }
 
 form{
-    padding-left: 15px;
+    padding-left: 10px;
+    width: auto;
+    display:inline-block;
 }
 
-#Pikaday input{
-  margin-left: 0px;
+
+#Pikaday{
+    text-align: left;
+}
+
+#Pikaday label {
+  margin-bottom:0px;
   margin-top: 5px;
-  max-width: 130px
 }
-
 
 
 .btn {
@@ -900,7 +915,7 @@ input:checked + .slider:before {
 /*    box-shadow: 0 0 4px rgba(0,0,0,.4);*/
     border-radius: 0;
     text-align: center;
-    padding: 10px;
+/*    padding: 10px 0px;*/
 }
 
 /* Label tooltip */
@@ -926,3 +941,20 @@ input:checked + .slider:before {
     position:fixed;
     overflow:hidden;
 }*/
+
+#collectorList{
+  position: fixed;
+  /*right:10px; */
+  /*top: 65px;*/ 
+  bottom: 10px;
+  z-index:99;
+}
+
+#BGPInfoButton{
+  position: fixed;
+  /*right:10px; 
+  top: 95px; */
+  bottom:10px;
+  left: 200px;
+  z-index:99;
+}

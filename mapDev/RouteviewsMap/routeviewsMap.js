@@ -126,6 +126,7 @@ var sqlActivities1 = $('#sql_template1').html();
 var sqlActivities2 = $('#sql_template2').html();
 var sqlActivities = sqlActivities1 + sqlActivities2;
 var activityDataset = new carto.source.SQL(sqlActivities);
+var activityDataset2 = new carto.source.SQL(sqlActivities);
 var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
 
 //** BOUNDS **// 
@@ -159,11 +160,17 @@ var activityTypesChart = new Highcharts.chart({
 		min: 0,
 		title: {
 			text: 'Number of collectors'
-		}
+
+		},
+		 labels: {
+            enabled: false
+        }
 	},
 	tooltip: {
-		enabled: false,
-		valueSuffix: ' millions'
+		enabled: true,
+		headerFormat: 'Click to filter map to <small>{point.key}</small>',
+        pointFormat: '',
+        followPointer: true
 	},
 	plotOptions: {
 		bar: {
@@ -341,9 +348,9 @@ if (thisBRowser > 0 && ver == 64) {
 } else {
 	circle.bindPopup("<h3>Map info and instructions</h3><h4><p>This map is interactive. Zoom using a mouse or the zoom buttons.</p><p><b>Click</b> individual collectors for details.</p><p><b>Filter</b> collectors shown on the map by clicking the graphs or selecting toggles on the <b>Filter collectors</b> tab. To select multiple graph values, hold down <small><b>SHIFT</b></small> then click multiple bars.</p><p><b>Search</b> for collectors by IP or name (such as <i>gixa</i>).</p> <p>Interact with the historical timelines in <b>Collectors graphs</b> and <b>Regional graph</b> tabs. Customize the extent at the bottom of the graph or filter the zoom and dates presented manually.</p> <p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>", customOptions)
     //info window not open by default
-	if (!L.Browser.mobile) { // open the welcome window on desktop only
-		circle.openPopup();
-	}
+	// if (!L.Browser.mobile) { // open the welcome window on desktop only
+	// 	circle.openPopup();
+	// }
 }
 
 function openInfo() {
@@ -454,11 +461,16 @@ var regionsChart = new Highcharts.chart({
 		min: 0,
 		title: {
 			text: 'Number of collectors'
-		}
+		},
+		labels: {
+            enabled: false
+        }
 	},
 	tooltip: {
-		enabled: false,
-		valueSuffix: ' millions'
+		enabled: true,
+		headerFormat: 'Click to filter map to <small>{point.key}</small>',
+        pointFormat: '',
+        followPointer: true
 	},
 	plotOptions: {
 		bar: {
@@ -1162,6 +1174,9 @@ function resetLayerQueryA() {
     document.getElementById("BMP_switch")[0].checked=true;
     IPval = '-1';
     document.getElementById("IP_switch")[0].checked=true;
+    ScamperVal = '-1';
+    document.getElementById("Scamper_switch")[0].checked=true;
+    
     
 	runLayerQuery(); // rerun the query with this list cleared
 	var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
@@ -1233,20 +1248,21 @@ if (L.Browser.mobile) { // circle sizes on mobile
       `);
 } else { // circle sizes on desktop
 	activityStyle = new carto.style.CartoCSS(`
-
         #layer {
-          marker-width: 10;
-          marker-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
+          marker-width: [num_peers]*5;
+          marker-fill: '#3A9F1D';
+          marker-file: url(https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Green_equilateral_triangle_point_up.svg/1200px-Green_equilateral_triangle_point_up.svg.png);
+          marker-transform: rotate([cartodb_id]*10);
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
           marker-line-color: #FFFFFF;
           marker-line-opacity: 0.5;
           [zoom > 3] {
-            marker-width: 18;
+            marker-width: [num_peers]*6;
           }
           [zoom > 5] {
-            marker-width: 22;
+            marker-width: [num_peers]*7;
           }
         }
         #layer::labels {
@@ -1274,6 +1290,24 @@ if (L.Browser.mobile) { // circle sizes on mobile
         }
 
       `);
+   	activityStyleGrey = new carto.style.CartoCSS(`
+
+        #layer {
+          marker-width: 10;
+          marker-fill: #A9A9A9;
+          marker-fill-opacity: 0;
+          marker-allow-overlap: true;
+          marker-line-width: 0.5;
+          marker-line-color: #CCCCCC;
+          marker-line-opacity: 0.5;
+          [zoom > 3] {
+            marker-width: 18;
+          }
+          [zoom > 5] {
+            marker-width: 22;
+          }
+        }
+      `);
 }
  // HALO code for above CartoCSS if we want to put it back...
         // #layer::halo {
@@ -1294,7 +1328,8 @@ var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
 //	featureClickColumns: ['activity', 'language', 'start_date', 'end_date', 'start_date_string', 'end_date_string', 'city', 'country', 'language', 'countrycode'],
 	featureOverColumns:['name','installed', 'installed_string', 'type', 'rir_region', 'country', 'ipv4','ipv6','bmp','rpki','ix_speed']
       });
-   
+var activityLayerGrey = new carto.layer.Layer(activityDataset2, activityStyleGrey );
+
 const popup = L.popup({
 	closeButon: false
 });
@@ -1371,6 +1406,8 @@ var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidg
 var numberOfActivities = new carto.dataview.Formula(activityDataset, 'type', {
 	operation: carto.operation.COUNT
 });
+
+
 // Activity listeners  // 
 activityTypesDataview.on('dataChanged', function(newData) {
 	var activityTypes = newData.categories.map(function(category) {
@@ -1387,6 +1424,29 @@ numberOfActivities.on('dataChanged', function(newData) {
 // End Activity listeners //  
 
 //// Widget functions   
+
+//fullscreen button
+function expandTools(){
+    //Hardcoded vh values, could use attributes to keep styling dynamic instead
+    if ($('#tools').css('top') == '0px') 
+    {
+        $('#infoWidget').css('z-index', '1000');
+        $('#tools').css('top', '55vh');
+        $('#tools').css('padding-top', '0px');
+        $('#tools').css('height', '45vh');
+        $('iframe').css('height', '45vh');
+    } else {
+        $('#infoWidget').css('z-index', '');
+        $('#tools').css('top', '0vh');
+        $('#tools').css('padding-top', '20px');
+        $('#tools').css('height', '100vh');
+        $('#infoWidget').css('z-index', '0');
+        $('iframe').css('height', '100vh');
+    }
+    
+
+}
+
 var refreshNumberOfActivitiesWidget = function(numActivities) {
 	var widget = document.querySelector('#numActivityWidget');
 	$("#activity-count-result").text(Math.floor(numActivities));
@@ -1460,6 +1520,7 @@ function runLayerQuery(search = null) {
         if (IPval == 6) sql = sql + " AND ipv6 LIKE '%:%'";
         if (IPval == 4) sql = sql + " AND NOT ipv6 LIKE '%:%'";
 	}
+    
 
 
 	// if there are start and end dates to date into account:
@@ -1520,6 +1581,8 @@ function buildTypeQuery() {
 }
 var calStartDate = null;
 var calEndDate = null;
+
+
 // TIME handlers //
 function buildTimeQuery() {
 	var sql = "";
@@ -1539,6 +1602,7 @@ function buildTimeQuery() {
 	// run the query
 	return sql;
 };
+
 
 //End time handlers //
 //TEXT SEARCH HANDLER//
@@ -1564,7 +1628,7 @@ function setKeyword() {
 RPKIval = '-1';
 BMPval = '-1';
 IPval = '-1';
-
+ScamperVal = '-1';
 function updateRPKIValue(){
     RPKIval = document.getElementById("RPKI_switch").elements["RPKI_switch"].value;
     console.log(document.getElementById("RPKI_switch").elements["RPKI_switch"].value);
@@ -1581,6 +1645,12 @@ function updateIPValue(){
     IPval = document.getElementById("IP_switch").elements["IP_switch"].value;
     console.log(document.getElementById("IP_switch").elements["IP_switch"].value);
     runLayerQuery();
+}
+
+function updateScamperValue(){
+    ScamperVal = document.getElementById("Scamper_switch").elements["Scamper_switch"].value;
+    console.log(document.getElementById("Scamper_switch").elements["Scamper_switch"].value);
+    //runLayerQuery();
 }
 
 
@@ -1621,7 +1691,7 @@ oceanLayer.bind('featureOver', function(layer) {
 //  Second client that doesn't refresh, just for base layers
 // Add all the layers to the client in the desired order
 //client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, ianaPV_IV4Layer, regionsLabelLayer]);
-client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer]);
+client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer, activityLayerGrey]);
 
 //    showCities(); // check if cities should be visible or not
 showRegionsF(); // check if regions should be visible or not
@@ -1691,6 +1761,12 @@ function parseExtent(extent) {
         zoomLev = map.getZoom();
         console.log(zoomLev);
     });
+
+// set initial total number of collectors
+// $("#activity-count-total").text.numberOfActivities.result;
+// console.log(numberOfActivities.result)
+
+
 /// working with Pikaday date picker    https://github.com/Pikaday/Pikaday
 var aStartDate;
 var start_timepicker = new Pikaday({
