@@ -1249,10 +1249,7 @@ if (L.Browser.mobile) { // circle sizes on mobile
 } else { // circle sizes on desktop
 	activityStyle = new carto.style.CartoCSS(`
         #layer {
-          marker-width: [num_peers]*5;
-          marker-fill: '#3A9F1D';
-          marker-file: url(https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Green_equilateral_triangle_point_up.svg/1200px-Green_equilateral_triangle_point_up.svg.png);
-          marker-transform: rotate([cartodb_id]*10);
+          marker-fill:  ramp([num_peers], colorbrewer(BuPu), quantiles(7));
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
