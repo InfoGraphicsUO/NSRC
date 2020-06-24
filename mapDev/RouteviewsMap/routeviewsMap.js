@@ -1256,10 +1256,10 @@ if (L.Browser.mobile) { // circle sizes on mobile
           marker-line-color: #FFFFFF;
           marker-line-opacity: 0.5;
           [zoom > 3] {
-            marker-width: [num_peers]*6;
+            marker-width: 18;
           }
           [zoom > 5] {
-            marker-width: [num_peers]*7;
+            marker-width: 22;
           }
         }
         #layer::labels {
@@ -1698,8 +1698,8 @@ showRegionsF(); // check if regions should be visible or not
 var baseLayers = client2.getLeafletLayer({
 	noWrap: true, // be sure to match client bounds
 	bounds: [
-		[-90, -160],
-		[90, 160]
+		[-90, -180],
+		[90, 180]
 	]
 }); // get it as a leaflet layer without wrap 
 baseLayers.addTo(map); // add it to the map
@@ -1709,8 +1709,8 @@ client.addLayer(activityLayer);
 client.getLeafletLayer({
 	noWrap: true, // be sure to match client2 bounds
 	bounds: [
-		[-90, -160],
-		[90, 160]
+		[-90, -180],
+		[90, 180]
 	]
 }).addTo(map);
 
