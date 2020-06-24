@@ -1696,7 +1696,7 @@ showRegionsF(); // check if regions should be visible or not
 //    var baseLayers = client2.getLeafletLayer(); // get it as a leaflet layer
 //       note:  noWrap requires Carto.js 4.0.9 (?)
 var baseLayers = client2.getLeafletLayer({
-	noWrap: true, // no effect(?)
+	noWrap: true, // be sure to match client bounds
 	bounds: [
 		[-90, -160],
 		[90, 160]
@@ -1707,10 +1707,10 @@ baseLayers.addTo(map); // add it to the map
 // add the activity layer to the client and add to map
 client.addLayer(activityLayer);
 client.getLeafletLayer({
-	noWrap: true, // no effect(?)
+	noWrap: true, // be sure to match client2 bounds
 	bounds: [
-		[-90, -100],
-		[90, 100]
+		[-90, -160],
+		[90, 160]
 	]
 }).addTo(map);
 
