@@ -1249,7 +1249,7 @@ if (L.Browser.mobile) { // circle sizes on mobile
 } else { // circle sizes on desktop
 	activityStyle = new carto.style.CartoCSS(`
         #layer {
-          marker-fill:  ramp([num_peers], colorbrewer(BuPu), quantiles(7));
+          marker-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
