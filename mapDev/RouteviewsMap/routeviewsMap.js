@@ -1292,7 +1292,6 @@ if (L.Browser.mobile) { // circle sizes on mobile
         #layer {
           marker-width: 10;
           marker-fill: #A9A9A9;
-          marker-fill-opacity: 0;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
           marker-line-color: #CCCCCC;
