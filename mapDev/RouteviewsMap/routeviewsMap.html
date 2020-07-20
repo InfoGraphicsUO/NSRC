@@ -171,8 +171,19 @@
 
 
                         <div class="col-xs-5 col-sm-5 col-md-5">
-                            <div class=" widget col-md-12" id="ActivityTypeWidget">
+                            
+                                <div class=" widget col-md-12" id="ActivityTypeWidget">
+                                Number of peers <span class="dotSmall"></span> 1
+                                <span class="dotLarge"></span> 70 <BR>
+                                Coverage (Low %) 
+                                <span class="square1"></span>
+                                <span class="square2"></span>
+                                <span class="square3"></span>
+                                <span class="square4"></span>
+                                <span class="square5"></span> (High %) 
+
                                 <h1>Type of collector</h1>
+                                
                                 <div id="activityTypesChart">
                                     <!-- chart goes here -->
                                 </div>
@@ -195,8 +206,8 @@
                                     <form id="Scamper_switch" title='Scalable and Extensive Packet Prober for Active Measurement of the Internet'>
                                         <b>Scamper</b>&nbsp;
                                         <label><input type="radio" name="Scamper_switch" value="-1" checked onclick="updateScamperValue()"> all</label>
-                                        <label><input type="radio" name="Scamper_switch" value="0" onclick="updateScamperValue()" disabled> false</label>
-                                        <label><input type="radio" name="Scamper_switch" value="1" onclick="updateScamperValue()" disabled> true</label>
+                                        <label><input type="radio" name="Scamper_switch" value="0" onclick="updateScamperValue()" > false</label>
+                                        <label><input type="radio" name="Scamper_switch" value="1" onclick="updateScamperValue()" > true</label>
                                     </form>
                                   </div> <!-- end leftCol -->
                                   <div class="col-sm-6 col-md-6" id='rightCol'>
@@ -303,9 +314,12 @@
       n.rpki,
       n.ix_speed,
       n.label,
-      n.num_peers
+      n.num_peers,
+      n.percent_coverage,
+      n.scamper
     FROM f, collectors_1 n
     WHERE f.cartodb_id = n.cartodb_id 
+    ORDER BY num_peers DESC
   </script>
   
   

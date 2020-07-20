@@ -1247,25 +1247,25 @@ if (L.Browser.mobile) { // circle sizes on mobile
         }
       `);
 } else { // circle sizes on desktop
-	activityStyle = new carto.style.CartoCSS(`
+	 activityStyle = new carto.style.CartoCSS(`
         #layer {
-          marker-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
+          marker-fill:  ramp([percent_coverage], (#6cc08b,#4c9b82,#217a79,#105965,#074050), quantiles(5));
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
-          marker-line-width: 0.5;
+          marker-width: ramp([num_peers], range(5, 16), quantiles(5));
           marker-line-color: #FFFFFF;
           marker-line-opacity: 0.5;
           [zoom > 3] {
-            marker-width: 18;
+            marker-width: ramp([num_peers], range(10, 18), quantiles(5));
           }
           [zoom > 5] {
-            marker-width: 22;
+            marker-width: ramp([num_peers], range(14, 22), quantiles(5));
           }
         }
         #layer::labels {
           text-name: [label];
           text-face-name: 'DejaVu Sans Book';
-          text-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
+          text-fill: ramp([percent_coverage], (#6cc08b,#4c9b82,#217a79,#105965,#074050), quantiles(5));
           text-size: 12;
           text-halo-radius: 0.75;
           text-halo-fill:white ;
@@ -1287,6 +1287,46 @@ if (L.Browser.mobile) { // circle sizes on mobile
         }
 
       `);
+
+ //        #layer {
+ //          marker-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
+ //          marker-fill-opacity: 1;
+ //          marker-allow-overlap: true;
+ //          marker-line-width: 0.5;
+ //          marker-line-color: #FFFFFF;
+ //          marker-line-opacity: 0.5;
+ //          [zoom > 3] {
+ //            marker-width: 18;
+ //          }
+ //          [zoom > 5] {
+ //            marker-width: 22;
+ //          }
+ //        }
+ //        #layer::labels {
+ //          text-name: [label];
+ //          text-face-name: 'DejaVu Sans Book';
+ //          text-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
+ //          text-size: 12;
+ //          text-halo-radius: 0.75;
+ //          text-halo-fill:white ;
+ //          text-placement-type: simple;
+ //          text-placements: "NW,SW,NE,SE,N,S,E,W";
+ //          text-label-position-tolerance: 50;
+ //          text-dy: 5.5;
+ //          text-dx: 5.5;
+ //          [zoom > 3] {
+ //              text-size: 14;
+ //              text-dy: 10;
+ //              text-dx: 10;
+ //          }
+ //          [zoom > 5] {
+ //                text-dy: 14;
+ //                text-dx: 14;
+ //          }
+            
+ //        }
+
+ //      `);
    	activityStyleGrey = new carto.style.CartoCSS(`
 
         #layer {
@@ -1322,7 +1362,7 @@ if (L.Browser.mobile) { // circle sizes on mobile
 
 var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
 //	featureClickColumns: ['activity', 'language', 'start_date', 'end_date', 'start_date_string', 'end_date_string', 'city', 'country', 'language', 'countrycode'],
-	featureOverColumns:['name','installed', 'installed_string', 'type', 'rir_region', 'country', 'ipv4','ipv6','bmp','rpki','ix_speed']
+	featureOverColumns:['name','installed', 'installed_string', 'type', 'rir_region', 'country', 'ipv4','ipv6','bmp','rpki','ix_speed', 'num_peers','percent_coverage','scamper']
       });
 var activityLayerGrey = new carto.layer.Layer(activityDataset2, activityStyleGrey );
 
@@ -1352,7 +1392,7 @@ function activityDetails(featureEvent) {
 	var emailSub = 'RouteViews Peering Request';
 	var emailBod = 'Hello RouteViews,%0A%0AWe would like to peer with you at ' + data.name + '%0A%0A---Peering Information---' + '%0AOrganization Name: '+ '%0AEmail address: ' + '%0AAS%23: ' + '%0AIPv4: ' + '%0AIPv6: ' +'%0A%0A---RouteViews Collector Information---' + '%0ARouteViews AS%23: 6477 ' + '%0APeeringDB Entry: https://www.peeringdb.com/net/3367' + '%0ACollector IPv4: ' + data.ipv4 + '%0ACollector IPv6: ' + data.ipv6;
 
-	popup.setContent("<h4>Host: " + BGPlink + "</span></h4>" +"<h5>Installed: "+ data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ data.type + "</span></h5>" + "<h5>Region: " + data.rir_region + " <br>Country: " + data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif' height='10px'" + "</h5>" + "<h5>Collector:<br> &nbsp;&nbsp;IPV4: "+ data.ipv4 + "<br>&nbsp;&nbsp;IPV6: " + data.ipv6 + "</h5> <h5>BMP: " + Boolean(data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(data.rpki).toString().toUpperCase() + "<BR>IX Speed: " + data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org?subject=" + emailSub + '&body=' + emailBod + "' target='_blank'>Send custom peer request</a> </h5>");
+	popup.setContent("<h4>Host: " + BGPlink + "</span></h4>" +"<h5>Installed: "+ data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ data.type + "</span></h5>" + "<h5>Region: " + data.rir_region + " <br>Country: " + data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif' height='10px'" + "</h5>" + "<h5>Collector:<br> &nbsp;&nbsp;IPV4: "+ data.ipv4 + "<br>&nbsp;&nbsp;IPV6: " + data.ipv6 + "</h5> <h5>BMP: " + Boolean(data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(data.rpki).toString().toUpperCase() + "<BR>Scamper: " + Boolean(data.scamper).toString().toUpperCase()+ "<BR>IX Speed: " + data.ix_speed + " Mbps" + " </h5>"+ "<BR>Num peers: " + data.num_peers + "<BR>% coverage: " + data.percent_coverage + "</h5>" + "<h5> <a href='mailto:help@routeviews.org?subject=" + emailSub + '&body=' + emailBod + "' target='_blank'>Send custom peer request</a> </h5>");
 	popup.openOn(map);
 }
 
@@ -1430,7 +1470,7 @@ function expandTools(){
         $('#tools').css('top', '55vh');
         $('#tools').css('padding-top', '0px');
         $('#tools').css('height', '45vh');
-        $('iframe').css('height', '45vh');
+        $('iframe').css('height', 'calc (45vh - 27px)');
     } else {
         $('#infoWidget').css('z-index', '');
         $('#tools').css('top', '0vh');
@@ -1497,6 +1537,15 @@ function runLayerQuery(search = null) {
 			
 		} 
 
+		// scamper
+		if (ScamperVal > -1) {
+			if (sql.includes("WHERE")) {
+				sql = sql + " AND scamper = " + ScamperVal; // if there is a where already, add an AND
+			} else {
+	            sql = sql + " WHERE scamper = " + ScamperVal; // If there are only date filters add a WHERE
+			}
+		}
+
 
         
 	} else {
@@ -1513,8 +1562,10 @@ function runLayerQuery(search = null) {
         // checking all of the radio buttons
         if (RPKIval > -1 ) sql = sql + " AND rpki = " + RPKIval; 
         if (BMPval > -1 ) sql = sql + " AND bmp = " + BMPval;
+        if (ScamperVal > -1 ) sql = sql + " AND bmp = " + ScamperVal;
         if (IPval == 6) sql = sql + " AND ipv6 LIKE '%:%'";
         if (IPval == 4) sql = sql + " AND NOT ipv6 LIKE '%:%'";
+
 	}
     
 
@@ -1646,7 +1697,7 @@ function updateIPValue(){
 function updateScamperValue(){
     ScamperVal = document.getElementById("Scamper_switch").elements["Scamper_switch"].value;
     console.log(document.getElementById("Scamper_switch").elements["Scamper_switch"].value);
-    //runLayerQuery();
+    runLayerQuery();
 }
 
 
@@ -1687,7 +1738,8 @@ oceanLayer.bind('featureOver', function(layer) {
 //  Second client that doesn't refresh, just for base layers
 // Add all the layers to the client in the desired order
 //client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, ianaPV_IV4Layer, regionsLabelLayer]);
-client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer, activityLayerGrey]);
+//client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer, activityLayerGrey]);
+client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer]);
 
 //    showCities(); // check if cities should be visible or not
 showRegionsF(); // check if regions should be visible or not

@@ -12,11 +12,12 @@ html {
 
 }    
     
-body {
+body{
   background: #fff;
   height: 100%;
 /*  max-height:750px;*/
   font-family: "Open sans", Helvetica, Arial, sans-serif;
+  font-size: 12px;
 }
 
 h4 {
@@ -656,8 +657,9 @@ a {
 iframe {
     display: block; 
     width: 100%; 
-    height: calc(45vh); 
+    height: calc(45vh - 27px); 
     border: none;
+    overflow-y: hidden;
 }
 
 
@@ -892,7 +894,7 @@ input:checked + .slider:before {
     border-color: transparent;
     border-bottom-color: #DADADA;
     padding: 5px;
-    font-family: "Montserrat";
+    font-family: "Open sans", Helvetica, Arial, sans-serif;
 }
 .nav-tabs > li.active > a,
 .nav-tabs > li.active > a:focus{
@@ -942,19 +944,81 @@ input:checked + .slider:before {
     overflow:hidden;
 }*/
 
+#buttonGroup{
+  position: absolute;
+  top: 10px;
+  left:300px;
+  z-index: 99;
+  color: dimgray !important;
+}
+
 #collectorList{
-  position: fixed;
+  
+  /*posit ion: fixed;*/
   /*right:10px; */
-  /*top: 65px;*/ 
-  bottom: 10px;
+  top: 10px; 
+  /*bottom: 5px;*/
   z-index:99;
+  padding:3px;
+  border-color: rgb(204, 204, 204);
+  border-radius: 3px;
 }
 
 #BGPInfoButton{
-  position: fixed;
-  /*right:10px; 
-  top: 95px; */
-  bottom:10px;
-  left: 200px;
+  /*position: fixed;*/
+  /*right:10px; */
+  top: 10px;
+  margin-top: 0px; 
+  /*bottom:5px;*/
+  /*left: 200px;*/
   z-index:99;
+  color: dimgray !important;
+  font-family: "Open sans", Helvetica, Arial, sans-serif;
+}
+
+/* legend */
+.dotSmall {
+  height: 6px;
+  width: 6px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dotLarge {
+  height: 16px;
+  width: 16px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.square1 {
+  height: 12px;
+  width: 12px;
+  background-color: #6cc08b;
+  display: inline-block;
+}
+.square2{
+  height: 12px;
+  width: 12px;
+  background-color: #4c9b82;
+  display: inline-block;
+}
+.square3 {
+  height: 12px;
+  width: 12px;
+  background-color: #217a79;
+  display: inline-block;
+}.square4 {
+  height: 12px;
+  width: 12px;
+  background-color: #105965;
+  display: inline-block;
+}
+.square5 {
+  height: 12px;
+  width: 12px;
+  background-color: #074050;
+  display: inline-block;
 }
