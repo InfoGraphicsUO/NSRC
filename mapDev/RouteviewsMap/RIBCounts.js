@@ -57,7 +57,27 @@ function createChart() {
   collcterChart = new Highcharts.stockChart('container', {
 
     rangeSelector: {
-      selected: 4
+      selected: 4 ,
+      buttons: [{
+            type: 'month',
+            count: 1,
+            text: '1m'
+        }, {
+            type: 'month',
+            count: 3,
+            text: '3m'
+        }, {
+            type: 'month',
+            count: 6,
+            text: '6m'
+        },{
+            type: 'year',
+            count: 1,
+            text: '1y'
+        }, {
+            type: 'all',
+            text: 'All'
+        }]
     },
 
     yAxis: {
@@ -86,13 +106,13 @@ function createChart() {
     },
     legend: {
         enabled: true,
-        align: 'right',
+         align: 'center',
         backgroundColor: 'rgba(245,245,245,1)',
 //        backgroundColor: '#FF0',
 //        borderColor: 'black',
 //        borderWidth: 2,
-       layout: 'vertical',
-       verticalAlign: 'middle',
+       // layout: 'vertical',
+       // verticalAlign: 'middle',
        reversed: true,
        itemStyle: {
             fontFamily: 'Montserrat'
