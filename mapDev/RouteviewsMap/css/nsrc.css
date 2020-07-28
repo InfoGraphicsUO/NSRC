@@ -978,8 +978,8 @@ input:checked + .slider:before {
 
 /* legend */
 .dotSmall {
-  height: 6px;
-  width: 6px;
+  height: 5px;
+  width: 5px;
   background-color: #bbb;
   border-radius: 50%;
   display: inline-block;
@@ -991,34 +991,35 @@ input:checked + .slider:before {
   background-color: #bbb;
   border-radius: 50%;
   display: inline-block;
+  margin-top: 4px;
 }
 
 .square1 {
-  height: 12px;
-  width: 12px;
+  height: 10px;
+  width: 10px;
   background-color: #6cc08b;
   display: inline-block;
 }
 .square2{
-  height: 12px;
-  width: 12px;
+  height: 10px;
+  width: 10px;
   background-color: #4c9b82;
   display: inline-block;
 }
 .square3 {
-  height: 12px;
-  width: 12px;
+  height: 10px;
+  width: 10px;
   background-color: #217a79;
   display: inline-block;
 }.square4 {
-  height: 12px;
-  width: 12px;
+  height: 10px;
+  width: 10px;
   background-color: #105965;
   display: inline-block;
 }
 .square5 {
-  height: 12px;
-  width: 12px;
+  height: 10px;
+  width: 10px;
   background-color: #074050;
   display: inline-block;
 }
