@@ -290,7 +290,7 @@
        SELECT 
         cartodb_id, 
         ST_SnapToGrid(the_geom,.5) as the_geom
-       FROM collectors_1
+       FROM collectors_2
   </script>
   <script type="sql/html" id="sql_template2">
       ),
@@ -326,7 +326,7 @@
       n.num_peers,
       n.percent_coverage,
       n.scamper
-    FROM f, collectors_1 n
+    FROM f, collectors_2 n
     WHERE f.cartodb_id = n.cartodb_id 
     ORDER BY num_peers DESC
   </script>

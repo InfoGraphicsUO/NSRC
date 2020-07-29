@@ -131,7 +131,7 @@ var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities); // bars
 
 //** BOUNDS **// 
 // bounds example: https://bl.ocks.org/ivanmalagon/4c6607df493cca652624e094568593ec  from https://gis.stackexchange.com/questions/274352/fitting-bounds-with-carto-js
-var apiKey = 'ILuEJvouy3Wd4jDOvP4ARA'; // RouteviewsKey
+var apiKey = 'Kh6_wqgbj-uRyasn1tqvUQ'; // RouteviewsKey
 var username = 'infographics';
 var previousPoint = null;
 /* // removed widget
@@ -418,12 +418,12 @@ var zoomHome = new L.Control.zoomHome();
 zoomHome.addTo(map);
 // activity layer
 var client = new carto.Client({
-	apiKey: 'ILuEJvouy3Wd4jDOvP4ARA', // RouteviewsKey
+	apiKey: 'Kh6_wqgbj-uRyasn1tqvUQ', // Routviews2 Key
 	username: 'infographics'
 });
 // base layers
 var client2 = new carto.Client({
-	apiKey: 'ILuEJvouy3Wd4jDOvP4ARA', // RouteviewsKey
+	apiKey: 'Kh6_wqgbj-uRyasn1tqvUQ', // Routviews2 Key
 	username: 'infographics'
 });
 
@@ -1235,6 +1235,14 @@ function showRegionsF() {
 //              cityLayer.hide();
 //            }
 //          }
+
+// find max peers and etc
+// something like this view... calculated once on load.
+// var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
+//      operation: carto.operation.COUNT
+//      }
+
+
 var activityStyle;
 if (L.Browser.mobile) { // circle sizes on mobile
 	activityStyle = new carto.style.CartoCSS(`
