@@ -81,11 +81,11 @@ function createChart() {
     },
 
     yAxis: {
-//      labels: {
+     labels: {
+            align: 'right',
 //        formatter: function () {
 //          return (this.value > 0 ? ' + ' : '') + this.value + '%';
-//        }
-//      },
+       },
       title: {
             enabled: true,
             text: 'Peer count'

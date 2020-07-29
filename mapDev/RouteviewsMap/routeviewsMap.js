@@ -1258,10 +1258,10 @@ if (L.Browser.mobile) { // circle sizes on mobile
             marker-width: 8;
           }
           [zoom > 3] {
-            marker-width: 12;
+            marker-width: ramp([num_peers], range(10, 18), quantiles(5));
           }
           [zoom > 5] {
-            marker-width: 20;
+            marker-width: ramp([num_peers], range(14, 22), quantiles(5));
           }
         }
       `);
@@ -1349,17 +1349,17 @@ if (L.Browser.mobile) { // circle sizes on mobile
    	activityStyleGrey = new carto.style.CartoCSS(`
 
         #layer {
-          marker-width: 10;
+          marker-width: 5;
           marker-fill: #A9A9A9;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
           marker-line-color: #CCCCCC;
           marker-line-opacity: 0.5;
           [zoom > 3] {
-            marker-width: 18;
+            marker-width: 8;
           }
           [zoom > 5] {
-            marker-width: 22;
+            marker-width: 12;
           }
         }
       `);
@@ -1814,7 +1814,7 @@ oceanLayer.bind('featureOver', function(layer) {
 // Add all the layers to the client in the desired order
 //client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, ianaPV_IV4Layer, regionsLabelLayer]);
 //client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer, activityLayerGrey]);
-client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer]);
+client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer, activityLayerGrey]);
 
 //    showCities(); // check if cities should be visible or not
 showRegionsF(); // check if regions should be visible or not
