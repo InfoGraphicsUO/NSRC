@@ -100,8 +100,9 @@ function createChart() {
 
     plotOptions: {
       series: {
-//        compare: 'value',
-        showInNavigator: true
+        showInNavigator: true,
+        lineWidth: 1.5,
+        opacity: 0.8
       }
     },
     legend: {
