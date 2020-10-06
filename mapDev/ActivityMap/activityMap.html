@@ -192,7 +192,7 @@ var takeScreenShot = function(fileType) {
       // of dates are untouched they are null
       if (calStartDate == null || calEndDate == null) {
         calStartDate = 1990;
-        calEndDate = 2020;
+        calEndDate = sliderMaxYear;
       }
       //region string
       var regions = '';
@@ -1415,7 +1415,7 @@ zoomHome.addTo(map);
     function resetLayerQueryT() {
       //console.log("resetting");
       //$('#keyword').val(''); //replace string in search box
-      slider.noUiSlider.set([1990, 2020]); // reset the slider values
+      slider.noUiSlider.set([1990, sliderMaxYear]); // reset the slider values
       calStartDate = null;
       calEndDate = null;
       runLayerQuery(); // run the layer query (no time involved)
@@ -1792,13 +1792,14 @@ zoomHome.addTo(map);
     };
 
     var slider = document.getElementById('slider');
+    sliderMaxYear = 2020
     noUiSlider.create(slider, {
-        start: [1990, 2020],
+        start: [1990, sliderMaxYear],
         connect: true,
         tooltips: [true, true],
         range: {
             'min': 1990,
-            'max': 2020
+            'max': sliderMaxYear
         },
         format: { //integer values only
           from: function(value) {
