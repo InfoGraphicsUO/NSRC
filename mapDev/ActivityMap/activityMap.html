@@ -1610,6 +1610,12 @@ zoomHome.addTo(map);
     var numberOfActivities = new carto.dataview.Formula(activityDataset, 'activity_group', {
       operation: carto.operation.COUNT
     });
+
+    var maxYearOfActivities = new carto.dataview.Formula(activityDataset, 'end_date_string', {
+      operation: carto.operation.COUNT
+    });
+
+
       
     // Activity listeners  // 
     activityTypesDataview.on('dataChanged', function(newData) {
@@ -1627,6 +1633,10 @@ zoomHome.addTo(map);
       refreshNumberOfActivitiesWidget(newData.result);
     });
       
+
+    maxYearOfActivities.on('dataChanged', function(newData) {
+      refreshMaxYearActivitiesWidget(newData.result);
+    });
   
     // End Activity listeners //  
       
@@ -1636,8 +1646,14 @@ zoomHome.addTo(map);
     var refreshNumberOfActivitiesWidget = function(numActivities) {
       //var widget = document.querySelector('#numActivityWidget');
       $("#activity-count-result").text(Math.floor(numActivities));
-      //console.log("Number = " + numActivities);
     };
+
+	var refreshMaxYearActivitiesWidget = function(maxActivities) {
+	      //var widget = document.querySelector('#numActivityWidget');
+	      var x = Math.floor(maxActivities);
+	      console.log(x);
+	    };
+
 
     function refreshActivityTypesWidget(activityTypes) {
       //console.log(activityTypes);
