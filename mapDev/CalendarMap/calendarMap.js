@@ -1397,7 +1397,7 @@ function runLayerQuery(search = null) {
 		sql = keyword_sql
 		console.log(sql)
 		//var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_12_04_2018 ";
-		var queryStart = "SELECT ST_Extent(the_geom) FROM  nsrc_activities_calendar_events";
+		var queryStart = "SELECT ST_Extent(the_geom) FROM  nsrc_activities_calendar_events_1";
 		var queryEnd = sql.substring(sql.indexOf("WHERE")); // cut everything up to where from the query
 		var queryExtent = ") SELECT ST_Extent(the_geom) FROM x"
 		var query = queryStart + queryEnd //+ queryExtent;
