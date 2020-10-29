@@ -289,7 +289,7 @@ var map = L.map('map', {
 if (!L.Browser.mobile) {
 	map.setMaxBounds([
 		[-90, -225],
-		[70, 225]
+		[75, 225]
 	]);
 	map.setMinZoom(1);
 	map.setMaxZoom(8);
@@ -316,7 +316,7 @@ if (thisBRowser > 0 && ver == 64) {
 } else {
 	circle.bindPopup('<h3>Map info and instructions</h3><h4><p><b>Hover</b> over points for individual event details.</p><p><b>Filter</b> events shown on the map by selecting a start and end <b>date</b> or by clicking on the <b>language</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
 	if (!L.Browser.mobile) { // open the welcome window on desktop only
-		circle.openPopup();
+		//circle.openPopup();
 	}
 }
 
@@ -776,9 +776,20 @@ if (!L.Browser.mobile) { // show providers on desktop only
 	var popupCountry = L.popup(countryBoundLayer);
 	//open popup - note featureover is a carto.js function, not a leaflet function.
 	countryBoundLayer.on('featureClicked', function(featureEvent) {
+		var eventCount = eventByCountryCount(featureEvent.data.country )
+		console.log(eventCount)
 		popupCountry.setLatLng(featureEvent.latLng);
 		if (!popupCountry.isOpen()) {
-			popupCountry.setContent("<h5>View <a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + "' target='_blank'> NSRC Connectivity Providers Database for <b>" + featureEvent.data.country + "</b></a>.<br><br>View <a href='https://nsrc.org//" + featureEvent.data.url + "' target='_blank'> list of countries in the <b>" + featureEvent.data.region + "</b> region</a>.</h5>");
+			popupCountry.setContent("<div style='text-align: center'>" + "<img width='40' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.iso_a2.toUpperCase() 
+				+ ".gif'><br>"+ featureEvent.data.country + "</div>"
+				+ "View <a href='https://nsrc.org/calendar/'> table of upcoming events in <b>" + featureEvent.data.country + "</b></a><br>"
+				+ "View <a href='https://nsrc.org//" + featureEvent.data.url + "</b> region</a>.</h5>"
+				+ "View <a href='https://nsrc.org/calendar/' > table of upcoming events in <b>" + featureEvent.data.region + "</b></a><br>"
+				+"<h5>View <a href='https://nsrc.org/db/lookup/country.php?ISO=" 
+				+ featureEvent.data.iso_a2 + "' > NSRC Connectivity Providers Database for <b>" 
+				+ featureEvent.data.country + "</b></a>.<br>"
+				+"View <a href='https://nsrc.org//" + featureEvent.data.url 
+				+ "' target='_blank'> list of countries in the <b>" + featureEvent.data.region + "</b> region</a>.</h5>");
 			popupCountry.openOn(map);
 		}
 	});
@@ -1115,6 +1126,11 @@ var regionsDataview = new carto.dataview.Category(regionsDatasetForWidget, 'regi
 var numberOfRegions = new carto.dataview.Formula(activityDataset, 'region', {
 	operation: carto.operation.COUNT
 });
+
+var numberOfRegions = new carto.dataview.Formula(activityDataset, 'region', {
+	operation: carto.operation.COUNT
+});
+
 regionsDataview.on('dataChanged', function(newData) {
 	//console.log("here 7");
 	var regionsVar = newData.categories.map(function(category) {
@@ -1294,10 +1310,10 @@ function activityDetails(featureEvent) {
 	//      console.log(this_start_date.toLocaleDateString("en-US"))
 	//date formatting conditional on if start and end dates are the same
 	if (featureEvent.data.start_date_string == featureEvent.data.end_date_string) {
-		popup.setContent("<h5 style='text-align: center'>" + "<img src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.countrycode.toUpperCase() + ".gif'></h5>" + "<h4>" + featureEvent.data.activity + "</h4>" +"<h5>Primary Language:  <span style='color:" + thisColor + ";'> " + featureEvent.data.language + "</span></h5>" + "<h5>" + featureEvent.data.city + ", " + featureEvent.data.country + " <br>" + featureEvent.data.start_date_string + "</h5>");
+		popup.setContent("<h5 style='text-align: center'>" + "<img width='40' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.countrycode.toUpperCase() + ".gif'></h5>" + "<h4>" + featureEvent.data.activity + "</h4>" +"<h5>Primary Language:  <span style='color:" + thisColor + ";'> " + featureEvent.data.language + "</span></h5>" + "<h5>" + featureEvent.data.city + ", " + featureEvent.data.country + " <br>" + featureEvent.data.start_date_string + "</h5>");
 		popup.openOn(map);
 	} else {
-		popup.setContent("<h5 style='text-align: center'>" + "<img src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.countrycode.toUpperCase() + ".gif' ></h5>" + "<h4>" + featureEvent.data.activity + "</h4>" + "<h5>Primary Language:  <span style='color:" + thisColor + ";'>"+ featureEvent.data.language + "</span></h5>" + "<h5>" + featureEvent.data.city + ", " + featureEvent.data.country + "<br>" + featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string + "</h5>");
+		popup.setContent("<h5 style='text-align: center'>" + "<img width='40' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.countrycode.toUpperCase() + ".gif' ></h5>" + "<h4>" + featureEvent.data.activity + "</h4>" + "<h5>Primary Language:  <span style='color:" + thisColor + ";'>"+ featureEvent.data.language + "</span></h5>" + "<h5>" + featureEvent.data.city + ", " + featureEvent.data.country + "<br>" + featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string + "</h5>");
 		popup.openOn(map);
 	}
 }
@@ -1335,7 +1351,25 @@ activityTypesDataview.on('dataChanged', function(newData) {
 numberOfActivities.on('dataChanged', function(newData) {
 	refreshNumberOfActivitiesWidget(newData.result);
 });
-// End Activity listeners //  
+// End Activity listeners // 
+
+// Count functions
+function eventByCountryCount(country){
+	console.log(country)
+
+	const countryNameFilter = new carto.filter.Category('country', { eq: country });
+	// activityTypesDataview.addFilter(countryNameFilter)
+	// console.log(activityTypesDataview)
+
+	var localVar = new carto.dataview.Formula(activityDataset, 'country',{
+     operation: carto.operation.COUNT
+	});
+	return localVar.operation;
+};
+
+// end count functions
+
+
 // Widget functions   
 var refreshNumberOfActivitiesWidget = function(numActivities) {
 	//var widget = document.querySelector('#numActivityWidget');
@@ -1589,11 +1623,12 @@ function parseExtent(extent) {
 		north: n
 	};
 }
-//     report zoom changes for debugging
-//     map.on("zoomend", function(){
-//        zoomLev = map.getZoom();
-//        console.log(zoomLev);
-//    });
+    // report zoom changes for debugging
+    map.on("zoomend", function(){
+       zoomLev = map.getZoom();
+       console.log(zoomLev);
+   });
+
 /// working with Pikaday date picker    https://github.com/Pikaday/Pikaday
 var aStartDate;
 var start_timepicker = new Pikaday({

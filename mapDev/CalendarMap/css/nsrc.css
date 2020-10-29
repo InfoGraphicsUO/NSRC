@@ -179,14 +179,20 @@ h6 {
     border:none !important;
 }
 
-
-
 .custom-popup, .leaflet-popup-content-wrapper {
   background:rgba(255, 250, 250, 1);
   opacity: 0.86;
   margin: 0;
   z-index: 99999!important;
 }
+
+.leaflet-popup{
+  pointer-events: none;
+}
+
+/*a {
+  pointer-events: auto!important;
+}*/
 
 .custom-popup, .leaflet-popup-content {
   margin: 10px 10px;
