@@ -86,7 +86,24 @@
 <div  id="tools"> <!-- Start TOOLS -->
 	 <!-- <div class="widget widget-formula" id="numActivityWidget" style="max-width: 200px"> -->
                         <h1 align="center"><span class="js-activity-count" id="activity-count-result">xxx</span> Upcoming Events</h1>
-     
+                                                            <!-- IP switch, the values for v4 and v6 are 4 and 6 to represent the values. -->
+                        <div align="center">
+                          <form id="aggregation_switch" title="Show events that are in specific cites, or aggregated to country or region">
+                            <label><input type="radio" name="aggregation_switch" value="city" checked onclick="updateIPValue()">by city </label>
+                            <label><input type="radio" name="aggregation_switch" value="country"  onclick="updateIPValue()">by country</label>
+                            <label><input type="radio" name="aggregation_switch" value="region" onclick="updateIPValue()">by region </label>
+                          </form>
+                          <form id="virtual_switch" title="Show in person or virtual meetings">
+                            
+                            <label><input type="checkbox" name="virtual_switch" value="inPerson" onclick="updateIPValue()"> in person</label>
+                            <label><input type="checkbox" name="virtual_switch" value="virtual" disabled onclick="updateIPValue()" > virtual </label>
+                            <label><input type="checkbox" name="virtual_switch" value="all" disabled onclick="updateIPValue()" > TBD </label>
+                          </form>
+
+                        </div>
+
+
+
    <div class="widget" > 
          <div class="widget col-4" id="TimeSeriesWidget">  
             <h1>Events by date</h1>
