@@ -182,7 +182,7 @@
        SELECT 
         cartodb_id, 
         ST_SnapToGrid(the_geom,.5) as the_geom
-       FROM nsrc_activities_calendar_events
+       FROM nsrc_activities_calendar_events_1
   </script>
   <script type="sql/html" id="sql_template2">
       ),
@@ -214,7 +214,7 @@
       n.end_date,
       n.start_date_string,
       n.end_date_string
-    FROM f, nsrc_activities_calendar_events n
+    FROM f, nsrc_activities_calendar_events_1 n
     WHERE f.cartodb_id = n.cartodb_id 
   </script>
   
