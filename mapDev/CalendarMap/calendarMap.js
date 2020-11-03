@@ -21,7 +21,7 @@ var takeScreenShot = function(fileType) {
 		// loop through our density intervals and generate a label with a colored square for each interval
 		div.innerHTML = "<center><h4>Upcoming Events</h4></center><br>" + calStartDate + " to " + calEndDate + "<br><h6><b>Region Filters:</b></h6>" + regions + "<h6><b>Language Filters:</b></h6>"
 		for (a in getLanguageColor) {
-			if (typeSelectionList.includes(a) || typeSelectionList.length == 0) {
+			if (languageSelectionList.includes(a) || languageSelectionList.length == 0) {
 				div.innerHTML += '<i style="color:' + getLanguageColor[a] + ';" class="fas fa-circle fa-sm"></i> ' + a + '<br>';
 			}
 		}
@@ -83,24 +83,14 @@ $(window).on('resize', function() {
 	}
 });
 // activity colors lookup function used for the popups
-const getActivityColor = {
-	"Workshop": '#194B91',
-	"Assist with infrastructure": '#3A9F1D',
-	"Technical conference": '#F1A400',
-	"Presentation or Tutorial": '#7F1919'
-}; //#3e393b grey
-
-
 const getLanguageColor = {
-	"English": '#194B91',
-	"Esperanto": '#3A9F1D',
-	"French": '#F1A400',
-    "Spanish": '#7F1919'
+	"English": '#194B91', //blue
+	"Spanish": '#F1A400', // green
+	"French": '#7F1919', // maroon
+	"Chinese (Traditional)": '#3A9F1D' //yellow
 };
 //activity colors array. used by both the chart and the map.
-var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Presentation or Tutorial"], getActivityColor["Technical conference"]];
-
-var languageColors = [getLanguageColor["Esperanto"], getLanguageColor["Spanish"], getLanguageColor["English"], getLanguageColor["French"], '#000000'];
+var languageColors = [getLanguageColor["French"], getLanguageColor["Chinese (Traditional)"],getLanguageColor["English"],getLanguageColor["Spanish"], '#000000'];
 //region colors used for map labels (darker shades) 
 var regionLabelColors = ['#C3ACBA', '#f8c398', '#f0a491', '#edce83', '#edce83', '#a09c57', '#8AC9C1', '#a09c57', 'transparent']
 // Regions colors for HighChart
@@ -114,7 +104,7 @@ const getRegionColor = {
 	"Middle East": '#f2b1a0'
 };
 // Highcharts code
-var typeSelectionList = [];
+var languageSelectionList = [];
 var regionSelectionList = [];
 //var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,date_begin,date_end,region,activity_type,country,city,type,language,date_begin_string,date_end_string,year FROM nsrc_activities_12_04_2018';
 var sqlActivities1 = $('#sql_template1').html();
@@ -174,18 +164,18 @@ var activityTypesChart = new Highcharts.chart({
 						$('#keyword').val(''); //replace string in search box
 						if (e.shiftKey || e.ctrlKey) { //Shift-Click       
 							// check if it was already selected.
-							var index = typeSelectionList.indexOf(this.name);
+							var index = languageSelectionList.indexOf(this.name);
 							if (index !== -1) {
 								// if it was already selected, remove it from the selection
-								typeSelectionList.splice(index, 1);
+								languageSelectionList.splice(index, 1);
 							} else { // otherwise add to list
-								typeSelectionList.push(this.name);
+								languageSelectionList.push(this.name);
 							}
 						} else { //  regular click
 							//check if any are already selected
-							if (typeSelectionList.length > 1) {
+							if (languageSelectionList.length > 1) {
 								//if more than one was selected, high charts treats this click as a clear/reset
-								typeSelectionList = [];
+								languageSelectionList = [];
 								//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
 								//                      if(navigator.userAgent.indexOf("Firefox") == -1 ) {
 								var series = this.series;
@@ -198,10 +188,10 @@ var activityTypesChart = new Highcharts.chart({
 								//                    }
 							} else {
 								// one or none were selected, add the new one to the list
-								var index = typeSelectionList.indexOf(this.name);
+								var index = languageSelectionList.indexOf(this.name);
 								if (index !== -1) {
 									// if it was already selected, remove it from the selection
-									typeSelectionList = [];
+									languageSelectionList = [];
 									//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
 									//                        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
 									var series = this.series;
@@ -214,18 +204,18 @@ var activityTypesChart = new Highcharts.chart({
 									//                      } 
 								} else {
 									// if it wasn't, it is the new selection
-									typeSelectionList = [this.name];
+									languageSelectionList = [this.name];
 								}
 							}
 						}
 						//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
 						//              if(navigator.userAgent.indexOf("Firefox") == -1 ) {
-						if (typeSelectionList.length > 0) {
+						if (languageSelectionList.length > 0) {
 							//GREY OUT COLORS OF NON SELECTED BARS
 							var series = this.series;
 							for (var i = 0; i < series.data.length; i++) {
 								var point = series.data[i];
-								if (!typeSelectionList.includes(point.name)) { // if not selected
+								if (!languageSelectionList.includes(point.name)) { // if not selected
 									point.update({
 										color: '#CCCCCC'
 									}); // make grey
@@ -238,7 +228,7 @@ var activityTypesChart = new Highcharts.chart({
 							}
 						}
 						//          }
-						//console.log(typeSelectionList); // print the full list
+						//console.log(languageSelectionList); // print the full list
 						runLayerQuery();
 					}
 				}
@@ -513,7 +503,7 @@ var regionsChart = new Highcharts.chart({
 							}
 						}
 						//        }
-						//console.log(typeSelectionList);
+						//console.log(languageSelectionList);
 						runLayerQuery();
 					}
 				}
@@ -1179,7 +1169,7 @@ function resetLayerQueryT() {
 function resetLayerQueryA() {
 	$('#keyword').val(''); //replace string in search box
 	//console.log("resetting");
-	typeSelectionList = []; //clear selected list 
+	languageSelectionList = []; //clear selected list 
 	runLayerQuery(); // rerun the query with this list cleared
 	var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
 	//console.log(selectedPoints)
@@ -1229,7 +1219,7 @@ if (L.Browser.mobile) { // circle sizes on mobile
 	activityStyle = new carto.style.CartoCSS(`
         #layer {
           marker-width: 5;
-          marker-fill: ramp([language1], (` + languageColors + `), ("Esperanto", "Spanish", "English","French"), "=");
+          marker-fill: ramp([language1], (` + "English","Spanish","French","Chinese (Traditional)" + `), ("English","Spanish","French","Chinese (Traditional)" "=");
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
@@ -1250,7 +1240,7 @@ if (L.Browser.mobile) { // circle sizes on mobile
 	activityStyle = new carto.style.CartoCSS(`
         #layer {
           marker-width: 9;
-          marker-fill: ramp([language1], (` + languageColors + `), ("Esperanto", "Spanish", "English","French"), "=");
+          marker-fill: ramp([language1], (red, blue, green, yellow, black), ("French", "Chinese (Traditional)","English", "Spanish"), "=");
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
@@ -1310,7 +1300,7 @@ function activityDetails(featureEvent) {
 	//      console.log(this_date_begin.toLocaleDateString("en-US"))
 	//date formatting conditional on if start and end dates are the same
 	if (featureEvent.data.date_begin == featureEvent.data.date_end) {
-		console.log(featureEvent.data.date_begin)
+		console.log(featureEvent.data)
 		popup.setContent("<h5 style='text-align: center'>" + "<img width='40' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.country.toUpperCase() + ".gif'></h5>" + "<h4>" + featureEvent.data.title + "</h4>" +"<h5>Primary Language:  <span style='color:" + thisColor + ";'> " + featureEvent.data.language1 + "</span></h5>" + "<h5>" + featureEvent.data.city + ", " + featureEvent.data.country + " <br>" + featureEvent.data.date_begin + "</h5>");
 		popup.openOn(map);
 	} else {
@@ -1387,28 +1377,28 @@ function refreshActivityTypesWidget(activityTypes) {
 //    
 //    //add new item to the selection lists
 //      if (attribute == "region"){ regionSelectionList.push(newItem);}
-//      else if (attribute == "type"){ typeSelectionList.push(newItem);}
+//      else if (attribute == "type"){ languageSelectionList.push(newItem);}
 //  };
 function runLayerQuery(search = null) {
 	$('#keyword').val(''); //replace string in search box
 	// build the various SQL statements joined by "AND"s
-	if (regionSelectionList.length == 0 && typeSelectionList.length == 0) {
+	if (regionSelectionList.length == 0 && languageSelectionList.length == 0) {
 		var sql = sqlActivities1;
 	} else {
 		var sql = sqlActivities1 + ' WHERE ';
-		if (regionSelectionList.length > 0 && typeSelectionList.length == 0) {
+		if (regionSelectionList.length > 0 && languageSelectionList.length == 0) {
 			sql = sql + buildRegionQuery();
 			sql = sql;
-		} else if (regionSelectionList.length == 0 && typeSelectionList.length > 0) {
-			sql = sql + buildTypeQuery();
+		} else if (regionSelectionList.length == 0 && languageSelectionList.length > 0) {
+			sql = sql + buildLanguageQuery();
 			sql = sql;
-		} else if (regionSelectionList.length > 0 && typeSelectionList.length > 0) {
-			sql = sql + buildRegionQuery() + " AND " + buildTypeQuery();
+		} else if (regionSelectionList.length > 0 && languageSelectionList.length > 0) {
+			sql = sql + buildRegionQuery() + " AND " + buildLanguageQuery();
 		}
 	}
 	// if there are start and end dates to date into account:
 	if (calStartDate != null || calEndDate != null) {
-		if (regionSelectionList.length == 0 && typeSelectionList.length == 0) {
+		if (regionSelectionList.length == 0 && languageSelectionList.length == 0) {
 			sql = sql + " WHERE " + buildTimeQuery(); // If there are only date filters add a WHERE
 		} else {
 			sql = sql + " AND " + buildTimeQuery(); // if there region or type filters, add an AND
@@ -1417,7 +1407,7 @@ function runLayerQuery(search = null) {
 	}
 	if (search != null) {
 		keyword = search;
-		if ((calStartDate == null || calEndDate == null) && (regionSelectionList.length == 0 && typeSelectionList.length == 0)) {
+		if ((calStartDate == null || calEndDate == null) && (regionSelectionList.length == 0 && languageSelectionList.length == 0)) {
 			var sql_tmpl = sql + " WHERE to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city) || to_tsvector('english', language1)";
 		} else {
 			var sql_tmpl = sql + " AND to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city) || to_tsvector('english', language1)";
@@ -1470,7 +1460,7 @@ function runLayerQuery(search = null) {
 		//             }
 		//             });
 	}
-	//console.log(sql);
+	console.log(sql);
 	activityDataset.setQuery(sql + sqlActivities2);
 };
 
@@ -1485,15 +1475,25 @@ function buildRegionQuery() {
 	return sql + ")";
 }
 
-function buildTypeQuery() {
-	// build the language aka type SQL statements joined by "OR"s
-	var sql = "(language1 = '" + typeSelectionList[0] + "'";
-	if (typeSelectionList.length > 1) {
-		for (i = 1; i < typeSelectionList.length; i++) {
-			sql = sql + " OR language1 = '" + typeSelectionList[i] + "'";
+function buildLanguageQuery() {
+	var sql =''
+	if ($('#Other').prop('checked')){
+			sql += "language1 NOT IN ('English', 'Spanish','Chinese (Traditional)')"
+		
 		}
+	if (sql.length > 0 ){
+		sql += "OR"
 	}
-	return sql + ")";
+	// build the language aka type SQL statements joined by "OR"s
+		sql += "(language1 = '" + languageSelectionList[0] + "'";
+		if (languageSelectionList.length > 1) {
+			for (i = 1; i < languageSelectionList.length; i++) {
+				sql = sql + " OR language1 = '" + languageSelectionList[i] + "'";
+			}
+		}
+
+	
+ 	return sql + ")";
 }
 var calStartDate = null;
 var calEndDate = null;
@@ -1689,7 +1689,22 @@ var end_timepicker = new Pikaday({
 	}
 });
 
+function updateLanguageFilter(){
+	languageSelectionList = [];
+	$("input:checkbox[name=language_switch]:checked").each(function() { 
+		if ($(this).val() != "Other") {
+			languageSelectionList.push($(this).val()); 
+		}
+     }); 
+                
+
+	//var datastring = $("#language_switch").serializeArray();
+	console.log(languageSelectionList)
+	runLayerQuery()
+}
+
 function updateDateFilter(){
+
 	//check with type of date range is selected
 	val = $('input[name="date_switch"]:checked').val();
 

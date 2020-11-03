@@ -98,7 +98,6 @@
                             <label><input type="checkbox" name="virtual_switch" value="virtual" disabled onclick="updateIPValue()" > virtual </label>
                             <label><input type="checkbox" name="virtual_switch" value="all" disabled onclick="updateIPValue()" > TBD </label>
                           </form>
-
                         </div>
 
 
@@ -115,10 +114,18 @@
                         <label for="enddatetimepicker">To:</label>
                         <input type="text" id="enddatetimepicker"> 
                     <form id="date_switch" title="Show events that are withing a specific date range">
-                      <label><input type="radio" name="date_switch" id="past" value="past" onclick="updateDateFilter()">Past </label>
-                        <label><input type="radio" name="date_switch" id="future" value="future" checked onclick="updateDateFilter()">Future </label>
-                        <label><input type="radio" name="date_switch" id="all" value="all" onclick="updateDateFilter()">All</label>
-                        <label><input type="radio" name="date_switch" id="specified" value="specified" onclick="updateDateFilter()">Specified </label>
+                      <label><input type="radio" name="date_switch" id="past" value="past" onclick="updateDateFilter()"> Past </label>
+                        <label><input type="radio" name="date_switch" id="future" value="future" checked onclick="updateDateFilter()"> Future </label>
+                        <label><input type="radio" name="date_switch" id="all" value="all" onclick="updateDateFilter()"> All</label>
+                        <label><input type="radio" name="date_switch" id="specified" value="specified" onclick="updateDateFilter()"> Specified </label>
+                    </form> 
+
+                    <form id="language_switch" title="Show events with a specific primary language">
+                      <label><input type="checkbox" name="language_switch" id="English" value="English" onclick="updateLanguageFilter()" checked> English </label>
+                      <label><input type="checkbox" name="language_switch" id="Spanish" value="Spanish" onclick="updateLanguageFilter()" checked> Spanish </label>
+                      <label><input type="checkbox" name="language_switch" id="French" value="French" onclick="updateLanguageFilter()" checked> French </label>
+                        <label><input type="checkbox" name="language_switch" id="Chinese" value="Chinese (Traditional)" onclick="updateLanguageFilter()" checked> Chinese </label>
+                        <label><input type="checkbox" name="language_switch" id="Other" value="" onclick="updateLanguageFilter()" checked> Other</label>
                       </form>
             </div> 
           </div>     <!--    End Time Series Widget -->
@@ -147,7 +154,6 @@
           <div  id="widgets"  class="col-sm-12" >
 
         
-
           <div class="col-sm-6" >
            <div class="widget col-md-12" id="ActivityTypeWidget">
             <h1>Events by language</h1>
