@@ -118,148 +118,148 @@ var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
 var apiKey = '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9'; //'Uz1nqPBWCQVSAD_NrX23Lw'; MASTER KEY CHANGE ME!!!!!
 var username = 'infographics';
 var previousPoint = null;
-var activityTypesChart = new Highcharts.chart({
-	chart: {
-		reflow: false,
-		renderTo: 'activityTypesChart',
-		type: 'bar',
-		height: 210,
-		width: 325,
-		spacingBottom: 0,
-		// spacingTop: 0,
-		fontFamily: 'Lato',
-		backgroundColor: 'rgba(255, 250, 240, 0)',
-	},
-	title: {
-		text: null
-	},
-	xAxis: {
-		type: 'category',
-		title: {
-			text: null
-		}
-	},
-	yAxis: {
-		//max: 600,
-		min: 0,
-		title: {
-			text: 'Number of Events'
-		}
-	},
-	tooltip: {
-		enabled: false,
-		valueSuffix: ' millions'
-	},
-	plotOptions: {
-		bar: {
-			colorByPoint: true, // allows bars to be unique colors
-			allowPointSelect: true,
-			pointPadding: 0 //wider bars
-			//groupPadding: 0 //widest bard touch
-		},
-		series: {
-			point: {
-				events: {
-					click: function(e) {
-						$('#keyword').val(''); //replace string in search box
-						if (e.shiftKey || e.ctrlKey) { //Shift-Click       
-							// check if it was already selected.
-							var index = languageSelectionList.indexOf(this.name);
-							if (index !== -1) {
-								// if it was already selected, remove it from the selection
-								languageSelectionList.splice(index, 1);
-							} else { // otherwise add to list
-								languageSelectionList.push(this.name);
-							}
-						} else { //  regular click
-							//check if any are already selected
-							if (languageSelectionList.length > 1) {
-								//if more than one was selected, high charts treats this click as a clear/reset
-								languageSelectionList = [];
-								//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-								//                      if(navigator.userAgent.indexOf("Firefox") == -1 ) {
-								var series = this.series;
-								for (var i = 0; i < series.data.length; i++) {
-									var point = series.data[i];
-									point.update({
-										color: getLanguageColor[point.name]
-									}); // else get color                        
-								}
-								//                    }
-							} else {
-								// one or none were selected, add the new one to the list
-								var index = languageSelectionList.indexOf(this.name);
-								if (index !== -1) {
-									// if it was already selected, remove it from the selection
-									languageSelectionList = [];
-									//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-									//                        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
-									var series = this.series;
-									for (var i = 0; i < series.data.length; i++) {
-										var point = series.data[i];
-										point.update({
-											color: getLanguageColor[point.name]
-										}); // else get color                        
-									}
-									//                      } 
-								} else {
-									// if it wasn't, it is the new selection
-									languageSelectionList = [this.name];
-								}
-							}
-						}
-						//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-						//              if(navigator.userAgent.indexOf("Firefox") == -1 ) {
-						if (languageSelectionList.length > 0) {
-							//GREY OUT COLORS OF NON SELECTED BARS
-							var series = this.series;
-							for (var i = 0; i < series.data.length; i++) {
-								var point = series.data[i];
-								if (!languageSelectionList.includes(point.name)) { // if not selected
-									point.update({
-										color: '#CCCCCC'
-									}); // make grey
-								} else {
-									point.update({
-										color: getLanguageColor[point.name]
-									}); // else get color
-									//                  console.log("clicked on" + point.name)
-								}
-							}
-						}
-						//          }
-						//console.log(languageSelectionList); // print the full list
-						runLayerQuery();
-					}
-				}
-			}
-		}
-	},
-	credits: {
-		enabled: false
-	},
-	legend: {
-		enabled: false
-	},
-	series: [{
-		name: 's1',
-		data: null,
-		cursor: 'pointer',
-		allowPointSelect: false,
-		colors: languageColors, //colors for bar chart
-		dataLabels: {
-			enabled: true,
-			color: '#666666',
-			//            backgroundColor:'red',
-			style: {
-				"textOutline": "1.25px floralwhite",
-			}
-		}
-	}],
-	exporting: {
-		enabled: false
-	}
-});
+// var activityTypesChart = new Highcharts.chart({
+// 	chart: {
+// 		reflow: false,
+// 		renderTo: 'activityTypesChart',
+// 		type: 'bar',
+// 		height: 210,
+// 		width: 325,
+// 		spacingBottom: 0,
+// 		// spacingTop: 0,
+// 		fontFamily: 'Lato',
+// 		backgroundColor: 'rgba(255, 250, 240, 0)',
+// 	},
+// 	title: {
+// 		text: null
+// 	},
+// 	xAxis: {
+// 		type: 'category',
+// 		title: {
+// 			text: null
+// 		}
+// 	},
+// 	yAxis: {
+// 		//max: 600,
+// 		min: 0,
+// 		title: {
+// 			text: 'Number of Events'
+// 		}
+// 	},
+// 	tooltip: {
+// 		enabled: false,
+// 		valueSuffix: ' millions'
+// 	},
+// 	plotOptions: {
+// 		bar: {
+// 			colorByPoint: true, // allows bars to be unique colors
+// 			allowPointSelect: true,
+// 			pointPadding: 0 //wider bars
+// 			//groupPadding: 0 //widest bard touch
+// 		},
+// 		series: {
+// 			point: {
+// 				events: {
+// 					click: function(e) {
+// 						$('#keyword').val(''); //replace string in search box
+// 						if (e.shiftKey || e.ctrlKey) { //Shift-Click       
+// 							// check if it was already selected.
+// 							var index = languageSelectionList.indexOf(this.name);
+// 							if (index !== -1) {
+// 								// if it was already selected, remove it from the selection
+// 								languageSelectionList.splice(index, 1);
+// 							} else { // otherwise add to list
+// 								languageSelectionList.push(this.name);
+// 							}
+// 						} else { //  regular click
+// 							//check if any are already selected
+// 							if (languageSelectionList.length > 1) {
+// 								//if more than one was selected, high charts treats this click as a clear/reset
+// 								languageSelectionList = [];
+// 								//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+// 								//                      if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+// 								var series = this.series;
+// 								for (var i = 0; i < series.data.length; i++) {
+// 									var point = series.data[i];
+// 									point.update({
+// 										color: getLanguageColor[point.name]
+// 									}); // else get color                        
+// 								}
+// 								//                    }
+// 							} else {
+// 								// one or none were selected, add the new one to the list
+// 								var index = languageSelectionList.indexOf(this.name);
+// 								if (index !== -1) {
+// 									// if it was already selected, remove it from the selection
+// 									languageSelectionList = [];
+// 									//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+// 									//                        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+// 									var series = this.series;
+// 									for (var i = 0; i < series.data.length; i++) {
+// 										var point = series.data[i];
+// 										point.update({
+// 											color: getLanguageColor[point.name]
+// 										}); // else get color                        
+// 									}
+// 									//                      } 
+// 								} else {
+// 									// if it wasn't, it is the new selection
+// 									languageSelectionList = [this.name];
+// 								}
+// 							}
+// 						}
+// 						//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+// 						//              if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+// 						if (languageSelectionList.length > 0) {
+// 							//GREY OUT COLORS OF NON SELECTED BARS
+// 							var series = this.series;
+// 							for (var i = 0; i < series.data.length; i++) {
+// 								var point = series.data[i];
+// 								if (!languageSelectionList.includes(point.name)) { // if not selected
+// 									point.update({
+// 										color: '#CCCCCC'
+// 									}); // make grey
+// 								} else {
+// 									point.update({
+// 										color: getLanguageColor[point.name]
+// 									}); // else get color
+// 									//                  console.log("clicked on" + point.name)
+// 								}
+// 							}
+// 						}
+// 						//          }
+// 						//console.log(languageSelectionList); // print the full list
+// 						runLayerQuery();
+// 					}
+// 				}
+// 			}
+// 		}
+// 	},
+// 	credits: {
+// 		enabled: false
+// 	},
+// 	legend: {
+// 		enabled: false
+// 	},
+// 	series: [{
+// 		name: 's1',
+// 		data: null,
+// 		cursor: 'pointer',
+// 		allowPointSelect: false,
+// 		colors: languageColors, //colors for bar chart
+// 		dataLabels: {
+// 			enabled: true,
+// 			color: '#666666',
+// 			//            backgroundColor:'red',
+// 			style: {
+// 				"textOutline": "1.25px floralwhite",
+// 			}
+// 		}
+// 	}],
+// 	exporting: {
+// 		enabled: false
+// 	}
+// });
 // home extent  
 var lat = 0;
 var lng = 0; // -40 for ativity map
@@ -1337,7 +1337,7 @@ activityTypesDataview.on('dataChanged', function(newData) {
 		return b[1] - a[1]
 	});
 	//console.log(activityTypes);
-	refreshActivityTypesWidget(activityTypes);
+	//refreshActivityTypesWidget(activityTypes);
 });
 numberOfActivities.on('dataChanged', function(newData) {
 	refreshNumberOfActivitiesWidget(newData.result);
@@ -1368,17 +1368,11 @@ var refreshNumberOfActivitiesWidget = function(numActivities) {
 	//console.log("Number = " + numActivities);
 };
 
-function refreshActivityTypesWidget(activityTypes) {
-	//console.log(activityTypes);
-	activityTypesChart.series[0].setData(activityTypes, true);
-};
-// not used?      
-//  function appendLayerQuery(sqlBase, attribute, newItem) {
-//    
-//    //add new item to the selection lists
-//      if (attribute == "region"){ regionSelectionList.push(newItem);}
-//      else if (attribute == "type"){ languageSelectionList.push(newItem);}
-//  };
+// function refreshActivityTypesWidget(activityTypes) {
+// 	//console.log(activityTypes);
+// 	activityTypesChart.series[0].setData(activityTypes, true);
+// };
+
 function runLayerQuery(search = null) {
 	$('#keyword').val(''); //replace string in search box
 	// build the various SQL statements joined by "AND"s
