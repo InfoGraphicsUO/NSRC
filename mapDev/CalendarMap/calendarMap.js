@@ -1193,7 +1193,7 @@ function resetLayerQueryS() { // use the top reset button to reset everything
 	// reset everything else
 	resetLayerQueryT();
 	resetLayerQueryR();
-	resetLayerQueryA();
+	//resetLayerQueryA();
 	runLayerQuery(); // run the layer query
 };
 
@@ -1273,8 +1273,8 @@ if (L.Browser.mobile) { // circle sizes on mobile
 //        }
 //      `);
 var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
-	featureClickColumns: ['title','language1', 'date_begin', 'date_end', 'city', 'country'],
-	featureOverColumns: ['title','language1', 'date_begin', 'date_end', 'city', 'country']
+	featureClickColumns: ['title','language1','language2', 'language3','date_begin', 'date_end', 'city', 'country','url'],
+	featureOverColumns: ['title','language1','language2', 'language3','date_begin', 'date_end', 'city', 'country','url']
 });
 //    var highlightLayer = new carto.layer.Layer(activitiesHighlight, activityHighlightStyle);
 //    var leafletHighlightLayer;
@@ -1286,26 +1286,33 @@ var popup = L.popup({
 });
 //open popup - note featureover is a carto.js function, not a leaflet function.
 function activityDetails(featureEvent) {
-	//       //check if the feature has changed, if so, update
-	//       if (highlightID != featureEvent.data.cartodb_id ){
-	//               highlightID = featureEvent.data.cartodb_id;
-	//               console.log("new highlight query for ID " + highlightID )
-	//               newHighlightSQL =  sqlActivities + ' AND n.cartodb_id = ' + highlightID;
-	//               activitiesHighlight.setQuery(newHighlightSQL);
-	//       }
-	// popup 
-	popup.setLatLng(featureEvent.latLng);
-	var thisColor = getLanguageColor[featureEvent.data.language1];
-	//      var this_date_begin= featureEvent.data.date_begin;
-	//      console.log(this_date_begin.toLocaleDateString("en-US"))
-	//date formatting conditional on if start and end dates are the same
-	if (featureEvent.data.date_begin == featureEvent.data.date_end) {
-		console.log(featureEvent.data)
-		popup.setContent("<h5 style='text-align: center'>" + "<img width='40' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.country.toUpperCase() + ".gif'></h5>" + "<h4>" + featureEvent.data.title + "</h4>" +"<h5>Primary Language:  <span style='color:" + thisColor + ";'> " + featureEvent.data.language1 + "</span></h5>" + "<h5>" + featureEvent.data.city + ", " + featureEvent.data.country + " <br>" + featureEvent.data.date_begin + "</h5>");
-		popup.openOn(map);
+	document.getElementById("eventPane").style.display="block";
+	var data = featureEvent.data
+	//popup.setLatLng(featureEvent.latLng);
+	console.log(featureEvent.data)
+	var eventFlag = "https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif"
+	$("#eventFlag").attr('src', eventFlag);
+	$("#eventTitle").text(data.title);
+	$("#eventLang").attr('color', getLanguageColor[featureEvent.data.language1]);
+	
+	$("#eventCity").text(data.city)
+	$("#eventCountry").text(data.country.toUpperCase())
+	$("#eventLink").text(data.url)
+	$("#eventLink").attr('href',data.url)
+	if (data.language2 == "") {
+			$("#eventLang").text(data.language1);
+	} else if(data.language3=="") {
+		$("#eventLang").text(data.language1 + ",  " + data.language2);
+		//popup.openOn(map);
+	}else {
+		$("#eventLang").text(data.language1 + ",  " + data.language2+ ",  " + data.language3);
+		//popup.openOn(map);
+	}	
+	if (data.date_begin == data.date_end) {
+			$("#eventDates").text(data.date_begin)
 	} else {
-		popup.setContent("<h5 style='text-align: center'>" + "<img width='40' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.country.toUpperCase() + ".gif' ></h5>" + "<h4>" + featureEvent.data.title + "</h4>" + "<h5>Primary Language:  <span style='color:" + thisColor + ";'>"+ featureEvent.data.language1 + "</span></h5>" + "<h5>" + featureEvent.data.city + ", " + featureEvent.data.country + "<br>" + featureEvent.data.date_begin + " to " + featureEvent.data.date_end + "</h5>");
-		popup.openOn(map);
+		$("#eventDates").text(data.date_begin + " to " + data.date_end);
+		//popup.openOn(map);
 	}
 }
 activityLayer.on('featureOver', function(featureEvent) {
@@ -1313,10 +1320,11 @@ activityLayer.on('featureOver', function(featureEvent) {
 });
 // close popup. Note, using this method, you can't roll over the popup because it closes
 activityLayer.on('featureOut', function(featureEvent) {
+	//$("#eventFlag").attr('src', "#");
 	//$("#sidebar").css( "opacity", 1);
-	if (popup && map) {
-		map.closePopup(popup);
-	}
+	// if (popup && map) {
+	// 	map.closePopup(popup);
+	// }
 	//       highlightID =  '-99'
 	//       activitiesHighlight.setQuery(sqlActivities + ' AND n.cartodb_id =' + highlightID); // set so none match
 });
@@ -1372,7 +1380,13 @@ var refreshNumberOfActivitiesWidget = function(numActivities) {
 // 	//console.log(activityTypes);
 // 	activityTypesChart.series[0].setData(activityTypes, true);
 // };
-
+// not used?      
+//  function appendLayerQuery(sqlBase, attribute, newItem) {
+//    
+//    //add new item to the selection lists
+//      if (attribute == "region"){ regionSelectionList.push(newItem);}
+//      else if (attribute == "type"){ languageSelectionList.push(newItem);}
+//  };
 function runLayerQuery(search = null) {
 	$('#keyword').val(''); //replace string in search box
 	// build the various SQL statements joined by "AND"s
@@ -1472,7 +1486,7 @@ function buildRegionQuery() {
 function buildLanguageQuery() {
 	var sql =''
 	if ($('#Other').prop('checked')){
-			sql += "language1 NOT IN ('English', 'Spanish','Chinese (Traditional)')"
+			sql += "language1 NOT IN ('English', 'Spanish','Chinese (Traditional)','French')"
 		
 		}
 	if (sql.length > 0 ){
@@ -1544,7 +1558,7 @@ function setKeyword() {
 	//"maintain filters" not ckecked, reset the selection graphs
 	if (!document.getElementById("resetWidgets").checked) {
 		resetLayerQueryR();
-		resetLayerQueryA();
+		//resetLayerQueryA();
 		resetLayerQueryT();
 	}
 	// run search
@@ -1695,6 +1709,11 @@ function updateLanguageFilter(){
 	//var datastring = $("#language_switch").serializeArray();
 	console.log(languageSelectionList)
 	runLayerQuery()
+}
+
+function updateIPValue(){
+	val = $('input[name="virtual_switch"]:checked').val();
+	console.log(val)
 }
 
 function updateDateFilter(){

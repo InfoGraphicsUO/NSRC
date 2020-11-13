@@ -83,28 +83,17 @@
     </div>
 
 <div  id="tools"> <!-- Start TOOLS -->
-	 <!-- <div class="widget widget-formula" id="numActivityWidget" style="max-width: 200px"> -->
-                        <h1 align="center"><span class="js-activity-count" id="activity-count-result">x</span>  Events</h1>
-                                                            <!-- IP switch, the values for v4 and v6 are 4 and 6 to represent the values. -->
-                        <div align="center">
-                          <form id="aggregation_switch" title="Show events that are in specific cites, or aggregated to country or region">
-                            <label><input type="radio" name="aggregation_switch" value="city" checked onclick="updateIPValue()">by city </label>
-                            <label><input type="radio" name="aggregation_switch" value="country"  onclick="updateIPValue()">by country</label>
-                            <label><input type="radio" name="aggregation_switch" value="region" onclick="updateIPValue()">by region </label>
-                          </form>
-                          <form id="virtual_switch" title="Show in person or virtual meetings">
-                            
-                            <label><input type="checkbox" name="virtual_switch" value="inPerson" onclick="updateIPValue()"> in person</label>
-                            <label><input type="checkbox" name="virtual_switch" value="virtual" disabled onclick="updateIPValue()" > virtual </label>
-                            <label><input type="checkbox" name="virtual_switch" value="all" disabled onclick="updateIPValue()" > TBD </label>
-                          </form>
-                        </div>
-
-
-
    <div class="widget" > 
+
          <div class="widget col-4" id="TimeSeriesWidget">  
-            <h1>Events by date</h1>
+          <h1 align="center"><span class="js-activity-count" id="activity-count-result">x</span>  Events</h1>
+           <br><form id="date_switch" title="Show events that are withing a specific date range">
+            <label onchange="updateLanguageFilter(this.value)"><b>Dates</b></label>
+                      <label><input type="radio" name="date_switch" id="past" value="past" onclick="updateDateFilter()"> Past </label>
+                        <label><input type="radio" name="date_switch" id="future" value="future" checked onclick="updateDateFilter()"> Future </label>
+                        <label><input type="radio" name="date_switch" id="all" value="all" onclick="updateDateFilter()"> All</label>
+                        <label><input type="radio" name="date_switch" id="specified" value="specified" onclick="updateDateFilter()"> Specified </label>
+                    </form> 
 <!--              Pikaday startDatepicker starts here -->
             <div class="widget" id="Pikaday" style="border-style: none">
                   <span style="padding-left: 0px">
@@ -113,12 +102,34 @@
                    <span style="padding-left: 5px"></span>
                         <label for="enddatetimepicker">To:</label>
                         <input type="text" id="enddatetimepicker"> 
-                    <form id="date_switch" title="Show events that are withing a specific date range">
-                      <label><input type="radio" name="date_switch" id="past" value="past" onclick="updateDateFilter()"> Past </label>
-                        <label><input type="radio" name="date_switch" id="future" value="future" checked onclick="updateDateFilter()"> Future </label>
-                        <label><input type="radio" name="date_switch" id="all" value="all" onclick="updateDateFilter()"> All</label>
-                        <label><input type="radio" name="date_switch" id="specified" value="specified" onclick="updateDateFilter()"> Specified </label>
-                    </form> 
+                    
+                  <!-- Language -->
+
+             <!--       <form>
+                      <label  onchange="updateLanguageFilter(this.value)"><b>Language</b></label>
+                      <select name="language_switch" id="language_switch">
+                        <option value="All">All</option>
+                        <option value="English">English</option>
+                        <option value="Spanish">Spanish</option>
+                        <option value="French">French</option>
+                        <option value="Chinese">Chinese</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </form> -->
+                    <form id="virtual_switch" title="Show in person or virtual meetings">
+                            <label><b>Event type</b></label>
+                            <label><input type="checkbox" name="virtual_switch" value="inPerson" onclick="updateIPValue()"> in person</label>
+                            <label><input type="checkbox" name="virtual_switch" value="virtual" disabled onclick="updateIPValue()" > virtual </label>
+                            <label><input type="checkbox" name="virtual_switch" value="all" disabled onclick="updateIPValue()" > TBD </label>
+                     </form>
+                    <form id="aggregation_switch" title="Show events that are in specific cites, or aggregated to country or region">
+                      <label><b>Location specificity</b></label>
+                            <label><input type="radio" name="aggregation_switch" value="city" checked onclick="updateIPValue()">by city </label>
+                            <label><input type="radio" name="aggregation_switch" value="country"  onclick="updateIPValue()">by country</label>
+                            <label><input type="radio" name="aggregation_switch" value="region" onclick="updateIPValue()">by region </label>
+                     </form>
+                     
+
 
                     <form id="language_switch" title="Show events with a specific primary language">
                       <label><input type="checkbox" name="language_switch" id="English" value="English" onclick="updateLanguageFilter()" checked> English </label>
@@ -126,7 +137,7 @@
                       <label><input type="checkbox" name="language_switch" id="French" value="French" onclick="updateLanguageFilter()" checked> French </label>
                         <label><input type="checkbox" name="language_switch" id="Chinese" value="Chinese (Traditional)" onclick="updateLanguageFilter()" checked> Chinese </label>
                         <label><input type="checkbox" name="language_switch" id="Other" value="" onclick="updateLanguageFilter()" checked> Other</label>
-                      </form>
+                      </form> 
             </div> 
           </div>     <!--    End Time Series Widget -->
          <div id="search" class="col-6">
@@ -146,31 +157,21 @@
               </div>
               <a href="" id='download'></a>
               <br><input type="checkbox" id="resetWidgets"><span> Maintain filters during search</span>
-           </div> 
+          </div> 
+
     </div>
-       
         <div class="widget" id="this" >
           <div  class="container-fluid " >   
           <div  id="widgets"  class="col-sm-12" >
 
-        
-         <!-- <div class="col-sm-6" >
-           <div class="widget col-md-12" id="ActivityTypeWidget">
-            <h1>Events by language</h1>
-            <div id="activityTypesChart">
-              <!-- chart goes here 
-            </div>
-            <div class="buttonDiv">
-                <a href="javascript:resetLayerQueryA();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
-            </div><!-- end button div 
-            </div> <!-- End inner widget 
-          </div> --><!-- end ActivityTypeWidget -->
+
 
           <div class="col-sm-6" >
+
           <div class="widget col-md-12" id="RegionsWidget">
-            <h1>Events by location</h1>
+            <b>Events by region</b>
             <div id="regionsChart">
-              <!-- chart goes here -->
+
             </div>
             <div class="buttonDiv">
               <a href="javascript:resetLayerQueryR();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
@@ -182,6 +183,20 @@
             </div>
             </div> <!-- End RegionsWidget --> 
           </div>
+
+          <div class="col-sm-6" >
+            <h1>Hover over events for details</h1>
+            <div id="eventPane" style="display:none">
+            
+              <h4 id="eventTitle"></h4>
+              
+              <h5><span id=eventCity></span>,<span id=eventCountry></span> <img id="eventFlag" src="#"  height="20"/><br> 
+                <span id="eventDates"></span></h5>
+              <h5>Language(s):  <span id="eventLang"> </span></h5>
+              <a href="#" id='eventLink' target="_blank"></a>
+           </div>
+         </div>
+
         </div><!-- End Widgets -->
       </div>
     </div> <!-- End this -->
@@ -216,11 +231,16 @@
         f.cartodb_id,
       n.title,
       n.language1,
+      n.language2,
+      n.language3,
       n.region,
       n.country,
       n.city,
       n.date_begin,
-      n.date_end
+      n.date_end,
+      n.url,
+      n.comment,
+      n.remote
     FROM f, workshops n
     WHERE f.cartodb_id = n.cartodb_id 
   </script>
