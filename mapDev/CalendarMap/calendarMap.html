@@ -86,12 +86,11 @@
    <div class="widget" > 
 
          <div class="widget col-4" id="TimeSeriesWidget">  
-          <h1 align="center"><span class="js-activity-count" id="activity-count-result">x</span>  Events</h1>
-           <br><form id="date_switch" title="Show events that are withing a specific date range">
-            <label onchange="updateLanguageFilter(this.value)"><b>Dates</b></label>
+           <form id="date_switch" title="Show events that are withing a specific date range">
+            <label onchange="updateLanguageFilter(this.value)">Dates:</label>
                       <label><input type="radio" name="date_switch" id="past" value="past" onclick="updateDateFilter()"> Past </label>
-                        <label><input type="radio" name="date_switch" id="future" value="future" checked onclick="updateDateFilter()"> Future </label>
-                        <label><input type="radio" name="date_switch" id="all" value="all" onclick="updateDateFilter()"> All</label>
+                        <label><input type="radio" name="date_switch" id="future" value="future" onclick="updateDateFilter()" checked> Future </label>
+                        <label><input type="radio" name="date_switch" id="allTime" value="all" onclick="updateDateFilter()"> All</label>
                         <label><input type="radio" name="date_switch" id="specified" value="specified" onclick="updateDateFilter()"> Specified </label>
                     </form> 
 <!--              Pikaday startDatepicker starts here -->
@@ -116,60 +115,38 @@
                         <option value="Other">Other</option>
                       </select>
                     </form> -->
-                    <form id="virtual_switch" title="Show in person or virtual meetings">
-                            <label><b>Event type</b></label>
-                            <label><input type="checkbox" name="virtual_switch" value="inPerson" onclick="updateIPValue()"> in person</label>
-                            <label><input type="checkbox" name="virtual_switch" value="virtual" disabled onclick="updateIPValue()" > virtual </label>
-                            <label><input type="checkbox" name="virtual_switch" value="all" disabled onclick="updateIPValue()" > TBD </label>
-                     </form>
+                    <form id="virtual_switch" title="Show in person or remote meetings">
+                            Event type
+                            <label><input type="radio" name="virtual_switch" id="allCB" value="all" checked onclick="updateIPValue()" > All </label>
+                             <label><input type="radio" name="virtual_switch" value="location_tbd" onclick="updateIPValue()" > TBD </label>
+                             <label><input type="radio" name="virtual_switch" value="remote" id="remoteCB" onclick="updateIPValue()" > Remote </label>
+                             <label><input type="radio" name="virtual_switch" value="inPerson" id="inPersonCB" onclick="updateIPValue()" > In person</label>
+                            
+                            <label title="In person meeting option"><input type="checkbox" name="virtual_switch" value="streaming" id="streamingCB" onclick="updateIPValue()" disabled> streaming</label>
+                    </form> 
+                     
                     <form id="aggregation_switch" title="Show events that are in specific cites, or aggregated to country or region">
-                      <label><b>Location specificity</b></label>
-                            <label><input type="radio" name="aggregation_switch" value="city" checked onclick="updateIPValue()">by city </label>
-                            <label><input type="radio" name="aggregation_switch" value="country"  onclick="updateIPValue()">by country</label>
-                            <label><input type="radio" name="aggregation_switch" value="region" onclick="updateIPValue()">by region </label>
+                      Location specificity
+                            <label><input type="radio" name="aggregation_switch" value="city" checked onclick="updateAgValue()">by city </label>
+                            <label><input type="radio" name="aggregation_switch" value="country" id="showCountryCB" onclick="updateAgValue() ">by country</label>
+                            <label><input type="radio" name="aggregation_switch" value="region" disabled onclick="updateAgValue() ">by region </label>
                      </form>
                      
 
 
-                    <form id="language_switch" title="Show events with a specific primary language">
-                      <label><input type="checkbox" name="language_switch" id="English" value="English" onclick="updateLanguageFilter()" checked> English </label>
-                      <label><input type="checkbox" name="language_switch" id="Spanish" value="Spanish" onclick="updateLanguageFilter()" checked> Spanish </label>
-                      <label><input type="checkbox" name="language_switch" id="French" value="French" onclick="updateLanguageFilter()" checked> French </label>
-                        <label><input type="checkbox" name="language_switch" id="Chinese" value="Chinese (Traditional)" onclick="updateLanguageFilter()" checked> Chinese </label>
-                        <label><input type="checkbox" name="language_switch" id="Other" value="" onclick="updateLanguageFilter()" checked> Other</label>
+                    Primary language<form id="language_switch" title="Show events with a specific primary language">
+                      <label class='English'><input type="checkbox" name="language_switch" id="English" value="English" onclick="updateLanguageFilter()" checked> English </label>
+                      <label class='Spanish'><input type="checkbox" name="language_switch" id="Spanish" value="Spanish" onclick="updateLanguageFilter()" checked> Spanish </label>
+                      <label class='French'><input id="French"type="checkbox" name="language_switch"  value="French" onclick="updateLanguageFilter()" checked> French </label>
+                        <label class='Chinese'><input type="checkbox" name="language_switch" id="Chinese" value="Chinese (Traditional)" onclick="updateLanguageFilter()" checked > Chinese </label>
+                        <label class='Other'><input type="checkbox" name="language_switch" id="Other" value="" onclick="updateLanguageFilter()" checked class='English'> Other</label>
                       </form> 
             </div> 
-          </div>     <!--    End Time Series Widget -->
-         <div id="search" class="col-6">
-               <input id="keyword" class="js-keyword" type="keyword" placeholder="Search event, location, language...">&nbsp;
-
-                <button id= "searchButton" type="button" class="btn btn-default btn-sm" onclick="setKeyword()"><i class="fas fa-search"></i></button>
-                <!--  <div class="checkboxes"> -->
-                <a href="javascript:resetLayerQueryS();">
-                  <button type="button" class="btn btn-default btn-sm" style="color: 'white';">Reset</button>
-                </a>
-               <div class="dropdown" style="float:right; margin-left:2px;">
-                <button class="btn btn-default btn-sm" style="float: right;">Save Map</button>
-                <div class="dropdown-content">
-                <a onclick="takeScreenShot('png')">PNG</a>
-                <a onclick="takeScreenShot('pdf')">PDF</a>
-                </div>
-              </div>
-              <a href="" id='download'></a>
-              <br><input type="checkbox" id="resetWidgets"><span> Maintain filters during search</span>
-          </div> 
-
-    </div>
-        <div class="widget" id="this" >
-          <div  class="container-fluid " >   
-          <div  id="widgets"  class="col-sm-12" >
 
 
-
-          <div class="col-sm-6" >
 
           <div class="widget col-md-12" id="RegionsWidget">
-            <b>Events by region</b>
+            <span class="d-inline"> <b>Events by region</b></span>
             <div id="regionsChart">
 
             </div>
@@ -182,20 +159,60 @@
         -->
             </div>
             </div> <!-- End RegionsWidget --> 
-          </div>
 
-          <div class="col-sm-6" >
-            <h1>Hover over events for details</h1>
+
+          </div>     <!--    End Time Series Widget -->
+         <div id="search" class="col-6">
+               <input id="keyword" class="js-keyword" type="keyword" placeholder="Search event, location, language...">&nbsp;
+
+                <button id= "searchButton" type="button" class="btn btn-default btn-sm" onclick="setKeyword()"><i class="fas fa-search"></i></button>
+                <!--  <div class="checkboxes"> -->
+                <a onclick="resetLayerQueryS();">
+                  <button type="button" class="btn btn-default btn-sm" style="color: 'white';">Reset</button>
+                </a>
+               <div class="dropdown" style="float:right; margin-left:2px;">
+                <button class="btn btn-default btn-sm" style="float: right;">Save Map</button>
+                <div class="dropdown-content">
+                <a onclick="takeScreenShot('png')">PNG</a>
+                <a onclick="takeScreenShot('pdf')">PDF</a>
+                </div>
+              </div>
+              <a href="" id='download'></a>
+              <br><input type="checkbox" id="resetWidgets"><span> Maintain filters during search</span><hr>
+              <h1 align="center"><span class="js-activity-count" id="activity-count-result">x</span>  Events
+              <span id="hoverInstruction">Hover over events for details</span></h1>
             <div id="eventPane" style="display:none">
             
               <h4 id="eventTitle"></h4>
               
-              <h5><span id=eventCity></span>,<span id=eventCountry></span> <img id="eventFlag" src="#"  height="20"/><br> 
-                <span id="eventDates"></span></h5>
+              <h5><span id=eventCity></span>, <span id=eventCountry></span> &nbsp;<img id="eventFlag" src="#"  height="20"/><br> 
+              <span id="eventDates"></span></h5>
               <h5>Language(s):  <span id="eventLang"> </span></h5>
-              <a href="#" id='eventLink' target="_blank"></a>
+              <h5>Region(s):  <span id="eventRegion"> </span></h5>
+              <a href="#" id='eventLink' target="_blank" title="Open event page in a new tab"><h5>External link <i class="fas fa-sm fa-external-link-alt"></i>
+</h5></a>
+              <h5>Contact: <a id="eventEmail" target="_blank" title="Email event contact"><span id="eventContact"></span></a>  </h5>
+
+
+               <span id="eventEmail"></span><br>
+              Comment:<div id="eventCommentBox"><span id="eventComment"></span></div>
            </div>
-         </div>
+          </div> 
+
+    </div>
+        <div class="widget" id="this" >
+          <div  class="container-fluid " >   
+          <div  id="widgets"  class="col-sm-12" >
+
+
+
+          <!-- <div class="col-sm-6" > -->
+
+          <!-- </div> -->
+<!-- 
+          <div class="col-sm-6" >
+
+         </div> -->
 
         </div><!-- End Widgets -->
       </div>
@@ -209,7 +226,9 @@
         cartodb_id, 
         ST_SnapToGrid(the_geom,.5) as the_geom
        FROM workshops
-  </script>
+       WHERE (NOT lat = 0)
+       
+  </script> <!-- WHERE (NOT city is null) -->
   <script type="sql/html" id="sql_template2">
       ),
       m AS (
@@ -233,18 +252,25 @@
       n.language1,
       n.language2,
       n.language3,
+      n.other_language,
       n.region,
+      n.region_secondary,
       n.country,
       n.city,
-      n.date_begin,
-      n.date_end,
       n.url,
       n.comment,
-      n.remote
+      n.contact_name,
+      n.contact_email,
+      n.remote,
+      n.date_begin,
+      n.date_end,
+      n.date_label,
+      n.streaming
     FROM f, workshops n
     WHERE f.cartodb_id = n.cartodb_id 
   </script>
-<!--      n.country ,
+<!--       ,
+   n.date_begin,   n.date_end,     n.country ,
 n.start_date_string,
       n.end_date_string
    -->
