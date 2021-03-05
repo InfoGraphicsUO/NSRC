@@ -400,7 +400,7 @@ var regionsChart = new Highcharts.chart({
 		enabled: false
 	}
 });
-var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, region, url FROM regions_dissolved`
+// var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, region, url FROM regions_dissolved`
 var sqlCalRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, region FROM  regions_calendar_dissolved`
 //    var sqlCountries =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM nsrcregions`  // PRETTY SURE THIS IS NEVER USED? DELTE?
 var sqlCountryBound = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, region, country, url FROM country_bound`
@@ -419,25 +419,26 @@ var sqlCountryEventCount_WHERE = ""
 var sqlCountryEventCount_SQL4 = ` GROUP BY CB.cartodb_id, name_lng, iso_a2`
 
 sqlCountryEventCount = sqlCountryEventCount_SQL1 + sqlCountryEventCount_SQL3 + sqlCountryEventCount_SQL4
+console.log("country event count: " + sqlCountryEventCount)
+
+var sqlRegionEventCount_SQL1 = 
+`SELECT RB.cartodb_id, RB.the_geom, ST_Transform(RB.the_geom_webmercator, 54030) as the_geom_webmercator, W.region` 
+var sqlRegionEventCount_SQLFields = ``
+var sqlRegionEventCount_SQL3 = `, COUNT(*) AS "count"
+FROM regions_calendar_dissolved AS RB
+INNER JOIN workshops AS W
+ON LOWER(RB.region) = LOWER(W.region)`
+var sqlRegionEventCount_DATE = "" 
+var sqlRegionEventCount_WHERE = ""
+var sqlRegionEventCount_SQL4 = ` GROUP BY RB.cartodb_id, W.region`
+
+sqlRegionEventCount = sqlRegionEventCount_SQL1 + sqlRegionEventCount_SQL3 + sqlRegionEventCount_SQL4
+console.log("region event count: " + sqlRegionEventCount)
 
 
-// var sqlRegionEventCount_SQL1 = 
-// `SELECT CB.cartodb_id, CB.the_geom, ST_Transform(CB.the_geom_webmercator, 54030) as the_geom_webmercator, name_lng, iso_a2` 
-// var sqlCountryEventCount_SQLFields = ``
-// var sqlCountryEventCount_SQL3 = `, COUNT(*) AS "count"
-// FROM  regions_dissolved AS RB
-// INNER JOIN workshops AS W
-// ON LOWER(CB.iso_a2) = LOWER(W.country)`
-// var sqlCountryEventCount_DATE = "" 
-// var sqlCountryEventCount_WHERE = ""
-// var sqlCountryEventCount_SQL4 = ` GROUP BY CB.cartodb_id, name_lng, iso_a2`
 
 
-console.log(sqlCountryEventCount)
-// var sqlCountryEventCount2 = `SELECT CB.cartodb_id, CB.the_geom, ST_Transform(CB.the_geom_webmercator, 54030) as the_geom_webmercator, name_lng, iso_a2, COUNT(*) AS "count" 
-// FROM country_bound AS CB
-// LEFT JOIN workshops AS W
-// ON LOWER(CB.iso_a2) = LOWER(W.country) AND date_begin < '2010-01-01'`
+
 
 
 
@@ -684,44 +685,11 @@ var countryBorderLayer = new carto.layer.Layer(countryBoundDataset, countryBorde
 
 //  country count layer (from workshop counts)
 var countryEventCount = new carto.source.SQL(sqlCountryEventCount);
+//  region count layer (from workshop counts)
+var regionEventCount = new carto.source.SQL(sqlRegionEventCount);
 
-// countries by polygon
-	// #layer {
-	//   marker-fill-opacity: 0.9;
-	//    marker-line-color: #FFF;
-	//    marker-line-width: 1;
-	//    marker-line-opacity: 0.8;
-	//    marker-placement: point;
-	//    marker-multi-policy: largest;
-	//    marker-type: ellipse;
-	//    marker-fill: ramp([count], (#888, #d2fbd4, #8eccb9, #559c9e, #2b6c7f, #123f5a), category(5));
- //  		marker-width: ramp([count], range(10, 50), quantiles(5));
-	//    marker-allow-overlap: false;
-	// }
-	// 		#layer {
-	//   polygon-fill: ramp([count], (#d2fbd4, #8eccb9, #559c9e, #2b6c7f, #123f5a), quantiles);
-	// }
-	// #layer::outline {
-	//   line-width: 1;
-	//   line-color: #FFFFFF;
-	//   line-opacity: 0.5;
-	// }
-
-		// 	#layer {
-	//   marker-fill-opacity: 0.9;
-	//    marker-line-color: #FFF;
-	//    marker-line-width: 1;
-	//    marker-line-opacity: 0.8;
-	//    marker-placement: point;
-	//    marker-multi-policy: largest;
-	//    marker-type: ellipse;
-	//    marker-fill: ramp([count], (#888, #d2fbd4, #8eccb9, #559c9e, #2b6c7f, #123f5a), category(5));
- //  		marker-width: ramp([count], range(10, 50), quantiles(5));
-	//    marker-allow-overlap: false;
-	// }
 
 var countryEventFill = new carto.style.CartoCSS(`
-
 
 			#layer {
 	  polygon-fill: ramp([count], (#d2fbd4, #8eccb9, #559c9e, #2b6c7f, #123f5a), quantiles);
@@ -747,9 +715,41 @@ var countryEventFill = new carto.style.CartoCSS(`
 	}
      `);
 
+var regionEventFill = new carto.style.CartoCSS(`
+
+			#layer {
+	  polygon-fill: ramp([count], (#d2fbd4, #8eccb9, #559c9e, #2b6c7f), quantiles);
+	}
+	#layer::outline {
+	  line-width: 1;
+	  line-color: #FFFFFF;
+	  line-opacity: 0.5;
+	}
+
+
+	#layer::labels {
+	  text-name: [count];
+	  text-face-name: 'DejaVu Sans Book';
+	  text-size: 10;
+	  text-fill: #FFFFFF;
+	  text-label-position-tolerance: 0;
+	  text-halo-radius: 1;
+	  text-halo-fill: #6F808D;
+	  text-allow-overlap: true;
+	  text-placement: point;
+	  text-placement-type: dummy;
+	}
+     `);
+
 var countryFillLayer = new carto.layer.Layer(countryEventCount, countryEventFill, {
 	//featureClickColumns: ['name_lng','count',"iso_a2"] 
 	featureOverColumns: ['name_lng','count',"iso_a2"] 
+});
+
+
+var regionFillLayer = new carto.layer.Layer(regionEventCount, regionEventFill, {
+	//featureClickColumns: ['name_lng','count',"iso_a2"] 
+	featureOverColumns: ['region','count'] 
 });
 
 countryFillLayer.on('featureOver', function(featureEvent) {
@@ -1226,15 +1226,20 @@ function showRegionsF() {
 
 function showCountry() {
 	if (document.getElementById('showCountryCB').checked == true) {
-		countryFillLayer.show();
 		activityLayer.hide();
-		//countryBorderLayer.hide();
-	} else {
+		countryFillLayer.show();
+		regionFillLayer.hide();
+	} else if (document.getElementById('showRegionCB').checked == true) {
+		activityLayer.hide();
 		countryFillLayer.hide();
+		regionFillLayer.show();
+	} else {
 		activityLayer.show();
-		//countryBorderLayer.show();
+		countryFillLayer.hide();
+		regionFillLayer.hide();
 	}
 }
+
 
 //    function showCities() {
 //            if (document.getElementById('showCities').checked == true) 
@@ -1748,7 +1753,7 @@ var baseLayers = client2.getLeafletLayer({
 baseLayers.addTo(map); // add it to the map
 //console.log(actLayer); //look at the content.  
 // add the activity layer to the client and add to map
-client.addLayers([activityLayer,countryFillLayer]);
+client.addLayers([activityLayer,countryFillLayer,regionFillLayer]);
 //client.addLayer(activityLayer);
 client.getLeafletLayer({
 	noWrap: true, // no effect(?)
@@ -1925,10 +1930,12 @@ function updateIPValue(){
 function updateAgValue(){
 	agType = $('input[name="aggregation_switch"]:checked').val();
 	console.log(agType)
-		if(agType == "city" ){
+	if(agType == "city" ){
 		runLayerQuery(); // run the activity layer query 
 	} else if(agType == "country" ){
 		runCountryQuery(); // run the country query
+	} else if(agType == "region" ){
+		//runRegionQuery(); // run the country query
 	}
 	showCountry();
 	
