@@ -87,7 +87,7 @@
 
          <div class="widget col-4" id="TimeSeriesWidget">  
            <form id="date_switch" title="Show events that are withing a specific date range">
-            <label onchange="updateLanguageFilter(this.value)">Dates:</label>
+            <label>Dates:</label>
                       <label><input type="radio" name="date_switch" id="past" value="past" onclick="updateDateFilter()"> Past </label>
                         <label><input type="radio" name="date_switch" id="future" value="future" onclick="updateDateFilter()" checked> Future </label>
                         <label><input type="radio" name="date_switch" id="allTime" value="all" onclick="updateDateFilter()"> All</label>
@@ -119,17 +119,17 @@
                             Event type
                             <label><input type="radio" name="virtual_switch" id="allCB" value="all" checked onclick="updateIPValue()" > All </label>
                              <label><input type="radio" name="virtual_switch" value="location_tbd" onclick="updateIPValue()" > TBD </label>
-                             <label><input type="radio" name="virtual_switch" value="remote" id="remoteCB" onclick="updateIPValue()" > Remote </label>
+                             <label><input type="radio" name="virtual_switch" value="remote" id="remoteCB" onclick="updateIPValue()" > Virtual </label>
                              <label><input type="radio" name="virtual_switch" value="inPerson" id="inPersonCB" onclick="updateIPValue()" > In person</label>
                             
-                            <label title="In person meeting option"><input type="checkbox" name="virtual_switch" value="streaming" id="streamingCB" onclick="updateIPValue()" disabled> streaming</label>
+                            <label title="In person meeting option"><input type="checkbox" name="virtual_switch" value="streaming" id="streamingCB" onclick="updateIPValue()" disabled> Streaming</label>
                     </form> 
                      
                     <form id="aggregation_switch" title="Show events that are in specific cites, or aggregated to country or region">
                       Location specificity
-                            <label><input type="radio" name="aggregation_switch" value="city" checked onclick="updateAgValue()">by city </label>
-                            <label><input type="radio" name="aggregation_switch" value="country" id="showCountryCB" onclick="updateAgValue() ">by country</label>
-                            <label><input type="radio" name="aggregation_switch" value="region" disabled onclick="updateAgValue() ">by region </label>
+                            <label><input type="radio" name="aggregation_switch" value="city" checked onclick="updateAgValue()"> City </label>
+                            <label><input type="radio" name="aggregation_switch" value="country" id="showCountryCB" onclick="updateAgValue() "> Country</label>
+                            <label><input type="radio" name="aggregation_switch" value="region" disabled onclick="updateAgValue() ">Region </label>
                      </form>
                      
 
