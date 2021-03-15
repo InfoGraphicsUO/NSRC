@@ -1808,7 +1808,8 @@ zoomHome.addTo(map);
     };
 
     var slider = document.getElementById('slider');
-    sliderMaxYear = 2020
+    today = new Date();
+    sliderMaxYear = today.getYear()+1900 // get current year for slider max
     noUiSlider.create(slider, {
         start: [1990, sliderMaxYear],
         connect: true,
