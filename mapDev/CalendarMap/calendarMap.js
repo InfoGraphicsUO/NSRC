@@ -1265,6 +1265,10 @@ function resetLayerQueryS() { // use the top reset button to reset everything
 	runLayerQuery(); // run the layer query
 };
 
+$('#showRegions').change(function(){
+	showRegionsF();
+});
+
 function showRegionsF() {
 	if (document.getElementById('showRegions').checked == true) {
 		regionsLayer.show();
@@ -1277,14 +1281,17 @@ function showRegionsF() {
 
 function showCountry() {
 	if (document.getElementById('showCountryCB').checked == true) {
+		$('#showRegions').prop("checked",false).trigger("change");
 		activityLayer.hide();
 		countryFillLayer.show();
 		regionFillLayer.hide();
 	} else if (document.getElementById('showRegionCB').checked == true) {
+		$('#showRegions').prop("checked",false).trigger("change");
 		activityLayer.hide();
 		countryFillLayer.hide();
 		regionFillLayer.show();
 	} else {
+		$('#showRegions').prop("checked",true).trigger("change");
 		activityLayer.show();
 		countryFillLayer.hide();
 		regionFillLayer.hide();
@@ -2098,8 +2105,10 @@ function updateAgValue(){
 		runLayerQuery(); // run the activity layer query 
 	} else if(agType == "country" ){
 		runCountryQuery(); // run the country query
+		document.getElementById('showRegions').checked = false
 	} else if(agType == "region" ){
 		//runRegionQuery(); // run the country query
+		document.getElementById('showRegions').checked = false
 	}
 	showCountry();
 	
