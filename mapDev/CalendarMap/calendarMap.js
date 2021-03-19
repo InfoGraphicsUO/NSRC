@@ -1824,7 +1824,7 @@ var start_timepicker = new Pikaday({
 	setDefaultDate: true,
 	//minDate: moment().toDate(),  // uses today
 	minDate: new Date('1980, 01, 01'),
-	maxDate: new Date('2100, 12, 31'),
+	maxDate: moment().add(10,'years').toDate(),
 	yearRange: [1980, 2100],
 	showTime: true,
 	format: 'MMMM Do, YYYY',
@@ -1848,17 +1848,17 @@ var start_timepicker = new Pikaday({
 		document.forms["date_switch"]["specified"].checked=true;
 	}
 });
-//start_timepicker.setDate(moment().toDate()) // force it to today set as page loads
-start_timepicker.setDate(Date('2000, 01, 01')) // force it to Jan 1 2000 as page loads
+start_timepicker.setDate(moment().toDate()) // force it to today set as page loads
+//start_timepicker.setDate(Date('2000, 01, 01')) // force it to Jan 1 2000 as page loads
 
 var aEndDate;
 var end_timepicker = new Pikaday({
 	field: document.getElementById('enddatetimepicker'),
-	defaultDate: new Date('2050,12,31'),
+	defaultDate: moment().add(10,'years').toDate(),
 	firstDay: 0,
 	setDefaultDate: true,
-	minDate: new Date('1980,12,31'),
-	maxDate: new Date('2100, 12, 31'),
+	minDate: new Date('1980, 01, 01'),
+	maxDate: moment().add(10,'years').toDate(),
 	yearRange: [1980, 2100],
 	showTime: false,
 	format: 'MMMM Do, YYYY',
