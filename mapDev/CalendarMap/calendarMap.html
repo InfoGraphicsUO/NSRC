@@ -14,8 +14,9 @@
    crossorigin=""></script>
 
   <!-- Include cartodb.js Library -->
-<!--   <script src="src/carto.js"></script>   preivously using  4.0.0-alpha.28 works  -->
-    <script src="https://libs.cartocdn.com/carto.js/v4.1.1/carto.js"></script>
+<!--   <script src="src/carto.js"></script>   previously using  4.0.0-alpha.28 works  -->
+    <script src="https://libs.cartocdn.com/carto.js/v4.1.1/carto.min.js"></script>
+    
 
 
   <!-- Fonts -->
@@ -129,7 +130,7 @@
                       Location specificity
                             <label><input type="radio" name="aggregation_switch" value="city" checked onclick="updateAgValue()"> City </label>
                             <label><input type="radio" name="aggregation_switch" value="country" id="showCountryCB" onclick="updateAgValue() "> Country</label>
-                            <label><input type="radio" name="aggregation_switch" value="region" id="showRegionCB" onclick="updateAgValue() ">Region </label>
+                            <label><input type="radio" name="aggregation_switch" value="region"  id="showRegionCB" onclick="updateAgValue() ">Region </label>
                      </form>
                      
 
@@ -154,7 +155,7 @@
               <a href="javascript:resetLayerQueryR();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
             </div>
             <div class="bottomleft" id="regions_c">
-              <input checked="true" id="showRegions" name="showRegions" onclick="showRegionsF();" type="checkbox"> Toggle regions <!--<br>
+              <input checked="true" id="showRegions" name="showRegions" type="checkbox"> Toggle regions <!--<br>
                       <input type="checkbox" id="showCities" name="showCities" onclick="showCities();"/> Toggle cities
         -->
             </div>

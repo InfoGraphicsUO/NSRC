@@ -193,11 +193,11 @@ label{
 /*.leaflet-popup{
   pointer-events: none;
 }
-*/
-/*a {
-  pointer-events: auto!important;
-}*/
 
+a {
+  pointer-events: auto!important;
+}
+*/
 .custom-popup, .leaflet-popup-content {
   margin: 10px 10px;
 }
