@@ -429,7 +429,7 @@ var regionsChart = new Highcharts.chart({
 // var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, region, url FROM regions_dissolved`
 var sqlCalRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, region FROM  regions_calendar_dissolved`
 //    var sqlCountries =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM nsrcregions`  // PRETTY SURE THIS IS NEVER USED? DELTE?
-var sqlCountryBound = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, region, country, url, regionb FROM country_bound`
+var sqlCountryBound = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, region, country, url, regionb FROM country_bound_1`
 // var sqlCountryFill = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, region, name, count_vals FROM CountriesWithWorkshopCount1_29_2021`
 var sqlStateBound = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_admin_1_states`
 
@@ -437,7 +437,7 @@ var sqlCountryEventCount_SQL1 =
 `SELECT CB.cartodb_id, CB.the_geom, ST_Transform(CB.the_geom_webmercator, 54030) as the_geom_webmercator, name_lng, iso_a2` 
 var sqlCountryEventCount_SQLFields = ``
 var sqlCountryEventCount_SQL3 = `, COUNT(*) AS "count"
-FROM country_bound AS CB
+FROM country_bound_1 AS CB
 INNER JOIN workshops AS W
 ON LOWER(CB.iso_a2) = LOWER(W.country)`
 var sqlCountryEventCount_DATE = "" 
