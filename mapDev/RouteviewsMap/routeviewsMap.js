@@ -120,21 +120,20 @@ var regionsColors = [getRegionColor["ARIN"], getRegionColor["LACNIC"], getRegion
 // Highcharts code
 var typeSelectionList = [];
 var regionSelectionList = [];
-//var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, name,installed,installed_string,type,ipv4,ipv6,bmp,rpki,ix_speed FROM collectors_1';
+//var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, name,installed,type,ipv4,ipv6,bmp,rpki,ix_speed FROM collectors_1';
 
 var sqlActivities1 = $('#sql_template1').html();
 var sqlActivities2 = $('#sql_template2').html();
 var sqlActivities = sqlActivities1 + sqlActivities2;
-var activityDataset = new carto.source.SQL(sqlActivities); // colored dots
-var activityDataset2 = new carto.source.SQL(sqlActivities); // grey dots
-var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities); // bars
+var activityDataset = new carto.source.SQL(sqlActivities);
+var activityDataset2 = new carto.source.SQL(sqlActivities);
+var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
 
 //** BOUNDS **// 
 // bounds example: https://bl.ocks.org/ivanmalagon/4c6607df493cca652624e094568593ec  from https://gis.stackexchange.com/questions/274352/fitting-bounds-with-carto-js
-var apiKey = 'Kh6_wqgbj-uRyasn1tqvUQ'; // RouteviewsKey
+var apiKey = '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9'; //MASTER FOR DEV 'Kh6_wqgbj-uRyasn1tqvUQ'; // RouteviewsKey
 var username = 'infographics';
 var previousPoint = null;
-/* // removed widget
 var activityTypesChart = new Highcharts.chart({
 	chart: {
 		reflow: true,
@@ -292,7 +291,7 @@ var activityTypesChart = new Highcharts.chart({
 });
 
 // end high charts
-*/
+
 
 
 
@@ -347,7 +346,7 @@ var ver = match ? parseInt(match[1]) : 0;
 if (thisBRowser > 0 && ver == 64) {
 	circle.bindPopup("<h4>It looks like your Firefox is out of date. The map filter tools may not work correctly.<br>Please restart Firefox to update to the latest version.</h4>").openPopup();
 } else {
-	circle.bindPopup("<h3>Map info and instructions</h3><h4><p>This map is interactive. Zoom using a mouse scroll or the zoom buttons. Click and drag to pan.</p><p>Click individual collectors for details.</p><p><b>Map filter tab</b></p><p>From this tab, filter collectors shown on the map by selecting toggles or clicking the graphs. To select multiple graph values, hold down <small><b>SHIFT</b></small> then click multiple bars.</p><p>Search for collectors by IP or name (such as <i>gixa</i>).</p><p><b>Peers by region, Peer count RIB cont, and Prefix count tabs</b></p> <p>These tabs show historical timelines of the peering data. Change the time shown, using the date selection buttons, by dragging the handles below the graph, or by manually entering dates.</p> </p>Click on the legend to toggle lines on/off.<p><p>Use the collector dropdown to display data for a specific collector.</p> <p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>", customOptions)
+	circle.bindPopup("<h3>Map info and instructions</h3><h4><p>This map is interactive. Zoom using a mouse or the zoom buttons.</p><p><b>Click</b> individual collectors for details.</p><p><b>Filter</b> collectors shown on the map by clicking the graphs or selecting toggles on the <b>Filter collectors</b> tab. To select multiple graph values, hold down <small><b>SHIFT</b></small> then click multiple bars.</p><p><b>Search</b> for collectors by IP or name (such as <i>gixa</i>).</p> <p>Interact with the historical timelines in <b>Collectors graphs</b> and <b>Regional graph</b> tabs. Customize the extent at the bottom of the graph or filter the zoom and dates presented manually.</p> <p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>", customOptions)
     //info window not open by default
 	// if (!L.Browser.mobile) { // open the welcome window on desktop only
 	// 	circle.openPopup();
@@ -418,12 +417,12 @@ var zoomHome = new L.Control.zoomHome();
 zoomHome.addTo(map);
 // activity layer
 var client = new carto.Client({
-	apiKey: 'Kh6_wqgbj-uRyasn1tqvUQ', // Routviews2 Key
+	apiKey: apiKey, 
 	username: 'infographics'
 });
 // base layers
 var client2 = new carto.Client({
-	apiKey: 'Kh6_wqgbj-uRyasn1tqvUQ', // Routviews2 Key
+	apiKey: apiKey, 
 	username: 'infographics'
 });
 
@@ -1177,18 +1176,9 @@ function resetLayerQueryA() {
     document.getElementById("IP_switch")[0].checked=true;
     ScamperVal = '-1';
     document.getElementById("Scamper_switch")[0].checked=true;
-    //TypeVal = '-1';
-    //document.getElementById("Type_switch")[0].checked=true;
-    // Type checkboxes
-    for (i = 0; i < $('.Type_switch').length; i++) {
-		// Check them all
-		$("#Type_switch_"+i).checked = true;
-
-	}
+    
     
 	runLayerQuery(); // rerun the query with this list cleared
-	
-/* // removed widget
 	var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
 	//console.log(selectedPoints)
 	$.each(selectedPoints, function(i, p) {
@@ -1203,9 +1193,8 @@ function resetLayerQueryA() {
 		});
 	}
 	activityTypesChart.redraw();
-*/    
+    
 };
-
 
 function resetLayerQueryS() { // use the top reset button to reset everything
 	// console.log("resetting");
@@ -1235,20 +1224,12 @@ function showRegionsF() {
 //              cityLayer.hide();
 //            }
 //          }
-
-// find max peers and etc
-// something like this view... calculated once on load.
-// var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
-//      operation: carto.operation.COUNT
-//      }
-
-
 var activityStyle;
 if (L.Browser.mobile) { // circle sizes on mobile
 	activityStyle = new carto.style.CartoCSS(`
         #layer {
-          marker-width: ramp([num_peers], range(5, 16), quantiles(5));
-          marker-fill:  ramp([percent_coverage], (#6cc08b,#4c9b82,#217a79,#105965,#074050), quantiles(5));
+          marker-width: 5;
+          marker-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
@@ -1258,108 +1239,68 @@ if (L.Browser.mobile) { // circle sizes on mobile
             marker-width: 8;
           }
           [zoom > 3] {
-            marker-width: ramp([num_peers], range(10, 18), quantiles(5));
+            marker-width: 12;
           }
           [zoom > 5] {
-            marker-width: ramp([num_peers], range(14, 22), quantiles(5));
+            marker-width: 20;
           }
         }
       `);
 } else { // circle sizes on desktop
-	 activityStyle = new carto.style.CartoCSS(`
+	activityStyle = new carto.style.CartoCSS(`
         #layer {
-          marker-fill:  ramp([percent_coverage], (#6cc08b,#4c9b82,#217a79,#105965,#074050), (0.2,0.4,0.6,0.8,1.0));
+          marker-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
           marker-fill-opacity: 1;
           marker-allow-overlap: true;
-          marker-width: ramp([num_peers], range(5, 16), quantiles(5));
+          marker-line-width: 0.5;
           marker-line-color: #FFFFFF;
           marker-line-opacity: 0.5;
           [zoom > 3] {
-            marker-width: ramp([num_peers], range(10, 18), quantiles(5));
+            marker-width: 18;
           }
           [zoom > 5] {
-            marker-width: ramp([num_peers], range(14, 22), quantiles(5));
+            marker-width: 22;
           }
         }
         #layer::labels {
           text-name: [label];
           text-face-name: 'DejaVu Sans Book';
-          text-fill: ramp([percent_coverage], (#6cc08b,#4c9b82,#217a79,#105965,#074050), (0.2,0.4,0.6,0.8,1.0));
-          text-size: 10;
+          text-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
+          text-size: 12;
           text-halo-radius: 0.75;
           text-halo-fill:white ;
           text-placement-type: simple;
           text-placements: "NW,SW,NE,SE,N,S,E,W";
-          text-label-position-tolerance: 200;
-          text-dy: 4;
-          text-dx: 6;
+          text-label-position-tolerance: 50;
+          text-dy: 5.5;
+          text-dx: 5.5;
           [zoom > 3] {
-              text-size: 12;
+              text-size: 14;
               text-dy: 10;
               text-dx: 10;
           }
           [zoom > 5] {
-                text-dy: 13;
-                text-dx: 13;
+                text-dy: 14;
+                text-dx: 14;
           }
             
         }
 
       `);
-
- //        #layer {
- //          marker-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
- //          marker-fill-opacity: 1;
- //          marker-allow-overlap: true;
- //          marker-line-width: 0.5;
- //          marker-line-color: #FFFFFF;
- //          marker-line-opacity: 0.5;
- //          [zoom > 3] {
- //            marker-width: 18;
- //          }
- //          [zoom > 5] {
- //            marker-width: 22;
- //          }
- //        }
- //        #layer::labels {
- //          text-name: [label];
- //          text-face-name: 'DejaVu Sans Book';
- //          text-fill: ramp([type], (` + typeColors + `), ("FRR", "Quagga", "Cisco"), "=");
- //          text-size: 12;
- //          text-halo-radius: 0.75;
- //          text-halo-fill:white ;
- //          text-placement-type: simple;
- //          text-placements: "NW,SW,NE,SE,N,S,E,W";
- //          text-label-position-tolerance: 50;
- //          text-dy: 5.5;
- //          text-dx: 5.5;
- //          [zoom > 3] {
- //              text-size: 14;
- //              text-dy: 10;
- //              text-dx: 10;
- //          }
- //          [zoom > 5] {
- //                text-dy: 14;
- //                text-dx: 14;
- //          }
-            
- //        }
-
- //      `);
    	activityStyleGrey = new carto.style.CartoCSS(`
 
         #layer {
-          marker-width: 5;
+          marker-width: 10;
           marker-fill: #A9A9A9;
           marker-allow-overlap: true;
           marker-line-width: 0.5;
           marker-line-color: #CCCCCC;
           marker-line-opacity: 0.5;
           [zoom > 3] {
-            marker-width: 8;
+            marker-width: 18;
           }
           [zoom > 5] {
-            marker-width: 12;
+            marker-width: 22;
           }
         }
       `);
@@ -1381,7 +1322,7 @@ if (L.Browser.mobile) { // circle sizes on mobile
 
 var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
 //	featureClickColumns: ['activity', 'language', 'start_date', 'end_date', 'start_date_string', 'end_date_string', 'city', 'country', 'language', 'countrycode'],
-	featureOverColumns:['name','installed', 'installed_string', 'type', 'rir_region', 'country', 'ipv4','ipv6','bmp','rpki','ix_speed', 'num_peers','percent_coverage','scamper']
+	featureOverColumns:['name','installed', 'type', 'rir_region', 'country', 'ipv4','ipv6','bmp','rpki','ix_speed','scamper']
       });
 var activityLayerGrey = new carto.layer.Layer(activityDataset2, activityStyleGrey );
 
@@ -1411,7 +1352,7 @@ function activityDetails(featureEvent) {
 	var emailSub = 'RouteViews Peering Request';
 	var emailBod = 'Hello RouteViews,%0A%0AWe would like to peer with you at ' + data.name + '%0A%0A---Peering Information---' + '%0AOrganization Name: '+ '%0AEmail address: ' + '%0AAS%23: ' + '%0AIPv4: ' + '%0AIPv6: ' +'%0A%0A---RouteViews Collector Information---' + '%0ARouteViews AS%23: 6477 ' + '%0APeeringDB Entry: https://www.peeringdb.com/net/3367' + '%0ACollector IPv4: ' + data.ipv4 + '%0ACollector IPv6: ' + data.ipv6;
 
-	popup.setContent("<h4>Host: " + BGPlink + "</span></h4>" +"<h5>Installed: "+ data.installed_string + "<br> Type: <span style='color:" + thisColor + ";'>"+ data.type + "</span></h5>" + "<h5>Region: " + data.rir_region + " <br>Country: " + data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif' height='10px'" + "</h5>" + "<h5>Collector:<br> &nbsp;&nbsp;IPV4: "+ data.ipv4 + "<br>&nbsp;&nbsp;IPV6: " + data.ipv6 + "</h5> <h5>BMP: " + Boolean(data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(data.rpki).toString().toUpperCase() + "<BR>Scamper: " + Boolean(data.scamper).toString().toUpperCase()+ "<BR>IX Speed: " + data.ix_speed + " Mbps" + " </h5>"+ "<BR>Num peers: " + data.num_peers + " (Sample data)<BR>% coverage: " + data.percent_coverage + " (Sample data)</h5>" + "<h5> <a href='mailto:help@routeviews.org?subject=" + emailSub + '&body=' + emailBod + "' target='_blank'>Send custom peer request</a> </h5>");
+	popup.setContent("<h4>Host: " + BGPlink + "</span></h4>" +"<h5>Installed: "+ data.installed+ "<br> Type: <span style='color:" + thisColor + ";'>"+ data.type + "</span></h5>" + "<h5>Region: " + data.rir_region + " <br>Country: " + data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif' height='10px'" + "</h5>" + "<h5>Collector:<br> &nbsp;&nbsp;IPV4: "+ data.ipv4 + "<br>&nbsp;&nbsp;IPV6: " + data.ipv6 + "</h5> <h5>BMP: " + Boolean(data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(data.rpki).toString().toUpperCase() + "<BR>Scamper: " + Boolean(data.scamper).toString().toUpperCase()+ "<BR>IX Speed: " + data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org?subject=" + emailSub + '&body=' + emailBod + "' target='_blank'>Send custom peer request</a> </h5>");
 	popup.openOn(map);
 }
 
@@ -1489,7 +1430,7 @@ function expandTools(){
         $('#tools').css('top', '55vh');
         $('#tools').css('padding-top', '0px');
         $('#tools').css('height', '45vh');
-        $('iframe').css('height', 'calc (45vh - 27px)');
+        $('iframe').css('height', '45vh');
     } else {
         $('#infoWidget').css('z-index', '');
         $('#tools').css('top', '0vh');
@@ -1520,17 +1461,8 @@ function runLayerQuery(search = null) {
     
 	$('#keyword').val(''); //replace string in search box
 	// build the various SQL statements joined by "AND"s
-	if (regionSelectionList.length == 0){ // && $('.Type_switch:checked').length != $('.Type_switch').length) {
+	if (regionSelectionList.length == 0 && typeSelectionList.length == 0) {
 		var sql = sqlActivities1;
-		// Type
- 		if ($('.Type_switch:checked').length != $('.Type_switch').length) { 
-			if (sql.includes("WHERE")) {
-				sql = sql + buildTypeQuery();
-			} else {
-				sql = sql + " WHERE " + buildTypeQuery();
-			}
-		}  
-
 		// RPKI 
 		if (RPKIval > -1) {
 			if (sql.includes("WHERE")) {
@@ -1574,22 +1506,6 @@ function runLayerQuery(search = null) {
 			}
 		}
 
-		// // Type
-		// if ($('.Type_switch:checked').length != $('.Type_switch').length) {
-		// 	console.log("all checked")
-		// 	// if (sql.includes("WHERE")) {
-		// 	// 	sql = sql + " AND type = '" + TypeVal +"'"; // if there is a where already, add an AND
-		// 	// } else {
-		// 		//add a WHERE
-		// 		sql = sql + " WHERE "
-		// 		for (i = 0; i < $('.Type_switch:checked').length; i++) {
-	 //  				$("#Type_switch_"+i).is(":checked")
-
-		//             sql = sql + "type = '" + $("#Type_switch_"+i).val() +" AND '"; // If there are only date filters 
-		// 		 } 
-		// 		 // remove the extra trailing "AND"
-		// 		 sql.slice(0, -5);
-		// }
 
         
 	} else {
@@ -1597,19 +1513,17 @@ function runLayerQuery(search = null) {
 		if (regionSelectionList.length > 0 && typeSelectionList.length == 0) {
 			sql = sql + buildRegionQuery();
 			sql = sql;
-		} else if (regionSelectionList.length == 0 && $('.Type_switch:checked').length != $('.Type_switch').length) {
+		} else if (regionSelectionList.length == 0 && typeSelectionList.length > 0) {
 			sql = sql + buildTypeQuery();
 			sql = sql;
-		} else if (regionSelectionList.length > 0 && $('.Type_switch:checked').length != $('.Type_switch').length) {
+		} else if (regionSelectionList.length > 0 && typeSelectionList.length > 0) {
 			sql = sql + buildRegionQuery() + " AND " + buildTypeQuery();
 		}
         // checking all of the radio buttons
         if (RPKIval > -1 ) sql = sql + " AND rpki = " + RPKIval; 
         if (BMPval > -1 ) sql = sql + " AND bmp = " + BMPval;
-        if (ScamperVal > -1 ) sql = sql + " AND bmp = " + ScamperVal;
         if (IPval == 6) sql = sql + " AND ipv6 LIKE '%:%'";
         if (IPval == 4) sql = sql + " AND NOT ipv6 LIKE '%:%'";
-
 	}
     
 
@@ -1645,7 +1559,6 @@ function runLayerQuery(search = null) {
 			}
 		});
 	}
-	sql += 'ORDER BY num_peers DESC'
 	console.log(sql);
 	activityDataset.setQuery(sql + sqlActivities2);
 };
@@ -1662,38 +1575,14 @@ function buildRegionQuery() {
 }
 
 function buildTypeQuery() {
-
-// sql = sql + " WHERE "
-// 				for (i = 0; i < $('.Type_switch:checked').length; i++) {
-// 	  				$("#Type_switch_"+i).is(":checked")
-
-// 		            sql = sql + "type = '" + $("#Type_switch_"+i).val() +" AND '"; // If there are only date filters 
-// 				 } 
-// 				 // remove the extra trailing "AND"
-// 				 sql.slice(0, -5);
-
-	if ($('.Type_switch:checked').length == 0){
-		var sql = "(type != ";
-			for (i = 0; i < $('.Type_switch').length; i++) {
-					sql = sql +"'" + $("#Type_switch_"+i).val() + "' AND type != ";
-					// sql = sql + " OR type = '" + $("#Type_switch_"+i).val() + "'";
-			}
-			//remove the extra trailing " AND"
-	 		sql = sql.slice(0, -12);
-	} else {
-		// build the type SQL statements joined by "OR"s
-		var sql = "(type = ";
-			for (i = 0; i < $('.Type_switch').length; i++) {
-				if ($("#Type_switch_"+i).is(":checked")){
-					sql = sql +"'" + $("#Type_switch_"+i).val() + "' OR type = ";
-					// sql = sql + " OR type = '" + $("#Type_switch_"+i).val() + "'";
-				}
-			}
-			//remove the extra trailing " OR"
-	 		sql = sql.slice(0, -11);
+	// build the language aka type SQL statements joined by "OR"s
+	var sql = "(type = '" + typeSelectionList[0] + "'";
+	if (typeSelectionList.length > 1) {
+		for (i = 1; i < typeSelectionList.length; i++) {
+			sql = sql + " OR type = '" + typeSelectionList[i] + "'";
+		}
 	}
-	return sql + ") ";
-
+	return sql + ")";
 }
 var calStartDate = null;
 var calEndDate = null;
@@ -1745,7 +1634,6 @@ RPKIval = '-1';
 BMPval = '-1';
 IPval = '-1';
 ScamperVal = '-1';
-//TypeVal = '-1' replaced with checkboxes
 function updateRPKIValue(){
     RPKIval = document.getElementById("RPKI_switch").elements["RPKI_switch"].value;
     console.log(document.getElementById("RPKI_switch").elements["RPKI_switch"].value);
@@ -1769,12 +1657,7 @@ function updateScamperValue(){
     console.log(document.getElementById("Scamper_switch").elements["Scamper_switch"].value);
     runLayerQuery();
 }
-function updateTypeValue(){
-    // TypeVal = document.getElementById("Type_switch").elements["Type_switch"].value;
-    // console.log(document.getElementById("Type_switch").elements["Type_switch"].value);
-    // now taken care of inside runLayerQuery
-    runLayerQuery();
-}
+
 
 // END Collector type HANDLERS
 
@@ -1813,7 +1696,6 @@ oceanLayer.bind('featureOver', function(layer) {
 //  Second client that doesn't refresh, just for base layers
 // Add all the layers to the client in the desired order
 //client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, ianaPV_IV4Layer, regionsLabelLayer]);
-//client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer, activityLayerGrey]);
 client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer, activityLayerGrey]);
 
 //    showCities(); // check if cities should be visible or not
@@ -1841,7 +1723,7 @@ client.getLeafletLayer({
 }).addTo(map);
 
 // Add dataviews for highcharts queries to client
-// client.addDataview(activityTypesDataview); // removed widget
+client.addDataview(activityTypesDataview);
 client.addDataview(numberOfActivities);
 //    client.addDataview(activityBycountry);
 client.addDataview(regionsDataview);
