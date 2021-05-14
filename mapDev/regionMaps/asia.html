@@ -37,7 +37,7 @@
 <div id="map"></div>
   <script>
     
-      var map = L.map('map', {zoomControl: false, attributionControl: false})
+      var map = L.map('map', {zoomControl: false, attributionControl: false, zoomSnap: 0.75})
 
       // no zoom or pan
       map.dragging.disable();
@@ -53,7 +53,7 @@
       client.getLeafletLayer().addTo(map);  
 
       // lat, lng, zoom (need to adjust w/h of map in css too)
-      createRegionMap(27,75,4)  // Asia
+      createRegionMap(24.5,75,3.75)  // Asia
       
       var legend = L.control({position: 'bottomleft'});
     

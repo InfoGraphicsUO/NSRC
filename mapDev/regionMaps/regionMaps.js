@@ -37,16 +37,6 @@
       apiKey: 'Uz1nqPBWCQVSAD_NrX23Lw',
       username: 'infographics'
     });
-      
-    var client3 = new carto.Client({
-      apiKey: 'Uz1nqPBWCQVSAD_NrX23Lw',
-      username: 'infographics'
-    });
-
-    var client4 = new carto.Client({
-      apiKey: 'Uz1nqPBWCQVSAD_NrX23Lw',
-      username: 'infographics'
-    });
 
     var attr = L.control({position: 'bottomright'});
         attr.onAdd = function (map) {
@@ -59,7 +49,7 @@
 
     var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, region, url FROM regions_dissolved`
 
-    var sqlCountryBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, region, country, url FROM country_bound`
+    var sqlCountryBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, name, name_lng, iso_a2, region, country FROM country_bound`
     
     var sqlOcean =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator FROM ne_50m_ocean`
     
@@ -88,7 +78,7 @@
                 line-width: 3;
             }
         }
-        #layer::labels[zoom>=4]{
+        #layer::labels[zoom>=2]{
             text-name: [name];
             text-face-name: "Lato Bold";
             text-fill: ramp([region], (`+regionLabelColors+`), ("Africa", "Europe", "Middle East", "Central America and Caribbean", "South America","Oceania","North America","Asia","Antarctica"), "=");
@@ -101,7 +91,7 @@
             text-placement-type: simple;
             text-avoid-edges: false;
             text-label-position-tolerance: 10;
-            text-size:10;
+            text-size:11;
             text-placements: "NE,SE,NW,SW,S,N,E,W";
             [zoom>=5]{
                       text-size:13;
@@ -240,14 +230,20 @@
                     text-dx: 2;
                     text-dy: 2;
 
+            }
+            [name="Malaysia"]{
+                    text-placement-type: dummy;
+                    text-dx: -100;
+                    text-dy: -5;
+
+            }[name="Indonesia"]{
+                    text-placement-type: dummy;
+                    text-dx: 80;
+                    text-dy: 0;
+
             }`+ mapSpecificCSS +
       `}`
     );
-
-
-//}`+mapSpecificCSS+
-//     `}`
-//    );
 
 
 //Russia, Greenland, Italy label placement only needed on Europe.html
@@ -266,22 +262,23 @@
         }
      `);
 
-    var countrySelected = new  carto.style.CartoCSS(`
-        #layer::polygon {
-             polygon-opacity: 0.2;
-        }
-     `);
-
     var countryBoundLayer = new carto.layer.Layer(countryBoundDataset, countryStyle, {
-      featureClickColumns: ['iso_a2','country','url','region']
+      featureClickColumns: ['iso_a2','country','region']
     });
-    var countryBorderLayer = new carto.layer.Layer(countryBoundDataset, countryBorder);
-    
     //open popup - note featureover is a carto.js function, not a leaflet function.
     countryBoundLayer.on('featureClicked', function(featureEvent) {
-      window.open('https://nsrc.org/db/lookup/country.php?ISO=' + featureEvent.data.iso_a2);
+        window.open('https://nsrc.org/db/lookup/country.php?ISO=' + featureEvent.data.iso_a2);
     });
 
+
+    var countryBorderLayer = new carto.layer.Layer(countryBoundDataset, countryBorder, {
+      featureClickColumns: ['iso_a2','country','region']
+    });
+    //open popup - note featureover is a carto.js function, not a leaflet function.
+    countryBorderLayer.on('featureClicked', function(featureEvent) {
+        window.open('https://nsrc.org/db/lookup/country.php?ISO=' + featureEvent.data.iso_a2);
+    });
+    
 
     var countrySelected = new  carto.style.CartoCSS(`
         #layer::polygon {
@@ -292,7 +289,7 @@
     var s = false;
     var highlightID =  '-99';
     
-    countryBoundLayer.on('featureOver', function(featureEvent) {
+    countryBorderLayer.on('featureOver', function(featureEvent) {
       if (highlightID != featureEvent.data.cartodb_id ){
         highlightID = featureEvent.data.cartodb_id;
         client.removeLayers(client.getLayers());
@@ -303,7 +300,7 @@
       }
     });
 
-     countryBoundLayer.on('featureOut', function(featureEvent) {
+     countryBorderLayer.on('featureOut', function(featureEvent) {
           if (s) {
              client.removeLayers(client.getLayers());
              s= false;
@@ -449,7 +446,8 @@
       
     //  Second client that doesn't refresh, just for base layers
     // Add all the layers to the client in the desired order
-    client2.addLayers([regionsLayer, oceanLayer, countryBoundLayer, countryBorderLayer]);
+    client2.addLayers([regionsLayer, oceanLayer, countryBoundLayer ]);
+ //, countryBorderLayer]);
 
 //    client2.addLayer(regionsLayer);
 
@@ -601,12 +599,7 @@
              return `[name="Russia"]{
                 text-placement-type: dummy;
                     text-dx: 75;
-                    text-dy: 70;
-            }
-            [name="Iraq"]{
-                text-placement-type: dummy;
-                text-dx: 6;
-                text-dy: 5;
+                    text-dy: 60;
             }
             [name="Azerbaijan"]{
                 text-placement-type: dummy;
@@ -619,7 +612,11 @@
             }
             [name="Djibouti"]{
                  text-name:""
-            }`;
+            }
+            [name="Lebanon"]{
+                 text-name:""
+            },
+            `;
          } else if(thisDoc == "Central America Region") {
              return `[name="Brazil"]{
                     text-placement-type: dummy;
