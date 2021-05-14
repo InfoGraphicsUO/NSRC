@@ -5,13 +5,13 @@
   <link rel="shortcut icon" href="https://nsrc.org/sites/default/files/favicon_2.ico" type="image/vnd.microsoft.icon"/>
   <title>Events</title>
 
-  <!--   Include Leaflet 1.3.4 Library --> 
-   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
-   integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
-   crossorigin=""/>
-   <script src="https://unpkg.com/leaflet@1.3.4/dist/leaflet.js"
-   integrity="sha512-nMMmRyTVoLYqjP9hrbed9S+FzjZHW5gY1TWCHA5ckwXZBadntCNs8kEqAWdrb9O7rxbCaA4lKTIWjDXZxflOcA=="
-   crossorigin=""></script>
+  <!--   Include Leaflet 1.7.1 Library --> 
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
+  integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
+  crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"
+  integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
+  crossorigin=""></script>
 
   <!-- Include cartodb.js Library -->
 <!--   <script src="src/carto.js"></script>   previously using  4.0.0-alpha.28 works  -->
@@ -90,7 +90,7 @@
            <form id="date_switch" title="Show events that are withing a specific date range">
             <label>Dates:</label>
                       <label><input type="radio" name="date_switch" id="past" value="past" onclick="updateDateFilter()"> Past </label>
-                        <label><input type="radio" name="date_switch" id="future" value="future" onclick="updateDateFilter()" checked> Future </label>
+                        <label><input type="radio" name="date_switch" id="future" value="future" onclick="updateDateFilter()" checked> Upcoming </label>
                         <label><input type="radio" name="date_switch" id="allTime" value="all" onclick="updateDateFilter()"> All</label>
                         <label><input type="radio" name="date_switch" id="specified" value="specified" onclick="updateDateFilter()"> Specified </label>
                     </form> 
@@ -182,6 +182,7 @@
               <br><input type="checkbox" id="resetWidgets"><span> Maintain filters during search</span><hr>
               <h1 align="center"><span class="js-activity-count" id="activity-count-result">x</span>  Events
               <span id="hoverInstruction">Hover over events for details</span></h1>
+              <div id="country_regionPane" style="display:none"></div>
             <div id="eventPane" style="display:none">
             
               <h4 id="eventTitle"></h4>
@@ -257,6 +258,7 @@
       n.region,
       n.region_secondary,
       n.country,
+      n.location_label,
       n.city,
       n.url,
       n.comment,

@@ -434,7 +434,7 @@ var sqlCountryBound = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmer
 var sqlStateBound = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_admin_1_states`
 
 var sqlCountryEventCount_SQL1 = 
-`SELECT CB.cartodb_id, CB.the_geom, ST_Transform(CB.the_geom_webmercator, 54030) as the_geom_webmercator, name_lng, iso_a2` 
+`SELECT CB.cartodb_id, CB.the_geom, ST_Transform(CB.the_geom_webmercator, 54030) as the_geom_webmercator, name_lng, iso_a2, CB.url, CB.regionb` 
 var sqlCountryEventCount_SQLFields = ``
 var sqlCountryEventCount_SQL3 = `, COUNT(*) AS "count"
 FROM country_bound_1 AS CB
@@ -460,13 +460,6 @@ var sqlRegionEventCount_SQL4 = ` GROUP BY RB.cartodb_id, W.region`
 
 sqlRegionEventCount = sqlRegionEventCount_SQL1 + sqlRegionEventCount_SQL3 + sqlRegionEventCount_SQL4
 console.log("region event count: " + sqlRegionEventCount)
-
-
-
-
-
-
-
 
 //    var sqlCity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, name, rank_max, scalerank, adm0cap, labelrank FROM ne_50m_populated_places_simple`
 var sqlOcean = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_ocean`
@@ -542,7 +535,7 @@ var countryStyle = new carto.style.CartoCSS(`
             text-placement: point;
             point-placement: interior;
             text-placement-type: simple;
-            text-avoid-edges: false;
+            text-avoid-edges: true;
             text-label-position-tolerance: 10;
             text-size:10;
             text-placements: "NE,SE,NW,SW,S,N,E,W";
@@ -731,12 +724,13 @@ var countryEventFill = new carto.style.CartoCSS(`
 
 	#layer::labels {
 	  text-name: [count];
+	  text-name: [count];
 	  text-face-name: 'DejaVu Sans Book';
 	  text-size: 10;
-	  text-fill: #FFFFFF;
+	  text-fill: #000000;
 	  text-label-position-tolerance: 0;
-	  text-halo-radius: 1;
-	  text-halo-fill: #6F808D;
+	  text-halo-radius: 0.8;
+	  text-halo-fill: #EFE0ED;
 	  text-allow-overlap: false;
 	  text-placement: interior;
 	   [zoom>=3]{
@@ -754,7 +748,7 @@ var countryEventFill = new carto.style.CartoCSS(`
 var regionEventFill = new carto.style.CartoCSS(`
 
 	#layer {
-	  polygon-fill: ramp([count], (#d2fbd4, #8eccb9, #559c9e, #2b6c7f), quantiles);
+	  polygon-fill: ramp([count], (#d2fbd4, #8eccb9, #559c9e, #348298), quantiles);
 	}
 	#layer::outline {
 	  line-width: 1;
@@ -764,16 +758,16 @@ var regionEventFill = new carto.style.CartoCSS(`
 
 
 	#layer::labels {
-	  text-name: [region]+':'+[count];
-	  text-face-name: "Lato Bold";
+	  text-name: [region]+'\\n'+[count];
+	  text-wrap-character: '/';
+	  text-face-name: 'DejaVu Sans Book';
+	  text-fill: #000000;
       text-transform: uppercase;
-	  text-wrap-character: ':';
 	  text-wrap-width:1;
 	  text-size: 14;
 	  text-label-position-tolerance: 0;
-	  text-halo-radius: 0.4;
-	  text-fill: darkgreen;
-	  text-halo-fill:darkseagreen;
+	  text-halo-radius: 0.3;
+	  text-halo-fill: #6F808D;
 	  text-allow-overlap: true;
 	  text-placement: point;
 	  text-placement-type: dummy;
@@ -789,7 +783,8 @@ var regionEventFill = new carto.style.CartoCSS(`
 
 var countryFillLayer = new carto.layer.Layer(countryEventCount, countryEventFill, {
 	//featureClickColumns: ['name_lng','count',"iso_a2"] 
-	featureOverColumns: ['name_lng','count',"iso_a2"] 
+	featureClickColumns: ['iso_a2', 'name_lng', 'url', 'regionb', 'count'],
+	featureOverColumns: ['iso_a2', 'name_lng', 'url', 'regionb', 'count'],
 });
 
 
@@ -798,61 +793,102 @@ var regionFillLayer = new carto.layer.Layer(regionEventCount, regionEventFill, {
 	featureOverColumns: ['region','count'] 
 });
 
-// countryFillLayer.on('featureOver', function(featureEvent) {
-// 		console.log(featureEvent)
-// 		// close previous if entering directly from another country
-// 		if (currentHoverFeature != featureEvent.data.name_lng){
-// 			map.closePopup(popupCountry); 
-// 			currentHoverFeature = featureEvent.data.name_lng;
-// 		} 
-// 		var eventCount = featureEvent.data.count;
-// 		//console.log(eventCount)
-		
-
-// 		if (!popupCountry.isOpen()) {
-// 			popupCountry.setLatLng(featureEvent.latLng);
-// 			popupCountry.setContent("<div style='text-align: center'>" + "<img width='30' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.iso_a2.toUpperCase() 
-// 				+ ".gif'><br>"+ featureEvent.data.name_lng + "</div>"
-// 				+ eventCount + " events match current filter<br>"
-// 				+ "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +"' target='_top'> table of upcoming events in <b>" + featureEvent.data.iso_a2 + "</b></a><br>"
+countryFillLayer.on('featureOver', function(featureEvent) {
+//		console.log(featureEvent)
+		// close previous if entering directly from another country
+		// if (currentHoverFeature != featureEvent.data.name_lng){
+		// 	map.closePopup(popupCountry); 
+		// 	currentHoverFeature = featureEvent.data.name_lng;
+		// } 
+		var eventCount = featureEvent.data.count;
+//		console.log(eventCount)
 			
-// 				);
-// 			popupCountry.openOn(map);
-// 		}
-// 	});
+        // get the current date range:
+        var val = $('input[name="date_switch"]:checked').val();
+		var date_query_par= "";
+		var date_query_string= "";
 
-// countryFillLayer.on('featureOut', function(featureEvent) {
-// 		map.closePopup(popupCountry);
-// });
+			switch(val) {
+				  case 'past':
+				    date_query_par = "&range=past"
+				    date_query_string= "past";
+				    break;
+				  case 'future':
+				    date_query_par = "&range=upcoming"
+				    date_query_string= "upcoming";
+				    break;
+				  case 'all':
+				    date_query_par = "&range=all"
+				    date_query_string= "all";
+				    break;
+				  case 'specified':
+				    date_query_par = "&range=all"
+				    date_query_string= "all";
+				    break;
+				  default:
+				    // code block
+				}
+
+		content2 = "<h4><img width='30' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.iso_a2.toUpperCase() 
+				+ ".gif'> "
+				+ featureEvent.data.name_lng + "</h4><h5>"
+				+ eventCount + " events in "+ featureEvent.data.name_lng +" matching current filter<br>"
+				+ "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +date_query_par+"' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.name_lng + "</b></a><br>"
+				+ "View <a href='https://nsrc.org/calendar/?region=" + getRegionCode(featureEvent.data.regionb) + "' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.regionb + "</b></a></h5>";
+
+		document.getElementById("country_regionPane").innerHTML=content2;
+
+	});
+
 // end country fill
 
-// regionFillLayer.on('featureOver', function(featureEvent) {
+regionFillLayer.on('featureOver', function(featureEvent) {
+    //NEED TO THROTTLE!
 // 		// close previous if entering directly from another country
-// 		console.log(featureEvent.data.count)
+ 		console.log(featureEvent.data.count)
 // 		// if (currentHoverFeature != featureEvent.data.count){
 // 		// 	map.closePopup(popupCountry); 
 // 		// 	currentHoverFeature = featureEvent.data.count;
 // 		// } 
-// 		var eventCount = featureEvent.data.count;
-// 		console.log(eventCount)
-// 		console.log(featureEvent.latLng)
-// 		popupRegion.setLatLng(featureEvent.latLng);
-// 		if (!popupRegion.isOpen()) {
-// 			popupRegion.setContent("<div style='text-align: center'>" + featureEvent.data.count + "</div>")
-
-// 			// popupCountry.setContent("<div style='text-align: center'>" + "<img width='30' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.iso_a2.toUpperCase() 
-// 			// 	+ ".gif'><br>"+ featureEvent.data.name_lng + "</div>"
-// 			// 	+ eventCount + " events match current filter<br>"
-// 			// 	+ "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +"' target='_top'> table of upcoming events in <b>" + featureEvent.data.iso_a2 + "</b></a><br>"
+		var eventCount = featureEvent.data.count;
+//		console.log(eventCount)
 			
-// 			// 	);
-// 			popupRegion.openOn(map);
-// 		}
-// 	});
+        // get the current date range:
+        var val = $('input[name="date_switch"]:checked').val();
+		var date_query_par= "";
+		var date_query_string= "";
+
+        switch(val) {
+              case 'past':
+                date_query_par = "&range=past"
+                date_query_string= "past";
+                break;
+              case 'future':
+                date_query_par = "&range=upcoming"
+                date_query_string= "upcoming";
+                break;
+              case 'all':
+                date_query_par = "&range=all"
+                date_query_string= "all";
+                break;
+              case 'specified':
+                date_query_par = "&range=all"
+                date_query_string= "all";
+                break;
+              default:
+                // code block
+        }
+
+		content2 = eventCount + " events in "+ featureEvent.data.region +" matching current filter<br>"
+				+ "View <a href='https://nsrc.org/calendar/?region=" + getRegionCode(featureEvent.data.region) + "' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.region + "</b></a></h5>";
+
+		document.getElementById("country_regionPane").innerHTML=content2;
+ 	});
 
 // regionFillLayer.on('featureOut', function(featureEvent) {
 // 		map.closePopup(popupRegion);
 // });
+
 
 
 var popupCountry = L.popup(countryBoundLayer);
@@ -861,48 +897,48 @@ if (!L.Browser.mobile) { // show providers on desktop only
 	//var popupRegion = L.popup(regionFillLayer);
 
 	//open popup - note featureover is a carto.js function, not a leaflet function.
-	countryBoundLayer.on('featureClicked', function(featureEvent) {
-		console.log("interact")
-		// var eventCount = "100"// eventByCountryCount(featureEvent.data.country )
-		// console.log(eventCount)
-		console.log(featureEvent)
-		popupCountry.setLatLng(featureEvent.latLng);
-		if (!popupCountry.isOpen()) {
+	// countryBoundLayer.on('featureClicked', function(featureEvent) {
+	// 	console.log("interact")
+	// 	// var eventCount = "100"// eventByCountryCount(featureEvent.data.country )
+	// 	// console.log(eventCount)
+	// 	console.log(featureEvent)
+	// 	popupCountry.setLatLng(featureEvent.latLng);
+	// 	if (!popupCountry.isOpen()) {
 
-			// get the current date range:
-			var val = $('input[name="date_switch"]:checked').val();
-			var date_query_par= "";
-			var date_query_string= "";
+	// 		// get the current date range:
+	// 		var val = $('input[name="date_switch"]:checked').val();
+	// 		var date_query_par= "";
+	// 		var date_query_string= "";
 
-			switch(val) {
-				  case 'past':
-				    date_query_par = "&include_past=1"
-				    date_query_string= "all";
-				    break;
-				  case 'future':
-				    date_query_par = ""
-				    date_query_string= "future";
-				    break;
-				  case 'all':
-				    date_query_par = "&include_past=1"
-				    date_query_string= "all";
-				    break;
-				  case 'specified':
-				    date_query_par = "&include_past=1"
-				    date_query_string= "all";
-				    break;
-				  default:
-				    // code block
-				}
+	// 		switch(val) {
+	// 			  case 'past':
+	// 			    date_query_par = "&range=past"
+	// 			    date_query_string= "past";
+	// 			    break;
+	// 			  case 'future':
+	// 			    date_query_par = "&range=upcoming"
+	// 			    date_query_string= "upcoming";
+	// 			    break;
+	// 			  case 'all':
+	// 			    date_query_par = "&range=all"
+	// 			    date_query_string= "all";
+	// 			    break;
+	// 			  case 'specified':
+	// 			    date_query_par = "&range=all"
+	// 			    date_query_string= "all";
+	// 			    break;
+	// 			  default:
+	// 			    // code block
+	// 			}
 
-			popupCountry.setContent("<div style='text-align: center'>" + "<img width='30' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.iso_a2.toUpperCase() 
-				+ ".gif'><br>"+ "</div>"
-				+ "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +date_query_par+"' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.country + "</b></a><br>"
-				+ "View <a href='https://nsrc.org/calendar/?region=" + getRegionCode(featureEvent.data.regionb) + "' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.regionb + "</b></a><br>"
-				);
-			popupCountry.openOn(map);
-		}
-	});
+	// 		popupCountry.setContent("<div style='text-align: center'>" + "<img width='30' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.iso_a2.toUpperCase() 
+	// 			+ ".gif'><br>"+ "</div>"
+	// 			+ "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +date_query_par+"' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.country + "</b></a><br>"
+	// 			+ "View <a href='https://nsrc.org/calendar/?region=" + getRegionCode(featureEvent.data.regionb) + "' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.regionb + "</b></a><br>"
+	// 			);
+	// 		popupCountry.openOn(map);
+	// 	}
+	// });
 }
 // End country layer   
 // Regions lablels
@@ -960,34 +996,10 @@ regionsLabelStyle = new carto.style.CartoCSS(`
                  text-dy: -35;
               }
         }
-        #layer[region="Oceania"] {
-          text-placement-type: dummy;
-          text-dy: -30;
-          text-dx: -20;
-          [zoom > 2] {
-            text-dy: -60;
-            text-dx: -60;
-          }
-          [zoom > 3] {
-            text-dy: -120;
-            text-dx: -120;
-          }
-          [zoom > 4] {
-            text-dy: -240;
-            text-dx: -240;
-          }
-          [zoom > 5] {
-            text-dy: -500;
-            text-dx: -500;
-          }
-          [zoom > 6] {
-            text-dy: -1000;
-            text-dx: -1000;
-          }
-          [zoom > 7] {
-            text-dy: -2000;
-            text-dx: -2000;
-          }
+        #layer[region="Asia/Australia/Pacific"] {
+         text-dy: 10;
+
+
         }
      #layer[region="Europe"] {
           text-placement-type: dummy;
@@ -1394,9 +1406,15 @@ function activityDetails(featureEvent) {
 		//popup.openOn(map);
 	// }
 }
+var currentFeatureID = '';
 activityLayer.on('featureOver', function(featureEvent) {
-	activityDetails(featureEvent);
-	console.log("event featureOver")
+	thisFeatureID = featureEvent.data.cartodb_id;
+	// use IF to throttle featureOver calls
+	if (currentFeatureID != thisFeatureID){
+		activityDetails(featureEvent);
+		currentFeatureID = thisFeatureID;
+		console.log("event featureOver");
+	}
 
 });
 // close popup. Note, using this method, you can't roll over the popup because it closes
@@ -1410,7 +1428,7 @@ activityLayer.on('featureOut', function(featureEvent) {
 	//       activitiesHighlight.setQuery(sqlActivities + ' AND n.cartodb_id =' + highlightID); // set so none match
 });
 activityLayer.on('featureClicked', function(featureEvent) {
-	activityDetails(featureEvent);
+	activityDetails(featureEvent.data);
 	console.log("event featureClicked")
 });
 var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'language1', {
@@ -1557,7 +1575,25 @@ function runCountryQuery(search = null) {
 		// console.log(sql);
 	}
 
-
+        // add keyword search
+    if (search != null) {
+        
+        //replace string in search box
+		sqlCountryEventCount_WHERE = buildTextSearch(sqlCountryEventCount_WHERE, search)
+		console.log("where: " + sqlCountryEventCount_WHERE)
+		//var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_12_04_2018 ";
+//		var queryStart = "SELECT ST_Extent(the_geom) FROM  workshops";
+//		var queryEnd = sqlCountryEventCount_WHERE.substring(sqlCountryEventCount_WHERE.indexOf("WHERE")); // cut everything up to where from the query
+//		var queryExtent = ") SELECT ST_Extent(the_geom) FROM x"
+//		var query = queryStart + queryEnd //+ queryExtent;
+		var input = document.getElementById("keyword");
+		input.addEventListener("keyup", function(event) {
+			if (event.keyCode === 13) {
+				event.preventDefault();
+				document.getElementById("searchButton").onclick();
+			}
+		});
+    }
 	
 	sqlCountryEventCount = 
 	sqlCountryEventCount_SQL1 + 
@@ -1566,8 +1602,8 @@ function runCountryQuery(search = null) {
 	sqlCountryEventCount_DATE + sqlCountryEventCount_WHERE 
 	+ sqlCountryEventCount_SQL4+
 	sqlCountryEventCount_SQLFields; 
-	
 
+    
 	console.log(sqlCountryEventCount);
 	countryEventCount.setQuery(sqlCountryEventCount);
 }
@@ -1700,20 +1736,9 @@ function runLayerQuery(search = null) {
 	}
 
 	if (search != null) {
-		keyword = search;
-		// if ((calStartDate == null || calEndDate == null) && (regionSelectionList.length == 0 && languageSelectionList.length == 0)) {
-		// 	var sql_tmpl = sql + " WHERE to_tsvector('english', title) || to_tsvector('english', country) || to_tsvector('english', city) || to_tsvector('english', language1) || to_tsvector('english', language2 || to_tsvector('english', language3))"; // If there are only date filters add a WHERE
-		// } else {
-			var sql_tmpl = sql + " AND to_tsvector('english', title) || to_tsvector('english', country) || to_tsvector('english', city) || to_tsvector('english', language1) || to_tsvector('english', language2 || to_tsvector('english', language3) || to_tsvector('english', other_language))";
-		// }
-		// THIS IS POSTGRESQL THE @@ PART 
-		sql_tmpl += " @@ plainto_tsquery('english', '{{keyword}}')";
-		sql_tmpl += " ORDER BY Random() LIMIT 10000";
-		var keyword_clean = keyword.replace(/[;:\"!@#$%^&\*\(\)\[\]\{\}\?\+\/\\=]/g, "");
-		var keyword_clean_sql = keyword_clean.replace(/\'/g, "''")
-		var keyword_sql = sql_tmpl.replace("{{keyword}}", keyword_clean_sql); //replaces in search string
-		document.getElementById('keyword').value = keyword_clean; //replace string in search box
-		sql = keyword_sql
+        
+        //replace string in search box
+		sql = buildTextSearch(sql, search)
 		console.log(sql)
 		//var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_12_04_2018 ";
 		var queryStart = "SELECT ST_Extent(the_geom) FROM  workshops";
@@ -1727,36 +1752,36 @@ function runLayerQuery(search = null) {
 				document.getElementById("searchButton").onclick();
 			}
 		});
-		//          var boundsUrl = "https://"+username+".carto.com/api/v2/sql?q="+query+"&api_key="+apiKey;  
-		//          var boundsUrl = boundsUrl.replace(/(\r\n\t|\n|\r\t|\t|\s\s\s)/gm,"");
-		//          // DO THE zoom!  
-		//         fetch(boundsUrl)
-		//             .then(response => {
-		//               return response.json()
-		//             })
-		//             .then(json => {
-		//               const extent = json.rows[0].st_extent;
-		//               if (extent != null) {
-		//               const bounds = parseExtent(extent);
-		//               map.fitBounds(
-		//                 [
-		//                   [bounds.south, bounds.west],
-		//                   [bounds.north, bounds.east]
-		//                 ]
-		//               );
-		// //             console.log([
-		// //                  [bounds.south, bounds.west],
-		// //                  [bounds.north, bounds.east]
-		// //                ])
-		//             if (map.getZoom() > 5) {
-		//               map.setZoom(4)
-		//             }
-		//             }
-		//             });
 	}
 	console.log(sql);
 	activityDataset.setQuery(sql + sqlActivities2);
 };
+
+function buildTextSearch(sql, search){
+    keyword = search;
+    
+    if (agType == 'city'){
+        
+        var sql_tmpl = sql + " AND to_tsvector('english', title) || to_tsvector('english', country) || to_tsvector('english', location_label) || to_tsvector('english', city) || to_tsvector('english', language1) || to_tsvector('english', language2 || to_tsvector('english', language3) || to_tsvector('english', other_language))";
+        
+        // THIS IS POSTGRESQL THE @@ PART 
+	   sql_tmpl += " @@ plainto_tsquery('english', '{{keyword}}')";
+	   sql_tmpl += " ORDER BY Random() LIMIT 10000";
+        
+    } else if (agType == 'country'){
+        var sql_tmpl = sql + " AND to_tsvector('english', title) || to_tsvector('english', W.country) || to_tsvector('english', location_label) || to_tsvector('english', city) || to_tsvector('english', language1) || to_tsvector('english', language2 || to_tsvector('english', language3) || to_tsvector('english', other_language))";
+        
+        // THIS IS POSTGRESQL THE @@ PART 
+	   sql_tmpl += " @@ plainto_tsquery('english', '{{keyword}}') ";
+    }
+		
+	var keyword_clean = keyword.replace(/[;:\"!@#$%^&\*\(\)\[\]\{\}\?\+\/\\=]/g, "");
+	var keyword_clean_sql = keyword_clean.replace(/\'/g, "''")
+	var keyword_sql = sql_tmpl.replace("{{keyword}}", keyword_clean_sql); //replaces in search string
+	document.getElementById('keyword').value = keyword_clean;
+    
+    return keyword_sql;
+}
 
 function buildRegionQuery() {
 	// build the region SQL statements joined by "OR"s
@@ -1809,53 +1834,36 @@ function buildTimeQuery() {
 	// run the query
 	return sql;
 };
-// var slider = document.getElementById('slider');
-// noUiSlider.create(slider, {
-//     start: [1990, 2019],
-//     connect: true,
-//     tooltips: [true, true],
-//     range: {
-//         'min': 1990,
-//         'max': 2019
-//     },
-//     format: { //integer values only
-//       from: function(value) {
-//         return parseInt(value);
-//     },
-//       to: function(value) {
-//         return parseInt(value);
-//     }
-// }
-// });
-//on the "end" of a slider move (mouseup), set the date values
-// slider.noUiSlider.on('end', function(values, handle){ 
-//   calStartDate = values[0];
-//   calEndDate = values[1];
-//   runLayerQuery();
-// });
 //End time handlers //
+
 //TEXT SEARCH HANDLER//
 function setKeyword() {
 	var keyword = $('#keyword').val();
 	if (keyword == "") {
 		return;
 	}
-	//"maintain filters" NOT checked, reset the selection graphs
-	if (!document.getElementById("resetWidgets").checked) {
-		resetLayerQueryR();
-		//resetLayerQueryA();
-		resetLayerQueryT();
-		resetLayerQueryL();
-		resetLayerQueryType();
+    
+    
+    //"maintain filters" NOT checked, reset the selection graphs
+    if (!document.getElementById("resetWidgets").checked) {
+        resetLayerQueryR();
+        //resetLayerQueryA();
+        resetLayerQueryT();
+        resetLayerQueryL();
+        resetLayerQueryType();
+    }
+        // run search
+    
+    if(agType == "city" ){
+		runLayerQuery(keyword); // run the activity layer query 
+	} else if(agType == "country" ){
+		runCountryQuery(keyword); // run the country query
+	} else if(agType == "region"){
+		runRegionQuery(keyword); // run the region query
 	}
-	// run search
-	runLayerQuery(keyword);
 };
 //  Second client that doesn't refresh, just for base layers
 // Add all the layers to the client in the desired order
-//client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer,]);
-
-
 client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer]);//
 
 
@@ -1882,8 +1890,8 @@ client.addLayers([activityLayer,countryFillLayer,regionFillLayer]);
 client.getLeafletLayer({
 	noWrap: true, // no effect(?)
 	bounds: [
-		[-90, -100],
-		[90, 100]
+		[-90, -160],
+		[90, 160]
 	]
 }).addTo(map);
 // for highlights. is empty at first.
@@ -1910,14 +1918,14 @@ function parseExtent(extent) {
 	const floatRegex = /-?[0-9]\d*(\.\d+)?/g;
 	const matches = extent.match(floatRegex);
 	var w, s, e, n;
-	w = (Number.parseFloat(matches[0]) > 140) ? 140 : Number.parseFloat(matches[0])
+	w = (Number.parseFloat(matches[0]) > 160) ? 160 : Number.parseFloat(matches[0])
 	w = (w < -140) ? -140 : w
-	e = (Number.parseFloat(matches[2]) > 140) ? 140 : Number.parseFloat(matches[2])
+	e = (Number.parseFloat(matches[2]) > 160) ? 160 : Number.parseFloat(matches[2])
 	e = (e < -140) ? -140 : e
-	s = (Number.parseFloat(matches[1]) > 60) ? 60 : Number.parseFloat(matches[1])
+	s = (Number.parseFloat(matches[1]) > 90) ? 90 : Number.parseFloat(matches[1])
 	s = (s < -60) ? -60 : s
-	n = (Number.parseFloat(matches[3]) > 60) ? 60 : Number.parseFloat(matches[3])
-	n = (n < -60) ? -60 : n
+	n = (Number.parseFloat(matches[3]) > 90) ? 90 : Number.parseFloat(matches[3])
+	n = (n < -90) ? -90 : n
 	// return {
 	//   west: Number.parseFloat(matches[0]),
 	//   south: Number.parseFloat(matches[1]),
@@ -2065,14 +2073,31 @@ function updateIPValue(){
 function updateAgValue(){
 	agType = $('input[name="aggregation_switch"]:checked').val();
 	console.log(agType)
+    $('#keyword').val(''); //replace string in search box
 	if(agType == "city" ){
 		runLayerQuery(); // run the activity layer query 
+		document.getElementById("hoverInstruction").innerHTML = ("Hover over events for details")
+		document.getElementById("country_regionPane").style.display="none";//get rid of last hover
+		document.getElementById("country_regionPane").innerHTML="";
+		regionsLabelLayer.show();
+
+		country_regionPane
 	} else if(agType == "country" ){
 		runCountryQuery(); // run the country query
 		document.getElementById('showRegions').checked = false
+		document.getElementById("hoverInstruction").innerHTML = ("Hover over a country for link to table of events")
+		document.getElementById("country_regionPane").style.display="block";//get rid of last hover
+        document.getElementById("country_regionPane").innerHTML="";//get rid of last hover
+		document.getElementById("eventPane").style.display="none";//get rid of last hover
+
 	} else if(agType == "region" ){
 		//runRegionQuery(); // run the country query
 		document.getElementById('showRegions').checked = false
+		document.getElementById("hoverInstruction").innerHTML = ("Hover over a region for link to table of events")
+		document.getElementById("country_regionPane").style.display="block";
+        document.getElementById("country_regionPane").innerHTML="";//get rid of last hover
+		document.getElementById("eventPane").style.display="none";//get rid of last hover
+		regionsLabelLayer.hide();
 	}
 	showCountry();
 	
@@ -2117,7 +2142,7 @@ function updateDateFilter(){
 }
 
 function getRegionCode(val){
-	console.log(val)
+//	console.log(val)
 	switch(val.trim()){
 		case 'Africa': 
 			return 'AF';
