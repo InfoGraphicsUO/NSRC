@@ -47,7 +47,7 @@ var takeScreenShot = function(fileType) {
 				var pdf = new jsPDF({
 					orientation: 'landscape',
 					unit: 'px',
-					format: [tempcanvas.width / 1.7, tempcanvas.height / 1.7]
+					format: [tempcanvas.width, tempcanvas.height]
 				})
 				pdf.addImage(link.href, 'PNG', 15, 8);
 				pdf.save("NSRCmap.pdf");
@@ -139,7 +139,7 @@ var activityTypesChart = new Highcharts.chart({
 		reflow: true,
 		renderTo: 'activityTypesChart',
 		type: 'bar',
-		height: 120,
+		height: 85,
 //		width: 270,
 		spacingBottom: 0,
 		// spacingTop: 0,
@@ -176,7 +176,10 @@ var activityTypesChart = new Highcharts.chart({
 		bar: {
 			colorByPoint: true, // allows bars to be unique colors
 			allowPointSelect: true,
-			pointPadding: 0 //wider bars
+			pointPadding: 0,
+            borderWidth: 0,
+            groupPadding: 0,
+            pointWidth: 12
 			//groupPadding: 0 //widest bard touch
 		},
 		series: {
@@ -1322,7 +1325,7 @@ if (L.Browser.mobile) { // circle sizes on mobile
 
 var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
 //	featureClickColumns: ['activity', 'language', 'start_date', 'end_date', 'start_date_string', 'end_date_string', 'city', 'country', 'language', 'countrycode'],
-	featureOverColumns:['name','installed', 'type', 'rir_region', 'country', 'ipv4','ipv6','bmp','rpki','ix_speed','scamper']
+	featureOverColumns:['name','installed_string', 'type', 'rir_region', 'country','ipv4','ipv6','bmp','rpki','ix_speed','scamper', 'multihop'] //
       });
 var activityLayerGrey = new carto.layer.Layer(activityDataset2, activityStyleGrey );
 
@@ -1345,6 +1348,9 @@ function activityDetails(featureEvent) {
 	popup.setLatLng(featureEvent.latLng);
 	const thisColor = getTypeColor[featureEvent.data.type];
     var data = featureEvent.data;
+    
+//    console.log(data.installed.format('YYYY-MM-DD'));
+//    console.log(data.installed.toString())
 
     var BGPlink = "<a href='http://archive.routeviews.org/" + data.name + "/bgpdata/' target='_blank' title='Open BGPdata page'>"+ data.name +"</a>";
 	// set up email content
@@ -1352,7 +1358,7 @@ function activityDetails(featureEvent) {
 	var emailSub = 'RouteViews Peering Request';
 	var emailBod = 'Hello RouteViews,%0A%0AWe would like to peer with you at ' + data.name + '%0A%0A---Peering Information---' + '%0AOrganization Name: '+ '%0AEmail address: ' + '%0AAS%23: ' + '%0AIPv4: ' + '%0AIPv6: ' +'%0A%0A---RouteViews Collector Information---' + '%0ARouteViews AS%23: 6477 ' + '%0APeeringDB Entry: https://www.peeringdb.com/net/3367' + '%0ACollector IPv4: ' + data.ipv4 + '%0ACollector IPv6: ' + data.ipv6;
 
-	popup.setContent("<h4>Host: " + BGPlink + "</span></h4>" +"<h5>Installed: "+ data.installed+ "<br> Type: <span style='color:" + thisColor + ";'>"+ data.type + "</span></h5>" + "<h5>Region: " + data.rir_region + " <br>Country: " + data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif' height='10px'" + "</h5>" + "<h5>Collector:<br> &nbsp;&nbsp;IPV4: "+ data.ipv4 + "<br>&nbsp;&nbsp;IPV6: " + data.ipv6 + "</h5> <h5>BMP: " + Boolean(data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(data.rpki).toString().toUpperCase() + "<BR>Scamper: " + Boolean(data.scamper).toString().toUpperCase()+ "<BR>IX Speed: " + data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org?subject=" + emailSub + '&body=' + emailBod + "' target='_blank'>Send custom peer request</a> </h5>");
+	popup.setContent("<h4>Host: " + BGPlink + "</span></h4>" +"<h5>Installed: "+ data.installed_string+ "<br> Type: <span style='color:" + thisColor + ";'>"+ data.type + "</span></h5>" + "<h5>Region: " + data.rir_region + " <br>Country: " + data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif' height='10px'" + "</h5>" + "<h5>Collector:<br> &nbsp;&nbsp;IPV4: "+ data.ipv4 + "<br>&nbsp;&nbsp;IPV6: " + data.ipv6 + "</h5> <h5>BMP: " + Boolean(data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(data.rpki).toString().toUpperCase() + "<BR>Scamper: " + Boolean(data.scamper).toString().toUpperCase()+ "<BR>Multihop: " + Boolean(data.multihop).toString().toUpperCase()+ "<BR>IX Speed: " + data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org?subject=" + emailSub + '&body=' + emailBod + "' target='_blank'>Send custom peer request</a> </h5>");
 	popup.openOn(map);
 }
 
@@ -1402,6 +1408,10 @@ var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidg
 var numberOfActivities = new carto.dataview.Formula(activityDataset, 'type', {
 	operation: carto.operation.COUNT
 });
+
+// TO DO: set max count earlier
+//$("#activity-count-total").text(Math.floor(numberOfActivities.result))
+//    console.log("on load" + numberOfActivities)
 
 
 // Activity listeners  // 
@@ -1664,34 +1674,34 @@ function updateScamperValue(){
 
 //functionSet
 
-// trying to have pan button over the world an regions. no avail.
-stateBorderLayer.bind('featureOver', function(layer) {
-	$('#map').css('cursor', 'all-scroll');
-});
-
-stateLayer.bind('featureOver', function(layer) {
-	$('#map').css('cursor', 'all-scroll');
-});
-
-regionsLabelLayer.bind('featureOver', function(layer) {
-	$('#map').css('cursor', 'all-scroll');
-});
-
-regionsLayer.bind('featureOver', function(layer) {
-	$('#map').css('cursor', 'all-scroll');
-});
-
-countryBoundLayer.bind('featureOver', function(layer) {
-	$('#map').css('cursor', 'all-scroll');
-});
-
-countryBorderLayer.bind('featureOver', function(layer) {
-	$('#map').css('cursor', 'all-scroll');
-});
-
-oceanLayer.bind('featureOver', function(layer) {
-	$('#map').css('cursor', 'all-scroll');
-});
+// trying to have pan button over the world and regions. no avail.
+//stateBorderLayer.bind('featureOver', function(layer) {
+//	$('#map').css('cursor', 'all-scroll');
+//});
+//
+//stateLayer.bind('featureOver', function(layer) {
+//	$('#map').css('cursor', 'all-scroll');
+//});
+//
+//regionsLabelLayer.bind('featureOver', function(layer) {
+//	$('#map').css('cursor', 'all-scroll');
+//});
+//
+//regionsLayer.bind('featureOver', function(layer) {
+//	$('#map').css('cursor', 'all-scroll');
+//});
+//
+//countryBoundLayer.bind('featureOver', function(layer) {
+//	$('#map').css('cursor', 'all-scroll');
+//});
+//
+//countryBorderLayer.bind('featureOver', function(layer) {
+//	$('#map').css('cursor', 'all-scroll');
+//});
+//
+//oceanLayer.bind('featureOver', function(layer) {
+//	$('#map').css('cursor', 'all-scroll');
+//});
 
 //  Second client that doesn't refresh, just for base layers
 // Add all the layers to the client in the desired order
@@ -1766,10 +1776,6 @@ function parseExtent(extent) {
         zoomLev = map.getZoom();
         console.log(zoomLev);
     });
-
-// set initial total number of collectors
-// $("#activity-count-total").text.numberOfActivities.result;
-// console.log(numberOfActivities.result)
 
 
 /// working with Pikaday date picker    https://github.com/Pikaday/Pikaday

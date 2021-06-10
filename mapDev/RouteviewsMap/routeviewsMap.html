@@ -111,6 +111,8 @@
 
             
             <input id="keyword" class="js-keyword pull-right" type="keyword" placeholder="Search collectors by name or IP">&nbsp;
+            
+            <a href="" id='download'></a> <!-- for printing -->
 
         </div>
 
@@ -141,11 +143,13 @@
         <!-- Tab panes -->
         <div class="tab-content">
             <div class="tab-pane fade active in" id="tab1">
+                <div class="row">
                 <div class="widget" id="this">
                     <div class="container-fluid ">
+                        
                         <div id="widgets" class="col-xs-2 col-sm-2 col-md-2">
                            <div class="widget col-md-12" id="activity-count-widget">
-                                <h1><span class="activity-count" id="activity-count-result">X</span><br> of <span class="js-activity-count" id="activity-count-total">31</span>&nbsp;<span class="js-activity-count" id="activity-count-tense">collectors</span> visible 
+                                <h1><span class="activity-count" id="activity-count-result">X</span><br> of <span class="js-activity-count" id="activity-count-total">33</span>&nbsp;<span class="js-activity-count" id="activity-count-tense">collectors</span> visible 
                                 </h1>
                             </div>
                             <div class="widget col-md-12" id="TimeSeriesWidget">
@@ -189,7 +193,7 @@
                                         <label><input type="radio" name="IP_switch" value="-1" checked onclick="updateIPValue()"> all</label>
                                         <label><input type="radio" name="IP_switch" value="4" onclick="updateIPValue()"> v4 only</label>
                                         <label><input type="radio" name="IP_switch" value="6" onclick="updateIPValue()"> v6 avail</label>
-                                    </form><br>
+                                    </form>
 
                                     <!-- Scamper toggles -->
                                     <form id="Scamper_switch" title='Scalable and Extensive Packet Prober for Active Measurement of the Internet'>
@@ -198,6 +202,13 @@
                                         <label><input type="radio" name="Scamper_switch" value="0" onclick="updateScamperValue()" > false</label>
                                         <label><input type="radio" name="Scamper_switch" value="1" onclick="updateScamperValue()" > true</label>
                                     </form>
+                                    <!-- Miltihop toggles -->
+                                    <form id="Scamper_switch" title='Scalable and Extensive Packet Prober for Active Measurement of the Internet'>
+                                        <b>Multihop</b>&nbsp;
+                                        <label><input type="radio" name="Multihop_switch" value="-1" checked onclick="updateMultihopValue()"> all</label>
+                                        <label><input type="radio" name="Multihop_switch" value="0" onclick="MultihopScamperValue()" > false</label>
+                                        <label><input type="radio" name="Multihop_switch" value="1" onclick="updateMultihop()" > true</label>
+                                    </form>  
                                   </div> <!-- end leftCol -->
                                   <div class="col-sm-6 col-md-6" id='rightCol'>
 
@@ -207,21 +218,23 @@
                                         <label><input type="radio" name="RPKI_switch" value="-1" checked onclick="updateRPKIValue()"> all</label>
                                         <label><input type="radio" name="RPKI_switch" value="0" onclick="updateRPKIValue()"> false</label>
                                         <label><input type="radio" name="RPKI_switch" value="1" onclick="updateRPKIValue()"> true</label>
-                                    </form><br>
+                                    </form>
 
                                     <!-- BMP toggles -->
+                                      
                                     <form id="BMP_switch" title='BGP Monitoring Protocol'>
-                                        <b>BMP</b>&nbsp;
+                                        <span class="toggleName"><b>BMP&nbsp;</b>&nbsp;</span>
                                         <label><input type="radio" name="BMP_switch" value="-1" checked onclick="updateBMPValue()"> all</label>
                                         <label><input type="radio" name="BMP_switch" value="0" onclick="updateBMPValue()"> false</label>
                                         <label><input type="radio" name="BMP_switch" value="1" onclick="updateBMPValue()"> true</label>
-                                    </form>                                    
+                                    </form>      
+                                          
                                     
                                 </div> <!-- right col -->
                               </div> <!-- row -->
                             <!-- </div> -->
-                            </div> <!-- End inner widget -->
-                        </div> <!-- end ActivityTypeWidget -->
+                            </div> <!-- End inner widget --> <!-- end ActivityTypeWidget -->
+                        </div> <!-- end left column -->
 
                         <div class="col-xs-5 col-sm-5 col-md-5">
                             <div class=" widget col-md-12" id="RegionsWidget">
@@ -236,17 +249,18 @@
                                     <input checked="true" id="showRegions" name="showRegions" onclick="showRegionsF();" type="checkbox"> Toggle regions
                                 </div>
                                                         
-                            </div> <!-- End inner widget -->
-                            <div id="attribution"><br>Interactive map created by <a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab</a> <br>Powered by <a href="https://carto.com/developers/carto-js/v3/">CARTO</a> | <a href="https://www.highcharts.com/">HighCharts</a> | <a href="https://leafletjs.com/">Leaflet</a>
-                        </div>
+                            </div> <!-- End RegionsWidget -->
+                            <div id="attribution">Interactive map created by <a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab</a> <br>Powered by <a href="https://carto.com/developers/carto-js/v3/">CARTO</a> | <a href="https://www.highcharts.com/">HighCharts</a> | <a href="https://leafletjs.com/">Leaflet</a>
+                            </div>
 
-                        </div><!-- End RegionsWidget -->
+                        </div><!-- End right column -->
                                                     
                     </div><!-- End Widgets -->
 
                 </div> <!-- container fluid -->
-
-            </div>
+</div> <!-- end row-->
+            </div> <!-- end tab 1 -->
+                                        
 
             <div class="tab-pane fade" id="tab2">
                 <iframe src="regionalCounts.html" frameborder='0'></iframe>
@@ -256,11 +270,11 @@
                 <iframe src="CollectorCounts.html" frameborder='0'></iframe>
             </div>
             <div class="tab-pane fade" id="tab4">
-            <iframe src="RIBCounts.html" frameborder='0'></iframe>
+                <iframe src="RIBCounts.html" frameborder='0'></iframe>
             </div>
-    </div>
+    </div> <!-- End Tab content -->
 
-    </div>
+    </div> <!-- End Container -->
 
 </div> <!-- End Tools -->
   
@@ -270,7 +284,7 @@
        SELECT 
         cartodb_id, 
         ST_SnapToGrid(the_geom,.5) as the_geom
-       FROM collectors_2
+       FROM collector
   </script>
   <script type="sql/html" id="sql_template2">
       ),
@@ -293,7 +307,7 @@
         f.cartodb_id,
       n.name,
       n.installed,
-      n.installed_string,
+      TO_CHAR(n.installed, 'Mon DD YYYY') as installed_string, 
       n.type,
       n.rir_region,
       n.country,
@@ -303,12 +317,10 @@
       n.rpki,
       n.ix_speed,
       n.label,
-      n.num_peers,
-      n.percent_coverage,
-      n.scamper
-    FROM f, collectors_2 n
+      n.scamper,
+      n.multihop
+    FROM f, collector n
     WHERE f.cartodb_id = n.cartodb_id 
-    ORDER BY num_peers DESC
   </script>
   
   
