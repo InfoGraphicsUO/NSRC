@@ -1179,6 +1179,8 @@ function resetLayerQueryA() {
     document.getElementById("IP_switch")[0].checked=true;
     ScamperVal = '-1';
     document.getElementById("Scamper_switch")[0].checked=true;
+    MultihopVal = '-1';
+    document.getElementById("Multihop_switch")[0].checked=true;
     
     
 	runLayerQuery(); // rerun the query with this list cleared
@@ -1515,6 +1517,14 @@ function runLayerQuery(search = null) {
 	            sql = sql + " WHERE scamper = " + ScamperVal; // If there are only date filters add a WHERE
 			}
 		}
+        // multihop
+		if (MultihopVal > -1) {
+			if (sql.includes("WHERE")) {
+				sql = sql + " AND multihop = " + MultihopVal; // if there is a where already, add an AND
+			} else {
+	            sql = sql + " WHERE multihop = " + MultihopVal; // If there are only date filters add a WHERE
+			}
+		}
 
 
         
@@ -1644,6 +1654,7 @@ RPKIval = '-1';
 BMPval = '-1';
 IPval = '-1';
 ScamperVal = '-1';
+MultihopVal = '-1';
 function updateRPKIValue(){
     RPKIval = document.getElementById("RPKI_switch").elements["RPKI_switch"].value;
     console.log(document.getElementById("RPKI_switch").elements["RPKI_switch"].value);
@@ -1665,6 +1676,12 @@ function updateIPValue(){
 function updateScamperValue(){
     ScamperVal = document.getElementById("Scamper_switch").elements["Scamper_switch"].value;
     console.log(document.getElementById("Scamper_switch").elements["Scamper_switch"].value);
+    runLayerQuery();
+}
+
+function updateMultihopValue(){
+    ScamperVal = document.getElementById("Multihop_switch").elements["Multihop_switch"].value;
+    console.log(document.getElementById("Multihop_switch").elements["Multihop_switch"].value);
     runLayerQuery();
 }
 

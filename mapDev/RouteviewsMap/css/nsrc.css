@@ -796,13 +796,23 @@ and (max-device-width : 480px){
     
     /* h1 used for title*/
     .h1, h1 {
-        font-size: 22px;
+        font-size: 1em!important;
     }
 
     #search input[type=keyword] {
 	  width: 112px;
 	}
-}
+    
+    #rightCol{
+        padding: 0px;
+    }
+    #activity-count-result {
+    font-size: 1.2em;
+    }
+    
+    #search-toggle-text {
+    font-size: smaller;
+    }
 
 
 /* SAVE MAP FILE TYPE DROPDOWN */

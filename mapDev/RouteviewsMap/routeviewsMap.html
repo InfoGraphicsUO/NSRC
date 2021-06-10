@@ -91,6 +91,7 @@
         <div id="search" class="pull-right" style="float: right; margin-right: 5px">
             <button id="expandToolsButton" type="button" class="btn btn-default btn-sm pull-right" onclick="expandTools()" title="Expand lower panel"><i class="fas fa-expand-arrows-alt"></i></button>
 <!--            fontAwesome "expand-alt" not working at the moment-->
+<!--
             <div class="dropdown pull-right">
                 <button class="btn btn-default btn-sm" >Save Map</button>
                 <div class="dropdown-content">
@@ -99,6 +100,7 @@
                 </div> &nbsp;
 
             </div>
+-->
            
             <a href="javascript:resetLayerQueryS();">
                 <button type="button" class="btn btn-default btn-sm pull-right" title="Reset all filters"style="color:'white';">Reset</button>
@@ -203,11 +205,11 @@
                                         <label><input type="radio" name="Scamper_switch" value="1" onclick="updateScamperValue()" > true</label>
                                     </form>
                                     <!-- Miltihop toggles -->
-                                    <form id="Scamper_switch" title='Scalable and Extensive Packet Prober for Active Measurement of the Internet'>
+                                    <form id="Multihop_switch" title='Scalable and Extensive Packet Prober for Active Measurement of the Internet'>
                                         <b>Multihop</b>&nbsp;
                                         <label><input type="radio" name="Multihop_switch" value="-1" checked onclick="updateMultihopValue()"> all</label>
-                                        <label><input type="radio" name="Multihop_switch" value="0" onclick="MultihopScamperValue()" > false</label>
-                                        <label><input type="radio" name="Multihop_switch" value="1" onclick="updateMultihop()" > true</label>
+                                        <label><input type="radio" name="Multihop_switch" value="0" onclick="updateMultihopValue()" > false</label>
+                                        <label><input type="radio" name="Multihop_switch" value="1" onclick="updateMultihopValue()" > true</label>
                                     </form>  
                                   </div> <!-- end leftCol -->
                                   <div class="col-sm-6 col-md-6" id='rightCol'>
