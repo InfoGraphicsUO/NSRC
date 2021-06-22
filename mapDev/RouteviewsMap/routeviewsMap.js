@@ -1615,14 +1615,14 @@ function buildTimeQuery() {
 		var thisStartDate = "DATE'" + calStartDate + "'";
 		console.log(thisStartDate);
 		var thisEndDate = "DATE'" + calEndDate + "'";
-		var sql = " installed >" + thisStartDate + " AND installed < " + thisEndDate;
+		var sql = " TO_DATE(installed, 'MM/DD/YYYY HH24:MM') >" + thisStartDate + " AND TO_DATE(installed, 'MM/DD/YYYY HH24:MM') < " + thisEndDate;
 		activityDataset.setQuery(sqlActivities);
 	} else if (calStartDate != null) {
 		var thisStartDate = "DATE'" + calStartDate + "'";
-		var sql = " installed >" + thisStartDate;
+		var sql = " TO_DATE(installed, 'MM/DD/YYYY HH24:mm') >" + thisStartDate;
 	} else if (calEndDate != null) {
 		var thisEndDate = "DATE'" + calEndDate + "'";
-		var sql = " installed <" + thisEndDate;
+		var sql = " TO_DATE(installed, 'MM/DD/YYYY HH24:mm') <" + thisEndDate;
 	}
 	// run the query
 	return sql;
