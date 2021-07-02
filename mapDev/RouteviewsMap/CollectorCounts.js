@@ -3,6 +3,7 @@ var chartCreated = false;
 //inputList = ["ALL","1","2","3","4",..."33"];
 var inputList = Array.from(Array(33).keys()).map(String);
 inputList[0] = "ALL";
+
 //urls = ["all","1","2","3","4",..."10"];
 var urls = inputList.slice(); // url list (a copy of the inputlist, but with lowercase) regex needs one per input
 urls[0] = "all";
@@ -207,18 +208,17 @@ function success1(data) {
 // the list action
 $("#collectorList").on('change', function(){
     console.log("redraw");
-    //alert('f')
     var selVal = $("#collectorList").val();
-//    if(selVal == "0" || selVal == '')
-//    {
+    if (seriesOptions[selVal]!=undefined){
         collcterChart.series[0].update({name:seriesOptions[selVal][0]["name"]});
         collcterChart.series[0].setData(seriesOptions[selVal][0]["data"]);
         collcterChart.series[1].update({name:seriesOptions[selVal][1]["name"]});
         collcterChart.series[1].setData(seriesOptions[selVal][1]["data"]);
         collcterChart.redraw();
-//}
+    } else {
+        alert("Data for selected collector not available.")
+    }
     collcterChart.redraw();
-    console.log("redraw");
 });
 
 // ** Load data ** //
@@ -226,6 +226,7 @@ $("#collectorList").on('change', function(){
         var ipv4Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv4_peer_count-c.json';
         var ipv6Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv6_peer_count-c.json';
         
+    
         Highcharts.getJSON(ipv6Str,success);
         Highcharts.getJSON(ipv4Str,success);
         

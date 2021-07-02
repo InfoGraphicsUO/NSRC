@@ -204,21 +204,19 @@ function success1(data) {
 }
 
 
-// the list action
 $("#collectorList").on('change', function(){
     console.log("redraw");
-    //alert('f')
     var selVal = $("#collectorList").val();
-//    if(selVal == "0" || selVal == '')
-//    {
+    if (seriesOptions[selVal]!=undefined){
         collcterChart.series[0].update({name:seriesOptions[selVal][0]["name"]});
         collcterChart.series[0].setData(seriesOptions[selVal][0]["data"]);
         collcterChart.series[1].update({name:seriesOptions[selVal][1]["name"]});
         collcterChart.series[1].setData(seriesOptions[selVal][1]["data"]);
         collcterChart.redraw();
-//}
+    } else {
+        alert("Data for selected collector not available.")
+    }
     collcterChart.redraw();
-    console.log("redraw");
 });
 
 // ** Load data ** //

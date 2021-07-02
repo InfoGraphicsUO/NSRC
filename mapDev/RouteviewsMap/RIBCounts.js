@@ -6,6 +6,7 @@ inputList[0] = "ALL";
 //urls = ["all","1","2","3","4",..."10"];
 var urls = inputList.slice(); // url list (a copy of the inputlist, but with lowercase) regex needs one per input
 urls[0] = "all";
+var skipList = [31]
 
 var seriesOptions =  [...Array(inputList.length)].map(e => Array(2)), // empty array 3x2. Need one pair per input.
   seriesCounter = [],
@@ -20,6 +21,7 @@ var collcterChart;
 //names[2] = ['COLLECTOR_2_IPV6_RIB_COUNT','COLLECTOR_2_IPV4_RIB_COUNT'];
 for (var i = 0; i < inputList.length; i++) {
 //    console.log(inputList[i]);
+    if (skipList.includes(i)) continue; // skip values in the skiplist (e.g. no collector 31)
     var str = ""; // start with an empty string
     names[i][0] = str.concat('COLLECTOR_',inputList[i],'_IPV6_RIB_COUNT');
     names[i][1] = str.concat('COLLECTOR_',inputList[i],'_IPV4_RIB_COUNT');
@@ -30,6 +32,7 @@ for (var i = 0; i < inputList.length; i++) {
 //  "/(collector_all_ipv6_rib_count|COLLECTOR_ALL_IPV4_RIB_Count_count)/"
 for (var i = 0; i < inputList.length; i++) {
    //console.log(inputList[i]);
+    if (skipList.includes(i)) continue; // skip values in the skiplist (e.g. no collector 31)
    var str = ""; // start with an empty string
    var newString = str.concat('collector_',inputList[i].toLowerCase(),'_ipv6_rib_count|collector_',inputList[i].toLowerCase(),'_ipv4_rib_count');
    urls[i] = newString;
@@ -137,6 +140,7 @@ function success(data) {
     
     // check each series
     for (var i = 0; i < urls.length; i++) {
+        if (skipList.includes(i)) continue; // skip values in the skiplist (e.g. no collector 31)
 //         console.log("this url is " + this.url);
          //console.log(urls[i]);
         
@@ -222,6 +226,7 @@ $("#collectorList").on('change', function(){
 
 // ** Load data ** //
     for (var i = 0; i < inputList.length; i++) {
+        if (skipList.includes(i)) continue; // skip values in the skiplist (e.g. no collector 31)
         var ipv4Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv4_rib_count-c.json';
         var ipv6Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv6_rib_count-c.json';
         
