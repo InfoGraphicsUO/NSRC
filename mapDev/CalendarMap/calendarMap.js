@@ -830,7 +830,7 @@ countryFillLayer.on('featureOver', function(featureEvent) {
 				}
 
 		content2 = "<h4><img width='30' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.iso_a2.toUpperCase() 
-				+ ".gif'> "
+				+ ".gif' onerror='this.onerror=null;'> "
 				+ featureEvent.data.name_lng + "</h4><h5>"
 				+ eventCount + " events in "+ featureEvent.data.name_lng +" matching current filter<br>"
 				+ "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +date_query_par+"' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.name_lng + "</b></a><br>"
@@ -954,7 +954,7 @@ regionsLabelStyle = new carto.style.CartoCSS(`
             text-character-spacing: 3;
             text-fill: ramp([region], (` + regionLabelColors + `), ("Africa", "Asia/Australia/Pacific", "Europe","Global", "Latin America/Caribbean islands" "Middle East", "North America"), "=");
             text-label-position-tolerance: 100;
-            text-allow-overlap: false;
+            text-allow-overlap: true;
             text-wrap-width: 30;
             text-placement: point;
             text-placement-type: simple;
@@ -972,12 +972,37 @@ regionsLabelStyle = new carto.style.CartoCSS(`
 
           }
     }
-        #layer[region="Middle East"]{
+        #layer[region="North America"]{
              text-placement-type: dummy;
              text-dy: 0;
-             [zoom >= 3]{
-                 text-dy: 5;
-                 text-dx: -5;
+             [zoom >= 2]{
+                 text-dy: 15;
+                 text-dx: -75;
+              }
+              [zoom >= 3]{
+                 text-size: 15;
+                 text-dy: 15;
+                 text-dx: -125;
+              }
+             [zoom >= 4]{
+                 text-size: 17;
+                 text-dy: 15;
+                 text-dx: -225;
+              }
+             [zoom >= 5]{
+                 text-dy: 15;
+                 text-dx: -425;
+             }
+        } #layer[region="Middle East"]{
+            text-placement-type: dummy;
+             text-dy: 0;
+             [zoom >= 2]{
+                 text-dy: 25;
+                 text-dx: 15;
+              }
+              [zoom >= 3]{
+                 text-dy: 25;
+                 text-dx: 15;
               }
               [zoom >= 4]{
                  text-size: 15;
