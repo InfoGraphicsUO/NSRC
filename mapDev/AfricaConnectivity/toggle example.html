@@ -138,8 +138,33 @@
     var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
     // end region background layer 
 
-    var fieldArray = ['q1_2001','q2_2003', 'q4_2005','q2_2009','q3_2009','q4_2009', 'q3_2010', 'q4_2010', 'q1_2011','q2_2012','q4_2013','q1_2016', 'q1_2017', 'q2_2017', 'q3_2018','q4_2018','q4_2019', 'q2_2020','q3_2020','q4_2020']
+    const fieldArray = ['q1_2001','q2_2003', 'q4_2005','q2_2009','q3_2009','q4_2009', 'q3_2010', 'q4_2010', 'q1_2011','q2_2012','q4_2013','q1_2016', 'q1_2017', 'q2_2017', 'q3_2018','q4_2018','q4_2019', 'q2_2020','q3_2020','q4_2020']
 
+   // const fieldArray = ['q1_2001','q2_2003', 'q4_2005','q2_2009']
+
+    var dateArray= []
+    // find date equivalents for quarters in the fieldArray
+    // eg q2_2001 = "2001-04-01
+    fieldArray.forEach(function (item) {
+        dateArray.push("'"+item.split('_')[1]+returnQuarter(item.split('_')[0]))
+      });
+
+    function returnQuarter(val){
+      switch (val) {
+          case 'q1':
+            return "-01-01 00:00:00+00'";
+          case 'q2':
+             return "-04-01 00:00:00+00'";
+          case 'q3':
+            return "-07-01 00:00:00+00'";
+          case 'q4':
+            return "-10-01 00:00:00+00'";
+        }
+    }
+
+
+
+    // SQL connectivity start
       var sqlConnectivity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, country, aff_iso, iso_a2, cctld, dns_name, uucp, tcp_ip, fido, hascable`;
 
       fieldArray.forEach(function (item, index) {
@@ -147,7 +172,8 @@
       });
 
       sqlConnectivity += ` FROM africaconnectivity_july9_2021`;
-   
+     // SQL connectivity end
+
      // connectivity layer
       var connectivityData = new carto.source.SQL(sqlConnectivity);
 // polygon-fill: ramp([hascable], (#5F4690, transparent), ("X"), "=");
@@ -179,15 +205,27 @@
     underseaStyleString = `#layer {   
           polygon-fill:  #6a0dad;
           polygon-opacity:  0.25;
-        }`
+        }`     
 
-    // create a Style string for each year field      
+    // create a Style string for each year field  (filled)
     var underseaStyles = {}
     for (var i=0;i<fieldArray.length;i+=1){
         underseaStyles[fieldArray[i]] = new  carto.style.CartoCSS(`
        [`+fieldArray[i]+` != null ]` + underseaStyleString);
       }
    
+    var  underseaOutlineStyleString = `#layer {   
+          line-width: 1.5;
+        line-color: deeppink;
+        }`     
+
+    // create a Style string for each year field   (outline)   
+    var underseaOutlineStyles = {}
+    for (var i=0;i<fieldArray.length;i+=1){
+        underseaOutlineStyles[fieldArray[i]] = new  carto.style.CartoCSS(`
+       [`+fieldArray[i]+` != null ]` + underseaOutlineStyleString);
+      }
+
   
     // underseaStyle_q1_2001 =  new  carto.style.CartoCSS(`
     //    [q1_2001 != null ]` + underseaStyleString);
@@ -218,6 +256,13 @@
     var underseaLayers = {}
     for (var i=0;i<fieldArray.length;i++){
         underseaLayers[fieldArray[i]] = new carto.layer.Layer(connectivityData, underseaStyles[fieldArray[i]])
+      }
+
+
+        // create a Layer for each year field 
+    var underseaOutlineLayers = {}
+    for (var i=0;i<fieldArray.length;i++){
+        underseaOutlineLayers[fieldArray[i]] = new carto.layer.Layer(connectivityData, underseaOutlineStyles[fieldArray[i]])
       }
 
     // var q1_2001 = new carto.layer.Layer(connectivityData, underseaStyles['q1_2001'])
@@ -257,10 +302,41 @@
         map.closePopup(popup); currentHoverFeature = "";
     });
 
+    // undersea cable lines SQL begin
+    var sqlCables = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, region, date FROM submarinecables_africa`
+    /// undersea cable SQL end
+    
+        
+
+    // background ocean layer 
+    var cablesData = new carto.source.SQL(sqlCables);
+    var cablesAllStyle = new  carto.style.CartoCSS(`
+      #layer {
+        line-width: 1.5;
+        line-color: ramp([region], (#ccc, #363, #666), ("Africa-New", "Africa"), "=");
+      }
+    `);
+      
+    var cablesAllLayer = new carto.layer.Layer(cablesData, cablesAllStyle);
+    // end ocean layer
+
+    cablesDateSytyle =  new  carto.style.CartoCSS(`
+      #layer[date='2010-07-01 00:00:00+00'] {
+        line-width: 1.5;
+        line-color: transparent;
+      }
+    `);
+
+    var cablesDateLayer = new carto.layer.Layer(cablesData, cablesDateSytyle);
+
+
+
+    // end undersea cables
+
     client2.addLayer(connectivityLayer);
     client2.getLeafletLayer().addTo(map);
 
-    client.addLayers([regionsLayer, oceanLayer, borderLayer]);
+    client.addLayers([regionsLayer, oceanLayer, borderLayer, cablesAllLayer]);
     client.getLeafletLayer().addTo(map);
 
     function playUndersea(){
@@ -269,15 +345,91 @@
       document.getElementById("uucp").checked = false;
       document.getElementById("tcp").checked = false;
       client2.removeLayer(connectivityLayer);
-      
+      client.removeLayer(cablesAllLayer);
+      client2.addLayer(cablesDateLayer)
+      var pastDateStrings = '';
+
 
       for (let i=0;i<fieldArray.length;i++){
             setTimeout(function timer() {
+             
+              // cablesDateSytyle.setContent( `
+              //   #layer[date=`
+              //   +dateArray[i]+
+              //   `] {
+              //     line-width: 1.5;
+              //     line-color: purple;
+              //   }
+              // `);
+
+              var currentDateString = dateArray[i];
+
+
+
+
+      
+      var colorString = 'deeppink';
+      var j = i;
+
+      while(j>0){
+        colorString += ', grey';
+        // var colorString = '';
+        j--
+      }
+      colorString += ', transparent';
+
+      if(i>0){
+
+        pastDateStrings += dateArray[i-1];
+        client2.removeLayer(underseaOutlineLayers[fieldArray[i-1]]) // remove the last outlined layer
+      }
+
+            // cablesDateSytyle.setContent( `
+            //     #layer[date=`
+            //     +dateArray[4]+
+            //     `] {
+            //       line-width: 1.5;
+            //       line-color: purple;
+            //     }
+            //     #layer[date=`
+            //     +dateArray[2]+
+            //     `] {
+            //       line-width: 1.5;
+            //       line-color: grey;
+            //     }
+            //   `);
+
+             cablesDateSytyle.setContent( `
+                #layer{
+                  line-width: 1.5;
+                  line-color: ramp([date], (`+colorString+`), (`+ currentDateString +`, `+pastDateStrings+`), "=");
+                }
+              `);
+
+             // cablesDateSytyle.setContent( `
+             //    #layer{
+             //      line-width: 1.5;
+             //      line-color: ramp([date], (purple, grey,grey,grey,grey,grey,transparent), (`+dateArray[6]+`, `+dateArray[2]+`, `+dateArray[3]+`, `+dateArray[5]+`, `+dateArray[4]+`, `+dateArray[1]+`), "=");
+             //    }
+             //  `);
+
+
+
+
+              
               client2.addLayer(underseaLayers[fieldArray[i]])
+              client2.addLayer(underseaOutlineLayers[fieldArray[i]])
+              //add label to DOM
               document.getElementById("current_quarter").innerHTML = fieldArray[i].replace("_", " ");
               console.log(fieldArray[i]) 
-             }, i * 1000);
+
+             }, i * 2000);  
       }  
+
+      
+
+
+     // client2.addLayer(cablesDateLayer)
 
 
      // sleep(1000).then(() => {
@@ -313,7 +465,9 @@
     }
 
     function removeLayers(){
+        client2.removeLayer(cablesDateLayer);
         client2.addLayer(connectivityLayer);
+        client2.addLayer(cablesAllLayer);
         document.getElementById("current_quarter").innerHTML = "";
         for (var i=0;i<fieldArray.length;i++){
               client2.removeLayer(underseaLayers[fieldArray[i]])
