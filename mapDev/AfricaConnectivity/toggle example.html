@@ -11,14 +11,85 @@
     <!-- Include CARTO.js -->
     <script src="https://libs.cartocdn.com/carto.js/v4.2.0/carto.min.js"></script>
     <link href="https://carto.com/developers/carto-js/examples/maps/public/style.css" rel="stylesheet">
+
+  <!-- slider src -->
+  <link href="src/noUiSlider-14.6.3/distribute/nouislider.min.css" rel="stylesheet">
+
+     <!-- slider src -->
+    <script src="src/noUiSlider-14.6.3/distribute/nouislider.js"></script>
     <style>
     aside.toolbox {
         bottom: 24px;
         left: 24px;
         top: auto;
-        min-width: 200px;
-        max-width: 200px;
+        min-width: 250px;
+        max-width: 250px;
       }
+
+
+       /*** Slider ***/
+        #dateSlider {
+        width: 250px;
+        /*margin: 100px auto;*/
+            display:inline-block;
+        }
+        .noUi-connect {
+        background: #3F3418; /*change to notblack*/
+        }
+        .noUi-target .noUi-ltr .noUi-horizontal{
+        height: 20px;
+        }
+
+        .noUi-tooltip{
+        font-size: 12px;
+        font-weight: bold;
+        padding-bottom: 0;
+        background: transparent;
+        border: none;
+        }
+        .noUi-base .noUi-handle {
+        border: 1px #ddd solid;
+        border-radius: 12px;
+        box-shadow: none;
+        font-size: 12px;
+        /*circle height*/
+        height: 15px;
+        padding: 0;
+        /*  position: absolute;*/
+        text-align: left;
+        width: 18.5px;
+        z-index: 2;
+        }
+        /*.noUi-horizontal .noUi-base .noUi-handle {
+        cursor: ew-resize;
+        }*/
+
+        /* height of the gutter */
+        .noUi-horizontal {
+        height: 7.5px;
+        padding-right: 15px;
+        }
+
+        .noUi-base .noUi-handle:hover {
+        background-color: lightgrey;
+        }
+
+        .noUi-base .noUi-handle:focus {
+        outline: none;
+        }
+
+        .noUi-base .noUi-handle.noUi-active {
+        background-color: darkgrey;
+        z-index: 3;
+        }
+        .noUi-base .noUi-handle::before {
+        display: none;
+        }
+        .noUi-base .noUi-handle::after {
+        display: none;
+        }
+
+/***   End slider ***/
 
     </style>
   </head>
@@ -51,7 +122,8 @@
           </div>
         </section><br>
         <section>
-          <h1><div id="current_quarter"></div></h1><button class='button' id="playButton" onclick="playUndersea()" >Play Undersea Connectivity</button></section>
+          <h1><div id="current_quarter"></div></h1><button class='button' id="playButton" onclick="playUndersea(0)" >Play Undersea Connectivity</button><div id="dateSlider" ><!--Slider goes here --></div></section>
+          
         
         <footer class="js-footer"></footer>
       </div>
@@ -251,7 +323,6 @@
     });
 
    
-
     // create a Layer for each year field 
     var underseaLayers = {}
     for (var i=0;i<fieldArray.length;i++){
@@ -339,7 +410,7 @@
     client.addLayers([regionsLayer, oceanLayer, borderLayer, cablesAllLayer]);
     client.getLeafletLayer().addTo(map);
 
-    function playUndersea(){
+    function playUndersea(startVal){
       document.getElementById("playButton").disabled = true;
       document.getElementById("fido").checked = false;
       document.getElementById("uucp").checked = false;
@@ -350,7 +421,7 @@
       var pastDateStrings = '';
 
 
-      for (let i=0;i<fieldArray.length;i++){
+      for (let i=startVal;i<fieldArray.length;i++){
             setTimeout(function timer() {
              
               // cablesDateSytyle.setContent( `
@@ -413,9 +484,6 @@
              //    }
              //  `);
 
-
-
-
               
               client2.addLayer(underseaLayers[fieldArray[i]])
               client2.addLayer(underseaOutlineLayers[fieldArray[i]])
@@ -431,46 +499,14 @@
 
      // client2.addLayer(cablesDateLayer)
 
-
-     // sleep(1000).then(() => {
-     //      client2.addLayer(q2_2003)
-     //      document.getElementById("current_quarter").innerHTML = "2003 Q2";
-     //  });
-     // sleep(2000).then(() => {
-     //      client2.addLayer(q4_2005)
-     //      document.getElementById("current_quarter").innerHTML = "2001 Q1";
-     //  });
-     // sleep(3000).then(() => {
-     //      client2.addLayer(q2_2009)
-     //      document.getElementById("current_quarter").innerHTML = "2009 Q2";
-     //  });
-     // sleep(4000).then(() => {
-     //      client2.addLayer(q3_2009)
-     //      document.getElementById("current_quarter").innerHTML = "2009 Q3";
-     //  });
-     // sleep(5000).then(() => {
-     //      client2.addLayer(q4_2009)
-     //      document.getElementById("current_quarter").innerHTML = "2009 Q4";
-     //  });
-     // sleep(6000).then(() => {
-     //      client2.addLayer(q3_2010)
-     //      document.getElementById("current_quarter").innerHTML = "2010 Q3";
-     //  });
-     // sleep(7000).then(() => {
-     //      client2.addLayer(q4_2010)
-     //      document.getElementById("current_quarter").innerHTML = "2010 Q4";
-     //  });
-
-// q2_2003, q4_2005,q2_2009,q3_2009,q4_2009, q3_2010, q4_2010, q1_2011,q2_2012,q4_2013,q1_2016
     }
 
     function removeLayers(){
         client2.removeLayer(cablesDateLayer);
-        client2.addLayer(connectivityLayer);
-        client2.addLayer(cablesAllLayer);
+        client2.addLayers([connectivityLayer,cablesAllLayer]);
         document.getElementById("current_quarter").innerHTML = "";
         for (var i=0;i<fieldArray.length;i++){
-              client2.removeLayer(underseaLayers[fieldArray[i]])
+              client2.removeLayers([underseaLayers[fieldArray[i]],underseaOutlineLayers[fieldArray[i]]])
           }
         document.getElementById("playButton").disabled = false;
     }
@@ -521,6 +557,93 @@
         `);
 
     }
+
+
+    // *** ZOOM SLDIER ***
+
+function timestamp(str){
+  return new Date(str).getTime();
+}
+var date = new Date();
+
+var dateSlider = document.getElementById('dateSlider');
+// noUiSlider.create(dateSlider, {
+//     behaviour: 'tap',
+//     connect: true,
+//     tooltips: [ true, true ],
+//     range: {
+//         min: new Date('2001-06-01').getTime() + 24 * 60 * 60 * 1000,
+//         max: new Date('2020-06-01').getTime() + 24 * 60 * 60 * 1000
+//     },
+//     step: 1 * 24 * 60 * 60 * 1000,
+//     start: new Date('2001-06-01').getTime() + 24 * 60 * 60 * 1000,
+// });
+
+
+
+// // nouislider settings
+// noUiSlider.create(dateSlider, {
+//     behaviour: 'tap',
+//     connect: true,
+//     tooltips: [ true, true ],
+//     format: { to: toFormat, from: Number },
+//     range: {
+//         min: new Date('2001-06-01').getTime() + 24 * 60 * 60 * 1000,
+//         max: new Date('2020-06-01').getTime() + 24 * 60 * 60 * 1000
+//     },
+//     step: 1 * 24 * 60 * 60 * 1000,
+//     // start: [timestamp(previousMonth), timestamp(date)]
+// });
+
+    noUiSlider.create(dateSlider, {
+      start: [0.0],
+      tooltips: [true],
+      connect: true,
+//      format: {
+//        // 'to' the formatted value. Receives a number.
+//        to: function (value) {
+//            return value*100+('%');
+//        },
+//        // 'from' the formatted value.
+//        // Receives a string, should return a number.
+//        from: function (value) {
+//            val = (value.replace('%', ''))/100.0
+//            return Number(val);
+//        }
+//    },
+      step: 1,
+      range: {
+        'min': 0,
+        'max': fieldArray.length-1
+      },
+    format: { //integer values only
+       //'from' the formatted value.
+       // Receives a string, should return a number.
+        from: function(value) {
+          return fieldArray.indexOf(value)
+          
+      },
+       // 'to' the formatted value. Receives a number.
+        to: function(value) {
+          return fieldArray[parseInt(value)];
+        }
+    }
+});
+
+
+dateSlider.noUiSlider.on('slide',function(values, handle){
+  //currentZoom = values[0]
+   //zoomed2(parseFloat(currentZoom));//drawYoungPeople(values[0], values[1])
+  console.log("slide: " + values[0]);
+  console.log("slide: " + fieldArray[0]);
+});
+
+dateSlider.noUiSlider.on('set',function(values, handle){
+  //currentZoom = values[0]
+  //zoomed2(parseFloat(currentZoom));//drawYoungPeople(values[0], values[1])
+  console.log("slide: " + values[0]);
+});
+// *** END ZOOM SLIDER ***
     </script>
   </body>
 </html>
