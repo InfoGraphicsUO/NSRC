@@ -153,6 +153,10 @@ input:checked + .slider:before {
   transform: translateX(10px);
 }
 
+#playButton{
+    font-size: 2em;
+}
+        
 /* Rounded sliders */
 .slider.round {
   border-radius: 34px;
@@ -162,6 +166,38 @@ input:checked + .slider:before {
   border-radius: 50%;
 } 
         /*** End toggle ***/
+/*    .legendbox{
+
+        display: inline-block;
+        width:20px;
+        height:20px;
+        background-color: purple;
+        margin: 30px 0px 10px 0px;
+        
+        }
+*/
+        
+        .wpr
+        {
+            padding-top: 25px;
+            display: flex;
+            justify-content: center; /* align horizontal */
+            align-items: center; /* align vertical */
+
+        }
+
+        .wpr span
+        {
+            width: 20px;
+            height: 20px;
+            float: left;
+            margin: 0 5px;
+        }
+        
+        .m-0{
+            padding: 0px !important;
+        }
+        
 
     </style>
   </head>
@@ -209,7 +245,12 @@ Connectivity type <label class="switch">
           
           <!-- Cable timeline -->
         <section id="timeTools" style="display:none">
-          <button class='button' id="playButton" onclick="playUndersea(0)" >Play Undersea Connectivity</button><div id="dateSlider" ><!--Slider goes here --></div></section>
+          <button class='button' id="playButton" onclick="playUndersea(0)" >&#x23EF;</button><div id="dateSlider" ><!--Slider goes here --></div><div class="wpr">
+          <span style="background-color: #b59ec6"></span><span style="background-color: #a57dc3"></span><span style="background-color: #9661bd"></span><span style="background-color: #8b4cb9"></span></div>
+            <div class="wpr">
+          <div class="wpr m-0">
+          <span> 1 </span><span>2</span><span>3</span><span>4</span></div></div>
+          Number of undersea connections</section>
           
         
         <footer class="js-footer"></footer>
@@ -219,6 +260,8 @@ Connectivity type <label class="switch">
       const UUCP_color = 'deeppink'
       const TCP_color = 'cyan'
       const FIDO_color = 'yellow'
+      const underseaConnectivity_color = '#6a0dad';
+      const newCable_color = 'orange'
         
         
       const map = L.map('map').setView([-0.4, 12.7], 3);
@@ -381,7 +424,7 @@ Connectivity type <label class="switch">
     });
 
     underseaStyleString = `#layer {   
-          polygon-fill:  #6a0dad;
+          polygon-fill: `+ underseaConnectivity_color+ ` ;
           polygon-opacity:  0.25;
           line-width: 1.5;
           line-color: transparent;
@@ -396,7 +439,7 @@ Connectivity type <label class="switch">
    
     var  underseaOutlineStyleString = `#layer {   
           line-width: 1.5;
-        line-color: ` + UUCP_color + `;
+        line-color: ` + newCable_color + `;
         }`     
 
     // create a Style string for each year field   (outline)   
@@ -523,14 +566,14 @@ Connectivity type <label class="switch">
     var cablesDateLayer = new carto.layer.Layer(cablesData, cablesDateSytyle);
 
     cablesAllLayer.on('featureOver', function(featureEvent) {
-        var name = (typeof featureEvent.data.name === "undefined" ? "" : featureEvent.data.name);
+        var name = (typeof featureEvent.data.cablename === "undefined" ? "" : featureEvent.data.cablename);
 
 
-        var popupContent = "slug: " + featureEvent.data.slug
-          + "<br> name: " + name
-          + "<br> date: " + featureEvent.data.date.substring(0, 11);
+        var popupContent = "Slug: " + featureEvent.data.slug
+          + "<br> Name: " + name
+          + "<br> Date: " + featureEvent.data.date.substring(0, 11);
 
-        popup.setContent(popupContent );
+        popup.setContent(popupContent);
         popup.setLatLng(featureEvent.latLng);
         if (!popup.isOpen()){ 
             popup.openOn(map);
@@ -570,7 +613,7 @@ Connectivity type <label class="switch">
       var pastDateStrings = '';
       var currentDateString = dateArray[value];
 
-      var colorString = UUCP_color;
+      var colorString = newCable_color;
       var j = value;
 
       while(j>0){
@@ -600,12 +643,14 @@ Connectivity type <label class="switch">
           text-name: [cablename];
           text-face-name: 'DejaVu Sans Book';
           text-size: 14;
-          text-fill: ` + UUCP_color + `;
-          text-halo-radius: 1;
+          text-fill: ` + newCable_color + `;
+          text-halo-radius: 1.5;
+          text-halo-fill: lighten(`+ newCable_color +`,40%);
           text-allow-overlap: false;
           text-placement: line;
           text-vertical-alignment: top;
-          text-min-path-length: 3;
+          text-dy: -3;
+          text-min-path-length: 2;
           text-min-distance: 10;
         }
       `);
@@ -614,7 +659,9 @@ Connectivity type <label class="switch">
       client2.addLayers(Object.values(underseaLayers).slice(0,value+1))
       client2.addLayer(underseaOutlineLayers[fieldArray[value]])
       //add label to DOM
-      document.getElementById("current_quarter").innerHTML = fieldArray[value].replace("_", " ");
+     
+       dateLabel = fieldArray[value].split('_')
+      document.getElementById("current_quarter").innerHTML = dateLabel[1]+' '+dateLabel[0];
       console.log(fieldArray[value]) 
     }
 
@@ -641,7 +688,7 @@ Connectivity type <label class="switch">
       document.getElementById("uucp").checked = false;
       document.getElementById("tcp").checked = false;
       client2.removeLayer(connectivityLayer);
-      client.removeLayer(cablesAllLayer);
+//      client.removeLayer(cablesAllLayer);
       client2.addLayer(cablesDateLayer)
       var pastDateStrings = '';
 
@@ -649,7 +696,7 @@ Connectivity type <label class="switch">
       for (let i=startVal;i<fieldArray.length;i++){
           setTimeout(function timer() {
               var currentDateString = dateArray[i];
-              var colorString = UUCP_color;
+              var colorString = newCable_color;
               var j = i;
 
               while(j>0){
@@ -674,7 +721,7 @@ Connectivity type <label class="switch">
                     text-name: [cablename];
                     text-face-name: 'DejaVu Sans Book';
                     text-size: 14;
-                    text-fill: ` + UUCP_color + `;
+                    text-fill: ` + newCable_color + `;
                     text-halo-radius: 1;
                     text-allow-overlap: false;
                     text-placement: line;
@@ -746,10 +793,7 @@ function setConnectivity(){
               polygon-opacity: 0.7;
               line-width: 1.5;
               line-color: #FFF;
-              polygon-comp-op: color-burn;
-
-
-            }`
+              }`
             document.getElementById("legendImage").src='img/legend-U-01.svg'
         } else if (document.getElementById("tcp").checked == true){
             connectivityString = `
@@ -758,9 +802,7 @@ function setConnectivity(){
               polygon-opacity: 1;
               line-width: 1.5;
               line-color: #FFF;
-              polygon-comp-op: color-burn;
-            }
-        `
+            }`
         document.getElementById("legendImage").src='img/legend-T-01.svg'
         }
      } else if(document.querySelectorAll('input[name="source"]:checked').length == 3){
@@ -940,7 +982,7 @@ function setConnectivity(){
     // *** Tool toggle *** //
     function toggleTools(){
         if (document.getElementById('toolDisplay').checked == true){
-            // cabel time view
+            // cable time view
             document.getElementById('timeTools').style.display = "block"
             document.getElementById('connectivityTools').style.display = "none"
             
@@ -951,6 +993,8 @@ function setConnectivity(){
             } catch {
             // hides error
             }
+                
+            client2.addLayer(cablesDateLayer)
              
             
         } else {
