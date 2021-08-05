@@ -24,10 +24,12 @@
         top: auto;
         min-width: 250px;
         max-width: 275px;
+        background-color: #dbdde0;
       }
         
         .box{
             margin: 0;
+            background-color: transparent;
         }
 
 
@@ -138,7 +140,7 @@
 }
 
 input:checked + .slider {
-  background-color: #2196F3;
+/*  background-color: #2196F3;*/
 }
 
 input:focus + .slider {
@@ -165,19 +167,23 @@ input:checked + .slider:before {
   </head>
   <body>
     <div id="map"></div>
-    <aside class="toolbox">
+    <aside class="toolbox open-sans">
       <div class="box">
         <header>
           <h1>Africa Internet Connectivity <span id="current_quarter"></span></h1>
         </header>
-        <section>
-          <p class="description open-sans">Map content <!-- Rounded switch -->
-<label class="switch">
-  <input type="checkbox">
+<!--        <section id="connectivityTools">-->
+          <p class="description open-sans"><!-- Rounded switch -->
+Connectivity type <label class="switch">
+  <input id="toolDisplay" type="checkbox" onClick=toggleTools()>
   <span class="slider round"></span>
-</label>
+</label> Cable timeline
             </p>
+            <section id="connectivityTools">
           <div class="separator"></div>
+            
+<!-- Connectivty type -->
+            
           <span id="controls" style="float: left;">
             <ul>
               <li onclick="setConnectivity()">
@@ -196,10 +202,13 @@ input:checked + .slider:before {
             </ul>
           </span>
             <img style="
-    float: right;
-" src="img/connectivityLegend.jpg" width="150px">
-        </section><br>
-        <section>
+    align: right;
+" src="img/legend-F-01.svg" width="150px" id="legendImage">
+        </section>
+          
+          
+          <!-- Cable timeline -->
+        <section id="timeTools" style="display:none">
           <button class='button' id="playButton" onclick="playUndersea(0)" >Play Undersea Connectivity</button><div id="dateSlider" ><!--Slider goes here --></div></section>
           
         
@@ -207,6 +216,11 @@ input:checked + .slider:before {
       </div>
     </aside>
     <script>
+      const UUCP_color = 'deeppink'
+      const TCP_color = 'cyan'
+      const FIDO_color = 'yellow'
+        
+        
       const map = L.map('map').setView([-0.4, 12.7], 3);
       map.scrollWheelZoom.disable();
 
@@ -219,11 +233,6 @@ input:checked + .slider:before {
      var username= 'infographics';
 
     var client = new carto.Client({
-      apiKey: apiKey,
-      username: username
-    });
-
-    var client2 = new carto.Client({
       apiKey: apiKey,
       username: username
     });
@@ -341,7 +350,7 @@ input:checked + .slider:before {
 // [fido != null ]#layer 
       var connectivityStyle = new  carto.style.CartoCSS(`
         #fido[fido != null ]  {   
-          polygon-fill:  yellow;
+          polygon-fill:  ` + FIDO_color + `;
           polygon-opacity: 0.7;
           line-width: 1.5;
           line-color: #FFF;
@@ -387,7 +396,7 @@ input:checked + .slider:before {
    
     var  underseaOutlineStyleString = `#layer {   
           line-width: 1.5;
-        line-color: deeppink;
+        line-color: ` + UUCP_color + `;
         }`     
 
     // create a Style string for each year field   (outline)   
@@ -495,7 +504,7 @@ input:checked + .slider:before {
     var cablesAllStyle = new  carto.style.CartoCSS(`
       #layer {
         line-width: 1.5;
-        line-color: ramp([region], (#ccc, #363, #666), ("Africa-New", "Africa"), "=");
+        line-color: ramp([region], (#ccc, #666, red), ("Africa-New", "Africa"), "=");
       }
     `);
       
@@ -529,10 +538,10 @@ input:checked + .slider:before {
     });
 
     // end undersea cables
-    client.addLayers([regionsLayer, oceanLayer, borderLayer]);
+    client.addLayers([regionsLayer, oceanLayer, borderLayer,cablesAllLayer]);
     client.getLeafletLayer().addTo(map);
 
-    client2.addLayers([cablesAllLayer,connectivityLayer]);
+    client2.addLayer(connectivityLayer);
     client2.getLeafletLayer().addTo(map);
 
 
@@ -561,7 +570,7 @@ input:checked + .slider:before {
       var pastDateStrings = '';
       var currentDateString = dateArray[value];
 
-      var colorString = 'deeppink';
+      var colorString = UUCP_color;
       var j = value;
 
       while(j>0){
@@ -591,7 +600,7 @@ input:checked + .slider:before {
           text-name: [cablename];
           text-face-name: 'DejaVu Sans Book';
           text-size: 14;
-          text-fill: deeppink;
+          text-fill: ` + UUCP_color + `;
           text-halo-radius: 1;
           text-allow-overlap: false;
           text-placement: line;
@@ -640,7 +649,7 @@ input:checked + .slider:before {
       for (let i=startVal;i<fieldArray.length;i++){
           setTimeout(function timer() {
               var currentDateString = dateArray[i];
-              var colorString = 'deeppink';
+              var colorString = UUCP_color;
               var j = i;
 
               while(j>0){
@@ -665,7 +674,7 @@ input:checked + .slider:before {
                     text-name: [cablename];
                     text-face-name: 'DejaVu Sans Book';
                     text-size: 14;
-                    text-fill: deeppink;
+                    text-fill: ` + UUCP_color + `;
                     text-halo-radius: 1;
                     text-allow-overlap: false;
                     text-placement: line;
@@ -704,7 +713,7 @@ input:checked + .slider:before {
     //   }
     //     connectivityStyle.setContent(`
     //     [uucp != null ] #layer {   
-    //       polygon-fill:  deeppink;
+    //       polygon-fill:  UUCP_color;
     //       polygon-opacity: 0.5;
     //       line-width: 1.5;
     //       line-color: #FFF;
@@ -721,7 +730,7 @@ function setConnectivity(){
      if (document.querySelectorAll('input[name="source"]:checked').length == 1){
         if (document.getElementById("fido").checked == true){
             connectivityString = `#fido[fido != null ]  {   
-              polygon-fill:  yellow;
+              polygon-fill:  ` + FIDO_color + `;
               polygon-opacity: 0.7;
               line-width: 1.5;
               line-color: #FFF;
@@ -729,10 +738,11 @@ function setConnectivity(){
 
 
             }`
-        } else if (document.getElementById("uucp").checked == true){
+        document.getElementById("legendImage").src='img/legend-F-01.svg'
+        } else if (document.getElementById("uucp").checked == true) {
             connectivityString = `
             #uucp[uucp != null ]  {   
-              polygon-fill:  deeppink;
+              polygon-fill:  ` + UUCP_color + `;
               polygon-opacity: 0.7;
               line-width: 1.5;
               line-color: #FFF;
@@ -740,96 +750,138 @@ function setConnectivity(){
 
 
             }`
+            document.getElementById("legendImage").src='img/legend-U-01.svg'
         } else if (document.getElementById("tcp").checked == true){
             connectivityString = `
             [tcp_ip != null ] #layer {   
-              polygon-fill:  cyan;
-              polygon-opacity: 0.7;
-              line-width: 1.5;
-              line-color: #FFF;
-              polygon-comp-op: color-burn;
-            }
-        `}
-     } else if(document.querySelectorAll('input[name="source"]:checked').length == 3){
-         // add selector for all three
-         connectivityString = ` #layer#fido_tcp[fido != null][ tcp_ip != null][uucp != null ]{   
-              polygon-fill:  #aab186;
-              polygon-opacity: 0.7;
+              polygon-fill:  ` + TCP_color + `;
+              polygon-opacity: 1;
               line-width: 1.5;
               line-color: #FFF;
               polygon-comp-op: color-burn;
             }
         `
-     } if(document.querySelectorAll('input[name="source"]:checked').length >1){
+        document.getElementById("legendImage").src='img/legend-T-01.svg'
+        }
+     } else if(document.querySelectorAll('input[name="source"]:checked').length == 3){
+         // add selector for all three
+         connectivityString = ` #all[fido != null][ tcp_ip != null][uucp != null ]{   
+              polygon-fill:  darken(#aab186,25%);
+              polygon-opacity: 1;
+              line-width: 1.5;
+              line-color: #FFF;
+              polygon-comp-op: color-burn;
+            }
+        #uucp_tcp[fido = null][uucp != null][ tcp_ip != null]  {   
+              polygon-fill:  mix(` + UUCP_color + `, ` + TCP_color + `, 50%);
+              polygon-opacity: 0.7;
+              line-width: 1.5;
+              line-color: #FFF;
+              polygon-comp-op: color-burn;
+            }
+        #fido_tcp[fido != null][uucp = null][ tcp_ip != null]  {   
+              polygon-fill:  mix(` + FIDO_color + `, ` + TCP_color + `, 50%);
+              polygon-opacity: 0.7;
+              line-width: 1.5;
+              line-color: #FFF;
+              polygon-comp-op: color-burn;
+            }
+            
+        #tcp[tcp_ip != null ][fido = null][uucp = null ]{   
+              polygon-fill:  ` + TCP_color + `;
+              polygon-opacity: 0.7;
+              line-width: 1.5;
+              line-color: #FFF;
+              polygon-comp-op: color-burn;
+            }
+        #tcp[tcp_ip = null ][fido != null][uucp = null ]{   
+              polygon-fill:  ` + FIDO_color + `;
+              polygon-opacity: 0.7;
+              line-width: 1.5;
+              line-color: #FFF;
+              polygon-comp-op: color-burn;
+            }`
+          document.getElementById("legendImage").src='img/legend-01.svg'
+     } else if(document.querySelectorAll('input[name="source"]:checked').length >1){
         // add cases for combos of two
+         
+         // FIDO and TCP
          if (document.getElementById("fido").checked == true && document.getElementById("tcp").checked == true){
             connectivityString += `#fido_tcp[fido != null][ tcp_ip != null]  {   
-              polygon-fill:  mix(yellow, cyan, 50%);
+              polygon-fill:  mix(` + FIDO_color + `, ` + TCP_color + `, 50%);
               polygon-opacity: 0.7;
               line-width: 1.5;
               line-color: #FFF;
               polygon-comp-op: color-burn;
             }
             #fido[fido != null][ tcp_ip = null]  {   
-              polygon-fill:  yellow;
+              polygon-fill:  ` + FIDO_color + `;
               polygon-opacity: 0.7;
               line-width: 1.5;
               line-color: #FFF;
               polygon-comp-op: color-burn;
             }
             #tcp[fido = null][ tcp_ip != null]  {   
-              polygon-fill:  cyan;
+              polygon-fill:  ` + TCP_color + `;
               polygon-opacity: 0.7;
               line-width: 1.5;
               line-color: #FFF;
               polygon-comp-op: color-burn;
             }`
-        } else if (document.getElementById("uucp").checked == true && document.getElementById("tcp").checked == true){
+            
+             document.getElementById("legendImage").src='img/legend-FT-01.svg'
+        } else if 
+            // UUCP AND TCP
+            (document.getElementById("uucp").checked == true && document.getElementById("tcp").checked == true){
             connectivityString = `#uucp_tcp[uucp != null][ tcp_ip != null]  {   
-              polygon-fill:  mix(deeppink, cyan, 50%);
+              polygon-fill:  mix(` + UUCP_color + `, ` + TCP_color + `, 50%);
               polygon-opacity: 0.7;
               line-width: 1.5;
               line-color: #FFF;
               polygon-comp-op: color-burn;
             }
             #uucp[uucp != null][ tcp_ip = null]  {   
-              polygon-fill:  deeppink;
+              polygon-fill:  ` + UUCP_color + `;
               polygon-opacity: 0.7;
               line-width: 1.5;
               line-color: #FFF;
               polygon-comp-op: color-burn;
             }
             #tcp[uucp = null][ tcp_ip != null]  {   
-              polygon-fill:  cyan;
+              polygon-fill:  ` + TCP_color + `;
               polygon-opacity: 0.7;
               line-width: 1.5;
               line-color: #FFF;
               polygon-comp-op: color-burn;
             }`
-        }  else if (document.getElementById("uucp").checked == true && document.getElementById("fido").checked == true){
+            document.getElementById("legendImage").src='img/legend-TU-01.svg'
+        }  else if 
+            // UUCP and FIDO
+            (document.getElementById("uucp").checked == true && document.getElementById("fido").checked == true){
             connectivityString = `#uucp_fido[uucp != null][ fido != null]  {   
-              polygon-fill:  mix(deeppink, yellow, 50%);
+              polygon-fill:  mix(` + UUCP_color + `, ` + FIDO_color + `, 50%);
               polygon-opacity: 0.7;
               line-width: 1.5;
               line-color: #FFF;
               polygon-comp-op: color-burn;
             }
             #uucp[uucp != null][ fido = null]  {   
-              polygon-fill:  deeppink;
+              polygon-fill:  ` + UUCP_color + `;
               polygon-opacity: 0.7;
               line-width: 1.5;
               line-color: #FFF;
               polygon-comp-op: color-burn;
             }
             #tcp[uucp = null][ fido != null]  {   
-              polygon-fill:  yellow;
+              polygon-fill:  ` + FIDO_color + `;
               polygon-opacity: 0.7;
               line-width: 1.5;
               line-color: #FFF;
               polygon-comp-op: color-burn;
             }`
+            document.getElementById("legendImage").src='img/legend-FU-01.svg'
         }
-    
+        
     
     } // end 2 checkboxes
     }else {
@@ -837,6 +889,7 @@ function setConnectivity(){
             #layer {   
               polygon-fill:  transparent;
             }`
+          document.getElementById("legendImage").src='img/legend-01.svg'
         
     }
     
@@ -857,7 +910,7 @@ function setConnectivity(){
 //
 //      connectivityStyle.setContent(`
 //          [fido != null ] #layer {   
-//          polygon-fill:  yellow;
+//          polygon-fill:  ` + FIDO_color + `;
 //          polygon-opacity: 0.5;
 //          line-width: 1.5;
 //          line-color: #FFF;
@@ -875,7 +928,7 @@ function setConnectivity(){
 //      }
 //      connectivityStyle.setContent(`
 //        [tcp_ip != null ] #layer {   
-//          polygon-fill:  cyan;
+//          polygon-fill:  ` + TCP_color + `;
 //          polygon-opacity: 0.5;
 //          line-width: 1.5;
 //          line-color: #FFF;
@@ -883,6 +936,41 @@ function setConnectivity(){
 //
 //      `);
 //    }
+        
+    // *** Tool toggle *** //
+    function toggleTools(){
+        if (document.getElementById('toolDisplay').checked == true){
+            // cabel time view
+            document.getElementById('timeTools').style.display = "block"
+            document.getElementById('connectivityTools').style.display = "none"
+            
+             currentLayers = client2.getLayers();
+            try {    
+                client2.removeLayers(currentLayers);  
+                client.removeLayer(cablesAllLayer);   
+            } catch {
+            // hides error
+            }
+             
+            
+        } else {
+            // connectivity view
+        document.getElementById('connectivityTools').style.display = "block"
+            document.getElementById('timeTools').style.display = "none"
+      
+            currentLayers = client2.getLayers();
+            try {    
+                client2.removeLayers(currentLayers);  
+//                client.removeLayer(cablesAllLayer);   
+            } catch {
+            // hides error
+            }
+            client2.addLayers([cablesAllLayer,connectivityLayer])
+        }
+    } 
+        
+    // *** End Tool toggle *** //
+        
 
 
     // *** TIME SLDIER ***
