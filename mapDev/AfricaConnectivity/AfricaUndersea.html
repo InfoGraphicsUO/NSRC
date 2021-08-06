@@ -245,7 +245,9 @@ Connectivity type <label class="switch">
           
           <!-- Cable timeline -->
         <section id="timeTools" style="display:none">
-          <button class='button' id="playButton" onclick="playUndersea(0)" >&#x23EF;</button><div id="dateSlider" ><!--Slider goes here --></div><div class="wpr">
+          <button class='button' id="playButton" onclick="playUndersea(0)" >&#x25B6;</button>
+          <button class='button' id="playButton" onclick="pauseUndersea()" >&#x23F8;</button>
+          <div id="dateSlider" ><!--Slider goes here --></div><div class="wpr">
           <span style="background-color: #b59ec6"></span><span style="background-color: #a57dc3"></span><span style="background-color: #9661bd"></span><span style="background-color: #8b4cb9"></span></div>
             <div class="wpr">
           <div class="wpr m-0">
@@ -257,6 +259,7 @@ Connectivity type <label class="switch">
       </div>
     </aside>
     <script>
+      // colors for maps
       const UUCP_color = 'deeppink'
       const TCP_color = 'cyan'
       const FIDO_color = 'yellow'
@@ -343,8 +346,6 @@ Connectivity type <label class="switch">
             line-color: #BBB;
             polygon-fill: #EEE;
         }
-
-        
       `);
 
     var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
@@ -630,9 +631,10 @@ Connectivity type <label class="switch">
       //   //client2.removeLayer(underseaOutlineLayers[fieldArray[value-1]]) // remove the last outlined layer
       // }
 
-      console.log("colorstring " + colorString)
-      console.log("currentDateString " + currentDateString)
-      console.log("pastDateStrings " + pastDateStrings)
+        // debugging
+//      console.log("colorstring " + colorString)
+//      console.log("currentDateString " + currentDateString)
+//      console.log("pastDateStrings " + pastDateStrings)
 
       cablesDateSytyle.setContent( `
           #layer{
@@ -658,118 +660,110 @@ Connectivity type <label class="switch">
               
       client2.addLayers(Object.values(underseaLayers).slice(0,value+1))
       client2.addLayer(underseaOutlineLayers[fieldArray[value]])
+      
       //add label to DOM
-     
-       dateLabel = fieldArray[value].split('_')
+      dateLabel = fieldArray[value].split('_')
       document.getElementById("current_quarter").innerHTML = dateLabel[1]+' '+dateLabel[0];
       console.log(fieldArray[value]) 
     }
 
-
-
+    var pausePlayback = false;
+        
     function playUndersea(startVal){
-      currentLayers = client2.getLayers();
-
-      try {    
-        client2.removeLayers(currentLayers);  
-        client.removeLayer(cablesAllLayer);   
-      } catch {
-          // hides error
-      }
-
-
-      // try {
-      //     removeLayers()
-      // } catch {
-      //     // hides error
-      // }
-      document.getElementById("playButton").disabled = true;
-      document.getElementById("fido").checked = false;
-      document.getElementById("uucp").checked = false;
-      document.getElementById("tcp").checked = false;
-      client2.removeLayer(connectivityLayer);
-//      client.removeLayer(cablesAllLayer);
-      client2.addLayer(cablesDateLayer)
-      var pastDateStrings = '';
-
-
-      for (let i=startVal;i<fieldArray.length;i++){
-          setTimeout(function timer() {
-              var currentDateString = dateArray[i];
-              var colorString = newCable_color;
-              var j = i;
-
-              while(j>0){
-                colorString += ', grey';
-                // var colorString = '';
-                j--
-              }
-            colorString += ', transparent';
-
-            if(i>0){
-
-                pastDateStrings += dateArray[i-1];
-                client2.removeLayer(underseaOutlineLayers[fieldArray[i-1]]) // remove the last outlined layer
-            }
-
-             cablesDateSytyle.setContent( `
-                #layer{
-                  line-width: 1.5;
-                  line-color: ramp([date], (`+colorString+`), (`+ currentDateString +`, `+pastDateStrings+`), "=");
-                }
-                #layer::labels[date=`+currentDateString+`] {
-                    text-name: [cablename];
-                    text-face-name: 'DejaVu Sans Book';
-                    text-size: 14;
-                    text-fill: ` + newCable_color + `;
-                    text-halo-radius: 1;
-                    text-allow-overlap: false;
-                    text-placement: line;
-                    text-vertical-alignment: top;
-                    text-min-path-length: 3;
-                    text-min-distance: 10;
-                  }
-              `);
-              
-              client2.addLayer(underseaLayers[fieldArray[i]])
-              client2.addLayer(underseaOutlineLayers[fieldArray[i]])
-              //add label to DOM
-              document.getElementById("current_quarter").innerHTML = fieldArray[i].replace("_", " ");
+         for (let i=startVal;i<fieldArray.length;i++){
+            if (pausePlayback == true) break;
+            setTimeout(function timer() {
               console.log(fieldArray[i]) 
-
-          }, i * 2000);  
-      }  
+              dateSlider.noUiSlider.set(fieldArray[i])
+              
+            }, i * 2500);  
+         }
+        
+    } 
+        
+    function pauseUndersea(){
+        pausePlayback = true;
     }
+        
+
+//    function playUndersea(startVal){
+//      currentLayers = client2.getLayers();
+//
+//      try {    
+//        client2.removeLayers(currentLayers);  
+//        client.removeLayer(cablesAllLayer);   
+//      } catch {
+//          // hides error
+//      }
+//
+//      document.getElementById("playButton").disabled = true;
+//      document.getElementById("fido").checked = false;
+//      document.getElementById("uucp").checked = false;
+//      document.getElementById("tcp").checked = false;
+//      client2.removeLayer(connectivityLayer);
+//      client2.addLayer(cablesDateLayer)
+//      var pastDateStrings = '';
+//
+//
+//      for (let i=startVal;i<fieldArray.length;i++){
+//          setTimeout(function timer() {
+//              var currentDateString = dateArray[i];
+//              var colorString = newCable_color;
+//              var j = i;
+//
+//              while(j>0){
+//                colorString += ', grey';
+//                // var colorString = '';
+//                j--
+//              }
+//            colorString += ', transparent';
+//
+//            if(i>0){
+//
+//                pastDateStrings += dateArray[i-1];
+//                client2.removeLayer(underseaOutlineLayers[fieldArray[i-1]]) // remove the last outlined layer
+//            }
+//
+//             cablesDateSytyle.setContent( `
+//                #layer{
+//                  line-width: 1.5;
+//                  line-color: ramp([date], (`+colorString+`), (`+ currentDateString +`, `+pastDateStrings+`), "=");
+//                }
+//                #layer::labels[date=`+currentDateString+`] {
+//                    text-name: [cablename];
+//                    text-face-name: 'DejaVu Sans Book';
+//                    text-size: 14;
+//                    text-fill: ` + newCable_color + `;
+//                    text-halo-radius: 1;
+//                    text-allow-overlap: false;
+//                    text-placement: line;
+//                    text-vertical-alignment: top;
+//                    text-min-path-length: 3;
+//                    text-min-distance: 10;
+//                  }
+//              `);
+//              
+//              client2.addLayer(underseaLayers[fieldArray[i]])
+//              client2.addLayer(underseaOutlineLayers[fieldArray[i]])
+//              //add label to DOM
+//              document.getElementById("current_quarter").innerHTML = fieldArray[i].replace("_", " ");
+//              console.log(fieldArray[i]) 
+//
+//          }, i * 2000);  
+//      }  
+//    }
 
     function removeLayers(){
         client2.removeLayer(cablesDateLayer);
         client2.addLayers([connectivityLayer,cablesAllLayer]);
         document.getElementById("current_quarter").innerHTML = "";
         for (var i=0;i<fieldArray.length;i++){
-              client2.removeLayers([underseaLayers[fieldArray[i]],underseaOutlineLayers[fieldArray[i]]])
+              client2.removeLayers([underseaLayers[fieldArray[i]], underseaOutlineLayers[fieldArray[i]]])
           }
         document.getElementById("playButton").disabled = false;
     }
 
    
-    // function setUUCP(){
-    //   try {
-    //       removeLayers()
-    //   } catch{ 
-    //     // hides error
-    //   }
-    //     connectivityStyle.setContent(`
-    //     [uucp != null ] #layer {   
-    //       polygon-fill:  UUCP_color;
-    //       polygon-opacity: 0.5;
-    //       line-width: 1.5;
-    //       line-color: #FFF;
-    //     }
-    //     `);
-
-    // }
-
-
 function setConnectivity(){
     var connectivityString = ''
     
@@ -782,10 +776,8 @@ function setConnectivity(){
               line-width: 1.5;
               line-color: #FFF;
               polygon-comp-op: color-burn;
-
-
             }`
-        document.getElementById("legendImage").src='img/legend-F-01.svg'
+            document.getElementById("legendImage").src='img/legend-F-01.svg'
         } else if (document.getElementById("uucp").checked == true) {
             connectivityString = `
             #uucp[uucp != null ]  {   
@@ -900,84 +892,42 @@ function setConnectivity(){
         }  else if 
             // UUCP and FIDO
             (document.getElementById("uucp").checked == true && document.getElementById("fido").checked == true){
-            connectivityString = `#uucp_fido[uucp != null][ fido != null]  {   
-              polygon-fill:  mix(` + UUCP_color + `, ` + FIDO_color + `, 50%);
-              polygon-opacity: 0.7;
-              line-width: 1.5;
-              line-color: #FFF;
-              polygon-comp-op: color-burn;
+                connectivityString = `#uucp_fido[uucp != null][ fido != null]  {   
+                  polygon-fill:  mix(` + UUCP_color + `, ` + FIDO_color + `, 50%);
+                  polygon-opacity: 0.7;
+                  line-width: 1.5;
+                  line-color: #FFF;
+                  polygon-comp-op: color-burn;
+                }
+                #uucp[uucp != null][ fido = null]  {   
+                  polygon-fill:  ` + UUCP_color + `;
+                  polygon-opacity: 0.7;
+                  line-width: 1.5;
+                  line-color: #FFF;
+                  polygon-comp-op: color-burn;
+                }
+                #tcp[uucp = null][ fido != null]  {   
+                  polygon-fill:  ` + FIDO_color + `;
+                  polygon-opacity: 0.7;
+                  line-width: 1.5;
+                  line-color: #FFF;
+                  polygon-comp-op: color-burn;
+                }`
+                document.getElementById("legendImage").src='img/legend-FU-01.svg'
             }
-            #uucp[uucp != null][ fido = null]  {   
-              polygon-fill:  ` + UUCP_color + `;
-              polygon-opacity: 0.7;
-              line-width: 1.5;
-              line-color: #FFF;
-              polygon-comp-op: color-burn;
-            }
-            #tcp[uucp = null][ fido != null]  {   
-              polygon-fill:  ` + FIDO_color + `;
-              polygon-opacity: 0.7;
-              line-width: 1.5;
-              line-color: #FFF;
-              polygon-comp-op: color-burn;
-            }`
-            document.getElementById("legendImage").src='img/legend-FU-01.svg'
-        }
         
     
-    } // end 2 checkboxes
+        } // end 2 checkboxes
     }else {
          connectivityString = `
             #layer {   
               polygon-fill:  transparent;
             }`
-          document.getElementById("legendImage").src='img/legend-01.svg'
-        
+          document.getElementById("legendImage").src='img/legend-01.svg'   
     }
-    
     connectivityStyle.setContent(connectivityString);  
-    
-    
-
 }
 
-
-//    function setFIDO(){
-//
-//      try {
-//          removeLayers()
-//      } catch {
-//          // hides error
-//      }
-//
-//      connectivityStyle.setContent(`
-//          [fido != null ] #layer {   
-//          polygon-fill:  ` + FIDO_color + `;
-//          polygon-opacity: 0.5;
-//          line-width: 1.5;
-//          line-color: #FFF;
-//        }
-//
-//      `);
-//
-//    }
-
-//    function setTCP(){
-//      try {
-//          removeLayers()
-//      } catch{ 
-//        // hides error
-//      }
-//      connectivityStyle.setContent(`
-//        [tcp_ip != null ] #layer {   
-//          polygon-fill:  ` + TCP_color + `;
-//          polygon-opacity: 0.5;
-//          line-width: 1.5;
-//          line-color: #FFF;
-//        }
-//
-//      `);
-//    }
         
     // *** Tool toggle *** //
     function toggleTools(){
@@ -1062,6 +1012,9 @@ function setConnectivity(){
     //     console.log("slide: " + values[0]);
     // });
     // *** END TIME SLIDER ***
+            
+  // start with view on timeline
+       // document. toolDisplay
     </script>
   </body>
 </html>
