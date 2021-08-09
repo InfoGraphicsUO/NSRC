@@ -261,6 +261,9 @@ Connectivity type <label class="switch">
       const UUCP_color = 'deeppink'
       const TCP_color = 'cyan'
       const FIDO_color = 'yellow'
+      const TU_color = 'mix(' + UUCP_color + ', ' + TCP_color + ', 50%)';
+      const FT_color = 'mix(' + FIDO_color + ', ' + TCP_color + ', 50%)';
+      const FU_color = 'mix(' + FIDO_color + ', ' + UUCP_color + ', 50%)';
       const all_color = '#aab186'
       const underseaConnectivity_color = '#6a0dad';
       const newCable_color = 'orange'
@@ -805,14 +808,14 @@ function setConnectivity(){
               polygon-comp-op: color-burn;
             }
         #uucp_tcp[fido = null][uucp != null][ tcp_ip != null]  {   
-              polygon-fill:  mix(` + UUCP_color + `, ` + TCP_color + `, 50%);
+              polygon-fill: ` + TU_color +`;
               polygon-opacity: 0.7;
               line-width: 1.5;
               line-color: #FFF;
               polygon-comp-op: color-burn;
             }
         #fido_tcp[fido != null][uucp = null][ tcp_ip != null]  {   
-              polygon-fill:  mix(` + FIDO_color + `, ` + TCP_color + `, 50%);
+              polygon-fill: ` + FT_color + `;
               polygon-opacity: 0.7;
               line-width: 1.5;
               line-color: #FFF;
@@ -840,7 +843,7 @@ function setConnectivity(){
          // FIDO and TCP
          if (document.getElementById("fido").checked == true && document.getElementById("tcp").checked == true){
             connectivityString += `#fido_tcp[fido != null][ tcp_ip != null]  {   
-              polygon-fill:  mix(` + FIDO_color + `, ` + TCP_color + `, 50%);
+              polygon-fill: `+ FT_color+` ;
               polygon-opacity: 0.7;
               line-width: 1.5;
               line-color: #FFF;
@@ -866,7 +869,7 @@ function setConnectivity(){
             // UUCP AND TCP
             (document.getElementById("uucp").checked == true && document.getElementById("tcp").checked == true){
             connectivityString = `#uucp_tcp[uucp != null][ tcp_ip != null]  {   
-              polygon-fill:  mix(` + UUCP_color + `, ` + TCP_color + `, 50%);
+              polygon-fill: ` + TU_color+ `;
               polygon-opacity: 0.7;
               line-width: 1.5;
               line-color: #FFF;
@@ -891,7 +894,7 @@ function setConnectivity(){
             // UUCP and FIDO
             (document.getElementById("uucp").checked == true && document.getElementById("fido").checked == true){
                 connectivityString = `#uucp_fido[uucp != null][ fido != null]  {   
-                  polygon-fill:  mix(` + UUCP_color + `, ` + FIDO_color + `, 50%);
+                  polygon-fill:` + FU_color + `;
                   polygon-opacity: 0.7;
                   line-width: 1.5;
                   line-color: #FFF;
