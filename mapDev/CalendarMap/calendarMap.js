@@ -724,7 +724,6 @@ var countryEventFill = new carto.style.CartoCSS(`
 
 	#layer::labels {
 	  text-name: [count];
-	  text-name: [count];
 	  text-face-name: 'DejaVu Sans Book';
 	  text-size: 10;
 	  text-fill: #000000;
@@ -1137,8 +1136,6 @@ var regionsStyle = new carto.style.CartoCSS(`
             line-color:   #FFF;
             polygon-fill: #FFF;
         }
-
-        
       `);
 var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
 var regionsLabelLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsLabelStyle);
@@ -1278,11 +1275,134 @@ $('#showRegions').change(function(){
 
 function showRegionsF() {
 	if (document.getElementById('showRegions').checked == true) {
-		regionsLayer.show();
+		//regionsLayer.show();
 		countryBorderLayer.hide();
+        regionsStyle.setContent(`
+        #layer::glow{ 
+          line-join: round;
+          line-cap: round;
+        }
+
+        #layer::glow[region="Africa"] {
+         ::crop{
+            line-opacity: 1;
+            polygon-opacity:0.3;
+            line-width: 10;
+            image-filters: agg-stack-blur(10,10);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; 
+          }
+            line-color: ` + getRegionColor["Africa"] + `;
+            polygon-fill: ` + getRegionColor["Africa"] + `;
+        }
+        #layer::glow[region="Middle East"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width: 10;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; 
+          }
+            line-color: ` + getRegionColor["Middle East"] + `;
+            polygon-fill: ` + getRegionColor["Middle East"] + `;
+        }
+        #layer::glow[region="Latin America/Caribbean islands"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width: 10;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; 
+          }         
+            line-color: ` + getRegionColor["Latin America/Caribbean islands"] + `;
+            polygon-fill: ` + getRegionColor["Latin America/Caribbean islands"] + `;
+        }
+        #layer::glow[region="Asia/Australia/Pacific"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width: 10;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; 
+          }         
+            line-color: ` + getRegionColor["Asia/Australia/Pacific"] + `;
+            polygon-fill: ` + getRegionColor["Asia/Australia/Pacific"] + `;
+        }
+        #layer::glow[region="North America"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width:5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; 
+          }         
+            line-color: ` + getRegionColor["North America"] + `;
+            polygon-fill: ` + getRegionColor["North America"] + `;
+        }
+        #layer::glow[region="Europe"] {
+        ::crop{
+            polygon-opacity:0.3;
+            line-width: 10;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+              comp-op: dst-in;
+          }
+            line-color: ` + getRegionColor["Europe"] + `;
+            polygon-fill: ` + getRegionColor["Europe"] + `;
+        }
+        #layer::glow[region="Antarctica"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width: 10;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in;
+          }         
+            line-color:   #FFF;
+            polygon-fill: #FFF;
+        }
+
+        
+      `
+        )
+
 	} else {
-		regionsLayer.hide();
+		//regionsLayer.hide();
 		countryBorderLayer.show();
+        regionsStyle.setContent(`
+        #layer::glow{ 
+          line-join: round;
+          line-cap: round;
+        }
+
+        #layer::glow{
+         ::crop{
+            line-opacity: 1;
+            polygon-opacity:0.3;
+            line-width: 5;
+            image-filters: agg-stack-blur(10,10);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; 
+          }
+            line-color: #BBB;
+            polygon-fill: #BBB;
+        }
+      `
+         )
 	}
 }
 
