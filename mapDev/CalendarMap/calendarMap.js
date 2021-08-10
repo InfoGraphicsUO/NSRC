@@ -713,7 +713,7 @@ var regionEventCount = new carto.source.SQL(sqlRegionEventCount);
 var countryEventFill = new carto.style.CartoCSS(`
 
 	#layer {
-	  polygon-fill: ramp([count], (#d2fbd4, #8eccb9, #559c9e, #2b6c7f, #123f5a), quantiles);
+	  polygon-fill: ramp([count], (#e6fffb, #bef7ef, #7ff0e0, #45d9c5, #21b8a4), quantiles);
 	}
 	#layer::outline {
 	  line-width: 1;
