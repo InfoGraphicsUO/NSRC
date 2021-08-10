@@ -745,10 +745,24 @@ var countryEventFill = new carto.style.CartoCSS(`
      `);
 
 var regionEventFill = new carto.style.CartoCSS(`
+    #layer::glow{ 
+          line-join: round;
+          line-cap: round;
+        }
 
-	#layer {
-	  polygon-fill: ramp([count], (#d2fbd4, #8eccb9, #559c9e, #348298), quantiles);
-	}
+    #layer::glow{
+         ::crop{
+            line-opacity: 1;
+            polygon-opacity:0.3;
+            line-width: 5;
+            image-filters: agg-stack-blur(5,5);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; 
+          }
+            polygon-fill: ramp([count], (#d2fbd4, #8eccb9, #559c9e, #348298), quantiles);
+        }
+
 	#layer::outline {
 	  line-width: 1;
 	  line-color: #FFFFFF;
