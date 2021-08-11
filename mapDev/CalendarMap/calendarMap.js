@@ -753,7 +753,7 @@ var regionEventFill = new carto.style.CartoCSS(`
     #layer::glow{
          ::crop{
             line-opacity: 1;
-            polygon-opacity:0.3;
+            polygon-opacity:0.6;
             line-width: 5;
             image-filters: agg-stack-blur(5,5);
             line-join: round;
@@ -973,7 +973,7 @@ regionsLabelStyle = new carto.style.CartoCSS(`
             text-placement-type: simple;
             text-dy: -10;
             text-line-spacing:3;
-            text-size: 13;
+            text-size: 12;
            
           [zoom >= 4] {
             text-character-spacing: 6;
@@ -993,7 +993,7 @@ regionsLabelStyle = new carto.style.CartoCSS(`
                  text-dx: -75;
               }
               [zoom >= 3]{
-                 text-size: 15;
+                 text-size: 14;
                  text-dy: 15;
                  text-dx: -125;
               }
@@ -1015,7 +1015,7 @@ regionsLabelStyle = new carto.style.CartoCSS(`
                  text-dx: -55;
               }
 			  [zoom >= 3]{
-				text-size: 15;
+				text-size: 14;
 				text-dy: 0;
 				text-dx: -95;
 			 }
@@ -1035,11 +1035,12 @@ regionsLabelStyle = new carto.style.CartoCSS(`
             text-placement-type: dummy;
              text-dy: 0;
              [zoom >= 2]{
-                 text-dy: 35;
-                 text-dx: 15;
+				 text-dy: 45;
+                 text-dx: 10;
               }
               [zoom >= 3]{
-                 text-dy: 60;
+				 text-size: 14;
+				 text-dy: 60;
                  text-dx: 50;
               }
               [zoom >= 4]{
@@ -1061,6 +1062,7 @@ regionsLabelStyle = new carto.style.CartoCSS(`
 				text-dx: -35;
 			}
 			[zoom >= 3]{
+				text-size: 14;
 				text-dy: 45;
 				text-dx: -65;
 			}
@@ -1076,15 +1078,15 @@ regionsLabelStyle = new carto.style.CartoCSS(`
 			}
         }
         #layer[region="Asia/Australia/Pacific"] {
-         text-dy: 10;
-		 text-placement-type: dummy;
+             text-dy: 10;
+		     text-placement-type: dummy;
              text-dy: 0;
              [zoom >= 2]{
                  text-dy: 15;
                  text-dx: 100;
               }
 			  [zoom >= 3]{
-				text-size: 15;
+				text-size: 14;
 				text-dy: 35;
 				text-dx: 230;
 			 }
@@ -1100,17 +1102,27 @@ regionsLabelStyle = new carto.style.CartoCSS(`
 			 }
 
         }
-     #layer[region="Europe"] {
+        #layer[region="Europe"] {
           text-placement-type: dummy;
-          [zoom > 2] {
-            text-dx: -40;
+          [zoom >= 2]{
+			text-dy: 25;
+			text-dx: -170;
+		  }
+          [zoom >= 3] {
+			text-size: 14;
+			text-dy: 50;
+            text-dx: -340;
           }
-          [zoom > 3] {
-            text-dx: -100;
-          }
-          [zoom > 4] {
-            text-dx: -240;
-          }
+          [zoom >= 4]{
+			text-size: 17;
+			text-dy: 100;
+			text-dx: -675;
+		 }
+		 [zoom >= 5]{
+			text-size: 17;
+			text-dy: 205;
+			text-dx: -1350;
+		 }
         }
 `);
 
