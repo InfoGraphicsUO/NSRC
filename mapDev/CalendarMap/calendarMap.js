@@ -760,7 +760,7 @@ var regionEventFill = new carto.style.CartoCSS(`
             line-cap: round;
             comp-op: dst-in; 
           }
-            polygon-fill: ramp([count], (#d2fbd4, #8eccb9, #559c9e, #348298), quantiles);
+            polygon-fill: ramp([count], (#dbfca4,#bcde85,#98bf58,#77a133,#5d851c,#5c8c0f), jenks());
         }
 
 	#layer::outline {
