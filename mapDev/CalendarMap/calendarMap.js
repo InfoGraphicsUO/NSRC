@@ -965,7 +965,7 @@ regionsLabelStyle = new carto.style.CartoCSS(`
             text-face-name: "Lato Bold";
             text-transform: uppercase;
             text-character-spacing: 3;
-            text-fill: ramp([region], (` + regionLabelColors + `), ("Africa", "Asia/Australia/Pacific", "Europe","Global", "Latin America/Caribbean islands" "Middle East", "North America"), "=");
+            text-fill: ramp([region], (` + regionLabelColors + `), ("Africa", "Asia/Australia/Pacific", "Europe","Global", "Latin America/Caribbean islands", "Middle East", "North America"), "=");
             text-label-position-tolerance: 100;
             text-allow-overlap: true;
             text-wrap-width: 30;
@@ -1006,37 +1006,98 @@ regionsLabelStyle = new carto.style.CartoCSS(`
                  text-dy: 15;
                  text-dx: -425;
              }
-        } #layer[region="Middle East"]{
+        }
+		#layer[region="Latin America/Caribbean islands"]{
+			text-placement-type: dummy;
+             text-dy: 0;
+             [zoom >= 2]{
+                 text-dy: 0;
+                 text-dx: -55;
+              }
+			  [zoom >= 3]{
+				text-size: 15;
+				text-dy: 0;
+				text-dx: -95;
+			 }
+			 [zoom >= 4]{
+				text-size: 17;
+				text-dy: 0;
+				text-dx: -185;
+			 }
+			 [zoom >= 5]{
+				text-size: 17;
+				text-dy: 0;
+				text-dx: -300;
+			 }
+
+		}
+		#layer[region="Middle East"]{
             text-placement-type: dummy;
              text-dy: 0;
              [zoom >= 2]{
-                 text-dy: 25;
+                 text-dy: 35;
                  text-dx: 15;
               }
               [zoom >= 3]{
-                 text-dy: 25;
-                 text-dx: 15;
+                 text-dy: 60;
+                 text-dx: 50;
               }
               [zoom >= 4]{
-                 text-size: 15;
-                 text-dy: 0;
-                 text-dx: -35;
+                 text-size: 17;
+                 text-dy: 120;
+                 text-dx: 100;
               }
              [zoom >= 5]{
                  text-size: 17;
-                 text-dy: 0;
-                 text-dx: -25;
+                 text-dy: 230;
+                 text-dx: 190;
               }
         }
         #layer[region="Africa"]{
-             text-placement-type: dummy;
-             [zoom >= 4]{
-                 text-dy: -35;
-              }
+			text-placement-type: dummy;
+			text-dy: 0;
+			[zoom >= 2]{
+				text-dy: 15;
+				text-dx: -35;
+			}
+			[zoom >= 3]{
+				text-dy: 45;
+				text-dx: -65;
+			}
+			[zoom >= 4]{
+				text-size: 17;
+				text-dy: 105;
+				text-dx: -125;
+			}
+			[zoom >= 5]{
+				text-size: 17;
+				text-dy: 225;
+				text-dx: -200;
+			}
         }
         #layer[region="Asia/Australia/Pacific"] {
          text-dy: 10;
-
+		 text-placement-type: dummy;
+             text-dy: 0;
+             [zoom >= 2]{
+                 text-dy: 15;
+                 text-dx: 100;
+              }
+			  [zoom >= 3]{
+				text-size: 15;
+				text-dy: 35;
+				text-dx: 230;
+			 }
+			 [zoom >= 4]{
+				text-size: 17;
+				text-dy: 75;
+				text-dx: 450;
+			 }
+			 [zoom >= 5]{
+				text-size: 17;
+				text-dy: 140;
+				text-dx: 850;
+			 }
 
         }
      #layer[region="Europe"] {
