@@ -713,7 +713,7 @@ var regionEventCount = new carto.source.SQL(sqlRegionEventCount);
 var countryEventFill = new carto.style.CartoCSS(`
 
 	#layer {
-	  polygon-fill: ramp([count], (#e6fffb, #bef7ef, #7ff0e0, #45d9c5, #21b8a4), quantiles);
+	  polygon-fill: ramp([count], (#dbfca4,#bcde85,#98bf58,#77a133,#5d851c,#5c8c0f), jenks());
 	}
 	#layer::outline {
 	  line-width: 1;
@@ -760,7 +760,7 @@ var regionEventFill = new carto.style.CartoCSS(`
             line-cap: round;
             comp-op: dst-in; 
           }
-            polygon-fill: ramp([count], (#d2fbd4, #8eccb9, #559c9e, #348298), quantiles);
+            polygon-fill: ramp([count], (#dbfca4,#bcde85,#98bf58,#77a133,#5d851c,#5c8c0f), jenks());
         }
 
 	#layer::outline {
