@@ -157,8 +157,8 @@ input:checked + .slider:before {
   transform: translateX(10px);
 }
 
-#playButton{
-    font-size: 2em;
+#pauseButton{
+    padding: 3px 8px;
 }
         
 /* Rounded sliders */
@@ -181,7 +181,7 @@ input:checked + .slider:before {
         }
 */
         
-        .wpr
+.wpr
         {
             padding-top: 25px;
             display: flex;
@@ -249,8 +249,8 @@ Connectivity type <label class="switch">
           
           <!-- Cable timeline -->
         <section id="timeTools" style="display:none">
-          <button class='button' id="playButton" onclick="playUndersea(0)" >&#x25B6;</button>
-          <button class='button' id="playButton" onclick="pauseUndersea()" >&#x23F8;</button>
+          <button class='button' id="playButton" onclick="playUnderseaButton()" >&#x25B6;</button>
+          <button class='button' id="pauseButton" onclick="pauseUndersea()" >||</button>
           <div id="dateSlider" ><!--Slider goes here --></div><div class="wpr">
           <span style="background-color: #b59ec6"></span><span style="background-color: #a57dc3"></span><span style="background-color: #9661bd"></span><span style="background-color: #8b4cb9"></span></div>
             <div class="wpr">
@@ -680,21 +680,51 @@ Connectivity type <label class="switch">
     }
 
     var pausePlayback = false;
-        
+    
+    function playUnderseaButton(){
+        startVal = fieldArray.indexOf(dateSlider.noUiSlider.get())
+        playUndersea(startVal)
+    }
+    
     function playUndersea(startVal){
-         for (let i=startVal;i<fieldArray.length;i++){
-            if (pausePlayback == true) break;
-            setTimeout(function timer() {
-              console.log(fieldArray[i]) 
-              dateSlider.noUiSlider.set(fieldArray[i])
-              
-            }, i * 2500);  
-         }
+        console.log("play")
+        pausePlayback = false;
+        i=startVal;
         
+        var timer = setInterval(function () {
+            console.log("loop" + i);
+            if (pausePlayback == true) {
+                clearInterval(timer);
+                console.log('Pause');
+                
+            }
+            if (pausePlayback == false) {
+                console.log(i)
+                console.log(fieldArray[i]) 
+                dateSlider.noUiSlider.set(fieldArray[i])
+            }
+            i++;
+            if(i==fieldArray.length) clearInterval(timer);
+        }, 2500);
+        
+        
+        
+//        console.log(i)
+//        while (pausePlayback == false && i<fieldArray.length){
+//            setTimeout(function timer() {
+//              console.log(i)
+////              console.log(fieldArray[i]) 
+////              dateSlider.noUiSlider.set(fieldArray[i])
+//              i++;
+//            }, i * 2500); 
+//            
+//        } 
     } 
         
     function pauseUndersea(){
         pausePlayback = true;
+        console.log('Pause click');
+        document.getElementById("playButton").disabled = false;
     }
         
 
@@ -1017,6 +1047,7 @@ function setConnectivity(){
             // connectivity view
         document.getElementById('connectivityTools').style.display = "block"
             document.getElementById('timeTools').style.display = "none"
+            document.getElementById("current_quarter").innerHTML = ""
       
             currentLayers = client2.getLayers();
             try {    
