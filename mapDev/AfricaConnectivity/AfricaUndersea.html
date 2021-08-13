@@ -22,20 +22,30 @@
      <!-- slider src -->
     <script src="src/noUiSlider-14.6.3/distribute/nouislider.js"></script>
     <style>
-    aside.toolbox {
+    .toolbox {
         bottom: 0px;
         left: 0px;
         top: auto;
-        min-width: 250px;
-        max-width: 275px;
-        background-color: #dbdde0;
+        width: 30%;
+        height:100%;
+/*        min-width: 250px;*/
+/*        max-width: 500px;*/
+        background-color: red;
       }
         
         .box{
             margin: 0;
             background-color: transparent;
+            height:100%
         }
 
+        #map{
+/*            position: absolute;*/
+            height: 100%;
+/*            width: 70%;*/
+            z-index: 0;
+/*            right: 0;*/
+        }
 
        /*** Slider ***/
         #dateSlider {
@@ -202,12 +212,67 @@ input:checked + .slider:before {
             padding: 0px !important;
         }
         
+/*        flex*/
+.flex-container {
+    display: flex;
+    height: 100vh;
+}
 
+.flex-child {
+    flex: 2;
+    border: 2px solid white;
+    background-color: rgb(219,221,224);
+    height: 100vh;
+}  
+
+.flex-child:first-child {
+/*    margin-right: 20px;*/
+     flex: 1;
+    height: 100%;
+}
+        
+/* end flex */
+        
+        .inline{
+            display:inline-block
+        }
+        
+        #legendImage{
+            min-width:150px;
+/*            height:150px;*/
+            max-width: 175px;
+            float: right;
+            padding: auto;
+        }
+       
+        #text{
+            margin: auto;
+        }
+        
+        
+        @media only screen and (max-width: 850px) {
+
+            .switch{
+                transform: rotate(90deg);
+                margin: 10px auto;
+            }
+            .description{
+                display: grid;
+                text-align: center;
+                
+            }
+
+}
+        
+        
     </style>
   </head>
   <body>
-    <div id="map"></div>
-    <aside class="toolbox open-sans">
+      <div class="flex-container">
+
+  <div class="flex-child magenta">
+<!--    Flex Column 1-->
+      <span class="toolbox open-sans">
       <div class="box">
         <header>
           <h1>Africa Internet Connectivity <span id="current_quarter"></span></h1>
@@ -242,7 +307,7 @@ Connectivity type <label class="switch">
             </ul>
           </span>
 <!--            <img style="align: right;" src="img/legend-F-01.svg" width="150px" id="legendImage">-->
-           <div id = "legendImage" class="" width=150px  style="align: right;" ></div>
+           <div id = "legendImage"  style="align: right;" ></div>
             
         </section>
           
@@ -261,7 +326,17 @@ Connectivity type <label class="switch">
         
         <footer class="js-footer"></footer>
       </div>
-    </aside>
+    </span>
+  </div>
+  
+  <div class="flex-child green">
+<!--    Flex Column 2-->
+      <div id="map"></div>
+  </div>
+  
+</div>
+
+    
     <script>
       // colors for maps
       const UUCP_color = '#8A7FAC'
@@ -279,7 +354,7 @@ Connectivity type <label class="switch">
       const newCable_color = 'orange'
         
         
-      const map = L.map('map').setView([-0.4, 12.7], 3);
+      const map = L.map('map').setView([12.0, 30.7], 3);
       map.scrollWheelZoom.disable();
 
       // L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
@@ -407,7 +482,7 @@ Connectivity type <label class="switch">
       var connectivityStyle = new  carto.style.CartoCSS(`
         #fido[fido != null ]  {   
           polygon-fill:  ` + FIDO_color + `;
-          polygon-opacity: 0.7;
+          polygon-opacity: 1.0;
           line-width: 1.5;
           line-color: #FFF;
           polygon-comp-op: color-burn;
@@ -1075,7 +1150,6 @@ function setConnectivity(){
   noUiSlider.create(dateSlider, {
       start: [0.0],
       tooltips: [true],
-      connect: true,
       step: 1,
       range: {
         'min': 0,
