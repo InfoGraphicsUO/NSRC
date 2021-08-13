@@ -133,15 +133,17 @@
                             <label><input type="radio" name="aggregation_switch" value="region"  id="showRegionCB" onclick="updateAgValue() ">Region </label>
                      </form>
                      
+                     <span id="aggregationlegend" style="display: none; text-align: center;"> Fewest <span style="color:#dbfca4">&#11044;</span> <span style="color:#bcde85">&#11044;</span> <span style="color:#98bf58">&#11044;</span> <span style="color:#77a133">&#11044;</span> <span style="color:#5d851c">&#11044;</span> Most</span>
 
-
-                    Primary language<form id="language_switch" title="Show events with a specific primary language">
+                     Primary language<form id="language_switch" title="Show events with a specific primary language">
                       <label class='English'><input type="checkbox" name="language_switch" id="English" value="English" onclick="updateLanguageFilter()" checked> English </label>
                       <label class='Spanish'><input type="checkbox" name="language_switch" id="Spanish" value="Spanish" onclick="updateLanguageFilter()" checked> Spanish </label>
                       <label class='French'><input id="French"type="checkbox" name="language_switch"  value="French" onclick="updateLanguageFilter()" checked> French </label>
                         <label class='Chinese'><input type="checkbox" name="language_switch" id="Chinese" value="Chinese (Traditional)" onclick="updateLanguageFilter()" checked > Chinese </label>
                         <label class='Other'><input type="checkbox" name="language_switch" id="Other" value="" onclick="updateLanguageFilter()" checked class='English'> Other</label>
-                      </form> 
+                      </form>
+                      
+                      
             </div> 
 
 

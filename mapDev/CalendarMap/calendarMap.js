@@ -753,7 +753,7 @@ var regionEventFill = new carto.style.CartoCSS(`
     #layer::glow{
          ::crop{
             line-opacity: 1;
-            polygon-opacity:0.6;
+            polygon-opacity:0.5;
             line-width: 5;
             image-filters: agg-stack-blur(5,5);
             line-join: round;
@@ -778,12 +778,43 @@ var regionEventFill = new carto.style.CartoCSS(`
       text-transform: uppercase;
 	  text-wrap-width:1;
 	  text-size: 14;
-	  text-label-position-tolerance: 0;
+	  text-label-position-tolerance: 100;
 	  text-halo-radius: 0.3;
 	  text-halo-fill: #6F808D;
 	  text-allow-overlap: true;
 	  text-placement: point;
 	  text-placement-type: dummy;
+
+	   #layer[region="Europe"] {
+		  text-placement-type: dummy;
+		  [zoom >= 2]{
+		  text-dy: -1;
+		  text-dx: 0;
+		  }
+	    }
+
+		#layer[region="Asia/Australia/Pacific"] {
+		  text-placement-type: dummy;
+		  [zoom >= 2]{
+		  text-dy: 50;
+		  text-dx: 45;
+		  }
+
+		  [zoom >= 3]{
+			text-dy: 120;
+			text-dx: 85;
+		  }
+		 [zoom >= 4]{
+			text-dy: 250;
+			text-dx: 170;
+		  }
+		 [zoom >= 5]{
+			text-dy: 540;
+			text-dx: 340;
+		  }
+ 
+	    }
+			
 
     }
      `);
@@ -2311,6 +2342,7 @@ function updateAgValue(){
 		document.getElementById("hoverInstruction").innerHTML = ("Hover over events for details")
 		document.getElementById("country_regionPane").style.display="none";//get rid of last hover
 		document.getElementById("country_regionPane").innerHTML="";
+		document.getElementById("aggregationlegend").style.display="none";//hide legend
 		regionsLabelLayer.show();
 
 		country_regionPane
@@ -2321,6 +2353,7 @@ function updateAgValue(){
 		document.getElementById("country_regionPane").style.display="block";//get rid of last hover
         document.getElementById("country_regionPane").innerHTML="";//get rid of last hover
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
+		document.getElementById("aggregationlegend").style.display="block";//show legend
 
 	} else if(agType == "region" ){
 		//runRegionQuery(); // run the country query
@@ -2329,6 +2362,7 @@ function updateAgValue(){
 		document.getElementById("country_regionPane").style.display="block";
         document.getElementById("country_regionPane").innerHTML="";//get rid of last hover
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
+		document.getElementById("aggregationlegend").style.display="block";//show legend
 		regionsLabelLayer.hide();
 	}
 	showCountry();
