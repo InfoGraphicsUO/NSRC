@@ -294,7 +294,7 @@ a {
   width: 850px; /*simulating drupal site */
   z-index: 0;
   border-radius: 8px;
-  height: 55vh;
+  height: 53vh;
   max-height: 615px;
   background-color: #fefefe;
 }
@@ -315,7 +315,7 @@ a {
   cursor: default;
   flex: 1;
   position:absolute;
-  top: 55vh;
+  top: 53vh;
   width: 98%; /*   width: 965px; simulating drupal site */
   z-index: 1;
   border-radius: 8px;

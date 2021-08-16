@@ -287,9 +287,10 @@ var regionsChart = new Highcharts.chart({
 		reflow: false,
 		renderTo: 'regionsChart',
 		type: 'bar',
-		height: 210,
+		height: 170,
         width: 325,
 		spacingBottom: 0,
+        spacingTop: 0,
 		fontFamily: 'Lato',
 		spacingLeft: 0,
 		backgroundColor: 'rgba(255, 255, 255, 0)',
@@ -320,7 +321,8 @@ var regionsChart = new Highcharts.chart({
 			dataLabels: {
 				enabled: true
 			},
-			pointPadding: 0 //wider bars
+			pointPadding: 0, //wider bars
+            groupPadding: 0.1 //wider bars
 		},
 		series: {
 			point: {
