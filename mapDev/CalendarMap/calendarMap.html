@@ -88,7 +88,7 @@
 
          <div class="widget col-4" id="TimeSeriesWidget">  
            <form id="date_switch" title="Show events that are withing a specific date range">
-            <label>Dates:</label>
+            <label><b>Dates</b></label>
                       <label><input type="radio" name="date_switch" id="past" value="past" onclick="updateDateFilter()"> Past </label>
                         <label><input type="radio" name="date_switch" id="future" value="future" onclick="updateDateFilter()" checked> Upcoming </label>
                         <label><input type="radio" name="date_switch" id="allTime" value="all" onclick="updateDateFilter()"> All</label>
@@ -97,10 +97,10 @@
 <!--              Pikaday startDatepicker starts here -->
             <div class="widget" id="Pikaday" style="border-style: none">
                   <span style="padding-left: 0px">
-                  <label for="startdatetimepicker">From:</label>
+                  <label for="startdatetimepicker">From</label>
                   <input type="text" id="startdatetimepicker"> </span>
-                   <span style="padding-left: 5px"></span>
-                        <label for="enddatetimepicker">To:</label>
+                   <span style="padding-left: 5px" fontWeight="bold"></span>
+                        <label for="enddatetimepicker">To</label>
                         <input type="text" id="enddatetimepicker"> 
                     
                   <!-- Language -->
@@ -117,7 +117,7 @@
                       </select>
                     </form> -->
                     <form id="virtual_switch" title="Show in person or remote meetings">
-                            Event type
+                            <b>Event type</b>
                             <label><input type="radio" name="virtual_switch" id="allCB" value="all" checked onclick="updateIPValue()" > All </label>
                              <label><input type="radio" name="virtual_switch" value="location_tbd" onclick="updateIPValue()" > TBD </label>
                              <label><input type="radio" name="virtual_switch" value="remote" id="remoteCB" onclick="updateIPValue()" > Virtual </label>
@@ -127,7 +127,7 @@
                     </form> 
                      
                     <form id="aggregation_switch" title="Show events that are in specific cites, or aggregated to country or region">
-                      Location specificity
+                      <b>Location specificity</b>
                             <label><input type="radio" name="aggregation_switch" value="city" checked onclick="updateAgValue()"> City </label>
                             <label><input type="radio" name="aggregation_switch" value="country" id="showCountryCB" onclick="updateAgValue() "> Country</label>
                             <label><input type="radio" name="aggregation_switch" value="region"  id="showRegionCB" onclick="updateAgValue() ">Region </label>
@@ -135,7 +135,7 @@
                      
                      <span id="aggregationlegend" style="display: none; text-align: center;"> Fewest <span style="color:#dbfca4">&#11044;</span> <span style="color:#bcde85">&#11044;</span> <span style="color:#98bf58">&#11044;</span> <span style="color:#77a133">&#11044;</span> <span style="color:#5d851c">&#11044;</span> Most</span>
 
-                     Primary language<form id="language_switch" title="Show events with a specific primary language">
+                     <b>Primary language</b><form id="language_switch" title="Show events with a specific primary language">
                       <label class='English'><input type="checkbox" name="language_switch" id="English" value="English" onclick="updateLanguageFilter()" checked> English </label>
                       <label class='Spanish'><input type="checkbox" name="language_switch" id="Spanish" value="Spanish" onclick="updateLanguageFilter()" checked> Spanish </label>
                       <label class='French'><input id="French"type="checkbox" name="language_switch"  value="French" onclick="updateLanguageFilter()" checked> French </label>
