@@ -263,7 +263,13 @@ input:checked + .slider:before {
             }
 
 }
+
+        /*** emails style ***/
+        #firstemails label{
+            font-weight: bold;
+        }
         
+        /***  ! email style ***/
         
     </style>
   </head>
@@ -314,11 +320,10 @@ Connectivity type <label class="switch">
 <!-- First emails to each country -->
 
         <section id="firstemails" style="clear: both;">
-          <div> First emails</div>
+          <div class="separator"></div>
+            <b>First emails</b>
           
-          <div id="firstemailto">
-            <span><label for="firstemailto"> To </label></span>
-          </div>
+            <div><label>To: </label><span id="firstEmailTo">Randy Bush &lt;randy@psg.com&gt;, Steven Huter &lt;sghuter@psg.com&gt;</span></div>
           <div id="firstemailfrom">
             <span><label for="firstemailfrom"> From </label></span>
           </div>
