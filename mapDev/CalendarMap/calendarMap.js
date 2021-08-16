@@ -794,24 +794,24 @@ var regionEventFill = new carto.style.CartoCSS(`
 	    }
 
 		#layer[region="Asia/Australia/Pacific"] {
-		  text-placement-type: dummy;
-		  [zoom >= 2]{
-		  text-dy: 50;
-		  text-dx: 45;
-		  }
-
-		  [zoom >= 3]{
-			text-dy: 120;
-			text-dx: 85;
-		  }
-		 [zoom >= 4]{
-			text-dy: 250;
-			text-dx: 170;
-		  }
-		 [zoom >= 5]{
-			text-dy: 540;
-			text-dx: 340;
-		  }
+			text-placement-type: dummy;
+			[zoom >= 2]{
+			text-dy: 5;
+			text-dx: 100;
+			}
+  
+			[zoom >= 3]{
+			  text-dy: 25;
+			  text-dx: 200;
+			}
+		   [zoom >= 4]{
+			  text-dy: 55;
+			  text-dx: 400;
+			}
+		   [zoom >= 5]{
+			  text-dy: 105;
+			  text-dx: 800;
+			}
  
 	    }
 			
