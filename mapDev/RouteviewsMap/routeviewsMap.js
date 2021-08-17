@@ -113,8 +113,8 @@ const getRegionColor = {
 	"RIPE NCC": '#F9CCA8'
 };
 
-// Regions colors for HighChart
-var regionsColors = [getRegionColor["ARIN"], getRegionColor["LACNIC"], getRegionColor["APNIC"], getRegionColor["AFRINIC"], getRegionColor["RIPE NCC"]];
+// Regions colors for HighChart Order from highest to lowest values. TO DO: load these on the fly
+var regionsColors = [getRegionColor["ARIN"], getRegionColor["APNIC"], getRegionColor["LACNIC"],  getRegionColor["RIPE NCC"], getRegionColor["AFRINIC"]];
 
 
 // Highcharts code
