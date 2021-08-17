@@ -330,7 +330,10 @@ Connectivity type <label class="switch">
           <b>First email</b>  
           
           <div id="emailBody" style="clear: both;">
-            <div><label>To: </label><span id="firstEmailTo">Randy Bush &lt;randy@psg.com&gt;, Steven Huter &lt;sghuter@psg.com&gt;</span></div>
+            
+            <div><label>To: </label><span id="firstEmailTo">Randy Bush  &lt;randy@psg.com&gt;, Steven Huter &lt;sghuter@psg.com&gt;</span></div>
+              
+              
           <div id="firstemailfrom">
             <span><label for="firstemailfrom"> From </label></span>
           </div>
@@ -653,6 +656,10 @@ Connectivity type <label class="switch">
       if (!popup.isOpen()){ 
           popup.openOn(map);
       }
+       
+       // set email related spans      
+       document.getElementById("firstEmailTo").innerHTML = ""
+    });
     }
 
     labelLayer.on('featureOut', function(featureEvent) {
