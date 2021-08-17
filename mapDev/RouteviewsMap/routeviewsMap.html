@@ -151,7 +151,7 @@
                         
                         <div id="widgets" class="col-xs-2 col-sm-2 col-md-2">
                            <div class="widget col-md-12" id="activity-count-widget">
-                                <h1><span class="activity-count" id="activity-count-result">X</span><br> of <span class="js-activity-count" id="activity-count-total">35</span>&nbsp;<span class="js-activity-count" id="activity-count-tense">collectors</span> visible 
+                                <h1><span class="activity-count" id="activity-count-result">X</span><br> of <span class="js-activity-count" id="activity-count-total">36</span>&nbsp;<span class="js-activity-count" id="activity-count-tense">collectors</span> visible 
                                 </h1>
                             </div>
                             <div class="widget col-md-12" id="TimeSeriesWidget">
@@ -308,8 +308,8 @@
         ),54030) the_geom_webmercator, 
         f.cartodb_id,
       n.name,
-      n.installed,
-      TO_CHAR(n.installed, 'Mon DD YYYY') as installed_string, 
+      TO_date(n.installed, 'YYYY-MM-DD') as installed,
+      n.installed as installed_string,
       n.type,
       n.rir_region,
       n.country,

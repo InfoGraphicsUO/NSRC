@@ -1327,7 +1327,7 @@ if (L.Browser.mobile) { // circle sizes on mobile
 
 var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
 //	featureClickColumns: ['activity', 'language', 'start_date', 'end_date', 'start_date_string', 'end_date_string', 'city', 'country', 'language', 'countrycode'],
-	featureOverColumns:['name','installed_string', 'type', 'rir_region', 'country','ipv4','ipv6','bmp','rpki','ix_speed','scamper', 'multihop'] //
+	featureOverColumns:['name','installed', 'type', 'rir_region', 'country','ipv4','ipv6','bmp','rpki','ix_speed','scamper', 'multihop'] //installed_string
       });
 var activityLayerGrey = new carto.layer.Layer(activityDataset2, activityStyleGrey );
 
@@ -1353,6 +1353,7 @@ function activityDetails(featureEvent) {
     
 //    console.log(data.installed.format('YYYY-MM-DD'));
 //    console.log(data.installed.toString())
+      console.log(data.installed)
 
     var BGPlink = "<a href='http://archive.routeviews.org/" + data.name + "/bgpdata/' target='_blank' title='Open BGPdata page'>"+ data.name +"</a>";
 	// set up email content
@@ -1615,14 +1616,14 @@ function buildTimeQuery() {
 		var thisStartDate = "DATE'" + calStartDate + "'";
 		console.log(thisStartDate);
 		var thisEndDate = "DATE'" + calEndDate + "'";
-		var sql = " installed >" + thisStartDate + " AND installed < " + thisEndDate;
+		var sql = " TO_date(installed,'YYYY-MM-DD') >" + thisStartDate + " AND TO_date(installed,'YYYY-MM-DD') < " + thisEndDate;
 		activityDataset.setQuery(sqlActivities);
 	} else if (calStartDate != null) {
 		var thisStartDate = "DATE'" + calStartDate + "'";
-		var sql = " installed >" + thisStartDate;
+		var sql = " TO_date(installed,'YYYY-MM-DD') >" + thisStartDate;
 	} else if (calEndDate != null) {
 		var thisEndDate = "DATE'" + calEndDate + "'";
-		var sql = " installed <" + thisEndDate;
+		var sql = " TO_date(installed,'YYYY-MM-DD') <" + thisEndDate;
 	}
 	// run the query
 	return sql;
