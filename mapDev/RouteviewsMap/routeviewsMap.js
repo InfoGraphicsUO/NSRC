@@ -826,68 +826,11 @@ var countryBorderLayer = new carto.layer.Layer(countryBoundDataset, countryBorde
      var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
      operation: carto.operation.COUNT
    });
-   //console.log(typeof activityBycountry);
-// pop up for country values 
-// if (!L.Browser.mobile) { // show providers on desktop only
-// 	const popupCountry = L.popup(countryBoundLayer);
-// 	// //open popup - note featureover is a carto.js function, not a leaflet function.
-// 	countryBoundLayer.on('featureClicked', function(featureEvent) {
-// 		popupCountry.setLatLng(featureEvent.latLng);
-// 		if (!popupCountry.isOpen()) {
-// 			popupCountry.setContent("<h5>country: " + featureEvent.data.country + "</b></a><br><br>rir_region: " + featureEvent.data.rir_region  + "</b></a></h5>");
-// 			popupCountry.openOn(map);
-// 		}
-// 	});
-// }
-
-
 
 
 // End country layer
 
-// **  iana peer count ipV4  **
-//var ianaPV_IV4Dataset = new carto.source.SQL(SQLianapeercountipv4);
-//var ianaPV_IV4Style = new carto.style.CartoCSS(`
-//        #layer {
-//          marker-width: 20;
-//          marker-fill: ramp([registry], (` + regionLabelColors + `), ("AFRINIC", "APNIC", "ARIN", "LACNIC", "RIPE NCC"), "=");
-//          marker-fill-opacity: 0.7;
-//          marker-allow-overlap: true;
-//          marker-line-color:  ramp([registry], (` + regionLabelColors + `), ("AFRINIC", "APNIC", "ARIN", "LACNIC", "RIPE NCC"), "=");
-//          marker-line-opacity: 1;
-//        }
-//     `);
-//
-//var ianaPV_IV4Layer = new carto.layer.Layer(ianaPV_IV4Dataset, ianaPV_IV4Style, {
-//	featureClickColumns: ['registry', 'jan_15_201', 'feb_15_201', 'mar_15_201']
-//});
-//
-////open popup - note featureover is a carto.js function, not a leaflet function.
-//function ianaPV_IV4Details(featureEvent) {
-//	popup2.setLatLng(featureEvent.latLng);
-//	const thisColor = getRegionColor[featureEvent.data.registry];
-////    const bmpBool = ;
-//	//      var this_start_date= featureEvent.data.start_date;
-//	//      console.log(this_start_date.toLocaleDateString("en-US"))
-//	//date formatting conditional on if start and end dates are the same
-//	if (featureEvent.data.start_date_string == featureEvent.data.end_date_string) {
-//		popup2.setContent("<h4><span style='color:" + thisColor + ";'>" + featureEvent.data.registry + " 2019 peers</span></h4> <img src='img/"+featureEvent.data.registry+"_2019_graph.png' width='250'>");
-//                        
-//		popup2.openOn(map);
-//	}
-//}
-//ianaPV_IV4Layer.on('featureClicked', function(featureEvent) {
-//	ianaPV_IV4Details(featureEvent);
-//});
-//// close popup. Note, using this method, you can't roll over the popup because it closes
-////ianaPV_IV4Layer.on('featureOut', function(featureEvent) {
-////	//$("#sidebar").css( "opacity", 1);
-////	if (popup2 && map) {
-////		map.closePopup(popup2);
-////	}
-////});
-//
-//// end ianapeercount ipV4 layer 
+
 
 // Regions lablels
 //background regions
@@ -1327,7 +1270,7 @@ if (L.Browser.mobile) { // circle sizes on mobile
 
 var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
 //	featureClickColumns: ['activity', 'language', 'start_date', 'end_date', 'start_date_string', 'end_date_string', 'city', 'country', 'language', 'countrycode'],
-	featureOverColumns:['name','installed', 'type', 'rir_region', 'country','ipv4','ipv6','bmp','rpki','ix_speed','scamper', 'multihop'] //installed_string
+	featureOverColumns:['name','installed_string', 'type', 'rir_region', 'country','ipv4','ipv6','bmp','rpki','ix_speed','scamper', 'multihop'] //installed_string
       });
 var activityLayerGrey = new carto.layer.Layer(activityDataset2, activityStyleGrey );
 
@@ -1357,11 +1300,12 @@ function activityDetails(featureEvent) {
 
     var BGPlink = "<a href='http://archive.routeviews.org/" + data.name + "/bgpdata/' target='_blank' title='Open BGPdata page'>"+ data.name +"</a>";
 	// set up email content
+    var installedFormatted = new Date(data.installed_string).toLocaleDateString()
 	var emailTo = "help@routeviewer.com";
 	var emailSub = 'RouteViews Peering Request';
 	var emailBod = 'Hello RouteViews,%0A%0AWe would like to peer with you at ' + data.name + '%0A%0A---Peering Information---' + '%0AOrganization Name: '+ '%0AEmail address: ' + '%0AAS%23: ' + '%0AIPv4: ' + '%0AIPv6: ' +'%0A%0A---RouteViews Collector Information---' + '%0ARouteViews AS%23: 6477 ' + '%0APeeringDB Entry: https://www.peeringdb.com/net/3367' + '%0ACollector IPv4: ' + data.ipv4 + '%0ACollector IPv6: ' + data.ipv6;
 
-	popup.setContent("<h4>Host: " + BGPlink + "</span></h4>" +"<h5>Installed: "+ data.installed_string+ "<br> Type: <span style='color:" + thisColor + ";'>"+ data.type + "</span></h5>" + "<h5>Region: " + data.rir_region + " <br>Country: " + data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif' height='10px'" + "</h5>" + "<h5>Collector:<br> &nbsp;&nbsp;IPV4: "+ data.ipv4 + "<br>&nbsp;&nbsp;IPV6: " + data.ipv6 + "</h5> <h5>BMP: " + Boolean(data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(data.rpki).toString().toUpperCase() + "<BR>Scamper: " + Boolean(data.scamper).toString().toUpperCase()+ "<BR>Multihop: " + Boolean(data.multihop).toString().toUpperCase()+ "<BR>IX Speed: " + data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org?subject=" + emailSub + '&body=' + emailBod + "' target='_blank'>Send custom peer request</a> </h5>");
+	popup.setContent("<h4>Host: " + BGPlink + "</span></h4>" +"<h5>Installed: "+ installedFormatted + "<br> Type: <span style='color:" + thisColor + ";'>"+ data.type + "</span></h5>" + "<h5>Region: " + data.rir_region + " <br>Country: " + data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif' height='10px'" + "</h5>" + "<h5>Collector:<br> &nbsp;&nbsp;IPV4: "+ data.ipv4 + "<br>&nbsp;&nbsp;IPV6: " + data.ipv6 + "</h5> <h5>BMP: " + Boolean(data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(data.rpki).toString().toUpperCase() + "<BR>Scamper: " + Boolean(data.scamper).toString().toUpperCase()+ "<BR>Multihop: " + Boolean(data.multihop).toString().toUpperCase()+ "<BR>IX Speed: " + data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org?subject=" + emailSub + '&body=' + emailBod + "' target='_blank'>Send custom peer request</a> </h5>");
 	popup.openOn(map);
 }
 
