@@ -1412,10 +1412,6 @@ var numberOfActivities = new carto.dataview.Formula(activityDataset, 'type', {
 	operation: carto.operation.COUNT
 });
 
-// TO DO: set max count earlier
-//$("#activity-count-total").text(Math.floor(numberOfActivities.result))
-//    console.log("on load" + numberOfActivities)
-
 
 // Activity listeners  // 
 activityTypesDataview.on('dataChanged', function(newData) {
@@ -1427,8 +1423,15 @@ activityTypesDataview.on('dataChanged', function(newData) {
 	//console.log(activityTypes);
 	refreshActivityTypesWidget(activityTypes);
 });
+
+var setInitialCount = true;
+
 numberOfActivities.on('dataChanged', function(newData) {
 	refreshNumberOfActivitiesWidget(newData.result);
+    if (setInitialCount == true) {
+        $("#activity-count-total").text(Math.floor(newData.result))
+        setInitialCount = false
+    }
 });
 // End Activity listeners //  
 
@@ -1844,3 +1847,10 @@ var end_timepicker = new Pikaday({
 		runLayerQuery(); // run the layer query (no time involved)
 	}
 });
+
+//// TO DO: set max count earlier
+////$("#activity-count-total").text(Math.floor(numberOfActivities.result))
+//numberOfActivities.on('Load', function(newData) {
+//	refreshNumberOfActivitiesWidget(newData.result);
+//});
+//console.log("on load" + numberOfActivities)
