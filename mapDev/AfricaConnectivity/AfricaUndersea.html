@@ -265,7 +265,7 @@ input:checked + .slider:before {
 }
 
         /*** emails style ***/
-        #firstemails label{
+        #firstEmails label{
             font-weight: bold;
         }
         #emailBody{
@@ -323,26 +323,65 @@ Connectivity type <label class="switch">
             
         </section>
 
+<!-- Country and connectivity type pop-ups -->
+        <section id="countryAndConnectivityPopup" style="clear: both;">
+         <div class="separator"></div>
+
+         <div id="countryAndConnectivity" style="clear: both;">
+            
+          <div><label>Country: </label><span id="countryPopup">Country example</span></div>
+          <div><label>FIDO: </label><span id="fidoPopup">FIDO date example</span></div>
+          <div><label>UUCP: </label><span id="uucpPopup">UUCP date example</span></div>
+          <div><label>TCP/IP: </label><span id="tcpPopup">TCP date example</span></div>
+         </div>
+          
+        </section>
 <!-- First emails to each country -->
 
-        <section id="firstemails" style="clear: both;">
+        <section id="firstEmails" style="clear: both;">
           <div class="separator"></div>
           <b>First email</b>  
           
           <div id="emailBody" style="clear: both;">
             
+            <div><label>From: </label><span id="firstEmailFrom">Olivier MJ Crepin-Leblond &lt;o.crepin-leblond@ic.ac.uk&gt;</span></div>
             <div><label>To: </label><span id="firstEmailTo">Randy Bush  &lt;randy@psg.com&gt;, Steven Huter &lt;sghuter@psg.com&gt;</span></div>
+            <div><label>Date: </label><span id="firstEmailDate">Wed, 17 Apr 1996 02:53:49 +0100</span></div>
+            <div><label>Subject: </label><span id="firstEmailSubject">My traceroute from here in the UK to Burkina Faso:</span></div>
+            <div><label>Body text: </label><span id="firstEmailText">deimos: /ee/digcom/disk2b/ocl>traceroute ouaga.orstom.bf
+              traceroute to ouaga.orstom.bf (192.136.55.1), 30 hops max, 40 byte packets
+               1  mercury (155.198.136.1)  3 ms  2 ms  2 ms
+               2  ee-gw.ic.ac.uk (155.198.120.1)  3 ms  3 ms  3 ms
+               3  cisco-xr2.ic.ac.uk (155.198.1.8)  5 ms  5 ms  4 ms
+               4  smds-gw.thouse.ja.net (193.63.203.46)  15 ms  10 ms  10 ms
+               5  gw.linx.ja.net (193.62.157.242)  16 ms  10 ms  9 ms
+               6  UK-s0.dante.bt.net (194.72.26.197)  15 ms  26 ms  18 ms
+               7  UK-f0-0.eurocore.bt.net (194.72.7.4)  29 ms  10 ms  16 ms
+               8  CH-s1-1.eurocore.bt.net (194.72.24.130)  47 ms  45 ms  60 ms
+               9  CH-f0.dante.bt.net (194.72.24.66)  59 ms  43 ms  51 ms
+              10  EBONE-s0.dante.bt.net (194.72.26.142)  51 ms  50 ms  79 ms
+              11  192.121.157.10 (192.121.157.10)  72 ms  255 ms  84 ms
+              12  Renater-RBS1.Ebone.net (192.121.156.73)  94 ms  61 ms  92 ms
+              13  stamand2.renater.ft.net (192.93.43.185)  79 ms  64 ms  95 ms
+              14  stamand1.renater.ft.net (192.93.43.34)  83 ms  73 ms  77 ms
+              15  lyon1.renater.ft.net (192.93.43.89)  77 ms  80 ms  86 ms
+              16  marseille.renater.ft.net (192.93.43.73)  90 ms  95 ms  85 ms
+              17  montpellier.renater.ft.net (192.93.43.66)  86 ms  87 ms  119 ms
+              18  montpellier1.r3lr.ft.net (193.50.61.241)  75 ms  82 ms  112 ms
+              19  montpellier2.r3lr.ft.net (193.50.61.10)  74 ms  115 ms  113 ms
+              20  cirad-montpellier.r3lr.ft.net (193.50.61.26)  84 ms  74 ms  96 ms
+              21  cis-montp-e1.cirad.fr (192.134.90.10)  85 ms  91 ms  79 ms
+              22  orstom.cirad.fr (193.51.119.18)  83 ms  93 ms  99 ms
+              23  orstom.rio.net (192.33.151.1)  96 ms  106 ms  80 ms
+              24  * * *
+              25  * 192.136.55.1 (192.136.55.1)  3195 ms  1174 ms
               
               
-          <div id="firstemailfrom">
-            <span><label for="firstemailfrom"> From </label></span>
-          </div>
-          <div id="firstemailsubject">
-            <span><label for="firstemailsubject"> Subject </label></span>
-          </div>
-          <div id="firstemailtext">
-            <span><label for="firstemailtext"> Body text </label></span>
-          </div>
+              -- 
+              Olivier M.J. Crepin-Leblond, Digital Comms. Section, Elec. Eng. Department
+               Imperial College of Science, Technology and Medicine, London SW7 2BT, UK
+               &lt;foobar@ic.ac.uk&gt;    Mobile (GMT): +44 (0)956 84 111 3    &lt;foobar@gih.com&gt;  </span></div>
+
             </div>
           
         </section>
@@ -658,7 +697,11 @@ Connectivity type <label class="switch">
       }
        
        // set email related spans      
-       document.getElementById("firstEmailTo").innerHTML = "";
+       document.getElementById("firstEmailFrom").innerHTML = "Olivier MJ Crepin-Leblond <o.crepin-leblond@ic.ac.uk>";
+       document.getElementById("firstEmailTo").innerHTML = "Randy Bush &lt;randy@psg.com&gt;, Steven Huter &lt;sghuter@psg.com&gt;";
+       document.getElementById("firstEmailDate").innerHTML = "Wed, 17 Apr 1996 02:53:49 +0100";
+       document.getElementById("firstEmailSubject").innerHTML = "My traceroute from here in the UK to Burkina Faso:";
+       document.getElementById("firstEmailText").innerHTML = "Body Text";
     }
 
     labelLayer.on('featureOut', function(featureEvent) {
@@ -1147,6 +1190,7 @@ function setConnectivity(){
             // cable time view
             document.getElementById('timeTools').style.display = "block"
             document.getElementById('connectivityTools').style.display = "none"
+            document.getElementById('firstEmails').style.display = "none"
             
              currentLayers = client2.getLayers();
             try {    
