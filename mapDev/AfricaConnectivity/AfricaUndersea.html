@@ -1191,6 +1191,7 @@ function setConnectivity(){
             document.getElementById('timeTools').style.display = "block"
             document.getElementById('connectivityTools').style.display = "none"
             document.getElementById('firstEmails').style.display = "none"
+            document.getElementById('countryAndConnectivityPopup').style.display = "none"
             
              currentLayers = client2.getLayers();
             try {    
@@ -1208,6 +1209,8 @@ function setConnectivity(){
         document.getElementById('connectivityTools').style.display = "block"
             document.getElementById('timeTools').style.display = "none"
             document.getElementById("current_quarter").innerHTML = ""
+            document.getElementById('firstEmails').style.display = "block"
+            document.getElementById('countryAndConnectivityPopup').style.display = "block"
       
             currentLayers = client2.getLayers();
             try {    
