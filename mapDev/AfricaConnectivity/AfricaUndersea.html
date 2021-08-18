@@ -708,6 +708,7 @@ Connectivity type <label class="switch">
         // set Country details   
         document.getElementById("countryPopup").innerHTML = "<img width='20' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.iso_a2.toUpperCase() + ".gif'> <b>"+featureEvent.data.country + "</b><br>"
         document.getElementById("fidoPopup").innerHTML = fido
+        //Adriana: set the UUCP and TCP dates here using the variables uucp and tcp_ip, which were declared a dozen lines up. The code there looks atthe values in the dat and replaces "null" with an empty string, so we don't have to read the word "null" in the popup. 
        
        // set email related spans      
        document.getElementById("firstEmailFrom").innerHTML = "Olivier MJ Crepin-Leblond <o.crepin-leblond@ic.ac.uk>";
