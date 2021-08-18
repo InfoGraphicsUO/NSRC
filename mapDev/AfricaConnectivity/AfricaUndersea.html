@@ -267,12 +267,21 @@ input:checked + .slider:before {
         /*** emails style ***/
         #firstEmails label{
             font-weight: bold;
+
         }
+        
+        #firstEmails{
+            height: 50%;
+        }
+        
         #emailBody{
+            clear: both;
             background-color: whitesmoke;
             font-family: serif;
             padding: 5px;
+            height: 100%;
             overflow-y: scroll;
+            
         }
         
         /***  ! email style ***/
@@ -342,7 +351,7 @@ Connectivity type <label class="switch">
           <div class="separator"></div>
           <b>First email</b>  
           
-          <div id="emailBody" style="clear: both;">
+          <div id="emailBody">
             
             <div><label>From: </label><span id="firstEmailFrom">Olivier MJ Crepin-Leblond &lt;o.crepin-leblond@ic.ac.uk&gt;</span></div>
             <div><label>To: </label><span id="firstEmailTo">Randy Bush  &lt;randy@psg.com&gt;, Steven Huter &lt;sghuter@psg.com&gt;</span></div>
@@ -695,6 +704,10 @@ Connectivity type <label class="switch">
       if (!popup.isOpen()){ 
           popup.openOn(map);
       }
+        
+        // set Country details   
+        document.getElementById("countryPopup").innerHTML = "<img width='20' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.iso_a2.toUpperCase() + ".gif'> <b>"+featureEvent.data.country + "</b><br>"
+        document.getElementById("fidoPopup").innerHTML = fido
        
        // set email related spans      
        document.getElementById("firstEmailFrom").innerHTML = "Olivier MJ Crepin-Leblond <o.crepin-leblond@ic.ac.uk>";
