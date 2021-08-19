@@ -479,6 +479,9 @@ var regionsChart = new Highcharts.chart({
 		bar: {
 			colorByPoint: true, // allows bars to be unique colors
 			allowPointSelect: true,
+            borderWidth: 0,
+            groupPadding: 0,
+            pointWidth: 12,
 			dataLabels: {
 				enabled: true
 			},
@@ -1563,14 +1566,14 @@ function buildTimeQuery() {
 		var thisStartDate = "DATE'" + calStartDate + "'";
 		console.log(thisStartDate);
 		var thisEndDate = "DATE'" + calEndDate + "'";
-		var sql = " TO_date(installed,'YYYY-MM-DD') >" + thisStartDate + " AND TO_date(installed,'YYYY-MM-DD') < " + thisEndDate;
+		var sql = " TO_DATE(installed,'YYYY-MM-DD') >" + thisStartDate + " AND TO_DATE(installed,'YYYY-MM-DD') < " + thisEndDate;
 		activityDataset.setQuery(sqlActivities);
 	} else if (calStartDate != null) {
 		var thisStartDate = "DATE'" + calStartDate + "'";
-		var sql = " TO_date(installed,'YYYY-MM-DD') >" + thisStartDate;
+		var sql = " TO_DATE(installed,'YYYY-MM-DD') >" + thisStartDate;
 	} else if (calEndDate != null) {
 		var thisEndDate = "DATE'" + calEndDate + "'";
-		var sql = " TO_date(installed,'YYYY-MM-DD') <" + thisEndDate;
+		var sql = " TO_DATE(installed,'YYYY-MM-DD') <" + thisEndDate;
 	}
 	// run the query
 	return sql;
