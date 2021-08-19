@@ -16,8 +16,8 @@
     <!-- D3 -->
     <script src="src/d3.v3.min.js"></script>
 
-  <!-- slider src -->
-  <link href="src/noUiSlider-14.6.3/distribute/nouislider.min.css" rel="stylesheet">
+    <!-- slider src-->
+    <link href="src/noUiSlider-14.6.3/distribute/nouislider.min.css" rel="stylesheet">
     <script src="src/noUiSlider-14.6.3/distribute/nouislider.js"></script>
       
     <!-- First Ping and contact data -->  
@@ -345,61 +345,31 @@ Connectivity type <label class="switch">
         <section id="countryAndConnectivityPopup" style="clear: both;">
          <div class="separator"></div>
 
-         <div id="countryAndConnectivity" style="clear: both;">
+         <div id="countryAndConnectivity" style="clear: both;text-align: center">
             
-          <div><label> </label><span id="countryPopup" style="font-weight: bold;"> Hover over countries </span></div><br>
-          <div>Connectivity dates</div>
-          <div style="padding-left:5px;"><label>FIDO: </label><span id="fidoPopup"> </span></div>
-          <div style="padding-left:5px;"><label>UUCP: </label><span id="uucpPopup"> </span></div>
-          <div style="padding-left:5px;"><label>TCP/IP: </label><span id="tcpPopup"> </span></div>
-         </div>
+              <div><label> </label><span id="countryPopup" style="font-weight: bold;"> Hover over countries </span></div><br>
+              <div style="text-align: left">Connectivity dates
+              <div style="padding-left:5px;"><label>FIDO: </label><span id="fidoPopup"> </span></div>
+              <div style="padding-left:5px;"><label>UUCP: </label><span id="uucpPopup"> </span></div>
+              <div style="padding-left:5px;"><label>TCP/IP: </label><span id="tcpPopup"> </span></div>
+             </div>
+          </div>
           
         </section>
 <!-- First emails to each country -->
 
         <section id="firstEmails" style="clear: both;">
           <div class="separator"></div>
-          <b>First email</b>  
+          <b>First email</b>&nbsp;<a href="#" id='firstEmailLink' target="_blank" title="Open event page in a new tab">
+            </a>
           
           <div id="emailBody">
             
-            <div><label>From: </label><span id="firstEmailFrom">Olivier MJ Crepin-Leblond &lt;o.crepin-leblond@ic.ac.uk&gt;</span></div>
-            <div><label>To: </label><span id="firstEmailTo">Randy Bush  &lt;randy@psg.com&gt;, Steven Huter &lt;sghuter@psg.com&gt;</span></div>
-            <div><label>Date: </label><span id="firstEmailDate">Wed, 17 Apr 1996 02:53:49 +0100</span></div>
-            <div><label>Subject: </label><span id="firstEmailSubject">My traceroute from here in the UK to Burkina Faso:</span></div>
-            <div><label>Body text: </label><span id="firstEmailText">deimos: /ee/digcom/disk2b/ocl>traceroute ouaga.orstom.bf
-              traceroute to ouaga.orstom.bf (192.136.55.1), 30 hops max, 40 byte packets
-               1  mercury (155.198.136.1)  3 ms  2 ms  2 ms
-               2  ee-gw.ic.ac.uk (155.198.120.1)  3 ms  3 ms  3 ms
-               3  cisco-xr2.ic.ac.uk (155.198.1.8)  5 ms  5 ms  4 ms
-               4  smds-gw.thouse.ja.net (193.63.203.46)  15 ms  10 ms  10 ms
-               5  gw.linx.ja.net (193.62.157.242)  16 ms  10 ms  9 ms
-               6  UK-s0.dante.bt.net (194.72.26.197)  15 ms  26 ms  18 ms
-               7  UK-f0-0.eurocore.bt.net (194.72.7.4)  29 ms  10 ms  16 ms
-               8  CH-s1-1.eurocore.bt.net (194.72.24.130)  47 ms  45 ms  60 ms
-               9  CH-f0.dante.bt.net (194.72.24.66)  59 ms  43 ms  51 ms
-              10  EBONE-s0.dante.bt.net (194.72.26.142)  51 ms  50 ms  79 ms
-              11  192.121.157.10 (192.121.157.10)  72 ms  255 ms  84 ms
-              12  Renater-RBS1.Ebone.net (192.121.156.73)  94 ms  61 ms  92 ms
-              13  stamand2.renater.ft.net (192.93.43.185)  79 ms  64 ms  95 ms
-              14  stamand1.renater.ft.net (192.93.43.34)  83 ms  73 ms  77 ms
-              15  lyon1.renater.ft.net (192.93.43.89)  77 ms  80 ms  86 ms
-              16  marseille.renater.ft.net (192.93.43.73)  90 ms  95 ms  85 ms
-              17  montpellier.renater.ft.net (192.93.43.66)  86 ms  87 ms  119 ms
-              18  montpellier1.r3lr.ft.net (193.50.61.241)  75 ms  82 ms  112 ms
-              19  montpellier2.r3lr.ft.net (193.50.61.10)  74 ms  115 ms  113 ms
-              20  cirad-montpellier.r3lr.ft.net (193.50.61.26)  84 ms  74 ms  96 ms
-              21  cis-montp-e1.cirad.fr (192.134.90.10)  85 ms  91 ms  79 ms
-              22  orstom.cirad.fr (193.51.119.18)  83 ms  93 ms  99 ms
-              23  orstom.rio.net (192.33.151.1)  96 ms  106 ms  80 ms
-              24  * * *
-              25  * 192.136.55.1 (192.136.55.1)  3195 ms  1174 ms
-              
-              
-              -- 
-              Olivier M.J. Crepin-Leblond, Digital Comms. Section, Elec. Eng. Department
-               Imperial College of Science, Technology and Medicine, London SW7 2BT, UK
-               &lt;foobar@ic.ac.uk&gt;    Mobile (GMT): +44 (0)956 84 111 3    &lt;foobar@gih.com&gt;  </span></div>
+            <div><label>From: </label><span id="firstEmailFrom"></span></div>
+            <div><label>To:</label><span id="firstEmailTo"></span></div>
+            <div><label>Date: </label><span id="firstEmailDate"></span></div>
+            <div><label>Subject: </label><span id="firstEmailSubject"></span></div>
+            <hr><div><span id="firstEmailText"></span></div>
 
             </div>
           
@@ -408,6 +378,7 @@ Connectivity type <label class="switch">
  
           <!-- Cable timeline -->
         <section id="timeTools" style="display:none">
+            <div class="separator"></div>
           <button class='button' id="playButton" onclick="playUnderseaButton()" >&#x25B6;</button>
           <button class='button' id="pauseButton" onclick="pauseUndersea()" >||</button>
           <div id="dateSlider" ><!--Slider goes here --></div><div class="wpr">
@@ -415,7 +386,9 @@ Connectivity type <label class="switch">
             <div class="wpr">
           <div class="wpr m-0">
           <span> 1 </span><span>2</span><span>3</span><span>4</span></div></div>
-          Number of undersea connections</section>
+           <div class="wpr m-0">
+                        Number of undersea connections</div>
+          </section>
           
         
         <footer class="js-footer"></footer>
@@ -674,7 +647,7 @@ Connectivity type <label class="switch">
     // Hover functions
     var currentHoverFeature = "";
     const popup = L.popup({ closeButton: false });
-    labelLayer.on('featureOver', function(featureEvent) {
+    labelLayer.on('featureOver', function(featureEvent) {        
         populateCountryPopup(featureEvent);
     });
     connectivityLayer.on('featureOver', function(featureEvent) {
@@ -682,43 +655,66 @@ Connectivity type <label class="switch">
     });
 
     function populateCountryPopup(featureEvent){
+        //console.log(featureEvent);
 
-       // close previous if entering directly from another country
+       // only set if entering a new country 
        if (currentHoverFeature != featureEvent.data.country){
          // map.closePopup(popup); 
           currentHoverFeature = featureEvent.data.country;
           var fido = (featureEvent.data.fido == null ? "" : featureEvent.data.fido);
           var uucp = (featureEvent.data.uucp == null ? "" : featureEvent.data.uucp);
           var tcp_ip = (featureEvent.data.tcp_ip == null ? "" : featureEvent.data.tcp_ip);
-
-
-          var popupContent = "<img width='20' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.iso_a2.toUpperCase() + ".gif'><br><b>"+featureEvent.data.country + "</b><br><br>"
-          popupContent += "FIDO: " + fido + "<br>"
-          popupContent += "UUCP: " + uucp + "<br>"
-          popupContent += "TCP/IP: " + tcp_ip + "<br>"
-
-          popup.setContent(popupContent );
-       }
-
-
-      popup.setLatLng(featureEvent.latLng);
-      if (!popup.isOpen()){ 
-          popup.openOn(map);
-      }
+          var country_ISO = featureEvent.data.iso_a2.toUpperCase(); 
+           
+          var popupContent = "<img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'><br><b>"+featureEvent.data.country + "</b><br><br>"
+//          popupContent += "FIDO: " + fido + "<br>"
+//          popupContent += "UUCP: " + uucp + "<br>"
+//          popupContent += "TCP/IP: " + tcp_ip + "<br>"
+//
+//          popup.setContent(popupContent );
+//          popup.setLatLng(featureEvent.latLng);
+//          if (!popup.isOpen()){ 
+//              popup.openOn(map);
+//          }
         
-        // set Country details   
-        document.getElementById("countryPopup").innerHTML = "<img width='20' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.iso_a2.toUpperCase() + ".gif'> <b>"+featureEvent.data.country + "</b><br>"
-        document.getElementById("fidoPopup").innerHTML = fido
-        document.getElementById("uucpPopup").innerHTML = uucp
-        document.getElementById("tcpPopup").innerHTML = tcp_ip
-         
-       
-       // set email related spans      
-       document.getElementById("firstEmailFrom").innerHTML = "Olivier MJ Crepin-Leblond <o.crepin-leblond@ic.ac.uk>";
-       document.getElementById("firstEmailTo").innerHTML = "Randy Bush &lt;randy@psg.com&gt;, Steven Huter &lt;sghuter@psg.com&gt;";
-       document.getElementById("firstEmailDate").innerHTML = "Wed, 17 Apr 1996 02:53:49 +0100";
-       document.getElementById("firstEmailSubject").innerHTML = "My traceroute from here in the UK to Burkina Faso:";
-       document.getElementById("firstEmailText").innerHTML = "Body Text";
+            // set Country details   
+            document.getElementById("countryPopup").innerHTML = "<img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + "</b><br>"
+            document.getElementById("fidoPopup").innerHTML = fido;
+            document.getElementById("uucpPopup").innerHTML = uucp;
+            document.getElementById("tcpPopup").innerHTML = tcp_ip;
+           
+
+           // set first email data if it exists
+           if (pingData[country_ISO] != undefined){
+               
+               // get email from contact name and email
+               var emailFrom = emailContact[pingData[country_ISO].From_code].Name;
+               emailFrom += " &lt;" +emailContact[pingData[country_ISO].From_code].Email +"&gt;"
+               
+               // parse email TO list and get contact name and email
+               var emailToList = pingData[country_ISO].To_code.split(",");
+               emailToList = emailToList.map(val => " "+ emailContact[val].Name + " &lt;" + emailContact[val].Email +"&gt;");
+               
+               
+               // set email related spans 
+               document.getElementById("firstEmailLink").href = 'https://nsrc.org/db/lookup/report.php?' + pingData[country_ISO].URL
+               document.getElementById("firstEmailLink").innerHTML = 'external link'
+               document.getElementById("firstEmailFrom").innerHTML = emailFrom;
+               document.getElementById("firstEmailTo").innerHTML = emailToList;
+               document.getElementById("firstEmailDate").innerHTML = pingData[country_ISO].Date;
+               document.getElementById("firstEmailSubject").innerHTML = pingData[country_ISO].Subject;
+               document.getElementById("firstEmailText").innerHTML = "Body Text";
+           } else {
+                // set email related spans 
+               document.getElementById("firstEmailLink").href = "";
+               document.getElementById("firstEmailLink").innerHTML = "";
+               document.getElementById("firstEmailFrom").innerHTML = "";
+               document.getElementById("firstEmailTo").innerHTML = "";
+               document.getElementById("firstEmailDate").innerHTML ="";
+               document.getElementById("firstEmailSubject").innerHTML ="";
+               document.getElementById("firstEmailText").innerHTML = "";
+           }
+       }
     }
 
     labelLayer.on('featureOut', function(featureEvent) {
@@ -729,7 +725,6 @@ Connectivity type <label class="switch">
     var sqlCables = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, slug, region, date, cablename FROM submarinecables_africa ORDER BY date DESC`
     /// undersea cable SQL end
     
-        
 
     // new cable layer 
     var cablesData = new carto.source.SQL(sqlCables);
@@ -915,7 +910,7 @@ Connectivity type <label class="switch">
     }
 
    
-function setConnectivity(){
+    function setConnectivity(){
     var connectivityString = ''
     
     if (document.querySelectorAll('input[name="source"]:checked').length > 0){
@@ -1207,20 +1202,20 @@ function setConnectivity(){
   });
 
 
-    dateSlider.noUiSlider.on('set',function(values, handle){
+  dateSlider.noUiSlider.on('set',function(values, handle){
       // console.log(values[0])
       console.log("slide index: " + fieldArray.indexOf(values[0]));
       console.log("slide value: " + fieldArray[0]);
       setUndersea(fieldArray.indexOf(values[0]))
     });
 
-    // *** END TIME SLIDER ***
+  // *** END TIME SLIDER ***
             
             
  // legend SVG
             
-            // ** INSERT CHART SVG ** //
-        d3.text("https://pages.uoregon.edu/infographics/dev/NSRC/AfricaConnectivity/img/legend-01.svg", function(error, externalSVGText) {
+  // ** INSERT CHART SVG ** //
+  d3.text("https://pages.uoregon.edu/infographics/dev/NSRC/AfricaConnectivity/img/legend-01.svg", function(error, externalSVGText) {
          if (error) {console.log(error); return;}
 
         document.getElementById('legendImage').innerHTML=externalSVGText;
@@ -1282,7 +1277,7 @@ function setConnectivity(){
 //        });
 
 });
-            
+                      
     </script>
   </body>
 </html>

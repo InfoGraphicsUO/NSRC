@@ -1,0 +1,346 @@
+var pingData = {
+   "BJ": {
+      "URL": "id=890202287335:497425325&fromISO=BJ",
+      "From_code": 1,
+      "To_code": "2, 3",
+      "Date": "Mon, 22 Jan 1996 12:44:31 +0000",
+      "CC": "",
+      "Subject": "",
+      "Notes": ""
+   },
+   "BW": {
+      "URL": "id=890202288097:497425167&fromISO=BW",
+      "From_code": 1,
+      "To_code": "4",
+      "Date": "Thu, 28 Nov 1996 01:04:53 +0000",
+      "CC": "3",
+      "Subject": "",
+      "Notes": ""
+   },
+   "BF": {
+      "URL": "id=890202285555:497420146&fromISO=BF",
+      "From_code": 1,
+      "To_code": "2, 3",
+      "Date": "Wed, 17 Apr 1996 02:53:49 +0100",
+      "CC": "",
+      "Subject": "",
+      "Notes": ""
+   },
+   "CM": {
+      "URL": "id=890202292321:497427308&fromISO=CM",
+      "From_code": 1,
+      "To_code": "3",
+      "Date": "Wed, 26 Mar 1997 13:33:18 +0000",
+      "CC": "",
+      "Subject": "",
+      "Notes": ""
+   },
+   "CF": {
+      "URL": "id=890202289597:497428496&fromISO=CF",
+      "From_code": 1,
+      "To_code": "2, 3",
+      "Date": "Fri, 26 Apr 1996 16:38:18 +0100",
+      "CC": "",
+      "Subject": "",
+      "Notes": ""
+   },
+   "TD": {
+      "URL": "id=890202324503:497428441&fromISO=TD",
+      "From_code": 1,
+      "To_code": "4",
+      "Date": "Tue, 4 Nov 1997 16:54:42 +0000",
+      "CC": "3",
+      "Subject": "",
+      "Notes": ""
+   },
+   "KM": {
+      "URL": "id=900200752745:489000829&fromISO=KM",
+      "From_code": 3,
+      "To_code": "1, 5",
+      "Date": "Fri, 10 Jul 1998 05:56:26 -0700 (PDT)",
+      "CC": "",
+      "Subject": "Comoros on the Net - First Ping (11.07.98)",
+      "Notes": "Two different email headers?????"
+   },
+   "CI": {
+      "URL": "id=890202290718:497427335&fromISO=CI",
+      "From_code": 1,
+      "To_code": "2, 3",
+      "Date": "Thu, 1 Feb 1996 14:57:20 +0000",
+      "CC": "",
+      "Subject": "",
+      "Notes": ""
+   },
+   "CD": {
+      "URL": "id=890202289188:497425678&fromISO=CD",
+      "From_code": 1,
+      "To_code": "4",
+      "Date": "Wed, 9 Oct 1996 17:55:39 +0100",
+      "CC": "3",
+      "Subject": "",
+      "Notes": ""
+   },
+   "DJ": {
+      "URL": "id=890202294310:497427018&fromISO=DJ",
+      "From_code": 1,
+      "To_code": "4",
+      "Date": "Mon, 17 Jun 1996 14:26:20 +0100",
+      "CC": "3",
+      "Subject": "",
+      "Notes": ""
+   },
+   "EG": {
+      "URL": "id=898021425803:489051968&fromISO=EG",
+      "From_code": 2,
+      "To_code": "7",
+      "Date": "Sun, 31 Oct 1993 18:47:34 -0800 (PST)",
+      "CC": "8",
+      "Subject": "",
+      "Notes": ""
+   },
+   "GQ": {
+      "URL": "id=890202303392:497428453&fromISO=GQ",
+      "From_code": 1,
+      "To_code": "3",
+      "Date": "Mon, 14 Jul 1997 21:56:21 +0100",
+      "CC": "",
+      "Subject": "",
+      "Notes": ""
+   },
+   "ET": {
+      "URL": "id=890202297563:497427124&fromISO=ET",
+      "From_code": 1,
+      "To_code": "3",
+      "Date": "Thu, 28 Nov 1996 00:53:29 +0000",
+      "CC": "",
+      "Subject": "",
+      "Notes": ""
+   },
+   "KE": {
+      "URL": "id=890202304774:497426444&fromISO=KE",
+      "From_code": 3,
+      "To_code": "2,9",
+      "Date": "Tue, 24 Oct 1995 21:23:45 -0800",
+      "CC": "1,3",
+      "Subject": "",
+      "Notes": ""
+   },
+   "LY": {
+      "URL": "id=956161202558:488741086&fromISO=LY",
+      "From_code": 1,
+      "To_code": "4",
+      "Date": "Wed, 22 Mar 2000 16:43:48 -0000",
+      "CC": "3,10",
+      "Subject": "First Ping LY - Libya with Full Internet (2000.03.22)",
+      "Notes": ""
+   },
+   "MG": {
+      "URL": "id=890202308941:497424509&fromISO=MG",
+      "From_code": 1,
+      "To_code": "2,3",
+      "Date": "Thu, 1 Feb 1996 14:53:00 +0000",
+      "CC": "",
+      "Subject": "",
+      "Notes": ""
+   },
+   "MW": {
+      "URL": "id=890202313222:497428446&fromISO=MW",
+      "From_code": 1,
+      "To_code": "4",
+      "Date": "Wed, 2 Jul 1997 22:19:43 +0100",
+      "CC": "3",
+      "Subject": "",
+      "Notes": ""
+   },
+   "ML": {
+      "URL": "id=890202309933:497426779&fromISO=ML",
+      "From_code": 1,
+      "To_code": "4",
+      "Date": "Fri, 17 May 1996 19:13:40 +0100",
+      "CC": "3",
+      "Subject": "",
+      "Notes": ""
+   },
+   "MU": {
+      "URL": "id=890202312509:497424306&fromISO=MU",
+      "From_code": 1,
+      "To_code": "2,3",
+      "Date": "Fri, 26 Jan 1996 12:47:12 +0000",
+      "CC": "",
+      "Subject": "",
+      "Notes": ""
+   },
+   "NA": {
+      "URL": "id=890202315844:497428410&fromISO=NA",
+      "From_code": 1,
+      "To_code": "2,3",
+      "Date": "Tue, 26 Sep 1995 16:13:25 +0100",
+      "CC": "",
+      "Subject": "",
+      "Notes": ""
+   },
+   "NE": {
+      "URL": "id=890202316514:497428627&fromISO=NE",
+      "From_code": 1,
+      "To_code": "3,4",
+      "Date": "Thu, 16 May 1996 16:48:21 +0100",
+      "CC": "",
+      "Subject": "",
+      "Notes": ""
+   },
+   "NG": {
+      "URL": "id=890202317235:497428543&fromISO=NG",
+      "From_code": 3,
+      "To_code": "4",
+      "Date": "Fri, 10 Jan 1997 10:13:49 -0500",
+      "CC": "1,2",
+      "Subject": "",
+      "Notes": ""
+   },
+   "ST": {
+      "URL": "id=949341889279:488977032&fromISO=ST",
+      "From_code": 1,
+      "To_code": "4",
+      "Date": "Sun, 30 Jan 2000 04:36:15 -0000",
+      "CC": "",
+      "Subject": "First Ping ST - St. Tome & Principe with Full Internet (2000.01.29)",
+      "Notes": ""
+   },
+   "SN": {
+      "URL": "id=890202322913:497425616&fromISO=SN",
+      "From_code": 1,
+      "To_code": "3",
+      "Date": "Fri, 1 Sep 1995 15:07:19 +0100",
+      "CC": "2",
+      "Subject": "",
+      "Notes": ""
+   },
+   "SC": {
+      "URL": "id=890202319709:497428477&fromISO=SC",
+      "From_code": 1,
+      "To_code": "4",
+      "Date": "Fri, 15 Nov 1996 20:07:32 +0000",
+      "CC": "3",
+      "Subject": "",
+      "Notes": ""
+   },
+   "ZA": {
+      "URL": "id=896820262105:488982630&fromISO=ZA",
+      "From_code": 2,
+      "To_code": "",
+      "Date": "Tue, 12 Nov 91 0:57:21 PST",
+      "CC": "11,12,13,14,15",
+      "Subject": "",
+      "Notes": ""
+   },
+   "SD": {
+      "URL": "id=890202320365:497428662&fromISO=SD",
+      "From_code": 3,
+      "To_code": "4",
+      "Date": "Sun, 25 May 1997 12:22:40 -0500",
+      "CC": "1,2",
+      "Subject": "",
+      "Notes": ""
+   },
+   "SZ": {
+      "URL": "id=890202323927:497424346&fromISO=SZ",
+      "From_code": 1,
+      "To_code": "2,3",
+      "Date": " Mon, 29 Jan 1996 12:24:45 +0000",
+      "CC": "",
+      "Subject": "",
+      "Notes": ""
+   },
+   "TZ": {
+      "URL": "id=890202327271:497425829&fromISO=TZ",
+      "From_code": 3,
+      "To_code": "4",
+      "Date": "Mon, 26 Aug 96 20:10 PDT",
+      "CC": "",
+      "Subject": "",
+      "Notes": ""
+   },
+   "TG": {
+      "URL": "id=890202325055:497426996&fromISO=TG",
+      "From_code": 3,
+      "To_code": "4,16,17 ",
+      "Date": "Tue, 05 Aug 1997 14:16:44 -0700",
+      "CC": "2,1,6,18",
+      "Subject": "",
+      "Notes": ""
+   }
+}
+var emailContact = {
+   "1": {
+      "Name": "Olivier MJ Crepin-Leblond",
+      "Email": "o.crepin-leblond@ic.ac.uk"
+   },
+   "2": {
+      "Name": "Randy Bush",
+      "Email": "randy@psg.com"
+   },
+   "3": {
+      "Name": "Steven Huter",
+      "Email": "sghuter@psg.com"
+   },
+   "4": {
+      "Name": "Info-Nets",
+      "Email": "info-nets@rg.net"
+   },
+   "5": {
+      "Name": "",
+      "Email": "AFRIK-IT@LISTSERV.HEANET.IE"
+   },
+   "6": {
+      "Name": "",
+      "Email": "ikram@UU.NET"
+   },
+   "7": {
+      "Name": "Nashwa A. Baki",
+      "Email": "NASHWA%EGFRCUVX.BITNET@FRMOP11.CNUSC.FR"
+   },
+   "8": {
+      "Name": "John C. Klensin",
+      "Email": "klensin@infoods.unu.edu"
+   },
+   "9": {
+      "Name": "",
+      "Email": "shem@arcc.or.ke"
+   },
+   "10": {
+      "Name": "",
+      "Email": "sgibbs@guernsey.net"
+   },
+   "11": {
+      "Name": "F.F. Jacot Guillarmod",
+      "Email": "ccfj@quagga.ru.ac.za"
+   },
+   "12": {
+      "Name": "Dave Wilson",
+      "Email": "ccdw@quagga.ru.ac.za"
+   },
+   "13": {
+      "Name": "Alan Barrett",
+      "Email": "barrett@daisy.ee.und.ac.za"
+   },
+   "14": {
+      "Name": "Fred Goldstein",
+      "Email": "fsg@ucthpx.uct.ac.za"
+   },
+   "15": {
+      "Name": "Michael Galassi",
+      "Email": "nerd@percival.rain.com"
+   },
+   "16": {
+      "Name": "",
+      "Email": "adiel@toffa.cafe.tg"
+   },
+   "17": {
+      "Name": "",
+      "Email": "jmnoagbo@toffa.cafe.tg"
+   },
+   "18": {
+      "Name": "",
+      "Email": "sullivad@grn.panamsat.com"
+   }
+}
