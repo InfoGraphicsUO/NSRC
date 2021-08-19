@@ -18,9 +18,12 @@
 
   <!-- slider src -->
   <link href="src/noUiSlider-14.6.3/distribute/nouislider.min.css" rel="stylesheet">
-
-     <!-- slider src -->
     <script src="src/noUiSlider-14.6.3/distribute/nouislider.js"></script>
+      
+    <!-- First Ping and contact data -->  
+    <script src="data/FirstPingData.json"></script> 
+      
+    <!-- CSS -->  
     <style>
     .toolbox {
         bottom: 0px;
@@ -171,6 +174,12 @@ input:checked + .slider:before {
     padding: 3px 8px;
 }
         
+.button {
+     border: 1px solid dimgrey; 
+     color: dimgrey; 
+     background: rgb(250,250,250); 
+}
+        
 /* Rounded sliders */
 .slider.round {
   border-radius: 34px;
@@ -271,7 +280,7 @@ input:checked + .slider:before {
         }
         
         #firstEmails{
-            height: 50%;
+            height: 40%;
         }
         
         #emailBody{
@@ -328,7 +337,7 @@ Connectivity type <label class="switch">
             </ul>
           </span>
 <!--            <img style="align: right;" src="img/legend-F-01.svg" width="150px" id="legendImage">-->
-           <div id = "legendImage"  style="align: right;" ></div>
+           <div id = "legendImage" ></div>
             
         </section>
 
@@ -662,16 +671,7 @@ Connectivity type <label class="switch">
         underseaOutlineLayers[fieldArray[i]] = new carto.layer.Layer(connectivityData, underseaOutlineStyles[fieldArray[i]])
       }
 
-    // var q1_2001 = new carto.layer.Layer(connectivityData, underseaStyles['q1_2001'])
-    // var q2_2003 = new carto.layer.Layer(connectivityData, underseaStyles['q2_2003'])
-    // var q4_2005 = new carto.layer.Layer(connectivityData, underseaStyles['q4_2005'])
-    // var q2_2009 = new carto.layer.Layer(connectivityData, underseaStyles['q2_2009'])
-    // var q3_2009 = new carto.layer.Layer(connectivityData, underseaStyles['q3_2009'])
-    // var q4_2009 = new carto.layer.Layer(connectivityData, underseaStyles['q4_2009'])
-    // var q3_2010 = new carto.layer.Layer(connectivityData, underseaStyles['q3_2010'])
-    // var q4_2010 = new carto.layer.Layer(connectivityData, underseaStyles['q4_2010'])
-
-    //open popup - note featureover is a carto.js function, not a leaflet function.
+    // Hover functions
     var currentHoverFeature = "";
     const popup = L.popup({ closeButton: false });
     labelLayer.on('featureOver', function(featureEvent) {
@@ -903,73 +903,6 @@ Connectivity type <label class="switch">
         document.getElementById("playButton").disabled = false;
     }
         
-
-//    function playUndersea(startVal){
-//      currentLayers = client2.getLayers();
-//
-//      try {    
-//        client2.removeLayers(currentLayers);  
-//        client.removeLayer(cablesAllLayer);   
-//      } catch {
-//          // hides error
-//      }
-//
-//      document.getElementById("playButton").disabled = true;
-//      document.getElementById("fido").checked = false;
-//      document.getElementById("uucp").checked = false;
-//      document.getElementById("tcp").checked = false;
-//      client2.removeLayer(connectivityLayer);
-//      client2.addLayer(cablesDateLayer)
-//      var pastDateStrings = '';
-//
-//
-//      for (let i=startVal;i<fieldArray.length;i++){
-//          setTimeout(function timer() {
-//              var currentDateString = dateArray[i];
-//              var colorString = newCable_color;
-//              var j = i;
-//
-//              while(j>0){
-//                colorString += ', grey';
-//                // var colorString = '';
-//                j--
-//              }
-//            colorString += ', transparent';
-//
-//            if(i>0){
-//
-//                pastDateStrings += dateArray[i-1];
-//                client2.removeLayer(underseaOutlineLayers[fieldArray[i-1]]) // remove the last outlined layer
-//            }
-//
-//             cablesDateSytyle.setContent( `
-//                #layer{
-//                  line-width: 1.5;
-//                  line-color: ramp([date], (`+colorString+`), (`+ currentDateString +`, `+pastDateStrings+`), "=");
-//                }
-//                #layer::labels[date=`+currentDateString+`] {
-//                    text-name: [cablename];
-//                    text-face-name: 'DejaVu Sans Book';
-//                    text-size: 14;
-//                    text-fill: ` + newCable_color + `;
-//                    text-halo-radius: 1;
-//                    text-allow-overlap: false;
-//                    text-placement: line;
-//                    text-vertical-alignment: top;
-//                    text-min-path-length: 3;
-//                    text-min-distance: 10;
-//                  }
-//              `);
-//              
-//              client2.addLayer(underseaLayers[fieldArray[i]])
-//              client2.addLayer(underseaOutlineLayers[fieldArray[i]])
-//              //add label to DOM
-//              document.getElementById("current_quarter").innerHTML = fieldArray[i].replace("_", " ");
-//              console.log(fieldArray[i]) 
-//
-//          }, i * 2000);  
-//      }  
-//    }
 
     function removeLayers(){
         client2.removeLayer(cablesDateLayer);
@@ -1281,16 +1214,7 @@ function setConnectivity(){
       setUndersea(fieldArray.indexOf(values[0]))
     });
 
-    // dateSlider.noUiSlider.on('set',function(values, handle){
-    //     //currentZoom = values[0]
-    //     //zoomed2(parseFloat(currentZoom));//drawYoungPeople(values[0], values[1])
-    //     setUndersea(values[0])
-    //     console.log("slide: " + values[0]);
-    // });
     // *** END TIME SLIDER ***
-            
-  // start with view on timeline
-       // document. toolDisplay
             
             
  // legend SVG
