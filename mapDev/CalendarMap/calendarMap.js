@@ -439,15 +439,15 @@ var sqlCountryEventCount_SQL1 =
 `SELECT CB.cartodb_id, CB.the_geom, ST_Transform(CB.the_geom_webmercator, 54030) as the_geom_webmercator, name_lng, iso_a2, CB.url, CB.regionb` 
 var sqlCountryEventCount_SQLFields = ``
 var sqlCountryEventCount_SQL3 = `, COUNT(*) AS "count"
-FROM country_bound_1 AS CB
-INNER JOIN workshops AS W
-ON LOWER(CB.iso_a2) = LOWER(W.country)`
+FROM country_bound_1 AS CB 
+INNER JOIN workshops AS W 
+ON LOWER(CB.iso_a2) = LOWER(W.country) `
 var sqlCountryEventCount_DATE = "" 
 var sqlCountryEventCount_WHERE = ""
 var sqlCountryEventCount_SQL4 = ` GROUP BY CB.cartodb_id, name_lng, iso_a2`
 
 sqlCountryEventCount = sqlCountryEventCount_SQL1 + sqlCountryEventCount_SQL3 + sqlCountryEventCount_SQL4
-console.log("country event count: " + sqlCountryEventCount)
+// console.log("country event count: " + sqlCountryEventCount) // debugging
 
 var sqlRegionEventCount_SQL1 = 
 `SELECT RB.cartodb_id, RB.the_geom, ST_Transform(RB.the_geom_webmercator, 54030) as the_geom_webmercator, W.region` 
@@ -461,7 +461,7 @@ var sqlRegionEventCount_WHERE = ""
 var sqlRegionEventCount_SQL4 = ` GROUP BY RB.cartodb_id, W.region`
 
 sqlRegionEventCount = sqlRegionEventCount_SQL1 + sqlRegionEventCount_SQL3 + sqlRegionEventCount_SQL4
-console.log("region event count: " + sqlRegionEventCount)
+// console.log("region event count: " + sqlRegionEventCount) // debugging
 
 //    var sqlCity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, name, rank_max, scalerank, adm0cap, labelrank FROM ne_50m_populated_places_simple`
 var sqlOcean = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_ocean`
@@ -891,7 +891,9 @@ countryFillLayer.on('featureOver', function(featureEvent) {
 regionFillLayer.on('featureOver', function(featureEvent) {
     //NEED TO THROTTLE!
 // 		// close previous if entering directly from another country
- 		console.log(featureEvent.data.count)
+    
+// 		console.log(featureEvent.data.count) // debugging
+    
 // 		// if (currentHoverFeature != featureEvent.data.count){
 // 		// 	map.closePopup(popupCountry); 
 // 		// 	currentHoverFeature = featureEvent.data.count;
@@ -1262,20 +1264,14 @@ var regionsLabelLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regio
 // end region background layer  
 regionsLabelLayer.bind('featureOver', function(layer) {
 	$('#map').css('cursor', 'default');
-	console.log("region featureOver")
+	// console.log("region featureOver") // debugging
 });
 // regions chart dataview
 var regionsDatasetForWidget = new carto.source.SQL(sqlActivities);
 var regionsDataview = new carto.dataview.Category(regionsDatasetForWidget, 'region', {
 	limit: 100
 });
-// var numberOfRegions = new carto.dataview.Formula(activityDataset, 'region', {
-// 	operation: carto.operation.COUNT
-// });
 
-// var numberOfRegions = new carto.dataview.Formula(activityDataset, 'region', {
-// 	operation: carto.operation.COUNT
-// });
 
 regionsDataview.on('dataChanged', function(newData) {
 	//console.log("here 7");
@@ -1323,7 +1319,7 @@ function resetLayerQueryR() {
 };
 
 function resetLayerQueryT() {
-	console.log("resetting T");
+	// console.log("resetting T"); // debugging
 	//$('#keyword').val(''); //replace string in search box
 	//calStartDate = null;
 	//calEndDate = null;
@@ -1377,7 +1373,7 @@ function resetLayerQueryA() {
 };
 
 function resetLayerQueryS() { // use the top reset button to reset everything
-	console.log("resetting S");
+	// console.log("resetting S"); // debugging
 	//$('#keyword').val(''); //replace string in search box
 	// reset everything else
 	
@@ -1605,8 +1601,8 @@ if (L.Browser.mobile) { // circle sizes on mobile
 //        }
 //      `);
 var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
-	featureClickColumns: ['title','language1','language2', 'language3', 'other_language', 'city', 'country','url','date_begin'], /*, 'date_end',*/
-	featureOverColumns: ['title','language1','language2', 'language3', 'other_language','city', 'country','url','date_begin','date_end','comment', 'date_label', 'contact_name','contact_email','region','region_secondary'] /*'date_begin', 'date_end',*/
+	/*featureClickColumns: ['title','language1','language2', 'language3', 'other_language', 'city', 'country','url','date_begin'], , 'date_end',*/
+	featureOverColumns: ['title','language1','language2', 'language3', 'other_language', 'location_label', 'country','url','date_begin','date_end','comment', 'date_label', 'contact_name','contact_email','region','region_secondary'] /*'city','date_begin', 'date_end',*/
 });
 //    var highlightLayer = new carto.layer.Layer(activitiesHighlight, activityHighlightStyle);
 //    var leafletHighlightLayer;
@@ -1628,7 +1624,7 @@ function activityDetails(featureEvent) {
 	$("#eventFlag").attr('src', eventFlag);
 	$("#eventTitle").text(data.title);
 	//$("#eventLang").attr('color', getLanguageColor[featureEvent.data.language1]);	
-	$("#eventCity").text(data.city)
+    $("#eventLocationLabel").text(data.location_label)
 	$("#eventComment").text(data.comment)
 	var contactInfo = ''
 	// if(data.contact_name){
@@ -1678,7 +1674,7 @@ activityLayer.on('featureOver', function(featureEvent) {
 	if (currentFeatureID != thisFeatureID){
 		activityDetails(featureEvent);
 		currentFeatureID = thisFeatureID;
-		console.log("event featureOver");
+		// console.log("event featureOver"); // debugging
 	}
 
 });
@@ -1694,7 +1690,7 @@ activityLayer.on('featureOut', function(featureEvent) {
 });
 activityLayer.on('featureClicked', function(featureEvent) {
 	activityDetails(featureEvent.data);
-	console.log("event featureClicked")
+	// console.log("event featureClicked")// debugging
 });
 var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'language1', {
 	limit: 100
@@ -1705,7 +1701,7 @@ var numberOfActivities = new carto.dataview.Formula(activityDataset, 'cartodb_id
 // Activity listeners  // 
 
 numberOfActivities.on('dataChanged', function(newData) {
-	console.log("new event data")
+	// console.log("new event data") // debugging
 	refreshNumberOfActivitiesWidget(newData.result);
 });
 // End Activity listeners // 
@@ -1716,7 +1712,7 @@ var numberOfCountryActivities = new carto.dataview.Formula(countryEventCount, 'c
 });
 
 numberOfCountryActivities.on('dataChanged', function(newData) {
-	console.log("new country data")
+//	console.log("new country data") // debugging
 	refreshNumberOfActivitiesWidget(newData.result);
 });
 //
@@ -1729,28 +1725,10 @@ var numberOfRegionActivities = new carto.dataview.Formula(regionEventCount, 'cou
 });
 
 numberOfRegionActivities.on('dataChanged', function(newData) {
-	console.log("new region data")
+	// console.log("new region data") // debugging
 	refreshNumberOfActivitiesWidget(newData.result);
 });
 //
-
-
-
-// Count functions
-// function eventByCountryCount(country){
-// 	console.log(country)
-
-// 	const countryNameFilter = new carto.filter.Category('country', { eq: country });
-// 	// activityTypesDataview.addFilter(countryNameFilter)
-// 	// console.log(activityTypesDataview)
-
-// 	var localVar = new carto.dataview.Formula(activityDataset, 'country',{
-//      operation: carto.operation.COUNT
-// 	});
-// 	return localVar.operation;
-// };
-
-// end count functions
 
 
 // Widget functions   
@@ -1760,31 +1738,21 @@ var refreshNumberOfActivitiesWidget = function(numActivities) {
 	//console.log("Number = " + numActivities);
 };
 
-// function refreshActivityTypesWidget(activityTypes) {
-// 	//console.log(activityTypes);
-// 	activityTypesChart.series[0].setData(activityTypes, true);
-// };
-// not used?      
-//  function appendLayerQuery(sqlBase, attribute, newItem) {
-//    
-//    //add new item to the selection lists
-//      if (attribute == "region"){ regionSelectionList.push(newItem);}
-//      else if (attribute == "type"){ languageSelectionList.push(newItem);}
-//  };
 
 function runCountryQuery(search = null) {
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
 	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
-	//$("#activity-count-result").text("x");
-
+	
 	// set the new where clause for the country filter
 	var sql = " "
+    var sql0 = ""
+    var sql5 = " "
 	sqlCountryEventCount_WHERE =  " ";
 	sqlCountryEventCount_SQLFields = " "
 
 	if (eventType != "all"){
 		sql = " WHERE "
-		console.log("eventtype "+ eventType) // for anything but all
+		// console.log("eventtype "+ eventType) // for anything but all // debugging
 		if (eventType == "remote") {
 			sqlCountryEventCount_SQLFields += ", remote"    // add it to the query list
 			sql = sql + " remote = 1";
@@ -1816,9 +1784,15 @@ function runCountryQuery(search = null) {
 		} else if (regionSelectionList.length == 0 && languageSelectionList.length > 0) {
 			sqlCountryEventCount_SQLFields +=  ", language1 "  // add it to the query list
 			sql = sql + "(" + buildLanguageQuery() + ") ";
+            // wrap result in another SELECT to sum count
+            sql0 = "SELECT cartodb_id, the_geom, the_geom_webmercator, name_lng,  result.iso_a2, result.url, sum(count) AS count FROM ("
+            sql5 = " ) AS result GROUP BY result.name_lng, result.iso_a2, result.url, cartodb_id, the_geom, the_geom_webmercator";
 		} else if (regionSelectionList.length > 0 && languageSelectionList.length > 0) {
 			sqlCountryEventCount_SQLFields +=  ", W.region, language1 "  // add it to the query list
 			sql = sql + buildRegionQuery() + " AND (" + buildLanguageQuery()+") ";
+            // wrap result in another SELECT to sum count
+            sql0 = "SELECT cartodb_id, the_geom, the_geom_webmercator, name_lng,  result.iso_a2, result.url, sum(count) AS count FROM ("
+            sql5 = " ) AS result GROUP BY result.name_lng, result.iso_a2, result.url, cartodb_id, the_geom, the_geom_webmercator";
 		}
 	}
 
@@ -1826,7 +1800,7 @@ function runCountryQuery(search = null) {
 
 
 	sqlCountryEventCount_WHERE = sql;
-	console.log("Where clause "+ sqlCountryEventCount_WHERE) // debug
+	// console.log("Where clause "+ sqlCountryEventCount_WHERE) // debugging
 
 	// var sqlCountryEventCount_DATE = "AND date_begin < '2010-01-01' "
 
@@ -1845,7 +1819,7 @@ function runCountryQuery(search = null) {
         
         //replace string in search box
 		sqlCountryEventCount_WHERE = buildTextSearch(sqlCountryEventCount_WHERE, search)
-		console.log("where: " + sqlCountryEventCount_WHERE)
+		// console.log("where: " + sqlCountryEventCount_WHERE) // debugging
 		//var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_12_04_2018 ";
 //		var queryStart = "SELECT ST_Extent(the_geom) FROM  workshops";
 //		var queryEnd = sqlCountryEventCount_WHERE.substring(sqlCountryEventCount_WHERE.indexOf("WHERE")); // cut everything up to where from the query
@@ -1860,16 +1834,18 @@ function runCountryQuery(search = null) {
 		});
     }
 	
-	sqlCountryEventCount = 
+	sqlCountryEventCount =
+    sql0 +
 	sqlCountryEventCount_SQL1 + 
 	sqlCountryEventCount_SQLFields + 
 	sqlCountryEventCount_SQL3 +
 	sqlCountryEventCount_DATE + sqlCountryEventCount_WHERE 
 	+ sqlCountryEventCount_SQL4+
-	sqlCountryEventCount_SQLFields; 
+	sqlCountryEventCount_SQLFields+
+    sql5; 
 
     
-	console.log(sqlCountryEventCount);
+	console.log(sqlCountryEventCount); // debugging
 	countryEventCount.setQuery(sqlCountryEventCount);
 }
 
@@ -1880,12 +1856,14 @@ function runRegionQuery(search = null) {
 
 	// set the new where clause for the Region filter
 	var sql = " "
+    var sql0 = ""
+    var sql5 = " "
 	sqlRegionEventCount_WHERE =  " ";
 	sqlRegionEventCount_SQLFields = " "
 
 	if (eventType != "all"){
 		sql = " WHERE "
-		console.log("eventtype "+ eventType) // for anything but all
+//		console.log("eventtype "+ eventType) // for anything but all // debugging
 		if (eventType == "remote") {
 			sqlRegionEventCount_SQLFields += ", remote"    // add it to the query list
 			sql = sql + " remote = 1";
@@ -1915,11 +1893,20 @@ function runRegionQuery(search = null) {
 			//sqlRegionEventCount_SQLFields +=  ", W.region "  // don't need region already in list
 			sql = sql + buildRegionQuery();
 		} else if (regionSelectionList.length == 0 && languageSelectionList.length > 0) {
-			sqlRegionEventCount_SQLFields +=  ", language1 "  // add it to the query list
+            // no selected regions, some selected languages
+			sqlRegionEventCount_SQLFields +=  ", language1"  // add it to the query list
+            // wrap result in another SELECT to sum count
+            sql0 = "SELECT cartodb_id, the_geom, the_geom_webmercator, region ,sum(count) AS count FROM ("
+            sql5 = ") AS result GROUP BY result.region, cartodb_id, the_geom, the_geom_webmercator";
+            
 			sql = sql + "(" + buildLanguageQuery() + ") ";
 		} else if (regionSelectionList.length > 0 && languageSelectionList.length > 0) {
+            // selected regions and languages
 			sqlRegionEventCount_SQLFields +=  ", language1 "  // add it to the query list // no region - already in list
-			sql = sql + buildRegionQuery() + " AND (" + buildLanguageQuery()+") ";
+            sql = sql + buildRegionQuery() + " AND (" + buildLanguageQuery()+") ";
+            // wrap result in another SELECT to sum count
+            sql0 = "SELECT cartodb_id, the_geom, the_geom_webmercator, region ,sum(count) AS count FROM ("
+            sql5 = ") AS result GROUP BY result.region, cartodb_id, the_geom, the_geom_webmercator";
 		}
 	}
 
@@ -1927,32 +1914,28 @@ function runRegionQuery(search = null) {
 
 
 	sqlRegionEventCount_WHERE = sql;
-	console.log("Where clause "+ sqlRegionEventCount_WHERE) // debug
+//	console.log("Where clause "+ sqlRegionEventCount_WHERE) // debugging
 
 	// var sqlRegionEventCount_DATE = "AND date_begin < '2010-01-01' "
 
 		// if there are start and end dates to date into account:
 	if (calStartDate != null || calEndDate != null) {
-		//if (regionSelectionList.length == 0 && languageSelectionList.length == 0) {
-		// 	sql = sql + " WHERE " + buildTimeQuery(); // If there are only date filters add a WHERE
-		// } else {
-			sqlRegionEventCount_DATE = " AND " +  buildTimeQuery(); // if there region or type filters, add an AND
-		// }
+        sqlRegionEventCount_DATE = " AND " +  buildTimeQuery(); // if there region or type 
 		// console.log(sql);
 	}
 
-
 	
 	sqlRegionEventCount = 
+    sql0 +
 	sqlRegionEventCount_SQL1 + 
 	sqlRegionEventCount_SQLFields + 
 	sqlRegionEventCount_SQL3 +
 	sqlRegionEventCount_DATE + sqlRegionEventCount_WHERE 
 	+ sqlRegionEventCount_SQL4+
-	sqlRegionEventCount_SQLFields; 
+	sqlRegionEventCount_SQLFields
+    + sql5; 
 	
-
-	console.log(sqlRegionEventCount);
+	console.log(sqlRegionEventCount); // debugging
 	regionEventCount.setQuery(sqlRegionEventCount);
 }
 
@@ -1986,7 +1969,7 @@ function runLayerQuery(search = null) {
 	}
 
 	if (eventType != "all"){
-		console.log("eventtype "+ eventType) // for remote 
+		// console.log("eventtype "+ eventType) // for remote // debugging
 		if (eventType == "remote") {
 			sql = sql + " AND remote = 1";
 		} else if (eventType == "location_tbd") {
@@ -2004,8 +1987,7 @@ function runLayerQuery(search = null) {
         
         //replace string in search box
 		sql = buildTextSearch(sql, search)
-		console.log(sql)
-		//var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_12_04_2018 ";
+		// console.log(sql) // debugging
 		var queryStart = "SELECT ST_Extent(the_geom) FROM  workshops";
 		var queryEnd = sql.substring(sql.indexOf("WHERE")); // cut everything up to where from the query
 		var queryExtent = ") SELECT ST_Extent(the_geom) FROM x"
@@ -2018,7 +2000,7 @@ function runLayerQuery(search = null) {
 			}
 		});
 	}
-	console.log(sql);
+	console.log(sql+ sqlActivities2); // debugging
 	activityDataset.setQuery(sql + sqlActivities2);
 };
 
@@ -2207,7 +2189,7 @@ function parseExtent(extent) {
     // report zoom changes for debugging
     map.on("zoomend", function(){
        zoomLev = map.getZoom();
-       console.log(zoomLev);
+       // console.log(zoomLev); // debugging
    });
 
 
@@ -2300,7 +2282,7 @@ function updateLanguageFilter(){
                 
 
 	//var datastring = $("#language_switch").serializeArray();
-	console.log(languageSelectionList)
+	// console.log(languageSelectionList) // debugging
 	if(agType == "city" ){
 			runLayerQuery(); // run the activity layer query 
 		} else if(agType == "country" ){
@@ -2316,7 +2298,7 @@ resetLayerQueryL();
 
 function updateIPValue(){
 	eventType = $('input[name="virtual_switch"]:checked').val();
-	console.log(eventType)
+	// console.log(eventType) // debugging
 	if(eventType == "inPerson"){
 		// if event is "in person" enable the streaming box
         $('input[id="streamingCB"]').prop('disabled', false);
@@ -2337,7 +2319,7 @@ function updateIPValue(){
 
 function updateAgValue(){
 	agType = $('input[name="aggregation_switch"]:checked').val();
-	console.log(agType)
+	// console.log(agType) // debugging
     $('#keyword').val(''); //replace string in search box
 	if(agType == "city" ){
 		runLayerQuery(); // run the activity layer query 
