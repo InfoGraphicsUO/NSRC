@@ -367,6 +367,7 @@ Connectivity type <label class="switch">
             
             <div><label>From: </label><span id="firstEmailFrom"></span></div>
             <div><label>To:</label><span id="firstEmailTo"></span></div>
+            <div><label>CC:</label><span id="firstEmailCC"></span></div>
             <div><label>Date: </label><span id="firstEmailDate"></span></div>
             <div><label>Subject: </label><span id="firstEmailSubject"></span></div>
             <hr><div><span id="firstEmailText"></span></div>
@@ -595,7 +596,7 @@ Connectivity type <label class="switch">
       }
    
     var  underseaOutlineStyleString = `#layer {   
-          line-width: 1.5;
+          line-width: 2.0;
         line-color: ` + newCable_color + `;
         }`     
 
@@ -695,11 +696,16 @@ Connectivity type <label class="switch">
                var emailToList = pingData[country_ISO].To_code.split(",");
                emailToList = emailToList.map(val => " "+ emailContact[val].Name + " &lt;" + emailContact[val].Email +"&gt;");
                
+               // parse email CC list and get contact name and email
+               var emailCCList = pingData[country_ISO].CC.split(",");
+               emailCCList = emailCCList.map(val => " "+ emailContact[val].Name + " &lt;" + emailContact[val].Email +"&gt;");
+               
                
                // set email related spans 
                document.getElementById("firstEmailLink").href = 'https://nsrc.org/db/lookup/report.php?' + pingData[country_ISO].URL
                document.getElementById("firstEmailLink").innerHTML = 'external link'
                document.getElementById("firstEmailFrom").innerHTML = emailFrom;
+               document.getElementById("firstEmailCC").innerHTML = emailCCList;
                document.getElementById("firstEmailTo").innerHTML = emailToList;
                document.getElementById("firstEmailDate").innerHTML = pingData[country_ISO].Date;
                document.getElementById("firstEmailSubject").innerHTML = pingData[country_ISO].Subject;
@@ -710,6 +716,7 @@ Connectivity type <label class="switch">
                document.getElementById("firstEmailLink").innerHTML = "";
                document.getElementById("firstEmailFrom").innerHTML = "";
                document.getElementById("firstEmailTo").innerHTML = "";
+               document.getElementById("firstEmailCC").innerHTML = "";
                document.getElementById("firstEmailDate").innerHTML ="";
                document.getElementById("firstEmailSubject").innerHTML ="";
                document.getElementById("firstEmailText").innerHTML = "";
@@ -722,7 +729,7 @@ Connectivity type <label class="switch">
     });
 
     // undersea cable lines SQL begin
-    var sqlCables = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, slug, region, date, cablename FROM submarinecables_africa ORDER BY date DESC`
+    var sqlCables = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, slug, region, date, cablename FROM submarinecables_africa ORDER BY date ASC`
     /// undersea cable SQL end
     
 
@@ -765,7 +772,7 @@ Connectivity type <label class="switch">
     });
 
     // end undersea cables
-    client.addLayers([regionsLayer, oceanLayer, borderLayer,cablesAllLayer]);
+    client.addLayers([regionsLayer, oceanLayer, cablesAllLayer, borderLayer,]);
     client.getLeafletLayer().addTo(map);
 
     client2.addLayer(connectivityLayer);
@@ -821,7 +828,7 @@ Connectivity type <label class="switch">
 
       cablesDateSytyle.setContent( `
           #layer{
-            line-width: 1.5;
+            line-width: ramp([date], (3.0,1.0), (`+ currentDateString +`), "=");
             line-color: ramp([date], (`+colorString+`), (`+ currentDateString +`, `+pastDateStrings+`), "=");
           }
           #layer::labels[date=`+currentDateString+`] {
