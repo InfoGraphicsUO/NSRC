@@ -322,18 +322,26 @@ Connectivity type <label class="switch">
           <span id="controls" style="float: left;">
             <ul>
               <li onclick="setConnectivity()">
-                <input type="checkbox" name="source" checked id="fido">
-                <label for="spain">FIDO</label>
+                <input type="checkbox" name="source" id="fido">
+                <label>FIDO</label>
               </li>
               <li onclick="setConnectivity()">
                 <input type="checkbox" name="source" id="uucp">
-                <label for="all">UUCP</label>
+                <label>UUCP</label>
               </li>
               <li onclick="setConnectivity()">
-                <input type="checkbox" name="source" id="tcp">
-                <label for="europe">TCP IP</label>
+                <input type="checkbox" name="source" checked id="tcp">
+                <label>TCP IP</label>
               </li>
 
+            </ul>
+          </span>
+          <span id="controls" style="float: left;">
+            <ul>
+              <li onclick="setDNSSec()">
+                <input type="checkbox" name="DNS" checked id="DNS">
+                <label>DNS Security enabled</label>
+              </li>
             </ul>
           </span>
 <!--            <img style="align: right;" src="img/legend-F-01.svg" width="150px" id="legendImage">-->
@@ -345,22 +353,25 @@ Connectivity type <label class="switch">
         <section id="countryAndConnectivityPopup" style="clear: both;">
          <div class="separator"></div>
 
-         <div id="countryAndConnectivity" style="clear: both;text-align: center">
+         <div><span id="countryPopup" style="font-weight: bold;"> Hover over countries </span></div><br>
+         <div id="countryAndConnectivity" style="float: left;text-align: left">
             
-              <div><label> </label><span id="countryPopup" style="font-weight: bold;"> Hover over countries </span></div><br>
-              <div style="text-align: left">Connectivity dates
+              
+              <div style="text-align: left; font-weight: bold;">Connectivity dates</div>
               <div style="padding-left:5px;"><label>FIDO: </label><span id="fidoPopup"> </span></div>
               <div style="padding-left:5px;"><label>UUCP: </label><span id="uucpPopup"> </span></div>
               <div style="padding-left:5px;"><label>TCP/IP: </label><span id="tcpPopup"> </span></div>
-             </div>
+             
           </div>
+            <div style="padding-left:15px; float: left;;"><label style="font-weight: bold;">DNS Sec: </label><span id="dnsPopup"> </span><br>
+            </div>
+            
           
         </section>
 <!-- First emails to each country -->
 
-        <section id="firstEmails" style="clear: both;">
-          <div class="separator"></div>
-          <b>First email</b>&nbsp;<a href="#" id='firstEmailLink' target="_blank" title="Open event page in a new tab">
+        <section id="firstEmails" style="clear: both; padding-top: 5px;">
+          <b>First email</b>&nbsp;<a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab">
             </a>
           
           <div id="emailBody">
@@ -535,7 +546,7 @@ Connectivity type <label class="switch">
 
 
     // SQL connectivity start
-      var sqlConnectivity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, country, aff_iso, iso_a2, cctld, dns_name, uucp, tcp_ip, fido, hascable`;
+      var sqlConnectivity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, country, aff_iso, iso_a2, cctld, dns_name, uucp, tcp_ip, fido, hascable, dnssec`;
 
       fieldArray.forEach(function (item, index) {
         sqlConnectivity += ',' + item;
@@ -550,8 +561,8 @@ Connectivity type <label class="switch">
 // polygon-fill:  ramp([fido], (transparent, #00CCAA), (0), "<");
 // [fido != null ]#layer 
       var connectivityStyle = new  carto.style.CartoCSS(`
-        #fido[fido != null ]  {   
-          polygon-fill:  ` + FIDO_color + `;
+        #tcp_ip[tcp_ip != null ]  {   
+          polygon-fill:  ` + TCP_color + `;
           polygon-opacity: 1.0;
           line-width: 1.5;
           line-color: #FFF;
@@ -571,14 +582,16 @@ Connectivity type <label class="switch">
         #layer::labels{
                 text-name: [aff_iso];
                 text-face-name: "Lato Bold";
-                text-fill: white;
+                text-fill: ramp([dnssec], (green, white), ("TRUE"), =);
         }
-    `);
+    `); // text-fill: white;
+        
 
   
     var borderLayer = new carto.layer.Layer(connectivityData, borderStyle)
+//    var DNSSecLayer = new carto.layer.Layer(connectivityData, DNSSecStyle)
     var labelLayer = new carto.layer.Layer(connectivityData, labelStyle,{
-      featureOverColumns: ['country','uucp','fido','tcp_ip','dns_name','iso_a2']
+      featureOverColumns: ['country','uucp','fido','tcp_ip','dns_name','iso_a2','dnssec']
     });
 
     underseaStyleString = `#layer {   
@@ -628,7 +641,7 @@ Connectivity type <label class="switch">
     //    [q4_2010 != null ]` + underseaStyleString);
 
     var connectivityLayer = new carto.layer.Layer(connectivityData, connectivityStyle,{
-      featureOverColumns: ['country','uucp','fido','tcp_ip','dns_name','iso_a2']
+      featureOverColumns: ['country','uucp','fido','tcp_ip','dns_name','iso_a2','dnssec']
     });
 
    
@@ -654,6 +667,17 @@ Connectivity type <label class="switch">
     connectivityLayer.on('featureOver', function(featureEvent) {
         populateCountryPopup(featureEvent);
     });
+        
+    labelLayer.on('featureOut', function(featureEvent) {
+        clearCountryPopup()
+    });
+    connectivityLayer.on('featureOut', function(featureEvent) {
+        clearCountryPopup()
+    });
+        
+    function clearCountryPopup(){
+        
+    }
 
     function populateCountryPopup(featureEvent){
         //console.log(featureEvent);
@@ -665,6 +689,7 @@ Connectivity type <label class="switch">
           var fido = (featureEvent.data.fido == null ? "" : featureEvent.data.fido);
           var uucp = (featureEvent.data.uucp == null ? "" : featureEvent.data.uucp);
           var tcp_ip = (featureEvent.data.tcp_ip == null ? "" : featureEvent.data.tcp_ip);
+          var dns_sec = (featureEvent.data.dnssec == "TRUE" ? "Enabled" : "");
           var country_ISO = featureEvent.data.iso_a2.toUpperCase(); 
            
           var popupContent = "<img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'><br><b>"+featureEvent.data.country + "</b><br><br>"
@@ -679,10 +704,13 @@ Connectivity type <label class="switch">
 //          }
         
             // set Country details   
-            document.getElementById("countryPopup").innerHTML = "<img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + "</b><br>"
+            document.getElementById("countryPopup").innerHTML = "<a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + "</b><br></a>"
+              
+            document.getElementById("connectivityLink").href = 'https://nsrc.org/db/lookup/country.php?ISO=' + country_ISO
             document.getElementById("fidoPopup").innerHTML = fido;
             document.getElementById("uucpPopup").innerHTML = uucp;
             document.getElementById("tcpPopup").innerHTML = tcp_ip;
+            document.getElementById("dnsPopup").innerHTML = dns_sec;
            
 
            // set first email data if it exists
@@ -700,19 +728,26 @@ Connectivity type <label class="switch">
                var emailCCList = pingData[country_ISO].CC.split(",");
                emailCCList = emailCCList.map(val => " "+ emailContact[val].Name + " &lt;" + emailContact[val].Email +"&gt;");
                
+               // email body text if it exists
+//               var emailBody = (emailBodyData[country_ISO].text == undefined ? "undefined": "defined");
+               var emailBody = (typeof emailBodyData[country_ISO] === "undefined"
+ ? "Email body": emailBodyData[country_ISO].text);
+//               var emailBody =  "Email Body";
                
                // set email related spans 
                document.getElementById("firstEmailLink").href = 'https://nsrc.org/db/lookup/report.php?' + pingData[country_ISO].URL
                document.getElementById("firstEmailLink").innerHTML = 'external link'
+//               document.getElementById("connectivityLink").innerHTML = 'connectivity page'
                document.getElementById("firstEmailFrom").innerHTML = emailFrom;
                document.getElementById("firstEmailCC").innerHTML = emailCCList;
                document.getElementById("firstEmailTo").innerHTML = emailToList;
                document.getElementById("firstEmailDate").innerHTML = pingData[country_ISO].Date;
                document.getElementById("firstEmailSubject").innerHTML = pingData[country_ISO].Subject;
-               document.getElementById("firstEmailText").innerHTML = "Body Text";
+               document.getElementById("firstEmailText").innerHTML = emailBody;
            } else {
                 // set email related spans 
                document.getElementById("firstEmailLink").href = "";
+               document.getElementById("firstConnectivity").href = "";
                document.getElementById("firstEmailLink").innerHTML = "";
                document.getElementById("firstEmailFrom").innerHTML = "";
                document.getElementById("firstEmailTo").innerHTML = "";
@@ -724,9 +759,10 @@ Connectivity type <label class="switch">
        }
     }
 
-    labelLayer.on('featureOut', function(featureEvent) {
-        map.closePopup(popup); currentHoverFeature = "";
-    });
+//    labelLayer.on('featureOut', function(featureEvent) {
+////        map.closePopup(popup); currentHoverFeature = "";
+//        
+//    });
 
     // undersea cable lines SQL begin
     var sqlCables = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, slug, region, date, cablename FROM submarinecables_africa ORDER BY date ASC`
@@ -769,6 +805,10 @@ Connectivity type <label class="switch">
         if (!popup.isOpen()){ 
             popup.openOn(map);
         }
+    });
+    
+    cablesAllLayer.on('featureOut', function(featureEvent){
+        map.closePopup(popup)
     });
 
     // end undersea cables
@@ -916,7 +956,25 @@ Connectivity type <label class="switch">
         document.getElementById("playButton").disabled = false;
     }
 
-   
+    function setDNSSec(){
+        if(document.getElementById("DNS").checked == true){
+            
+            styleString = `#layer::labels{
+                text-name: [aff_iso];
+                text-face-name: "Lato Bold";
+                text-fill: ramp([dnssec], (green, white), ("TRUE"), =);
+            }`  
+        } else {
+            styleString = `#layer::labels{
+                text-name: [aff_iso];
+                text-face-name: "Lato Bold";
+                text-fill: white;
+            }` 
+        }
+        
+        labelStyle.setContent(styleString);
+        
+    }
     function setConnectivity(){
     var connectivityString = ''
     
@@ -1234,9 +1292,9 @@ Connectivity type <label class="switch">
         d3.selectAll("#TU-text").style("fill", TU_color);
         d3.selectAll("#FU-text").style("fill", FU_color);
         d3.selectAll("#FT-text").style("fill", FT_color);
-        d3.selectAll("#FIDO-area").style("fill", FIDO_color);
+        d3.selectAll("#FIDO-area").style("fill", "transparent");
         d3.selectAll("#UUCP-area").style("fill", "transparent");
-        d3.selectAll("#TCP-area").style("fill", "transparent"); 
+        d3.selectAll("#TCP-area").style("fill", TCP_color); 
         d3.selectAll("#TU-area").style("fill", "transparent");
         d3.selectAll("#FU-area").style("fill", "transparent");
         d3.selectAll("#FT-area").style("fill", "transparent");
