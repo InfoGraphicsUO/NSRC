@@ -52,7 +52,8 @@
 
        /*** Slider ***/
         #dateSlider {
-        width: 250px;
+        height: 300px;
+            width 10px;
         /*margin: 100px auto;*/
             display:inline-block;
         }
@@ -80,7 +81,7 @@
         padding: 0;
         /*  position: absolute;*/
         text-align: left;
-        width: 18.5px;
+/*        width: 18.5px;*/
         z-index: 2;
         }
         /*.noUi-horizontal .noUi-base .noUi-handle {
@@ -105,12 +106,14 @@
         background-color: darkgrey;
         z-index: 3;
         }
+/*
         .noUi-base .noUi-handle::before {
         display: none;
         }
         .noUi-base .noUi-handle::after {
         display: none;
         }
+*/
 
 /***   End slider ***/
         
@@ -345,7 +348,7 @@ Connectivity type <label class="switch">
             </ul>
           </span>
 <!--            <img style="align: right;" src="img/legend-F-01.svg" width="150px" id="legendImage">-->
-           <div id = "legendImage" ></div>
+           <div id = "legendImage" title="Responsive legend displays colors in currently selected connectivity types." ></div>
             
         </section>
 
@@ -704,7 +707,7 @@ Connectivity type <label class="switch">
 //          }
         
             // set Country details   
-            document.getElementById("countryPopup").innerHTML = "<a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + "</b><br></a>"
+            document.getElementById("countryPopup").innerHTML = "<a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b><br></a>"
               
             document.getElementById("connectivityLink").href = 'https://nsrc.org/db/lookup/country.php?ISO=' + country_ISO
             document.getElementById("fidoPopup").innerHTML = fido;
@@ -1079,6 +1082,7 @@ Connectivity type <label class="switch">
          // FIDO and TCP
          if (document.getElementById("fido").checked == true && document.getElementById("tcp").checked == true){
             d3.selectAll("#UUCP-area").style("fill", "transparent");
+             d3.selectAll("#UUCP-area").attr("title", "UUCP color");
             d3.selectAll("#FIDO-area").style("fill", FIDO_color);
             d3.selectAll("#TCP-area").style("fill", TCP_color);
             d3.selectAll("#TU-area").style("fill", "transparent");
@@ -1248,10 +1252,16 @@ Connectivity type <label class="switch">
   noUiSlider.create(dateSlider, {
       start: [0.0],
       tooltips: [true],
+      orientation: 'vertical',
       step: 1,
       range: {
         'min': 0,
         'max': fieldArray.length-1
+      },
+      pips: {
+        mode: 'positions',
+        values: fieldArray,
+        density: 6
       },
       format: { //integer values only
           //'from' the formatted value.
