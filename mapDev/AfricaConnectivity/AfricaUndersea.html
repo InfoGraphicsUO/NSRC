@@ -321,7 +321,7 @@ input:checked + .slider:before {
 <!--        <section id="connectivityTools">-->
           <p class="description open-sans"><!-- Rounded switch -->
 Connectivity type <label class="switch">
-  <input id="toolDisplay" type="checkbox" onClick=toggleTools()>
+  <input id="timelineDisplay" type="checkbox" onClick=toggleTools()>
   <span class="slider round"></span>
 </label> Cable timeline
             </p>
@@ -1237,7 +1237,7 @@ Connectivity type <label class="switch">
         
     // *** Tool toggle *** //
     function toggleTools(){
-        if (document.getElementById('toolDisplay').checked == true){
+        if (document.getElementById('timelineDisplay').checked == true){
             // cable time view
             document.getElementById('timeTools').style.display = "block"
             document.getElementById('connectivityTools').style.display = "none"
