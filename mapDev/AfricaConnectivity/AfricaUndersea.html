@@ -190,7 +190,7 @@ input:checked + .slider:before {
      color: dimgrey; 
      background: rgb(250,250,250); 
 }
-        
+
 /* Rounded sliders */
 .slider.round {
   border-radius: 34px;
@@ -316,8 +316,8 @@ input:checked + .slider:before {
       <span class="toolbox open-sans">
       <div class="box">
         <header>
-          <h1>Africa Internet Connectivity <span id="current_quarter"></span></h1>
-        </header>
+          <h1><span id="mapTitle">Africa Internet Protocol History</span> <span id="current_quarter"></span></h1>
+        </header>   
 <!--        <section id="connectivityTools">-->
           <p class="description open-sans"><!-- Rounded switch -->
 Connectivity type <label class="switch">
@@ -681,7 +681,7 @@ Connectivity type <label class="switch">
     labelLayer.on('featureOver', function(featureEvent) { 
         
         if (currentHoverFeature != featureEvent.data.country){
-            console.log(featureEvent.data.country)
+            //console.log(featureEvent.data.country)
             currentHoverFeature = featureEvent.data.country;
             document.getElementById("map").style.cursor = "pointer";
         }
@@ -689,7 +689,7 @@ Connectivity type <label class="switch">
         
     connectivityLayer.on('featureOver', function(featureEvent) {
         if (currentHoverFeature != featureEvent.data.country){
-            console.log(featureEvent.data.country)
+            //console.log(featureEvent.data.country)
             currentHoverFeature = featureEvent.data.country;
             document.getElementById("map").style.cursor = "pointer";
         }
@@ -1243,6 +1243,14 @@ Connectivity type <label class="switch">
             document.getElementById('connectivityTools').style.display = "none"
             document.getElementById('firstEmails').style.display = "none"
             document.getElementById('countryAndConnectivityPopup').style.display = "none"
+            document.getElementById('mapTitle').innerHTML = "Africa Undersea Cable History"
+            // Set labels white
+            styleString = `#layer::labels{
+                text-name: [aff_iso];
+                text-face-name: "Lato Bold";
+                text-fill: white;
+            }` 
+            labelStyle.setContent(styleString);
             
              currentLayers = client2.getLayers();
             try {    
@@ -1259,9 +1267,11 @@ Connectivity type <label class="switch">
             // connectivity view
         document.getElementById('connectivityTools').style.display = "block"
             document.getElementById('timeTools').style.display = "none"
-            document.getElementById("current_quarter").innerHTML = ""
+            document.getElementById('mapTitle').innerHTML = "Africa Internet Protocol History"
             document.getElementById('firstEmails').style.display = "block"
             document.getElementById('countryAndConnectivityPopup').style.display = "block"
+            //Set labels white and green again
+            setDNSSec();
       
             currentLayers = client2.getLayers();
             try {    
