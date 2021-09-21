@@ -662,21 +662,21 @@ Connectivity type <label class="switch">
       }
 
     // Hover functions
-    var currentHoverFeature = "";
+    var currentClickFeature = "";
     const popup = L.popup({ closeButton: false });
     labelLayer.on('featureOver', function(featureEvent) {        
         populateCountryPopup(featureEvent);
     });
-    connectivityLayer.on('featureOver', function(featureEvent) {
+    connectivityLayer.on('featureClicked', function(featureEvent) {
         populateCountryPopup(featureEvent);
     });
         
-    labelLayer.on('featureOut', function(featureEvent) {
-        clearCountryPopup()
-    });
-    connectivityLayer.on('featureOut', function(featureEvent) {
-        clearCountryPopup()
-    });
+//    labelLayer.on('featureOut', function(featureEvent) {
+//        clearCountryPopup()
+//    });
+//    connectivityLayer.on('featureOut', function(featureEvent) {
+//        clearCountryPopup()
+//    });
         
     function clearCountryPopup(){
         
@@ -686,9 +686,9 @@ Connectivity type <label class="switch">
         //console.log(featureEvent);
 
        // only set if entering a new country 
-       if (currentHoverFeature != featureEvent.data.country){
+       if (currentClickFeature != featureEvent.data.country){
          // map.closePopup(popup); 
-          currentHoverFeature = featureEvent.data.country;
+          currentClickFeature = featureEvent.data.country;
           var fido = (featureEvent.data.fido == null ? "" : featureEvent.data.fido);
           var uucp = (featureEvent.data.uucp == null ? "" : featureEvent.data.uucp);
           var tcp_ip = (featureEvent.data.tcp_ip == null ? "" : featureEvent.data.tcp_ip);
@@ -749,8 +749,8 @@ Connectivity type <label class="switch">
                document.getElementById("firstEmailText").innerHTML = emailBody;
            } else {
                 // set email related spans 
-               document.getElementById("firstEmailLink").href = "";
-               document.getElementById("firstConnectivity").href = "";
+//               document.getElementById("firstEmailLink").href = "";
+//               document.getElementById("firstConnectivity").href = "";
                document.getElementById("firstEmailLink").innerHTML = "";
                document.getElementById("firstEmailFrom").innerHTML = "";
                document.getElementById("firstEmailTo").innerHTML = "";
@@ -763,7 +763,7 @@ Connectivity type <label class="switch">
     }
 
 //    labelLayer.on('featureOut', function(featureEvent) {
-////        map.closePopup(popup); currentHoverFeature = "";
+////        map.closePopup(popup); currentClickFeature = "";
 //        
 //    });
 
@@ -815,7 +815,7 @@ Connectivity type <label class="switch">
     });
 
     // end undersea cables
-    client.addLayers([regionsLayer, oceanLayer, cablesAllLayer, borderLayer,]);
+    client.addLayers([regionsLayer, oceanLayer, borderLayer]);
     client.getLeafletLayer().addTo(map);
 
     client2.addLayer(connectivityLayer);
@@ -951,7 +951,7 @@ Connectivity type <label class="switch">
 
     function removeLayers(){
         client2.removeLayer(cablesDateLayer);
-        client2.addLayers([connectivityLayer,cablesAllLayer]);
+        client2.addLayer([connectivityLayer]);
         document.getElementById("current_quarter").innerHTML = "";
         for (var i=0;i<fieldArray.length;i++){
               client2.removeLayers([underseaLayers[fieldArray[i]], underseaOutlineLayers[fieldArray[i]]])
@@ -1210,7 +1210,7 @@ Connectivity type <label class="switch">
              currentLayers = client2.getLayers();
             try {    
                 client2.removeLayers(currentLayers);  
-                client.removeLayer(cablesAllLayer);   
+//                client.removeLayer(cablesAllLayer);   
             } catch {
             // hides error
             }
@@ -1233,7 +1233,7 @@ Connectivity type <label class="switch">
             } catch {
             // hides error
             }
-            client2.addLayers([cablesAllLayer,connectivityLayer])
+            client2.addLayer(connectivityLayer)
         }
     } 
         
