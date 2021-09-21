@@ -60,14 +60,20 @@
         .noUi-connect {
         background: #3F3418; /*change to notblack*/
         }
+/*
         .noUi-target .noUi-ltr .noUi-horizontal{
         height: 20px;
+        }
+*/
+        .noUi-vertical{
+            width: 10px;
         }
 
         .noUi-tooltip{
         font-size: 12px;
         font-weight: bold;
-        padding-bottom: 0;
+        padding-bottom: 100%;
+        padding-left: 125%;
         background: transparent;
         border: none;
         }
@@ -77,11 +83,11 @@
         box-shadow: none;
         font-size: 12px;
         /*circle height*/
-        height: 15px;
+        height: 10px;
         padding: 0;
-        /*  position: absolute;*/
-        text-align: left;
-/*        width: 18.5px;*/
+          position: absolute;
+/*        text-align: left;*/
+        width: 20px;
         z-index: 2;
         }
         /*.noUi-horizontal .noUi-base .noUi-handle {
@@ -89,10 +95,12 @@
         }*/
 
         /* height of the gutter */
+/*
         .noUi-horizontal {
         height: 7.5px;
         padding-right: 15px;
         }
+*/
 
         .noUi-base .noUi-handle:hover {
         background-color: lightgrey;
@@ -182,7 +190,7 @@ input:checked + .slider:before {
      color: dimgrey; 
      background: rgb(250,250,250); 
 }
-        
+
 /* Rounded sliders */
 .slider.round {
   border-radius: 34px;
@@ -308,8 +316,8 @@ input:checked + .slider:before {
       <span class="toolbox open-sans">
       <div class="box">
         <header>
-          <h1>Africa Internet Connectivity <span id="current_quarter"></span></h1>
-        </header>
+          <h1><span id="mapTitle">Africa Internet Protocol History</span> <span id="current_quarter"></span></h1>
+        </header>   
 <!--        <section id="connectivityTools">-->
           <p class="description open-sans"><!-- Rounded switch -->
 Connectivity type <label class="switch">
@@ -334,7 +342,7 @@ Connectivity type <label class="switch">
               </li>
               <li onclick="setConnectivity()">
                 <input type="checkbox" name="source" checked id="tcp">
-                <label>TCP IP</label>
+                <label>TCP/IP</label>
               </li>
 
             </ul>
@@ -343,7 +351,7 @@ Connectivity type <label class="switch">
             <ul>
               <li onclick="setDNSSec()">
                 <input type="checkbox" name="DNS" checked id="DNS">
-                <label>DNS Security enabled</label>
+                <label>DNSSEC enabled</label>
               </li>
             </ul>
           </span>
@@ -356,7 +364,7 @@ Connectivity type <label class="switch">
         <section id="countryAndConnectivityPopup" style="clear: both;">
          <div class="separator"></div>
 
-         <div><span id="countryPopup" style="font-weight: bold;"> Hover over countries </span></div><br>
+         <div><span id="infoPanel" style="font-weight: bold;"> Click a country for details </span></div><br>
          <div id="countryAndConnectivity" style="float: left;text-align: left">
             
               
@@ -366,7 +374,7 @@ Connectivity type <label class="switch">
               <div style="padding-left:5px;"><label>TCP/IP: </label><span id="tcpPopup"> </span></div>
              
           </div>
-            <div style="padding-left:15px; float: left;;"><label style="font-weight: bold;">DNS Sec: </label><span id="dnsPopup"> </span><br>
+            <div style="padding-left:15px; float: left;;"><label style="font-weight: bold;">DNSSEC: </label><span id="dnsPopup"> </span><br>
             </div>
             
           
@@ -374,7 +382,7 @@ Connectivity type <label class="switch">
 <!-- First emails to each country -->
 
         <section id="firstEmails" style="clear: both; padding-top: 5px;">
-          <b>First email</b>&nbsp;<a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab">
+          <b>Inital connectivity</b>&nbsp;<a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab">
             </a>
           
           <div id="emailBody">
@@ -438,7 +446,7 @@ Connectivity type <label class="switch">
       const newCable_color = '#e4b45e'
         
         
-      const map = L.map('map').setView([12.0, 30.7], 3);
+      const map = L.map('map').setView([2.0, 14.0], 3.5);
       map.scrollWheelZoom.disable();
 
       // L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
@@ -522,9 +530,11 @@ Connectivity type <label class="switch">
     var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
     // end region background layer 
 
+        // dates with data
     const fieldArray = ['q1_2001','q2_2003', 'q4_2005','q2_2009','q3_2009','q4_2009', 'q3_2010', 'q4_2010', 'q1_2011','q2_2012','q4_2013','q1_2016', 'q1_2017', 'q2_2017', 'q3_2018','q4_2018','q4_2019', 'q2_2020','q3_2020','q4_2020']
 
-   // const fieldArray = ['q1_2001','q2_2003', 'q4_2005','q2_2009']
+        // all dates
+   const fieldArrayFull = ['q1_2001','q2_2001','q3_2001','q2_2003', 'q4_2005','q2_2009','q3_2009','q4_2009', 'q3_2010', 'q4_2010', 'q1_2011','q2_2012','q4_2013','q1_2016', 'q1_2017', 'q2_2017', 'q3_2018','q4_2018','q4_2019', 'q2_2020','q3_2020','q4_2020']// const fieldArray = ['q1_2001','q2_2003', 'q4_2005','q2_2009']
 
     var dateArray= []
     // find date equivalents for quarters in the fieldArray
@@ -664,25 +674,28 @@ Connectivity type <label class="switch">
     // Hover functions
     var currentClickFeature = "";
     const popup = L.popup({ closeButton: false });
-    labelLayer.on('featureOver', function(featureEvent) {        
-        populateCountryPopup(featureEvent);
+           
+    labelLayer.on('featureClicked', function(featureEvent) {
+        populateinfoPanel(featureEvent);
     });
+
     connectivityLayer.on('featureClicked', function(featureEvent) {
-        populateCountryPopup(featureEvent);
+        populateinfoPanel(featureEvent);
     });
+
         
-//    labelLayer.on('featureOut', function(featureEvent) {
-//        clearCountryPopup()
-//    });
-//    connectivityLayer.on('featureOut', function(featureEvent) {
-//        clearCountryPopup()
-//    });
-        
-    function clearCountryPopup(){
-        
+    function clearinfoPanel(){
+         // set email related spans 
+               document.getElementById("firstEmailLink").innerHTML = "";
+               document.getElementById("firstEmailFrom").innerHTML = "";
+               document.getElementById("firstEmailTo").innerHTML = "";
+               document.getElementById("firstEmailCC").innerHTML = "";
+               document.getElementById("firstEmailDate").innerHTML ="";
+               document.getElementById("firstEmailSubject").innerHTML ="";
+               document.getElementById("firstEmailText").innerHTML = "";
     }
 
-    function populateCountryPopup(featureEvent){
+    function populateinfoPanel(featureEvent){
         //console.log(featureEvent);
 
        // only set if entering a new country 
@@ -692,7 +705,7 @@ Connectivity type <label class="switch">
           var fido = (featureEvent.data.fido == null ? "" : featureEvent.data.fido);
           var uucp = (featureEvent.data.uucp == null ? "" : featureEvent.data.uucp);
           var tcp_ip = (featureEvent.data.tcp_ip == null ? "" : featureEvent.data.tcp_ip);
-          var dns_sec = (featureEvent.data.dnssec == "TRUE" ? "Enabled" : "");
+          var dns_sec = (featureEvent.data.dnssec == "TRUE" ? "Enabled" : "Not enabled");
           var country_ISO = featureEvent.data.iso_a2.toUpperCase(); 
            
           var popupContent = "<img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'><br><b>"+featureEvent.data.country + "</b><br><br>"
@@ -707,7 +720,7 @@ Connectivity type <label class="switch">
 //          }
         
             // set Country details   
-            document.getElementById("countryPopup").innerHTML = "<a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b><br></a>"
+            document.getElementById("infoPanel").innerHTML = "<a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b><br></a>"
               
             document.getElementById("connectivityLink").href = 'https://nsrc.org/db/lookup/country.php?ISO=' + country_ISO
             document.getElementById("fidoPopup").innerHTML = fido;
@@ -748,10 +761,10 @@ Connectivity type <label class="switch">
                document.getElementById("firstEmailSubject").innerHTML = pingData[country_ISO].Subject;
                document.getElementById("firstEmailText").innerHTML = emailBody;
            } else {
+               console.log("No email")
                 // set email related spans 
-//               document.getElementById("firstEmailLink").href = "";
-//               document.getElementById("firstConnectivity").href = "";
                document.getElementById("firstEmailLink").innerHTML = "";
+//               document.getElementById("firstConnectivity").href = "";
                document.getElementById("firstEmailFrom").innerHTML = "";
                document.getElementById("firstEmailTo").innerHTML = "";
                document.getElementById("firstEmailCC").innerHTML = "";
@@ -1206,6 +1219,14 @@ Connectivity type <label class="switch">
             document.getElementById('connectivityTools').style.display = "none"
             document.getElementById('firstEmails').style.display = "none"
             document.getElementById('countryAndConnectivityPopup').style.display = "none"
+            document.getElementById('mapTitle').innerHTML = "Africa Undersea Cable History"
+            // Set labels white
+            styleString = `#layer::labels{
+                text-name: [aff_iso];
+                text-face-name: "Lato Bold";
+                text-fill: white;
+            }` 
+            labelStyle.setContent(styleString);
             
              currentLayers = client2.getLayers();
             try {    
@@ -1222,9 +1243,12 @@ Connectivity type <label class="switch">
             // connectivity view
         document.getElementById('connectivityTools').style.display = "block"
             document.getElementById('timeTools').style.display = "none"
-            document.getElementById("current_quarter").innerHTML = ""
+            document.getElementById('mapTitle').innerHTML = "Africa Internet Protocol History"
+            document.getElementById('current_quarter').innerHTML = ""
             document.getElementById('firstEmails').style.display = "block"
             document.getElementById('countryAndConnectivityPopup').style.display = "block"
+            //Set labels white and green again
+            setDNSSec();
       
             currentLayers = client2.getLayers();
             try {    
@@ -1309,48 +1333,6 @@ Connectivity type <label class="switch">
         d3.selectAll("#FU-area").style("fill", "transparent");
         d3.selectAll("#FT-area").style("fill", "transparent");
         d3.selectAll("#all-area").style("fill", "transparent");
-    
-//    // selects all region group as one
-//    d3.select("#regions")
-//      .on("mouseover", function(d) {   
-//            d3.select(this).style("stroke", "red");
-//        })
-//       .on("mouseout", function(d) {   
-//            d3.select(this).style("stroke", "none");
-//        });
-    
-//    d3.selectAll(".st17").attr("pointer-events", "none")// one of the label classes
-//    
-//    
-//    // selects all regions group
-//    // NOTE: be sure to add the class "regionPoly" to every region in the SVG if it's changed.
-//    d3.selectAll(".regionPoly")
-//      .on("mouseover", function(d,i) { 
-//        
-//            var thisReg = this.id;
-//            console.log(thisReg)
-//            // highlight the region on the chart
-//            d3.select(this)
-//                .style("stroke", "#3F3418")
-//                .style("stroke-width", "1.5px"); 
-//            d3.select("#tooltip").text(thisReg) // change the tooltip
-//            //highlight the area on the map
-//			d3.selectAll(".mapPoly"+thisReg.replace(/\s+/g, "-"))  //highlight this map polygon (need to select all the countries in the region)
-//                   .style("fill", "#3F3418")
-//                   .style("stroke-width", "2.5px");
-//        })
-//       .on("mouseout", function(d,i) {   
-//       		var thisReg = this.id;
-//            d3.select(this).style("stroke", "none");
-//            d3.select("#tooltip").text("Hover over regions for corresponding chart name.")
-//            d3.selectAll(".mapPoly"+thisReg.replace(/\s+/g, "-")).style("fill", function(d) { 
-//	       					if (thisReg == null)
-//	       						{ return "oldlace" }
-//	       					else {return colorMap[thisReg]}
-//	       		})
-                   
-//        });
-
 });
                       
     </script>
