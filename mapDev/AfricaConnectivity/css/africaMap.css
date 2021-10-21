@@ -63,17 +63,10 @@
         width: 20px;
         z-index: 2;
         }
-        /*.noUi-horizontal .noUi-base .noUi-handle {
-        cursor: ew-resize;
-        }*/
 
-        /* height of the gutter */
-/*
-        .noUi-horizontal {
-        height: 7.5px;
-        padding-right: 15px;
+        .noUi-vertical .noUi-handle {
+             top: 0px;
         }
-*/
 
         .noUi-base .noUi-handle:hover {
         background-color: lightgrey;

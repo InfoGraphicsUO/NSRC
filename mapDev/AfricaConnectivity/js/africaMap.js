@@ -2,6 +2,7 @@
       const UUCP_color = '#8A7FAC'
       const TCP_color = '#AAD58B'
       const FIDO_color = '#F5BA71'
+      const region_color = '#BBB'
 //      const TU_color = 'mix(' + UUCP_color + ', ' + TCP_color + ', 50%)';
 //      const FT_color = 'mix(' + FIDO_color + ', ' + TCP_color + ', 50%)';
 //      const FU_color = 'mix(' + FIDO_color + ', ' + UUCP_color + ', 50%)';
@@ -77,8 +78,8 @@
             line-cap: round;
             comp-op: dst-in; 
           }
-            line-color: #BBB;
-            polygon-fill: #BBB;
+            line-color: `+region_color+`;
+            polygon-fill: `+region_color+`;
         }
         #layer::glow[region!="Africa"] {
          ::crop{
@@ -90,7 +91,7 @@
             line-cap: round;
             comp-op: dst-in; 
           }
-            line-color: #BBB;
+            line-color: `+region_color+`;
             polygon-fill: #EEE;
         }
       `);
@@ -392,31 +393,41 @@
     function populateCablePopup(featureEvent){
        var name = (typeof featureEvent.data.cablename === "undefined" ? "" : featureEvent.data.cablename);
 
-       var popupContent = "Slug: " + featureEvent.data.slug
-              + "<br> Name: " + name
-              + "<br> Date: " + featureEvent.data.date.substring(0, 11);
+       var popupContent = "<b>Name:</b> " + name
+              + "<br><b> Slug:</b> " + featureEvent.data.slug 
+              + "<br><b> RFS Date:</b> " + featureEvent.data.date.substring(0, 7);
         
-         $.getJSON('https://raw.githubusercontent.com/telegeography/www.submarinecablemap.com/master/web/public/api/v3/cable/'+featureEvent.data.slug+'.json', function(cableJSONData) {
-             
-             var landingPointsList = cableJSONData['landing_points'].map(val => val.name ).join("; ");
-             
-//             console.log(landingPointsList)
-        
-            var popupContent = "Slug: " + featureEvent.data.slug
-              + "<br> Name: " + name
-              + "<br> Date: " + featureEvent.data.date.substring(0, 11)
-              + "<br> Length: " + cableJSONData.length
-              + "<br> Supplier(s): " + cableJSONData.suppliers
-              + "<br><br> Landing Points: " + landingPointsList
-              + "<br><br> Owner(s): " + cableJSONData.owners;
+         // e.g https://raw.githubusercontent.com/telegeography/www.submarinecablemap.com/master/web/public/api/v3/cable/ellalink.json
+           $.getJSON({
+               url:'https://raw.githubusercontent.com/telegeography/www.submarinecablemap.com/master/web/public/api/v3/cable/'+featureEvent.data.slug+'.json', 
+               success: function(cableJSONData) {
+                    // if success, load the JSON data and open the popup
+                 var landingPointsList = cableJSONData['landing_points'].map(val => val.name ).join("; ");
 
-            popup.setContent(popupContent);
-            popup.setLatLng(featureEvent.latLng);
-            if (!popup.isOpen()){ 
-                popup.openOn(map);
-            }
+    //             console.log(landingPointsList)
+
+                 popupContent +=
+                      + "<br> <b>Length:</b> " + cableJSONData.length
+                      + "<br> <b>Supplier(s):</b> " + cableJSONData.suppliers
+                      + "<br><br> <b>Landing points:</b> " + landingPointsList
+                      + "<br><br> <b>Owner(s):</b> " + cableJSONData.owners;
+
+                  popup.setContent(popupContent);
+                  popup.setLatLng(featureEvent.latLng);
+                  if (!popup.isOpen()){ 
+                        popup.openOn(map);
+                    }
+               },
+               error:function(){
+                   // if error, just open the popup
+                  popup.setContent(popupContent);
+                  popup.setLatLng(featureEvent.latLng);
+                  if (!popup.isOpen()){ 
+                        popup.openOn(map);
+                    }
+               }
        
-});
+           });
         
     }
 
@@ -450,7 +461,7 @@
     function setUndersea(value){
       console.log("displaying: " + value + ", " + dateArray[value])
 
-      document.getElementById("playButton").disabled = true;
+//      document.getElementById("playButton").disabled = true;
       document.getElementById("fido").checked = false;
       document.getElementById("uucp").checked = false;
       document.getElementById("tcp").checked = false;
