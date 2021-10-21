@@ -322,9 +322,9 @@
                }
                
                // email body text if it exists
-//               var emailBody = (emailBodyData[country_ISO].text == undefined ? "undefined": "defined");
+               //var emailBody = (emailBodyData[country_ISO].text == undefined ? "undefined": "defined");
                var emailBody = (typeof emailBodyData[country_ISO] === "undefined"
- ? "Email body": emailBodyData[country_ISO].text);
+                ? "Email body": emailBodyData[country_ISO].text);
 //               var emailBody =  "Email Body";
                
                // set email related spans 
@@ -383,21 +383,53 @@
       }
     `);
 
-    var cablesDateLayer = new carto.layer.Layer(cablesData, cablesDateSytyle);
+    var cablesDateLayer = new carto.layer.Layer(cablesData, cablesDateSytyle,{
+      featureOverColumns: ['slug','cablename','date']
+    });
+
+
+
+    function populateCablePopup(featureEvent){
+       var name = (typeof featureEvent.data.cablename === "undefined" ? "" : featureEvent.data.cablename);
+
+       var popupContent = "Slug: " + featureEvent.data.slug
+              + "<br> Name: " + name
+              + "<br> Date: " + featureEvent.data.date.substring(0, 11);
+        
+         $.getJSON('https://raw.githubusercontent.com/telegeography/www.submarinecablemap.com/master/web/public/api/v3/cable/'+featureEvent.data.slug+'.json', function(cableJSONData) {
+             
+             var landingPointsList = cableJSONData['landing_points'].map(val => val.name ).join("; ");
+             
+//             console.log(landingPointsList)
+        
+            var popupContent = "Slug: " + featureEvent.data.slug
+              + "<br> Name: " + name
+              + "<br> Date: " + featureEvent.data.date.substring(0, 11)
+              + "<br> Length: " + cableJSONData.length
+              + "<br> Supplier(s): " + cableJSONData.suppliers
+              + "<br><br> Landing Points: " + landingPointsList
+              + "<br><br> Owner(s): " + cableJSONData.owners;
+
+            popup.setContent(popupContent);
+            popup.setLatLng(featureEvent.latLng);
+            if (!popup.isOpen()){ 
+                popup.openOn(map);
+            }
+       
+});
+        
+    }
+
+    cablesDateLayer.on('featureOver', function(featureEvent) {
+        populateCablePopup(featureEvent);
+    });
+
+    cablesDateLayer.on('featureOut', function(featureEvent){
+        map.closePopup(popup);
+    });
 
     cablesAllLayer.on('featureOver', function(featureEvent) {
-        var name = (typeof featureEvent.data.cablename === "undefined" ? "" : featureEvent.data.cablename);
-
-
-        var popupContent = "Slug: " + featureEvent.data.slug
-          + "<br> Name: " + name
-          + "<br> Date: " + featureEvent.data.date.substring(0, 11);
-
-        popup.setContent(popupContent);
-        popup.setLatLng(featureEvent.latLng);
-        if (!popup.isOpen()){ 
-            popup.openOn(map);
-        }
+        populateCablePopup(featureEvent)
     });
     
     cablesAllLayer.on('featureOut', function(featureEvent){
