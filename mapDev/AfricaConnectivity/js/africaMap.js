@@ -298,19 +298,28 @@
            
 
            // set first email data if it exists
+           clearinfoPanel();
            if (pingData[country_ISO] != undefined){
+               console.log(country_ISO)
                
                // get email from contact name and email
                var emailFrom = emailContact[pingData[country_ISO].From_code].Name;
                emailFrom += " &lt;" +emailContact[pingData[country_ISO].From_code].Email +"&gt;"
                
-               // parse email TO list and get contact name and email
+               // parse email TO list, if not empty, and get contact name and email
+               if (pingData[country_ISO].To_code != ""){
                var emailToList = pingData[country_ISO].To_code.split(",");
                emailToList = emailToList.map(val => " "+ emailContact[val].Name + " &lt;" + emailContact[val].Email +"&gt;");
-               
-               // parse email CC list and get contact name and email
+               } else {
+                   emailToList = ""
+               }
+               // parse email CC list, if not empty, and get contact name and email
+               if (pingData[country_ISO].CC != ""){
                var emailCCList = pingData[country_ISO].CC.split(",");
                emailCCList = emailCCList.map(val => " "+ emailContact[val].Name + " &lt;" + emailContact[val].Email +"&gt;");
+               }else {
+                   emailCCList = ""
+               }
                
                // email body text if it exists
 //               var emailBody = (emailBodyData[country_ISO].text == undefined ? "undefined": "defined");
