@@ -1,4 +1,11 @@
-    .toolbox {
+ .separator {
+    min-height: 1px;
+    background-color: rgba(46, 60, 67, 0.08);
+    margin: 0px 0px 16px 0; 
+     
+}
+
+.toolbox {
         bottom: 0px;
         left: 0px;
         top: auto;
@@ -26,7 +33,7 @@
        /*** Slider ***/
         #dateSlider {
         height: 300px;
-            width 10px;
+            width: 10px;
         /*margin: 100px auto;*/
             display:inline-block;
         }

@@ -51,7 +51,6 @@ Connectivity type <label class="switch">
 </label> Cable timeline
             </p>
             <section id="connectivityTools">
-          <div class="separator"></div>
             
 <!-- Connectivty type -->
             
@@ -102,10 +101,10 @@ Connectivity type <label class="switch">
 
             
         </section>
-
+          <div class="separator"></div>
 <!-- Country and connectivity type pop-ups -->
         <section id="countryAndConnectivityPopup" style="clear: both;">
-         <div class="separator"></div>
+         
 
          <div><span id="infoPanel" style="font-weight: bold;"> Click a country for details </span></div><br>
          <div id="countryAndConnectivity" style="float: left;text-align: left">
@@ -144,26 +143,34 @@ Connectivity type <label class="switch">
  
           <!-- Cable timeline -->
         <section id="timeTools" style="display:none">
-            <div class="separator"></div>
+
 <!--
           <button class='button' id="playButton" onclick="playUnderseaButton()" >&#x25B6;</button>
           <button class='button' id="pauseButton" onclick="pauseUndersea()" >||</button>
--->
-          <div id="dateSlider" ><!--Slider goes here --></div><div class="wpr">
-          <span style="background-color: #c0a8bd"></span><span style="background-color: #ba8eb5"></span><span style="background-color: #ac66a4"></span><span style="background-color: #a24898"></span></div>
-            <div class="wpr">
-          <div class="wpr m-0">
-          <span> 1 </span><span>2</span><span>3</span><span>4</span></div>
+-->     
+          <div id = "historyTimeline" style="display:inline-block">
+            <b>Quarter</b><br><div id="dateSlider" style="margin-right:55px"><!--Slider goes here --></div>
+          </div>
+            
+          <div id = "historyLegend" style="display:inline-block">
+                <div class="wpr">
+              <span style="background-color: #c0a8bd"></span><span style="background-color: #ba8eb5"></span><span style="background-color: #ac66a4"></span><span style="background-color: #a24898"></span></div>
+                <div class="wpr">
+              <div class="wpr m-0">
+              <span> 1 </span><span>2</span><span>3</span><span>4</span></div>
+                </div>
+               <div class="wpr m-0">
+                            Number of undersea connections<br>
+                </div>
+
+                <div class="wpr">
+              <span style="background-color: #bbb; border: 3px solid #e4b45e;"></span>country with new connection</div>
+                            <div class="wpr m-0">
+                   <span style="color:#e4b45e; font-weight:900; font-size:30px; ">︵ </span> &nbsp;&nbsp;  new cable in current quarter
+                </div>
+                
+                          
             </div>
-           <div class="wpr m-0">
-                        Number of undersea connections<br>
-            </div>
-            <div class="wpr">
-          <span style="background-color: #bbb; border: 3px solid #e4b45e;"></span>country with new connection in current quarter</div>
-            <div class="wpr m-0">
-               <span style="color:#e4b45e; font-weight:900; font-size:30px; ">︵ </span> &nbsp;&nbsp;  new cable in current quarter
-            </div>
-                      <span style="background-color: white; border: 1px red;" ></span> 
           </section>
 
           

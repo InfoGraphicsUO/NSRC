@@ -835,7 +835,7 @@
     function toggleTools(){
         if (document.getElementById('timelineDisplay').checked == true){
             // cable time view
-            document.getElementById('timeTools').style.display = "block"
+            document.getElementById('timeTools').style.display = "inline-block"
             document.getElementById('connectivityTools').style.display = "none"
             document.getElementById('firstEmails').style.display = "none"
             document.getElementById('countryAndConnectivityPopup').style.display = "none"
