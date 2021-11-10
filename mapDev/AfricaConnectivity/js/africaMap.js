@@ -259,7 +259,7 @@
     connectivityLayer.on('featureOver', function(featureEvent) {
         popup.setLatLng(featureEvent.latLng);
 //         console.log(featureEvent.data.country)
-//        document.getElementById("map").style.cursor = "pointer";
+        document.getElementById("map").style.cursor = "pointer";
         if(currentHoverFeature != featureEvent.data.country){
             
             
