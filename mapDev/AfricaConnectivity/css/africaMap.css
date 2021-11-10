@@ -5,6 +5,18 @@
      
 }
 
+#helpButton{
+    font-weight: bold;
+    font-family: serif;
+    font-size: medium;
+    border-radius: 50%;
+    background-color: #bbb;
+    border-color: transparent;
+    color: white;
+    margin-top: 5px;
+}
+
+
 .toolbox {
         bottom: 0px;
         left: 0px;
@@ -267,10 +279,18 @@ input:checked + .slider:before {
             height: 40%;
         }
         
+        #noEmail{
+/*            display: none;*/
+        }
+
+        #emailInner{
+            display:none;
+        }
+        
         #emailBody{
             clear: both;
             background-color: whitesmoke;
-            font-family: serif;
+            font-family: courier;
             padding: 5px;
             height: 100%;
             overflow-y: scroll;
@@ -278,7 +298,7 @@ input:checked + .slider:before {
 
         #emailBody > hr{
             margin: 0px 10px;
-            color: red;
+            border-top: 1px solid #ccc
         }
         
         /***  ! email style ***/

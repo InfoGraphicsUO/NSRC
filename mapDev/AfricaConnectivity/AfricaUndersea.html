@@ -41,7 +41,7 @@
       <span class="toolbox open-sans">
       <div class="box">
         <header>
-          <h1><span id="mapTitle">Africa Internet Protocol History</span> <span id="current_quarter"></span></h1>
+          <h1><span id="mapTitle">Stepping Stones to the Internet in Africa</span> <span id="current_quarter"></span></h1>
         </header>   
 <!--        <section id="connectivityTools">-->
           <p class="description open-sans"><!-- Rounded switch -->
@@ -80,7 +80,7 @@ Connectivity type <label class="switch">
             </ul>
           </span>
 
-          <span style="float: right;"><button onclick="document.getElementById('id01').style.display='block'" >?</button></span>
+          <span style="float: right;"><button id="helpButton" onclick="document.getElementById('id01').style.display='block'" >i</button></span>
                 
 
 
@@ -106,14 +106,14 @@ Connectivity type <label class="switch">
         <section id="countryAndConnectivityPopup" style="clear: both;">
          
 
-         <div><span id="infoPanel" style="font-weight: bold;"> Click a country for details </span></div><br>
+         <div><span id="infoPanel" style="font-weight: bold;"></span></div><br>
          <div id="countryAndConnectivity" style="float: left;text-align: left">
             
               
               <div style="text-align: left; font-weight: bold;">Connectivity dates</div>
-              <div style="padding-left:5px;"><label>FIDO: </label><span id="fidoPopup"> </span></div>
-              <div style="padding-left:5px;"><label>UUCP: </label><span id="uucpPopup"> </span></div>
-              <div style="padding-left:5px;"><label>TCP/IP: </label><span id="tcpPopup"> </span></div>
+              <div style="padding-left:5px;"><label>FIDO: </label><span id="fidoDate"> </span></div>
+              <div style="padding-left:5px;"><label>UUCP: </label><span id="uucpDate"> </span></div>
+              <div style="padding-left:5px;"><label>TCP/IP: </label><span id="tcpDate"> </span></div>
              
           </div>
             <div style="padding-left:15px; float: left;;"><label style="font-weight: bold;">DNSSEC: </label><span id="dnsPopup"> </span><br>
@@ -127,14 +127,19 @@ Connectivity type <label class="switch">
           <b>Inital connectivity</b>&nbsp;<a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab">
             </a>
           
+
           <div id="emailBody">
-            
+            <span id="noEmail">
+              No email available 
+            </span>
+            <span id=emailInner>
             <div><label>From: </label><span id="firstEmailFrom"></span></div>
             <div><label>To:</label><span id="firstEmailTo"></span></div>
             <div><label>CC:</label><span id="firstEmailCC"></span></div>
             <div><label>Date: </label><span id="firstEmailDate"></span></div>
             <div><label>Subject: </label><span id="firstEmailSubject"></span></div>
             <hr><div><span id="firstEmailText"></span></div>
+            </span>
 
             </div>
           

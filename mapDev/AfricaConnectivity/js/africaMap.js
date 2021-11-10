@@ -1,4 +1,4 @@
- // colors for maps
+  // colors for maps
       const UUCP_color = '#8A7FAC'
       const TCP_color = '#AAD58B'
       const FIDO_color = '#F5BA71'
@@ -242,7 +242,9 @@
 
     // Hover functions
     var currentClickFeature = "";
-    const popup = L.popup({ closeButton: false });
+    const popup = L.popup({
+	closeButon: false
+});
            
     labelLayer.on('featureClicked', function(featureEvent) {
         populateinfoPanel(featureEvent);
@@ -250,7 +252,32 @@
 
     connectivityLayer.on('featureClicked', function(featureEvent) {
         populateinfoPanel(featureEvent);
+        currentHoverFeature = "";
     });
+
+    var currentHoverFeature = "";
+    connectivityLayer.on('featureOver', function(featureEvent) {
+        popup.setLatLng(featureEvent.latLng);
+//         console.log(featureEvent.data.country)
+//        document.getElementById("map").style.cursor = "pointer";
+        if(currentHoverFeature != featureEvent.data.country){
+            
+            
+            currentHoverFeature = featureEvent.data.country;
+            console.log(featureEvent.data.country);    
+            popup.setContent("<h4>"+currentHoverFeature+"</h4><br>Click for connectivity details");
+            popup.setLatLng(featureEvent.latLng);
+            if (!popup.isOpen()){ 
+              popup.openOn(map);
+            }     
+        }
+    });
+
+    connectivityLayer.on('featureOut', function(featureEvent) {
+        map.closePopup(popup);
+
+    });
+
 
         
     function clearinfoPanel(){
@@ -290,18 +317,55 @@
         
             // set Country details   
             document.getElementById("infoPanel").innerHTML = "<a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b><br></a>"
-              
+           
+//           if(document.getElementById("fido").checked){
+//                    document.getElementById("fidoDate").setAttribute("color","red"); 
+//            }else{
+////                document.getElementById("fidoDate").removeAttribute("color");
+////
+//            }
+           
+            if (document.getElementById("fido").checked) {
+                $('#fidoDate').css('color', "white");
+                $('#fidoDate').css('background-color', FIDO_color);
+            } else {
+                $('#fidoDate').css('color', "#747D82");
+                $('#fidoDate').css('background-color', "transparent");
+
+            };
+            if (document.getElementById("tcp").checked) {
+                $('#tcpDate').css('color', "white");
+                $('#tcpDate').css('background-color', TCP_color);
+//                $('#tcpDate').css('color', TCP_color);
+            } else {
+                $('#tcpDate').css('color', "#747D82");
+                $('#tcpDate').css('background-color', "transparent");
+
+            };
+            if (document.getElementById("uucp").checked) {
+                $('#uucpDate').css('color', "white");
+                $('#uucpDate').css('background-color', UUCP_color);
+//                $('#uucpDate').css('color', UUCP_color);
+            } else {
+                $('#uucpDate').css('color', "#747D82");
+                $('#uucpDate').css('background-color', "transparent");
+            };
+           
+           
+           
             document.getElementById("connectivityLink").href = 'https://nsrc.org/db/lookup/country.php?ISO=' + country_ISO
-            document.getElementById("fidoPopup").innerHTML = fido;
-            document.getElementById("uucpPopup").innerHTML = uucp;
-            document.getElementById("tcpPopup").innerHTML = tcp_ip;
+            document.getElementById("fidoDate").innerHTML = fido;
+            document.getElementById("uucpDate").innerHTML = uucp;
+            document.getElementById("tcpDate").innerHTML = tcp_ip;
             document.getElementById("dnsPopup").innerHTML = dns_sec;
            
 
            // set first email data if it exists
            clearinfoPanel();
            if (pingData[country_ISO] != undefined){
-               console.log(country_ISO)
+               console.log(country_ISO);
+               $('#emailInner').css('display', "block");
+               $('#noEmail').css('display', "none");
                
                // get email from contact name and email
                var emailFrom = emailContact[pingData[country_ISO].From_code].Name;
@@ -349,6 +413,10 @@
                document.getElementById("firstEmailDate").innerHTML ="";
                document.getElementById("firstEmailSubject").innerHTML ="";
                document.getElementById("firstEmailText").innerHTML = "";
+               
+//               hide inner email 
+               $('#emailInner').css('display', "none");
+               $('#noEmail').css('display', "block");
            }
        }
     }
@@ -429,7 +497,7 @@
        
            });
         
-    }
+    };
 
     cablesDateLayer.on('featureOver', function(featureEvent) {
         populateCablePopup(featureEvent);
@@ -863,7 +931,7 @@
             // connectivity view
         document.getElementById('connectivityTools').style.display = "block"
             document.getElementById('timeTools').style.display = "none"
-            document.getElementById('mapTitle').innerHTML = "Africa Internet Protocol History"
+            document.getElementById('mapTitle').innerHTML = "Stepping Stones to the Internet in Africa"
             document.getElementById('current_quarter').innerHTML = ""
             document.getElementById('firstEmails').style.display = "block"
             document.getElementById('countryAndConnectivityPopup').style.display = "block"
