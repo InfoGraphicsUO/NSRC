@@ -473,28 +473,41 @@
                  var landingPointsList = cableJSONData['landing_points'].map(val => val.name ).join("; ");
 
     //             console.log(landingPointsList)
+                   
+                   document.getElementById("cableName").innerHTML = name;
+                   document.getElementById("cableSlug").innerHTML = featureEvent.data.slug; 
+                   document.getElementById("cableDate").innerHTML = featureEvent.data.date.substring(0, 7); 
+                   document.getElementById("cableLen").innerHTML = cableJSONData.length;
+                   document.getElementById("cableSup").innerHTML = cableJSONData.suppliers;
+                   document.getElementById("cableURL").innerHTML = cableJSONData.url;
+                   document.getElementById("cableLP").innerHTML = landingPointsList;
+                   document.getElementById("cableOwner").innerHTML = cableJSONData.owners;
 
-                 popupContent +=
-                      + "<br> <b>Length:</b> " + cableJSONData.length
-                      + "<br> <b>Supplier(s):</b> " + cableJSONData.suppliers
-                      + "<br><br> <b>Landing points:</b> " + landingPointsList
-                      + "<br><br> <b>Owner(s):</b> " + cableJSONData.owners;
-
-                  popup.setContent(popupContent);
-                  popup.setLatLng(featureEvent.latLng);
-                  if (!popup.isOpen()){ 
-                        popup.openOn(map);
-                    }
+//                 popupContent +=
+//                      + "<br> <b>Length:</b> " + cableJSONData.length
+//                      + "<br> <b>Supplier(s):</b> " + cableJSONData.suppliers
+//                      + "<br><br> <b>Landing points:</b> " + landingPointsList
+//                      + "<br><br> <b>Owner(s):</b> " + cableJSONData.owners;
+//
+//                  popup.setContent(popupContent);
+//                  popup.setLatLng(featureEvent.latLng);
+//                  if (!popup.isOpen()){ 
+//                        popup.openOn(map);
+//                    }
+//               },
+//               error:function(){
+//                   // if error, just open the popup
+//                  popup.setContent(popupContent);
+//                  popup.setLatLng(featureEvent.latLng);
+//                  if (!popup.isOpen()){ 
+//                        popup.openOn(map);
+//                    }
+//               }
                },
                error:function(){
-                   // if error, just open the popup
-                  popup.setContent(popupContent);
-                  popup.setLatLng(featureEvent.latLng);
-                  if (!popup.isOpen()){ 
-                        popup.openOn(map);
-                    }
+//                   // if error, just open the popup
+                  console.log("cable data error")
                }
-       
            });
         
     };
@@ -902,7 +915,7 @@
     // *** Tool toggle *** //
     function toggleTools(){
         if (document.getElementById('timelineDisplay').checked == true){
-            // cable time view
+            // cable time history view
             document.getElementById('timeTools').style.display = "inline-block"
             document.getElementById('connectivityTools').style.display = "none"
             document.getElementById('firstEmails').style.display = "none"
@@ -926,9 +939,9 @@
                 
             client2.addLayer(cablesDateLayer)
              
-            
+            dateSlider.noUiSlider.set(fieldArray[0]) // SET INITIAL VALUE
         } else {
-            // connectivity view
+            // connectivity protocol history view
         document.getElementById('connectivityTools').style.display = "block"
             document.getElementById('timeTools').style.display = "none"
             document.getElementById('mapTitle').innerHTML = "Stepping Stones to the Internet in Africa"

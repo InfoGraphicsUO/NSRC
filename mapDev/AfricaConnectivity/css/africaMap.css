@@ -1,8 +1,11 @@
  .separator {
     min-height: 1px;
-    background-color: rgba(46, 60, 67, 0.08);
-    margin: 0px 0px 16px 0; 
-     
+    background-color: white;
+    margin: 0px 0px 16px 0;   
+}
+
+.box section .separator{
+    background-color: white;
 }
 
 #helpButton{
@@ -250,6 +253,7 @@ input:checked + .slider:before {
             max-width: 175px;
             float: right;
             padding: auto;
+            padding-top:5px;
         }
        
         #text{
@@ -321,3 +325,7 @@ input:checked + .slider:before {
             font-weight: bold;
         }
         /*    !modal    */
+
+#countryAndConnectivity label{
+    font-weight: bold;
+}
