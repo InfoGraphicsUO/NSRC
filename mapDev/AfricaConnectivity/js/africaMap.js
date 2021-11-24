@@ -480,8 +480,11 @@
                    document.getElementById("cableLen").innerHTML = cableJSONData.length;
                    document.getElementById("cableSup").innerHTML = cableJSONData.suppliers;
                    document.getElementById("cableURL").innerHTML = cableJSONData.url;
+                   document.getElementById("cableURL").href = cableJSONData.url;
                    document.getElementById("cableLP").innerHTML = landingPointsList;
                    document.getElementById("cableOwner").innerHTML = cableJSONData.owners;
+                   document.getElementById("wikiURL").innerHTML = wikiLinkData[name].wikiLink;
+                   document.getElementById("wikiURL").href = wikiLinkData[name].wikiLink;
 
 //                 popupContent +=
 //                      + "<br> <b>Length:</b> " + cableJSONData.length
