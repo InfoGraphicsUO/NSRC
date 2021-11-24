@@ -77,14 +77,14 @@
                                   </ul>
                               </span>
 -->
-                              <span id="controls" style="float: left;">
+                              <!-- <span id="controls" style="float: left;">
                                   <ul>
                                       <li onclick="setDNSSec()">
                                           <input type="checkbox" name="DNS" checked id="DNS">
                                           <label>DNSSEC enabled</label>
                                       </li>
                                   </ul>
-                              </span>
+                              </span> -->
 
                               <span style="float: right;"><button id="helpButton" onclick="document.getElementById('id01').style.display='block'">i</button></span>
 
@@ -120,12 +120,12 @@
                                   <div style="text-align: left; font-weight: bold;">Connectivity dates</div>
                                   
                                   <input type="checkbox" name="source" id="fido" onclick="setConnectivity()"><label style="padding-left:5px;">FIDO: </label><span id="fidoDate"> </span><br>
-                                  
                                   <input type="checkbox" name="source" id="uucp" onclick="setConnectivity()"><label style="padding-left:5px;">UUCP: </label><span id="uucpDate"> </span><br>
                                   <input type="checkbox" name="source" id="tcp" onclick="setConnectivity()" checked><label style="padding-left:5px;">TCP/IP: </label><span id="tcpDate"> </span>
 
                               </div>
-                              <div style="padding-left:25px; float: left;;"><label style="font-weight: bold;">DNSSEC: </label><span id="dnsPopup"> </span><br>
+                              <div>
+                                <input type="checkbox" name="DNS" id="DNS" onclick="setDNSSec()" style="margin-left:5px;" checked><label style="padding-left:5px;">DNSSEC: </label><span id="dnsPopup"> </span>
                               </div>
 
 
