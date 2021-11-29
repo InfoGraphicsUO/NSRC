@@ -171,6 +171,39 @@
 
   
     var borderLayer = new carto.layer.Layer(connectivityData, borderStyle)
+    
+    var connectivityTypes="";
+    
+    var connectivityDataview = new carto.dataview.Category(connectivityData, 'country', {
+	limit: 100 
+    });
+    client.addDataview(connectivityDataview);
+    connectivityDataview.on('dataChanged', function(newData) {
+        connectivityTypes = newData.categories.map(function(category) {
+            return category.name;
+        }).sort();
+    //	console.log(connectivityTypes);
+    //	refreshActivityTypesWidget(activityTypes);
+        connectivityTypes.forEach(element => {
+            var item = document.createElement("option");
+            item.setAttribute("value", element);
+            item.innerHTML = element;
+            panel = document.getElementById('CountrySelect')
+            panel.appendChild(item); 
+        });
+    });
+
+//for (val in connectivityTypes){
+//        // add item to list 
+//    console.log(val);
+//          var item = document.createElement("option");
+//          item.setAttribute("value", val);
+//          item.innerHTML = val;
+//          panel = document.getElementById('CountrySelect')
+//          panel.appendChild(item); 
+//        }
+
+    
 //    var DNSSecLayer = new carto.layer.Layer(connectivityData, DNSSecStyle)
     var labelLayer = new carto.layer.Layer(connectivityData, labelStyle,{
       featureOverColumns: ['country','uucp','fido','tcp_ip','dns_name','iso_a2','dnssec']
@@ -1038,4 +1071,13 @@
         d3.selectAll("#FT-area").style("fill", "transparent");
         d3.selectAll("#all-area").style("fill", "transparent");
 });
-                      
+      
+        for (val in emailBodyData){
+        // add item to list /* added */
+          var item = document.createElement("option");
+          item.setAttribute("value", val);
+          item.innerHTML = val;
+//          list.appendChild(item);
+          panel = document.getElementById('CableSelect')
+          panel.appendChild(item); 
+        }
