@@ -103,30 +103,56 @@
 
 
                               <!--            <img style="align: right;" src="img/legend-F-01.svg" width="150px" id="legendImage">-->
-                              <div id="legendImage" title="Responsive legend displays colors in currently selected connectivity types."></div>
+                              
 
 
-                          </section>
+
                           <div class="separator"></div>
                           <!-- Country and connectivity type pop-ups -->
                           <section id="countryAndConnectivityPopup" style="clear: both;">
+                              
+                              <div id="legendImage" title="Responsive legend displays colors in currently selected connectivity types."></div>
+                              <div id="legendImage" title="Responsive legend displays colors in currently selected connectivity types."></div>
 
-                              <div class="separator"></div>
-                              <div><span id="infoPanel" style="font-weight: bold;"><br></span></div><br>
+                              
+                              <br>
 
                               <div id="countryAndConnectivity" style="float: left;text-align: left">
 
 
-                                  <div style="text-align: left; font-weight: bold;">Connectivity dates</div>
+                                <table>
+<thead>
+  <tr>
+    <th></th>
+    <th></th>
+    <th><span id="infoPanel" style="font-weight: bold;"><br></span></th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><input type="checkbox" name="source" id="fido" onclick="setConnectivity()"></td>
+    <td><label>FIDO: </label></td>
+      <td><span id="fidoDate"></span></td>
+  </tr>
+  <tr>
+    <td><input type="checkbox" name="source" id="uucp" onclick="setConnectivity()"></td>
+    <td><label>UUCP:</label></td>
+    <td><span id="uucpDate"> </span></td>
+  </tr>
+  <tr>
+    <td> <input type="checkbox" name="source" id="tcp" onclick="setConnectivity()" checked></td>
+    <td><label>TCP/IP: </label></td>
+    <td><span id="tcpDate"> </span></td>
+  </tr>  <tr>
+    <td><input type="checkbox" name="DNS" id="DNS" onclick="setDNSSec()" checked></td>
+    <td><label>DNSSEC:</label></td>
+    <td><span id="dnsPopup"> </span></td>
+  </tr>
+</tbody>
+</table>
+                              </div>
                                   
-                                  <input type="checkbox" name="source" id="fido" onclick="setConnectivity()"><label style="padding-left:5px;">FIDO: </label><span id="fidoDate"> </span><br>
-                                  <input type="checkbox" name="source" id="uucp" onclick="setConnectivity()"><label style="padding-left:5px;">UUCP: </label><span id="uucpDate"> </span><br>
-                                  <input type="checkbox" name="source" id="tcp" onclick="setConnectivity()" checked><label style="padding-left:5px;">TCP/IP: </label><span id="tcpDate"> </span>
 
-                              </div>
-                              <div>
-                                <input type="checkbox" name="DNS" id="DNS" onclick="setDNSSec()" style="margin-left:5px;" checked><label style="padding-left:5px;">DNSSEC: </label><span id="dnsPopup"> </span>
-                              </div>
 
 
                           </section>

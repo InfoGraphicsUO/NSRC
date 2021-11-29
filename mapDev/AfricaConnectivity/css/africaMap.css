@@ -248,10 +248,10 @@ input:checked + .slider:before {
         }
         
         #legendImage{
-            min-width:150px;
+            min-width:120px;
 /*            height:150px;*/
             max-width: 175px;
-            float: right;
+            float: left;
             padding: auto;
             padding-top:5px;
         }
