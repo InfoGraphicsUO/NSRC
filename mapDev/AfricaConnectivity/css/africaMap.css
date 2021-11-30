@@ -49,7 +49,7 @@ width: 1.2em;
 
        /*** Slider ***/
         #dateSlider {
-        height: 300px;
+        height: 100px;
             width: 10px;
         /*margin: 100px auto;*/
             display:inline-block;

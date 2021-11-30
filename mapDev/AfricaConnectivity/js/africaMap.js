@@ -645,8 +645,10 @@
       client2.addLayer(underseaOutlineLayers[fieldArray[value]])
       
       //add label to DOM
-      dateLabel = fieldArray[value].split('_')
-      document.getElementById("current_quarter").innerHTML = dateLabel[1]+' '+dateLabel[0];
+      dateLabel = fieldArray[value].toUpperCase().split('_')
+        
+     // set title with current quarter
+     document.getElementById("current_quarter").innerHTML = dateLabel[1]+' '+dateLabel[0];
       console.log(fieldArray[value]) 
     }
 
@@ -1028,11 +1030,13 @@
           //'from' the formatted value.
           // Receives a string, should return a number.
           from: function(value) {
+              value = value.toLowerCase().replace(' ','_')
               return fieldArray.indexOf(value)
           },
           // 'to' the formatted value. Receives a number.
           to: function(value) {
-              return fieldArray[parseInt(value)];
+              value = fieldArray[parseInt(value)].replace('_', ' ');
+              return value.toUpperCase()
           }
       }
   });
@@ -1040,9 +1044,9 @@
 
   dateSlider.noUiSlider.on('set',function(values, handle){
       // console.log(values[0])
-      console.log("slide index: " + fieldArray.indexOf(values[0]));
+      console.log("slide index: " + fieldArray.indexOf(values[0].toLowerCase().replace(' ', '_')));
       console.log("slide value: " + fieldArray[0]);
-      setUndersea(fieldArray.indexOf(values[0]))
+      setUndersea(fieldArray.indexOf(values[0].toLowerCase().replace(' ', '_')))
     });
 
   // *** END TIME SLIDER ***
