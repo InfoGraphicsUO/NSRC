@@ -331,25 +331,17 @@
        if (currentClickFeature != featureEvent.data.country){
          // map.closePopup(popup); 
           currentClickFeature = featureEvent.data.country;
-          var fido = (featureEvent.data.fido == null ? "" : featureEvent.data.fido);
-          var uucp = (featureEvent.data.uucp == null ? "" : featureEvent.data.uucp);
-          var tcp_ip = (featureEvent.data.tcp_ip == null ? "" : featureEvent.data.tcp_ip);
+          var fido = (featureEvent.data.fido == null ? "N/A" : featureEvent.data.fido);
+          var uucp = (featureEvent.data.uucp == null ? "N/A" : featureEvent.data.uucp);
+          var tcp_ip = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
           var dns_sec = (featureEvent.data.dnssec == "TRUE" ? "Enabled" : "Not enabled");
           var country_ISO = featureEvent.data.iso_a2.toUpperCase(); 
            
-          var popupContent = "<img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'><br><b>"+featureEvent.data.country + "</b><br><br>"
-//          popupContent += "FIDO: " + fido + "<br>"
-//          popupContent += "UUCP: " + uucp + "<br>"
-//          popupContent += "TCP/IP: " + tcp_ip + "<br>"
-//
-//          popup.setContent(popupContent );
-//          popup.setLatLng(featureEvent.latLng);
-//          if (!popup.isOpen()){ 
-//              popup.openOn(map);
-//          }
+          // var popupContent = "<img width='200' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'><br><b>"+featureEvent.data.country + "</b><br><br>"
+
         
             // set Country details   
-            document.getElementById("infoPanel").innerHTML = "<a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b><br></a>"
+            document.getElementById("infoPanel").innerHTML = "<a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b><br></a>First connectivity dates:"
            
 //           if(document.getElementById("fido").checked){
 //                    document.getElementById("fidoDate").setAttribute("color","red"); 
@@ -361,6 +353,7 @@
             if (document.getElementById("fido").checked) {
                 $('#fidoDate').css('color', "white");
                 $('#fidoDate').css('background-color', FIDO_color);
+                $('#fidoDate').css('align-content', "center");
             } else {
                 $('#fidoDate').css('color', "#747D82");
                 $('#fidoDate').css('background-color', "transparent");
