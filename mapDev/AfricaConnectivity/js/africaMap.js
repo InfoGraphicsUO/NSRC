@@ -294,11 +294,10 @@
 //         console.log(featureEvent.data.country)
         document.getElementById("map").style.cursor = "pointer";
         if(currentHoverFeature != featureEvent.data.country){
-            
-            
             currentHoverFeature = featureEvent.data.country;
+            currentcountry_ISO = featureEvent.data.iso_a2.toUpperCase(); 
             console.log(featureEvent.data.country);    
-            popup.setContent("<h4>"+currentHoverFeature+"</h4><br>Click for connectivity details");
+            popup.setContent("<h4>"+currentHoverFeature+" <img width='20' src='https://nsrc.org/nsrc_images/flags/"+currentcountry_ISO+".gif'></h4>Click for connectivity details");
             popup.setLatLng(featureEvent.latLng);
             if (!popup.isOpen()){ 
               popup.openOn(map);
@@ -353,7 +352,6 @@
             if (document.getElementById("fido").checked) {
                 $('#fidoDate').css('color', "white");
                 $('#fidoDate').css('background-color', FIDO_color);
-                $('#fidoDate').css('align-content', "center");
             } else {
                 $('#fidoDate').css('color', "#747D82");
                 $('#fidoDate').css('background-color', "transparent");
