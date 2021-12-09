@@ -110,10 +110,11 @@
                                     <td> <input type="checkbox" name="source" id="tcp" onclick="setConnectivity()" checked></td>
                                     <td><label>TCP/IP: </label></td>
                                     <td><span id="tcpDate"> </span></td>
-                                  </tr>  <tr>
+                                  </tr>  
+                                    <tr id="dnsTableRow">
                                     <td><input type="checkbox" name="DNS" id="DNS" onclick="setDNSSec()" checked></td>
-                                    <td><label id="dnsLabel">DNSSEC:</label></td>
-                                    <td><span id="dnsValue"> </span></td>
+                                    <td><label>DNSSEC:</label></td>
+                                    <td><span id="dnsValueT">Enabled</span>|<span id="dnsValueF">Not enabled</span></td>
                                   </tr>
                                 </tbody>
                                 </table>

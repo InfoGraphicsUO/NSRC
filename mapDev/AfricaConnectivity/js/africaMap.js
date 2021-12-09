@@ -333,14 +333,14 @@
           var fido = (featureEvent.data.fido == null ? "N/A" : featureEvent.data.fido);
           var uucp = (featureEvent.data.uucp == null ? "N/A" : featureEvent.data.uucp);
           var tcp_ip = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
-          var dns_sec = (featureEvent.data.dnssec == "TRUE" ? "Enabled" : "Not enabled");
+          var dns_sec = (featureEvent.data.dnssec);
           var country_ISO = featureEvent.data.iso_a2.toUpperCase(); 
            
           // var popupContent = "<img width='200' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'><br><b>"+featureEvent.data.country + "</b><br><br>"
 
         
             // set Country details   
-            document.getElementById("infoPanel").innerHTML = "<a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b> <span class='newWindow'></span><br></a>connectivity:"
+            document.getElementById("infoPanel").innerHTML = "Connectivity details in<br><a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b> <span class='newWindow'></span></a>:"
            
  
             if (document.getElementById("fido").checked) {
@@ -371,8 +371,17 @@
             document.getElementById("fidoDate").innerHTML = fido;
             document.getElementById("uucpDate").innerHTML = uucp;
             document.getElementById("tcpDate").innerHTML = tcp_ip;
-            document.getElementById("dnsValue").innerHTML = dns_sec;
-           
+            
+           // put circle around DNS value
+           if (dns_sec == "TRUE"){
+               document.getElementById("dnsValueF").style.border = "none";
+               document.getElementById("dnsValueT").style.border = "thin solid #889095";
+
+           } else{
+               document.getElementById("dnsValueT").style.border = "none";
+               document.getElementById("dnsValueF").style.border = "thin solid #889095";
+           }
+
 
            // set first email data if it exists
            clearinfoPanel();
@@ -730,7 +739,10 @@
             }` 
             
             // set legend
-            $('#dnsValue').css('color', "green");
+            // add legend values
+            document.getElementById('dnsValueT').style.display = "inline"
+            document.getElementById('dnsValueF').style.display = "inline"
+
         } else {
             // set map
             styleString = `#layer::labels{
@@ -738,8 +750,10 @@
                 text-face-name: "Lato Bold";
                 text-fill: white;
             }` 
-            // set legend
-            $('#DNSValue').css('color', "#747D82;");
+            // remove legend values
+            document.getElementById('dnsValueT').style.display = "none"
+            document.getElementById('dnsValueF').style.display = "none"
+            
         }
         
         labelStyle.setContent(styleString);
