@@ -9,16 +9,16 @@
 }
 
 #helpButton{
-    font-weight: bold;
+    /* font-weight: bold;
     font-family: serif;
-    font-size: medium;
+    font-size: medium; */
     border-radius: 50%;
-    background-color: #bbb;
+    background-color: transparent;
     border-color: transparent;
     color: white;
     margin-top: 5px;
     height: 1.2em;
-width: 1.2em;
+    width: 1.2 em;
 }
 
 
