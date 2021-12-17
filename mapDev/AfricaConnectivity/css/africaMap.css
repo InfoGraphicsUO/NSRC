@@ -9,7 +9,12 @@
 }
 
 #helpButton{
+<<<<<<< HEAD
     /* font-weight: bold;
+=======
+    float: left;
+    font-weight: bold;
+>>>>>>> ec2dd1972d7435a88bb2c916866c0056264728ed
     font-family: serif;
     font-size: medium; */
     border-radius: 50%;
@@ -29,7 +34,7 @@
         width: 30%;
         height:100%;
 /*        min-width: 250px;*/
-/*        max-width: 500px;*/
+        max-width: 500px;
         background-color: red;
       }
         
@@ -65,6 +70,11 @@
         .noUi-vertical{
             width: 10px;
         }
+
+
+.noUi-vertical .noUi-handle:after, .noUi-vertical .noUi-handle:before{
+    width:0px;
+}
 
         .noUi-tooltip{
         font-size: 12px;
@@ -201,7 +211,7 @@ input:checked + .slider:before {
         }
 */
         
-.wpr
+        .wpr
         {
             padding-top: 25px;
             display: flex;
@@ -221,6 +231,26 @@ input:checked + .slider:before {
         .m-0{
             padding: 0px !important;
         }
+
+    /* Connectivity table and legend*/
+
+        tr{
+            text-align: left;
+        }
+
+        #dnsTableRow>td{
+            border-top: 12px solid transparent;
+        }
+
+        table{
+            padding-left: 5px;
+        }
+
+        #countryAndConnectivity label{
+            font-weight: bold;
+        }
+
+
         
 /*        flex*/
 .flex-container {
@@ -233,12 +263,14 @@ input:checked + .slider:before {
     border: 2px solid white;
     background-color: rgb(219,221,224);
     height: 100vh;
+    overflow: hidden;
 }  
 
 .flex-child:first-child {
 /*    margin-right: 20px;*/
      flex: 1;
     height: 100%;
+    max-width; 300px;
 }
         
 /* end flex */
@@ -275,6 +307,55 @@ input:checked + .slider:before {
 
 }
 
+        #dnsValueT{
+            color:green;
+            font-weight: bold;
+            border-radius: 30px;
+            padding: 0 3px;
+        }
+        #dnsValueF{
+            color:white;
+            font-weight: bold;
+            border-radius: 30px;
+            padding: 0 3px;
+
+        }
+
+/*** New window button style ***/
+.newWindow {
+     position: relative;
+     display: inline-block;
+     border: 1px solid;
+     width: 9px;
+     height: 9px;
+}
+
+.newWindow:after {
+     position: absolute;
+     top: -8px;
+     right: -3px;
+     content: "\1f855";
+     /*      content:"\2197"; */
+     /*       content:"\2b67";*/
+     font-size: 0.95em;
+}
+.newWindow:before {
+     position: absolute;
+     top: -3px;
+     right: -3px;
+     content: " ";
+     border: 4px solid rgb(219,221,224);
+}
+
+infoPanel{
+    
+}
+
+
+    /*** end new window style ***/
+
+
+
         /*** emails style ***/
         #firstEmails label{
             font-weight: bold;
@@ -282,6 +363,11 @@ input:checked + .slider:before {
         }
         
         #firstEmails{
+            margin-top: 30px;
+            height: 50%;
+        }
+        #cableInfo{
+/*            margin-top: 30px;*/
             height: 40%;
         }
         
@@ -289,24 +375,39 @@ input:checked + .slider:before {
 /*            display: none;*/
         }
 
-        #emailInner{
+        #emailInner {
             display:none;
-        }
-        
-        #emailBody{
-            clear: both;
-            background-color: whitesmoke;
-            font-family: courier;
-            padding: 5px;
-            height: 100%;
-            overflow-y: scroll;
+            width: 700px;
         }
 
-        #emailBody > hr{
-            margin: 0px 10px;
-            border-top: 1px solid #ccc
+        #emailInner{
+            width: 700px;
+        }
+
+        #emailBody{
+            font-family: courier;
         }
         
+        #emailBody, #cableInfoPanel{
+            clear: both;
+            background-color: whitesmoke;
+            padding: 5px;
+            height: 100%;
+            max-height: inherit;
+            overflow: scroll;
+        }
+
+        #emailInner > hr{
+/*            margin: 0px 10px;*/
+            border-top: 1px solid #999
+        }
+        
+        #cableInfoWindow label{
+            font-weight: bold;
+            padding-left: 5px;
+
+        }
+
         /***  ! email style ***/
         
         /*    modal    */
@@ -325,7 +426,3 @@ input:checked + .slider:before {
             font-weight: bold;
         }
         /*    !modal    */
-
-#countryAndConnectivity label{
-    font-weight: bold;
-}

@@ -39,7 +39,7 @@
       <body>
           <div class="flex-container">
 
-              <div class="flex-child magenta">
+              <div class="flex-child">
                   <!--    Flex Column 1-->
                   <span class="toolbox open-sans">
                       <div class="box">
@@ -56,6 +56,7 @@
                           </p>
                           <section id="connectivityTools">
 
+<<<<<<< HEAD
                               <!-- Connectivty type -->
 
 <!--
@@ -87,6 +88,10 @@
                               </span> -->
 
                               <span style="float: right;"><button id="helpButton" onclick="document.getElementById('id01').style.display='block'"><img src="../AfricaConnectivity/img/infobutton.svg" width='20px'/></button></span>
+=======
+                              <!-- Connectivity type -->
+                              <button id="helpButton" onclick="document.getElementById('id01').style.display='block'">i</button>
+>>>>>>> ec2dd1972d7435a88bb2c916866c0056264728ed
 
 
 
@@ -115,49 +120,45 @@
                               
                               <br>
 
-                              <div id="countryAndConnectivity" style="float: left;text-align: left">
-
-
+                              <div id="countryAndConnectivity">
                                 <table>
-<thead>
-  <tr>
-    <th></th>
-    <th></th>
-    <th><span id="infoPanel" style="font-weight: bold;"><br></span></th>
-  </tr>
-</thead>
-<tbody>
-  <tr>
-    <td><input type="checkbox" name="source" id="fido" onclick="setConnectivity()"></td>
-    <td><label>FIDO: </label></td>
-      <td><span id="fidoDate"></span></td>
-  </tr>
-  <tr>
-    <td><input type="checkbox" name="source" id="uucp" onclick="setConnectivity()"></td>
-    <td><label>UUCP:</label></td>
-    <td><span id="uucpDate"> </span></td>
-  </tr>
-  <tr>
-    <td> <input type="checkbox" name="source" id="tcp" onclick="setConnectivity()" checked></td>
-    <td><label>TCP/IP: </label></td>
-    <td><span id="tcpDate"> </span></td>
-  </tr>  <tr>
-    <td><input type="checkbox" name="DNS" id="DNS" onclick="setDNSSec()" checked></td>
-    <td><label>DNSSEC:</label></td>
-    <td><span id="dnsPopup"> </span></td>
-  </tr>
-</tbody>
-</table>
+                                <thead>
+                                  <tr>
+                                    <th></th> <!-- empty first heading-->
+                                    <th></th> <!-- empty second heading-->
+                                    <th><span id="infoPanel"><br><br></span></th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr>
+                                    <td><input type="checkbox" name="source" id="fido" onclick="setConnectivity()"></td>
+                                    <td><label>FIDO: </label></td>
+                                      <td><span id="fidoDate"></span></td>
+                                  </tr>
+                                  <tr>
+                                    <td><input type="checkbox" name="source" id="uucp" onclick="setConnectivity()"></td>
+                                    <td><label>UUCP:</label></td>
+                                    <td><span id="uucpDate"> </span></td>
+                                  </tr>
+                                  <tr>
+                                    <td> <input type="checkbox" name="source" id="tcp" onclick="setConnectivity()" checked></td>
+                                    <td><label>TCP/IP: </label></td>
+                                    <td><span id="tcpDate"> </span></td>
+                                  </tr>  
+                                    <tr id="dnsTableRow">
+                                    <td><input type="checkbox" name="DNS" id="DNS" onclick="setDNSSec()" checked></td>
+                                    <td><label>DNSSEC:</label></td>
+                                    <td><span id="dnsValueT">Enabled</span>|<span id="dnsValueF">Not enabled</span></td>
+                                  </tr>
+                                </tbody>
+                                </table>
                               </div>
-                                  
-
-
-
-                          </section>
+                            </section>
+                         </section> <!-- end connectivity tools -->
                           <!-- First emails to each country -->
 
                           <section id="firstEmails" style="clear: both; padding-top: 5px;">
-                              <b>Inital connectivity</b>&nbsp;<a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab">
+                              <b>Initial connectivity email</b>&nbsp;<a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab">
                               </a>
 
 
@@ -178,7 +179,7 @@
                               </div>
 
                           </section>
-                          </section> <!-- end connectivity tools -->
+                        
 
 
                           <!-- Cable timeline -->
@@ -229,31 +230,43 @@
 
                                   </select>
                                   <hr>
-                                  <span id="infoPanel" style="font-weight: bold;"><br><h6 style="margin: 0;">Cable Info</h6></span><br>
+                              </div>
+                          </section>
+                                  
+                            <section id="cableInfo" style="clear: both; display:none;">
+                              <b>Cable Info</b>&nbsp;<a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab">
+                              </a>
 
-                                  <div id="countryAndConnectivity" style="text-align: left; margin-top: 0;">
+
+                              
+
+                                <div id="cableInfoPanel">
+                                  <span id=infoPanelInner>
+                                  <div id="cableInfoWindow" style="text-align: left; margin-top: 0;">
 
                                       <!--              <div style="text-align: left; font-weight: bold;"></div>-->
-                                      <div style="padding-left:5px;"><label>Name: </label><span id="cableName"> </span></div>
-                                      <div style="padding-left:5px;"><label>Slug: </label><span id="cableSlug"> </span></div>
-                                      <div style="padding-left:5px;"><label>RFS Date: </label><span id="cableDate"> </span></div>
-                                      <div style="padding-left:5px;"><label>Length: </label><span id="cableLen"> </span></div>
-                                      <div style="padding-left:5px;"><label>Supplier(s): </label><span id="cableSup"> </span></div>
-                                      <div style="padding-left:5px;"><label>URL: </label>
+                                      <div><label>Name: </label><span id="cableName"> </span></div>
+                                      <div ><label>Slug: </label><span id="cableSlug"> </span></div>
+                                      <div ><label>RFS Date: </label><span id="cableDate"> </span></div>
+                                      <div ><label>Length: </label><span id="cableLen"> </span></div>
+                                      <div ><label>Supplier(s): </label><span id="cableSup"> </span></div>
+                                      <div ><label>URL: </label>
                                        <a href="#" id='cableURL' target="_blank" title="Open URL in a new tab">
                                        </a>
                                       </div> 
-                                      <div style="padding-left:5px;"><label>Wikipedia: </label>
+                                      <div ><label>Wikipedia: </label>
                                        <a href="#" id='wikiURL' target="_blank" title="Open URL in a new tab">
                                        </a>
                                       </div>
-                                      <div style="padding-left:5px; padding-top:5px;"><label>Landing points: </label><span id="cableLP"> </span></div>
-                                      <div style="padding-left:5px;padding-top:5px;"><label>Owner(s): </label><span id="cableOwner"> </span></div>
+                                      <div style="padding-top:5px;"><label>Landing points: </label><span id="cableLP"> </span></div>
+                                      <div style="padding-top:5px;"><label>Owner(s): </label><span id="cableOwner"> </span></div>
                                   </div>
-
+                                  </span>
 
                               </div>
+
                           </section>
+                          
 
 
 
@@ -265,7 +278,7 @@
 
               </div>
 
-              <div class="flex-child green">
+              <div class="flex-child">
                   <!--    Flex Column 2-->
                   <div id="map"></div>
               </div>

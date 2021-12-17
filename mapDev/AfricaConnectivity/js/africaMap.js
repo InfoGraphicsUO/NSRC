@@ -172,19 +172,19 @@
   
     var borderLayer = new carto.layer.Layer(connectivityData, borderStyle)
     
-    var connectivityTypes="";
+    var connectivityCountries="";
     
     var connectivityDataview = new carto.dataview.Category(connectivityData, 'country', {
 	limit: 100 
     });
     client.addDataview(connectivityDataview);
     connectivityDataview.on('dataChanged', function(newData) {
-        connectivityTypes = newData.categories.map(function(category) {
+        connectivityCountries = newData.categories.map(function(category) {
             return category.name;
         }).sort();
-    //	console.log(connectivityTypes);
+    //	console.log(connectivityCountries);
     //	refreshActivityTypesWidget(activityTypes);
-        connectivityTypes.forEach(element => {
+        connectivityCountries.forEach(element => {
             var item = document.createElement("option");
             item.setAttribute("value", element);
             item.innerHTML = element;
@@ -193,7 +193,7 @@
         });
     });
 
-//for (val in connectivityTypes){
+//for (val in connectivityCountries){
 //        // add item to list 
 //    console.log(val);
 //          var item = document.createElement("option");
@@ -333,56 +333,55 @@
           var fido = (featureEvent.data.fido == null ? "N/A" : featureEvent.data.fido);
           var uucp = (featureEvent.data.uucp == null ? "N/A" : featureEvent.data.uucp);
           var tcp_ip = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
-          var dns_sec = (featureEvent.data.dnssec == "TRUE" ? "Enabled" : "Not enabled");
+          var dns_sec = (featureEvent.data.dnssec);
           var country_ISO = featureEvent.data.iso_a2.toUpperCase(); 
            
           // var popupContent = "<img width='200' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'><br><b>"+featureEvent.data.country + "</b><br><br>"
 
         
             // set Country details   
-            document.getElementById("infoPanel").innerHTML = "<a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b><br></a>First connectivity dates:"
+            document.getElementById("infoPanel").innerHTML = "Connectivity details in<br><a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b> <span class='newWindow'></span></a>:"
            
-//           if(document.getElementById("fido").checked){
-//                    document.getElementById("fidoDate").setAttribute("color","red"); 
-//            }else{
-////                document.getElementById("fidoDate").removeAttribute("color");
-////
-//            }
-           
+ 
             if (document.getElementById("fido").checked) {
                 $('#fidoDate').css('color', "white");
                 $('#fidoDate').css('background-color', FIDO_color);
             } else {
                 $('#fidoDate').css('color', "#747D82");
                 $('#fidoDate').css('background-color', "transparent");
-
             };
             if (document.getElementById("tcp").checked) {
                 $('#tcpDate').css('color', "white");
                 $('#tcpDate').css('background-color', TCP_color);
-//                $('#tcpDate').css('color', TCP_color);
             } else {
                 $('#tcpDate').css('color', "#747D82");
                 $('#tcpDate').css('background-color', "transparent");
-
             };
             if (document.getElementById("uucp").checked) {
                 $('#uucpDate').css('color', "white");
                 $('#uucpDate').css('background-color', UUCP_color);
-//                $('#uucpDate').css('color', UUCP_color);
             } else {
                 $('#uucpDate').css('color', "#747D82");
                 $('#uucpDate').css('background-color', "transparent");
-            };
-           
+            }
+                
            
            
             document.getElementById("connectivityLink").href = 'https://nsrc.org/db/lookup/country.php?ISO=' + country_ISO
             document.getElementById("fidoDate").innerHTML = fido;
             document.getElementById("uucpDate").innerHTML = uucp;
             document.getElementById("tcpDate").innerHTML = tcp_ip;
-            document.getElementById("dnsPopup").innerHTML = dns_sec;
-           
+            
+           // put circle around DNS value
+           if (dns_sec == "TRUE"){
+               document.getElementById("dnsValueF").style.border = "none";
+               document.getElementById("dnsValueT").style.border = "thin solid #889095";
+
+           } else{
+               document.getElementById("dnsValueT").style.border = "none";
+               document.getElementById("dnsValueF").style.border = "thin solid #889095";
+           }
+
 
            // set first email data if it exists
            clearinfoPanel();
@@ -418,7 +417,7 @@
                
                // set email related spans 
                document.getElementById("firstEmailLink").href = 'https://nsrc.org/db/lookup/report.php?' + pingData[country_ISO].URL
-               document.getElementById("firstEmailLink").innerHTML = 'external link'
+               document.getElementById("firstEmailLink").innerHTML = '<span class="newWindow"></span>'
 //               document.getElementById("connectivityLink").innerHTML = 'connectivity page'
                document.getElementById("firstEmailFrom").innerHTML = emailFrom;
                document.getElementById("firstEmailCC").innerHTML = emailCCList;
@@ -480,6 +479,34 @@
       featureOverColumns: ['slug','cablename','date']
     });
 
+
+
+
+//cable view
+    var connectivityCables="";
+    
+    var cablesDataview = new carto.dataview.Category(cablesData, 'cablename', {
+        	limit: 100 
+            });
+    client.addDataview(cablesDataview);
+    cablesDataview.on('dataChanged', function(newData) {
+        connectivityCables = newData.categories.map(function(category) {
+            return category.name;
+        }).sort();
+    //	console.log(connectivityCountries);
+    //	refreshActivityTypesWidget(activityTypes);
+        connectivityCables.forEach(element => {
+            if (element != ""){ // skip blank names
+                var item = document.createElement("option");
+                item.setAttribute("value", element);
+                item.innerHTML = element;
+                panel = document.getElementById('CableSelect')
+                panel.appendChild(item); 
+            }
+        });
+    });
+
+// TO DO USE COUNT ON THE CABLE DATA TO SEE HOW MANY COUNTRIES OF OUR COUNTRIES EACHTOUCHES
 
 
     function populateCablePopup(featureEvent){
@@ -704,18 +731,29 @@
 
     function setDNSSec(){
         if(document.getElementById("DNS").checked == true){
-            
+            // set map
             styleString = `#layer::labels{
                 text-name: [aff_iso];
                 text-face-name: "Lato Bold";
                 text-fill: ramp([dnssec], (green, white), ("TRUE"), =);
-            }`  
+            }` 
+            
+            // set legend
+            // add legend values
+            document.getElementById('dnsValueT').style.display = "inline"
+            document.getElementById('dnsValueF').style.display = "inline"
+
         } else {
+            // set map
             styleString = `#layer::labels{
                 text-name: [aff_iso];
                 text-face-name: "Lato Bold";
                 text-fill: white;
             }` 
+            // remove legend values
+            document.getElementById('dnsValueT').style.display = "none"
+            document.getElementById('dnsValueF').style.display = "none"
+            
         }
         
         labelStyle.setContent(styleString);
@@ -724,6 +762,34 @@
     function setConnectivity(){
     var connectivityString = ''
     
+    // set label colors  (depends if each box is checked or not)
+           if (document.getElementById("fido").checked) {
+                $('#fidoDate').css('color', "white");
+                $('#fidoDate').css('background-color', FIDO_color);
+            } else {
+                $('#fidoDate').css('color', "#747D82");
+                $('#fidoDate').css('background-color', "transparent");
+
+            };
+        
+            if (document.getElementById("tcp").checked) {
+                $('#tcpDate').css('color', "white");
+                $('#tcpDate').css('background-color', TCP_color);
+//                $('#tcpDate').css('color', TCP_color);
+            } else {
+                $('#tcpDate').css('color', "#747D82");
+                $('#tcpDate').css('background-color', "transparent");
+
+            };
+            if (document.getElementById("uucp").checked) {
+                $('#uucpDate').css('color', "white");
+                $('#uucpDate').css('background-color', UUCP_color);
+            } else {
+                $('#uucpDate').css('color', "#747D82");
+                $('#uucpDate').css('background-color', "transparent");
+            };
+    
+    // set SVG legend colors (depends on which combo of boxes are checked)
     if (document.querySelectorAll('input[name="source"]:checked').length > 0){
      if (document.querySelectorAll('input[name="source"]:checked').length == 1){
         if (document.getElementById("fido").checked == true){
@@ -732,7 +798,8 @@
             d3.selectAll("#TCP-area").style("fill", "transparent")
             d3.selectAll("#TU-area").style("fill", "transparent");
             d3.selectAll("#FU-area").style("fill", "transparent");
-            d3.selectAll("#FT-area").style("fill", "transparent"); d3.selectAll("#all-area").style("fill", "transparent");
+            d3.selectAll("#FT-area").style("fill", "transparent"); 
+            d3.selectAll("#all-area").style("fill", "transparent");
             
             connectivityString = `#fido[fido != null ]  {   
               polygon-fill:  ` + FIDO_color + `;
@@ -747,7 +814,8 @@
             d3.selectAll("#TCP-area").style("fill", "transparent")
             d3.selectAll("#TU-area").style("fill", "transparent");
             d3.selectAll("#FU-area").style("fill", "transparent");
-            d3.selectAll("#FT-area").style("fill", "transparent"); d3.selectAll("#all-area").style("fill", "transparent");
+            d3.selectAll("#FT-area").style("fill", "transparent"); 
+            d3.selectAll("#all-area").style("fill", "transparent");
             connectivityString = `
             #uucp[uucp != null ]  {   
               polygon-fill:  ` + UUCP_color + `;
@@ -770,7 +838,8 @@
             d3.selectAll("#TCP-area").style("fill", TCP_color) 
             d3.selectAll("#TU-area").style("fill", "transparent");
             d3.selectAll("#FU-area").style("fill", "transparent");
-            d3.selectAll("#FT-area").style("fill", "transparent"); d3.selectAll("#all-area").style("fill", "transparent"); //document.getElementById("legendImage").src='img/legend-T-01.svg'
+            d3.selectAll("#FT-area").style("fill", "transparent"); 
+            d3.selectAll("#all-area").style("fill", "transparent"); //document.getElementById("legendImage").src='img/legend-T-01.svg'
         }
      } else if(document.querySelectorAll('input[name="source"]:checked').length == 3){
          // UUCP AND TCP
@@ -948,6 +1017,7 @@
             document.getElementById('timeTools').style.display = "inline-block"
             document.getElementById('connectivityTools').style.display = "none"
             document.getElementById('firstEmails').style.display = "none"
+            document.getElementById('cableInfo').style.display = "block"
             document.getElementById('countryAndConnectivityPopup').style.display = "none"
             document.getElementById('mapTitle').innerHTML = "Africa Undersea Cable History"
             // Set labels white
@@ -976,6 +1046,7 @@
             document.getElementById('mapTitle').innerHTML = "Stepping Stones to the Internet in Africa"
             document.getElementById('current_quarter').innerHTML = ""
             document.getElementById('firstEmails').style.display = "block"
+            document.getElementById('cableInfo').style.display = "none"
             document.getElementById('countryAndConnectivityPopup').style.display = "block"
             //Set labels white and green again
             setDNSSec();
@@ -1067,12 +1138,12 @@
         d3.selectAll("#all-area").style("fill", "transparent");
 });
       
-        for (val in emailBodyData){
-        // add item to list /* added */
-          var item = document.createElement("option");
-          item.setAttribute("value", val);
-          item.innerHTML = val;
-//          list.appendChild(item);
-          panel = document.getElementById('CableSelect')
-          panel.appendChild(item); 
-        }
+//        for (val in emailBodyData){
+//        // add item to list /* added */
+//          var item = document.createElement("option");
+//          item.setAttribute("value", val);
+//          item.innerHTML = val;
+////          list.appendChild(item);
+//          panel = document.getElementById('CableSelect')
+//          panel.appendChild(item); 
+//        }
