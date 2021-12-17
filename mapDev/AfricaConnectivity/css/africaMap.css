@@ -9,21 +9,10 @@
 }
 
 #helpButton{
-<<<<<<< HEAD
-    /* font-weight: bold;
-=======
     float: left;
-    font-weight: bold;
->>>>>>> ec2dd1972d7435a88bb2c916866c0056264728ed
-    font-family: serif;
-    font-size: medium; */
-    border-radius: 50%;
-    background-color: transparent;
-    border-color: transparent;
-    color: white;
+    cursor: pointer;
     margin-top: 5px;
-    height: 1.2em;
-    width: 1.2 em;
+    width: 1.2em;
 }
 
 
