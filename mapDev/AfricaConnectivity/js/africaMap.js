@@ -363,9 +363,7 @@
             } else {
                 $('#uucpDate').css('color', "#747D82");
                 $('#uucpDate').css('background-color', "transparent");
-            }
-                
-           
+            }   
            
             document.getElementById("connectivityLink").href = 'https://nsrc.org/db/lookup/country.php?ISO=' + country_ISO
             document.getElementById("fidoDate").innerHTML = fido;
@@ -741,6 +739,7 @@
             // set legend
             // add legend values
             document.getElementById('dnsValueT').style.display = "inline"
+            document.getElementById('dnsValuePipe').style.display = "inline"
             document.getElementById('dnsValueF').style.display = "inline"
 
         } else {
@@ -752,6 +751,7 @@
             }` 
             // remove legend values
             document.getElementById('dnsValueT').style.display = "none"
+            document.getElementById('dnsValuePipe').style.display = "none"
             document.getElementById('dnsValueF').style.display = "none"
             
         }
