@@ -1,0 +1,263 @@
+      <!DOCTYPE html>
+      <html>
+      <head>
+          <title>NSRC | Africa connectivity</title>
+          <meta name="viewport" content="initial-scale=1.0">
+          <meta charset="utf-8">
+          <link href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700|Open+Sans:400,600" rel="stylesheet">
+          <!-- Include Leaflet -->
+          <script src="https://unpkg.com/leaflet@1.5.1/dist/leaflet.js"></script>
+          <link href="https://unpkg.com/leaflet@1.5.1/dist/leaflet.css" rel="stylesheet">
+          <!-- Include CARTO.js -->
+          <script src="https://libs.cartocdn.com/carto.js/v4.2.0/carto.min.js"></script>
+          <link href="https://carto.com/developers/carto-js/examples/maps/public/style.css" rel="stylesheet">
+
+
+          <!-- D3 -->
+          <script src="src/d3.v3.min.js"></script>
+
+          <!-- slider src-->
+          <link href="src/noUiSlider-14.6.3/distribute/nouislider.min.css" rel="stylesheet">
+          <script src="src/noUiSlider-14.6.3/distribute/nouislider.js"></script>
+
+          <!-- CSS -->
+          <link rel="stylesheet" href="css/africaMap.css">
+
+          <!--  Modal    -->
+          <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+
+          <!-- First Ping and contact data -->
+          <script src="data/FirstPingData.json"></script>
+
+          <!-- Wikipedia links data -->
+          <script src="data/AfricaCountriesWikilinks.json"></script>
+
+
+          <style>
+          </style>
+      </head>
+      <body>
+          <div class="flex-container">
+
+              <div class="flex-child">
+                  <!--    Flex Column 1-->
+                  <span class="toolbox open-sans">
+                      <div class="box">
+                          <header>
+                              <h1><span id="mapTitle">Stepping Stones to the Internet in Africa</span> <span id="current_quarter"></span></h1>
+                          </header>
+                          <!--        <section id="connectivityTools">-->
+                          <p class="description open-sans">
+                              <!-- Rounded switch -->
+                              Connectivity type <label class="switch">
+                                  <input id="timelineDisplay" type="checkbox" onClick=toggleTools()>
+                                  <span class="slider round"></span>
+                              </label> Cable timeline
+                          </p>
+                          <section id="connectivityTools">
+
+
+                              <!-- Connectivty type -->
+                              <img id="helpButton" onclick="document.getElementById('id01').style.display='block'" src="../AfricaConnectivity/img/infobutton.svg"/>
+
+
+
+
+                              <div id="id01" class="w3-modal">
+                                  <div class="w3-modal-content">
+                                      <div class="w3-container">
+                                          <span onclick="document.getElementById('id01').style.display='none'" class="w3-button w3-display-topright">&times;</span>
+                                          <img id="modalImage" src="img/legendexplained-01.svg">
+                                      </div>
+                                  </div>
+                              </div>
+
+
+
+
+                              <!--            <img style="align: right;" src="img/legend-F-01.svg" width="150px" id="legendImage">-->
+                              
+
+
+
+                          <div class="separator"></div>
+                          <!-- Country and connectivity type pop-ups -->
+                          <section id="countryAndConnectivityPopup" style="clear: both;">
+                              
+                              <div id="legendImage" title="Responsive legend displays colors in currently selected connectivity types."></div>
+                              
+                              <br>
+
+                              <div id="countryAndConnectivity">
+                                <table>
+                                <thead>
+                                  <tr>
+                                    <th></th> <!-- empty first heading-->
+                                    <th></th> <!-- empty second heading-->
+                                    <th><span id="infoPanel"><br><br></span></th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr>
+                                    <td><input type="checkbox" name="source" id="fido" onclick="setConnectivity()"></td>
+                                    <td><label>FIDO: </label></td>
+                                      <td><span id="fidoDate"></span></td>
+                                  </tr>
+                                  <tr>
+                                    <td><input type="checkbox" name="source" id="uucp" onclick="setConnectivity()"></td>
+                                    <td><label>UUCP:</label></td>
+                                    <td><span id="uucpDate"> </span></td>
+                                  </tr>
+                                  <tr>
+                                    <td> <input type="checkbox" name="source" id="tcp" onclick="setConnectivity()" checked></td>
+                                    <td><label>TCP/IP: </label></td>
+                                    <td><span id="tcpDate"> </span></td>
+                                  </tr>  
+                                    <tr id="dnsTableRow">
+                                    <td><input type="checkbox" name="DNS" id="DNS" onclick="setDNSSec()" checked></td>
+                                    <td><label>DNSSEC:</label></td>
+                                    <td><span id="dnsValueT">Enabled</span><span id="dnsValuePipe"> | </span><span id="dnsValueF">Not enabled</span></td>
+                                  </tr>
+                                </tbody>
+                                </table>
+                              </div>
+                            </section>
+                         </section> <!-- end connectivity tools -->
+                          <!-- First emails to each country -->
+
+                          <section id="firstEmails" style="clear: both; padding-top: 5px;">
+                              <b>Initial connectivity email</b>&nbsp;<a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab">
+                              </a>
+
+
+                              <div id="emailBody">
+                                  <span id="noEmail">
+                                      No email available
+                                  </span>
+                                  <span id=emailInner>
+                                      <div><label>From: </label><span id="firstEmailFrom"></span></div>
+                                      <div><label>To:</label><span id="firstEmailTo"></span></div>
+                                      <div><label>CC:</label><span id="firstEmailCC"></span></div>
+                                      <div><label>Date: </label><span id="firstEmailDate"></span></div>
+                                      <div><label>Subject: </label><span id="firstEmailSubject"></span></div>
+                                      <hr>
+                                      <div><span id="firstEmailText"></span></div>
+                                  </span>
+
+                              </div>
+
+                          </section>
+                        
+
+
+                          <!-- Cable timeline -->
+                          <section id="timeTools" style="display:none">
+
+                              <!--
+          <button class='button' id="playButton" onclick="playUnderseaButton()" >&#x25B6;</button>
+          <button class='button' id="pauseButton" onclick="pauseUndersea()" >||</button>
+-->
+                              <div id="historyTimeline" style="display:inline-block">
+                                  <b>Quarter</b><br>
+                                  <div id="dateSlider" style="margin-right:55px">
+                                      <!--Slider goes here -->
+                                  </div>
+                              </div>
+
+                              <div id="historyLegend" style="display:inline-block">
+                                  <div class="wpr">
+                                      <span style="background-color: #c0a8bd"></span><span style="background-color: #ba8eb5"></span><span style="background-color: #ac66a4"></span><span style="background-color: #a24898"></span></div>
+                                  <div class="wpr">
+                                      <div class="wpr m-0">
+                                          <span> 1 </span><span>2</span><span>3</span><span>4</span></div>
+                                  </div>
+                                  <div class="wpr m-0">
+                                      Number of undersea connections<br>
+                                  </div>
+
+                                  <div class="wpr">
+                                      <span style="background-color: #bbb; border: 3px solid #e4b45e;"></span>country with new connection</div>
+                                  <div class="wpr m-0">
+                                      <span style="color:#e4b45e; font-weight:900; font-size:30px; ">︵ </span> &nbsp;&nbsp; new cable in current quarter
+                                  </div>
+
+
+                              </div>
+                              <div style="display: block">
+                                  <br>
+                                  <hr>
+                                  <label for="Country">Select a country to display history</label>
+
+                                  <select name="Country" id="CountrySelect">
+
+                                  </select>
+
+                                  <br><label for="Cable">Select a cable to display linked countries</label>
+
+                                  <select name="Cable" id="CableSelect">
+
+                                  </select>
+                                  <hr>
+                              </div>
+                          </section>
+                                  
+                            <section id="cableInfo" style="clear: both; display:none;">
+                              <b>Cable Info</b>&nbsp;<a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab">
+                              </a>
+
+
+                              
+
+                                <div id="cableInfoPanel">
+                                  <span id=infoPanelInner>
+                                  <div id="cableInfoWindow" style="text-align: left; margin-top: 0;">
+
+                                      <!--              <div style="text-align: left; font-weight: bold;"></div>-->
+                                      <div><label>Name: </label><span id="cableName"> </span></div>
+                                      <div ><label>Slug: </label><span id="cableSlug"> </span></div>
+                                      <div ><label>RFS Date: </label><span id="cableDate"> </span></div>
+                                      <div ><label>Length: </label><span id="cableLen"> </span></div>
+                                      <div ><label>Supplier(s): </label><span id="cableSup"> </span></div>
+                                      <div ><label>URL: </label>
+                                       <a href="#" id='cableURL' target="_blank" title="Open URL in a new tab">
+                                       </a>
+                                      </div> 
+                                      <div ><label>Wikipedia: </label>
+                                       <a href="#" id='wikiURL' target="_blank" title="Open URL in a new tab">
+                                       </a>
+                                      </div>
+                                      <div style="padding-top:5px;"><label>Landing points: </label><span id="cableLP"> </span></div>
+                                      <div style="padding-top:5px;"><label>Owner(s): </label><span id="cableOwner"> </span></div>
+                                  </div>
+                                  </span>
+
+                              </div>
+
+                          </section>
+                          
+
+
+
+
+                          <footer class="js-footer"></footer>
+                      </div>
+                  </span>
+
+
+              </div>
+
+              <div class="flex-child">
+                  <!--    Flex Column 2-->
+                  <div id="map"></div>
+              </div>
+
+          </div>
+
+
+          <script src="js/ConnectivityType.js"></script>
+          <script src="https://code.jquery.com/jquery-3.5.0.min.js"></script>
+
+      </body>
+</html>
+
+
