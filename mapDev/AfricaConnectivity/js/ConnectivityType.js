@@ -3,10 +3,6 @@
       const TCP_color = '#AAD58B'
       const FIDO_color = '#F5BA71'
       const region_color = '#BBB'
-//      const TU_color = 'mix(' + UUCP_color + ', ' + TCP_color + ', 50%)';
-//      const FT_color = 'mix(' + FIDO_color + ', ' + TCP_color + ', 50%)';
-//      const FU_color = 'mix(' + FIDO_color + ', ' + UUCP_color + ', 50%)';
-      // color mixer https://colordesigner.io/color-mixer
       const TU_color = '#9daa9d';
       const FT_color = '#d3c87e';
       const FU_color = '#c49b91';
@@ -171,37 +167,6 @@
 
   
     var borderLayer = new carto.layer.Layer(connectivityData, borderStyle)
-    
-  //   var connectivityCountries="";
-    
-  //   var connectivityDataview = new carto.dataview.Category(connectivityData, 'country', {
-	// limit: 100 
-  //   });
-  //   client.addDataview(connectivityDataview);
-  //   connectivityDataview.on('dataChanged', function(newData) {
-  //       connectivityCountries = newData.categories.map(function(category) {
-  //           return category.name;
-  //       }).sort();
-  //   //	console.log(connectivityCountries);
-  //   //	refreshActivityTypesWidget(activityTypes);
-  //       connectivityCountries.forEach(element => {
-  //           var item = document.createElement("option");
-  //           item.setAttribute("value", element);
-  //           item.innerHTML = element;
-  //           panel = document.getElementById('CountrySelect')
-  //           panel.appendChild(item); 
-  //       });
-  //   });
-
-//for (val in connectivityCountries){
-//        // add item to list 
-//    console.log(val);
-//          var item = document.createElement("option");
-//          item.setAttribute("value", val);
-//          item.innerHTML = val;
-//          panel = document.getElementById('CountrySelect')
-//          panel.appendChild(item); 
-//        }
 
     
 //    var DNSSecLayer = new carto.layer.Layer(connectivityData, DNSSecStyle)
@@ -235,25 +200,6 @@
        [`+fieldArray[i]+` != null ]` + underseaOutlineStyleString);
       }
 
-  
-    // underseaStyle_q1_2001 =  new  carto.style.CartoCSS(`
-    //    [q1_2001 != null ]` + underseaStyleString);
-    // underseaStyle_q2_2003 =  new  carto.style.CartoCSS(`
-    //    [q2_2003 != null ]` + underseaStyleString);
-    // underseaStyle_q4_2005 =  new  carto.style.CartoCSS(`
-    //    [q4_2005!= null ]` + underseaStyleString);
-    // underseaStyle_q2_2009 =  new  carto.style.CartoCSS(`
-    //    [q2_2009 != null ]` + underseaStyleString);
-    // underseaStyle_q3_2009 =  new  carto.style.CartoCSS(`
-    //    [q3_2009 != null ]` + underseaStyleString);
-    // underseaStyle_q4_2009 =  new  carto.style.CartoCSS(`
-    //    [q4_2009 != null ]` + underseaStyleString);
-    // underseaStyle_q3_2010 =  new  carto.style.CartoCSS(`
-    //    [q3_2010 != null ]` + underseaStyleString);
-    // underseaStyle_q4_2010 =  new  carto.style.CartoCSS(`
-    //    [q4_2010 != null ]` + underseaStyleString);
-    // underseaStyle_q4_2010 =  new  carto.style.CartoCSS(`
-    //    [q4_2010 != null ]` + underseaStyleString);
 
     var connectivityLayer = new carto.layer.Layer(connectivityData, connectivityStyle,{
       featureOverColumns: ['country','uucp','fido','tcp_ip','dns_name','iso_a2','dnssec']
@@ -448,11 +394,6 @@
        }
     }
 
-//    labelLayer.on('featureOut', function(featureEvent) {
-////        map.closePopup(popup); currentClickFeature = "";
-//        
-//    });
-
     // undersea cable lines SQL begin
     var sqlCables = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, slug, region, date, cablename FROM submarinecables_africa ORDER BY date ASC`
     /// undersea cable SQL end
@@ -482,33 +423,6 @@
     var cablesDateLayer = new carto.layer.Layer(cablesData, cablesDateSytyle,{
       featureOverColumns: ['slug','cablename','date']
     });
-
-
-
-// REMOVE???
-//cable view
-    // var connectivityCables="";
-    
-    // var cablesDataview = new carto.dataview.Category(cablesData, 'cablename', {
-    //     	limit: 100 
-    //         });
-    // client.addDataview(cablesDataview);
-    // cablesDataview.on('dataChanged', function(newData) {
-    //     connectivityCables = newData.categories.map(function(category) {
-    //         return category.name;
-    //     }).sort();
-    // //	console.log(connectivityCountries);
-    // //	refreshActivityTypesWidget(activityTypes);
-    //     connectivityCables.forEach(element => {
-    //         if (element != ""){ // skip blank names
-    //             var item = document.createElement("option");
-    //             item.setAttribute("value", element);
-    //             item.innerHTML = element;
-    //             panel = document.getElementById('CableSelect')
-    //             panel.appendChild(item); 
-    //         }
-    //     });
-    // });
 
 // TO DO USE COUNT ON THE CABLE DATA TO SEE HOW MANY COUNTRIES OF OUR COUNTRIES EACHTOUCHES
 
@@ -540,27 +454,6 @@
                    document.getElementById("cableOwner").innerHTML = cableJSONData.owners;
                    document.getElementById("wikiURL").innerHTML = wikiLinkData[name].wikiLink;
                    document.getElementById("wikiURL").href = wikiLinkData[name].wikiLink;
-
-//                 popupContent +=
-//                      + "<br> <b>Length:</b> " + cableJSONData.length
-//                      + "<br> <b>Supplier(s):</b> " + cableJSONData.suppliers
-//                      + "<br><br> <b>Landing points:</b> " + landingPointsList
-//                      + "<br><br> <b>Owner(s):</b> " + cableJSONData.owners;
-//
-//                  popup.setContent(popupContent);
-//                  popup.setLatLng(featureEvent.latLng);
-//                  if (!popup.isOpen()){ 
-//                        popup.openOn(map);
-//                    }
-//               },
-//               error:function(){
-//                   // if error, just open the popup
-//                  popup.setContent(popupContent);
-//                  popup.setLatLng(featureEvent.latLng);
-//                  if (!popup.isOpen()){ 
-//                        popup.openOn(map);
-//                    }
-//               }
                },
                error:function(){
 //                   // if error, just open the popup
@@ -630,17 +523,6 @@
       }
       colorString += ', transparent';
 
-      // if(j>0){
-
-      //   pastDateStrings += dateArray[value-1];
-      //   //client2.removeLayer(underseaOutlineLayers[fieldArray[value-1]]) // remove the last outlined layer
-      // }
-
-        // debugging
-//      console.log("colorstring " + colorString)
-//      console.log("currentDateString " + currentDateString)
-//      console.log("pastDateStrings " + pastDateStrings)
-
       cablesDateSytyle.setContent( `
           #layer{
             line-width: ramp([date], (3.0,1.0), (`+ currentDateString +`), "=");
@@ -676,47 +558,6 @@
 
     var pausePlayback = false;
 
-    // REMOVE??
-    // function playUnderseaButton(){
-    //     startVal = fieldArray.indexOf(dateSlider.noUiSlider.get())
-    //     playUndersea(startVal)
-    // }
-    
-    // function playUndersea(startVal){
-    //     console.log("play")
-    //     pausePlayback = false;
-    //     i=startVal;
-        
-    //     var timer = setInterval(function () {
-    //         console.log("loop" + i);
-    //         if (pausePlayback == true) {
-    //             clearInterval(timer);
-    //             console.log('Pause');
-                
-    //         }
-    //         if (pausePlayback == false) {
-    //             console.log(i)
-    //             console.log(fieldArray[i]) 
-    //             dateSlider.noUiSlider.set(fieldArray[i])
-    //         }
-    //         i++;
-    //         if(i==fieldArray.length) clearInterval(timer);
-    //     }, 2500);
-        
-        
-        
-//        console.log(i)
-//        while (pausePlayback == false && i<fieldArray.length){
-//            setTimeout(function timer() {
-//              console.log(i)
-////              console.log(fieldArray[i]) 
-////              dateSlider.noUiSlider.set(fieldArray[i])
-//              i++;
-//            }, i * 2500); 
-//            
-//        } 
-    // } 
-        
     function pauseUndersea(){
         pausePlayback = true;
         console.log('Pause click');
@@ -1017,111 +858,6 @@
     }
     connectivityStyle.setContent(connectivityString);  
 }
-
-        // REMOVE???????
-//     // *** Tool toggle *** //
-//     function toggleTools(){
-//         if (document.getElementById('timelineDisplay').checked == true){
-//             // cable time history view
-//             document.getElementById('timeTools').style.display = "inline-block"
-//             document.getElementById('connectivityTools').style.display = "none"
-//             document.getElementById('firstEmails').style.display = "none"
-//             document.getElementById('cableInfo').style.display = "block"
-//             document.getElementById('countryAndConnectivityPopup').style.display = "none"
-//             document.getElementById('mapTitle').innerHTML = "Africa Undersea Cable History"
-//             // Set labels white
-//             styleString = `#layer::labels{
-//                 text-name: [aff_iso];
-//                 text-face-name: "Lato Bold";
-//                 text-fill: white;
-//             }` 
-//             labelStyle.setContent(styleString);
-            
-//              currentLayers = client2.getLayers();
-//             try {    
-//                 client2.removeLayers(currentLayers);  
-// //                client.removeLayer(cablesAllLayer);   
-//             } catch {
-//             // hides error
-//             }
-                
-//             client2.addLayer(cablesDateLayer)
-             
-//             dateSlider.noUiSlider.set(fieldArray[0]) // SET INITIAL VALUE
-//         } else {
-//             // connectivity protocol history view
-//         document.getElementById('connectivityTools').style.display = "block"
-//             document.getElementById('timeTools').style.display = "none"
-//             document.getElementById('mapTitle').innerHTML = "Stepping Stones to the Internet in Africa"
-//             document.getElementById('current_quarter').innerHTML = ""
-//             document.getElementById('firstEmails').style.display = "block"
-//             document.getElementById('cableInfo').style.display = "none"
-//             document.getElementById('countryAndConnectivityPopup').style.display = "block"
-//             //Set labels white and green again
-//             setDNSSec();
-      
-//             currentLayers = client2.getLayers();
-//             try {    
-//                 client2.removeLayers(currentLayers);  
-// //                client.removeLayer(cablesAllLayer);   
-//             } catch {
-//             // hides error
-//             }
-//             client2.addLayer(connectivityLayer)
-//         }
-//     } 
-        
-//     // *** End Tool toggle *** //
-        
-
-// REMOVE??
-  //   // *** TIME SLDIER ***
-
-  // function timestamp(str){
-  //   return new Date(str).getTime();
-  // }
-  // var date = new Date();
-
-  // var dateSlider = document.getElementById('dateSlider');
-  // noUiSlider.create(dateSlider, {
-  //     start: [0.0],
-  //     tooltips: [true],
-  //     orientation: 'vertical',
-  //     step: 1,
-  //     range: {
-  //       'min': 0,
-  //       'max': fieldArray.length-1
-  //     },
-  //     pips: {
-  //       mode: 'positions',
-  //       values: fieldArray,
-  //       density: 6
-  //     },
-  //     format: { //integer values only
-  //         //'from' the formatted value.
-  //         // Receives a string, should return a number.
-  //         from: function(value) {
-  //             value = value.toLowerCase().replace(' ','_')
-  //             return fieldArray.indexOf(value)
-  //         },
-  //         // 'to' the formatted value. Receives a number.
-  //         to: function(value) {
-  //             value = fieldArray[parseInt(value)].replace('_', ' ');
-  //             return value.toUpperCase()
-  //         }
-  //     }
-  // });
-
-
-  // dateSlider.noUiSlider.on('set',function(values, handle){
-  //     // console.log(values[0])
-  //     console.log("slide index: " + fieldArray.indexOf(values[0].toLowerCase().replace(' ', '_')));
-  //     console.log("slide value: " + fieldArray[0]);
-  //     setUndersea(fieldArray.indexOf(values[0].toLowerCase().replace(' ', '_')))
-  //   });
-
-  // *** END TIME SLIDER ***
-            
             
  // legend SVG
             
@@ -1146,13 +882,3 @@
         d3.selectAll("#FT-area").style("fill", "transparent");
         d3.selectAll("#all-area").style("fill", "transparent");
 });
-      
-//        for (val in emailBodyData){
-//        // add item to list /* added */
-//          var item = document.createElement("option");
-//          item.setAttribute("value", val);
-//          item.innerHTML = val;
-////          list.appendChild(item);
-//          panel = document.getElementById('CableSelect')
-//          panel.appendChild(item); 
-//        }
