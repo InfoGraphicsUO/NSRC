@@ -292,7 +292,6 @@
     connectivityLayer.on('featureOver', function(featureEvent) {
         popup.setLatLng(featureEvent.latLng);
 //         console.log(featureEvent.data.country)
-        document.getElementById("map").style.cursor = "pointer";
         if(currentHoverFeature != featureEvent.data.country){
             currentHoverFeature = featureEvent.data.country;
             currentcountry_ISO = featureEvent.data.iso_a2.toUpperCase(); 
@@ -312,7 +311,7 @@
 
 
         
-    function clearinfoPanel(){
+    function clearEmailPanel(){
          // set email related spans 
                document.getElementById("firstEmailLink").innerHTML = "";
                document.getElementById("firstEmailFrom").innerHTML = "";
@@ -321,6 +320,12 @@
                document.getElementById("firstEmailDate").innerHTML ="";
                document.getElementById("firstEmailSubject").innerHTML ="";
                document.getElementById("firstEmailText").innerHTML = "";
+    }
+    
+    function cleanInfoPanel(){
+      // Needs more code to clear all the info in info panel
+      // Not currently called in JS, available if we want to clear later
+      $('.colon').css('display', "none");
     }
 
     function populateinfoPanel(featureEvent){
@@ -334,7 +339,9 @@
           var uucp = (featureEvent.data.uucp == null ? "N/A" : featureEvent.data.uucp);
           var tcp_ip = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
           var dns_sec = (featureEvent.data.dnssec);
-          var country_ISO = featureEvent.data.iso_a2.toUpperCase(); 
+          var country_ISO = featureEvent.data.iso_a2.toUpperCase();
+          
+          $('.colon').css('display', "inline");
            
           // var popupContent = "<img width='200' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'><br><b>"+featureEvent.data.country + "</b><br><br>"
 
@@ -374,7 +381,6 @@
            if (dns_sec == "TRUE"){
                document.getElementById("dnsValueF").style.border = "none";
                document.getElementById("dnsValueT").style.border = "thin solid #889095";
-
            } else{
                document.getElementById("dnsValueT").style.border = "none";
                document.getElementById("dnsValueF").style.border = "thin solid #889095";
@@ -382,7 +388,7 @@
 
 
            // set first email data if it exists
-           clearinfoPanel();
+           clearEmailPanel();
            if (pingData[country_ISO] != undefined){
                console.log(country_ISO);
                $('#emailInner').css('display', "block");
@@ -738,6 +744,7 @@
             
             // set legend
             // add legend values
+            document.getElementById('dns_colon').style.display = "inline"
             document.getElementById('dnsValueT').style.display = "inline"
             document.getElementById('dnsValuePipe').style.display = "inline"
             document.getElementById('dnsValueF').style.display = "inline"
@@ -750,6 +757,7 @@
                 text-fill: white;
             }` 
             // remove legend values
+            document.getElementById('dns_colon').style.display = "none"
             document.getElementById('dnsValueT').style.display = "none"
             document.getElementById('dnsValuePipe').style.display = "none"
             document.getElementById('dnsValueF').style.display = "none"

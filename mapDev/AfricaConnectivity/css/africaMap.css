@@ -38,6 +38,7 @@
             height: 98%;
             width: 65%;
             z-index: 0;
+            cursor: "pointer";
 /*            right: 0;*/
         }
 
