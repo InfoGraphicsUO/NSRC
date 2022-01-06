@@ -352,7 +352,7 @@
             
             // set legend
             // add legend values
-            document.getElementById('dns_colon').style.display = "inline"
+            document.getElementById('dns_colon').innerHTML = ":"
             document.getElementById('dnsValueT').style.display = "inline"
             document.getElementById('dnsValuePipe').style.display = "inline"
             document.getElementById('dnsValueF').style.display = "inline"
@@ -365,7 +365,7 @@
                 text-fill: white;
             }` 
             // remove legend values
-            document.getElementById('dns_colon').style.display = "none"
+            document.getElementById('dns_colon').innerHTML = "&nbsp;"
             document.getElementById('dnsValueT').style.display = "none"
             document.getElementById('dnsValuePipe').style.display = "none"
             document.getElementById('dnsValueF').style.display = "none"
