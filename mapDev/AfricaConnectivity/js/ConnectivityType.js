@@ -7,8 +7,8 @@
       const FT_color = '#d3c87e';
       const FU_color = '#c49b91';
       const all_color = 'rgb(131,121,112)'
-      const underseaConnectivity_color = '#98328c';
-      const newCable_color = '#e4b45e'
+      // const underseaConnectivity_color = '#98328c';
+      // const newCable_color = '#e4b45e'
         
         
       const map = L.map('map').setView([2.0, 14.0], 3.5);
@@ -95,49 +95,23 @@
     var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
     // end region background layer 
 
-        // dates with data
-    const fieldArray = ['q1_2001','q2_2003', 'q4_2005','q2_2009','q3_2009','q4_2009', 'q3_2010', 'q4_2010', 'q1_2011','q2_2012','q4_2013','q1_2016', 'q1_2017', 'q2_2017', 'q3_2018','q4_2018','q4_2019', 'q2_2020','q3_2020','q4_2020']
 
-        // all dates
-   const fieldArrayFull = ['q1_2001','q2_2001','q3_2001','q2_2003', 'q4_2005','q2_2009','q3_2009','q4_2009', 'q3_2010', 'q4_2010', 'q1_2011','q2_2012','q4_2013','q1_2016', 'q1_2017', 'q2_2017', 'q3_2018','q4_2018','q4_2019', 'q2_2020','q3_2020','q4_2020']// const fieldArray = ['q1_2001','q2_2003', 'q4_2005','q2_2009']
-
-    var dateArray= []
-    // find date equivalents for quarters in the fieldArray
-    // eg q2_2001 = "2001-04-01
-    fieldArray.forEach(function (item) {
-        dateArray.push("'"+item.split('_')[1]+returnQuarter(item.split('_')[0]))
-      });
-
-    function returnQuarter(val){
-      switch (val) {
-          case 'q1':
-            return "-01-01 00:00:00+00'";
-          case 'q2':
-             return "-04-01 00:00:00+00'";
-          case 'q3':
-            return "-07-01 00:00:00+00'";
-          case 'q4':
-            return "-10-01 00:00:00+00'";
-        }
-    }
-
-
-
-    // SQL connectivity start
+    // // SQL connectivity start
       var sqlConnectivity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, country, aff_iso, iso_a2, cctld, dns_name, uucp, tcp_ip, fido, hascable, dnssec`;
 
-      fieldArray.forEach(function (item, index) {
-        sqlConnectivity += ',' + item;
-      });
+    //   fieldArray.forEach(function (item, index) {
+    //     sqlConnectivity += ',' + item;
+    //   });
 
       sqlConnectivity += ` FROM africaconnectivity_july9_2021`;
      // SQL connectivity end
 
      // connectivity layer
       var connectivityData = new carto.source.SQL(sqlConnectivity);
-// polygon-fill: ramp([hascable], (#5F4690, transparent), ("X"), "=");
-// polygon-fill:  ramp([fido], (transparent, #00CCAA), (0), "<");
-// [fido != null ]#layer 
+    // other style options (not currently used)
+    // polygon-fill: ramp([hascable], (#5F4690, transparent), ("X"), "=");
+    // polygon-fill:  ramp([fido], (transparent, #00CCAA), (0), "<");
+    // [fido != null ]#layer 
       var connectivityStyle = new  carto.style.CartoCSS(`
         #tcp_ip[tcp_ip != null ]  {   
           polygon-fill:  ` + TCP_color + `;
@@ -174,51 +148,12 @@
       featureOverColumns: ['country','uucp','fido','tcp_ip','dns_name','iso_a2','dnssec']
     });
 
-    underseaStyleString = `#layer {   
-          polygon-fill: `+ underseaConnectivity_color+ ` ;
-          polygon-opacity:  0.25;
-          line-width: 1.5;
-          line-color: transparent;
-        }`     
-
-    // create a Style string for each year field  (filled)
-    var underseaStyles = {}
-    for (var i=0;i<fieldArray.length;i+=1){
-        underseaStyles[fieldArray[i]] = new  carto.style.CartoCSS(`
-       [`+fieldArray[i]+` != null ]` + underseaStyleString);
-      }
-   
-    var  underseaOutlineStyleString = `#layer {   
-          line-width: 2.0;
-        line-color: ` + newCable_color + `;
-        }`     
-
-    // create a Style string for each year field   (outline)   
-    var underseaOutlineStyles = {}
-    for (var i=0;i<fieldArray.length;i+=1){
-        underseaOutlineStyles[fieldArray[i]] = new  carto.style.CartoCSS(`
-       [`+fieldArray[i]+` != null ]` + underseaOutlineStyleString);
-      }
-
 
     var connectivityLayer = new carto.layer.Layer(connectivityData, connectivityStyle,{
       featureOverColumns: ['country','uucp','fido','tcp_ip','dns_name','iso_a2','dnssec']
     });
 
    
-    // create a Layer for each year field 
-    var underseaLayers = {}
-    for (var i=0;i<fieldArray.length;i++){
-        underseaLayers[fieldArray[i]] = new carto.layer.Layer(connectivityData, underseaStyles[fieldArray[i]])
-      }
-
-
-        // create a Layer for each year field 
-    var underseaOutlineLayers = {}
-    for (var i=0;i<fieldArray.length;i++){
-        underseaOutlineLayers[fieldArray[i]] = new carto.layer.Layer(connectivityData, underseaOutlineStyles[fieldArray[i]])
-      }
-
     // Hover functions
     var currentClickFeature = "";
     const popup = L.popup({
@@ -237,11 +172,11 @@
     var currentHoverFeature = "";
     connectivityLayer.on('featureOver', function(featureEvent) {
         popup.setLatLng(featureEvent.latLng);
-        console.log(featureEvent.data.country)
+        // console.log(featureEvent.data.country)
         if(currentHoverFeature != featureEvent.data.country){
             currentHoverFeature = featureEvent.data.country;
             currentcountry_ISO = featureEvent.data.iso_a2.toUpperCase(); 
-            console.log(featureEvent.data.country);    
+            // console.log(featureEvent.data.country);    
             popup.setContent("<h4>"+currentHoverFeature+" <img width='20' src='https://nsrc.org/nsrc_images/flags/"+currentcountry_ISO+".gif'></h4>Click for connectivity details");
             popup.setLatLng(featureEvent.latLng);
             if (!popup.isOpen()){ 
@@ -394,92 +329,7 @@
        }
     }
 
-    // undersea cable lines SQL begin
-    var sqlCables = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, slug, region, date, cablename FROM submarinecables_africa ORDER BY date ASC`
-    /// undersea cable SQL end
-    
 
-    // new cable layer 
-    var cablesData = new carto.source.SQL(sqlCables);
-    var cablesAllStyle = new  carto.style.CartoCSS(`
-      #layer {
-        line-width: 1.5;
-        line-color: ramp([region], (#ccc, #666, red), ("Africa-New", "Africa"), "=");
-      }
-    `);
-      
-    var cablesAllLayer = new carto.layer.Layer(cablesData, cablesAllStyle,{
-      featureOverColumns: ['slug','cablename','date']
-    });
-    // end cable layer
-
-    cablesDateSytyle =  new  carto.style.CartoCSS(`
-      #layer[date='2010-07-01 00:00:00+00'] {
-        line-width: 1.5;
-        line-color: transparent;
-      }
-    `);
-
-    var cablesDateLayer = new carto.layer.Layer(cablesData, cablesDateSytyle,{
-      featureOverColumns: ['slug','cablename','date']
-    });
-
-// TO DO USE COUNT ON THE CABLE DATA TO SEE HOW MANY COUNTRIES OF OUR COUNTRIES EACHTOUCHES
-
-
-    function populateCablePopup(featureEvent){
-       var name = (typeof featureEvent.data.cablename === "undefined" ? "" : featureEvent.data.cablename);
-
-       var popupContent = "<b>Name:</b> " + name
-              + "<br><b> Slug:</b> " + featureEvent.data.slug 
-              + "<br><b> RFS Date:</b> " + featureEvent.data.date.substring(0, 7);
-        
-         // e.g https://raw.githubusercontent.com/telegeography/www.submarinecablemap.com/master/web/public/api/v3/cable/ellalink.json
-           $.getJSON({
-               url:'https://raw.githubusercontent.com/telegeography/www.submarinecablemap.com/master/web/public/api/v3/cable/'+featureEvent.data.slug+'.json', 
-               success: function(cableJSONData) {
-                    // if success, load the JSON data and open the popup
-                 var landingPointsList = cableJSONData['landing_points'].map(val => val.name ).join("; ");
-
-    //             console.log(landingPointsList)
-                   
-                   document.getElementById("cableName").innerHTML = name;
-                   document.getElementById("cableSlug").innerHTML = featureEvent.data.slug; 
-                   document.getElementById("cableDate").innerHTML = featureEvent.data.date.substring(0, 7); 
-                   document.getElementById("cableLen").innerHTML = cableJSONData.length;
-                   document.getElementById("cableSup").innerHTML = cableJSONData.suppliers;
-                   document.getElementById("cableURL").innerHTML = cableJSONData.url;
-                   document.getElementById("cableURL").href = cableJSONData.url;
-                   document.getElementById("cableLP").innerHTML = landingPointsList;
-                   document.getElementById("cableOwner").innerHTML = cableJSONData.owners;
-                   document.getElementById("wikiURL").innerHTML = wikiLinkData[name].wikiLink;
-                   document.getElementById("wikiURL").href = wikiLinkData[name].wikiLink;
-               },
-               error:function(){
-//                   // if error, just open the popup
-                  console.log("cable data error")
-               }
-           });
-        
-    };
-
-    cablesDateLayer.on('featureOver', function(featureEvent) {
-        populateCablePopup(featureEvent);
-    });
-
-    cablesDateLayer.on('featureOut', function(featureEvent){
-        map.closePopup(popup);
-    });
-
-    cablesAllLayer.on('featureOver', function(featureEvent) {
-        populateCablePopup(featureEvent)
-    });
-    
-    cablesAllLayer.on('featureOut', function(featureEvent){
-        map.closePopup(popup)
-    });
-
-    // end undersea cables
     client.addLayers([regionsLayer, oceanLayer, borderLayer]);
     client.getLeafletLayer().addTo(map);
 
@@ -489,92 +339,7 @@
 
     client3.addLayer(labelLayer);
     client3.getLeafletLayer().addTo(map);
-
-    function setUndersea(value){
-      console.log("displaying: " + value + ", " + dateArray[value])
-
-//      document.getElementById("playButton").disabled = true;
-      document.getElementById("fido").checked = false;
-      document.getElementById("uucp").checked = false;
-      document.getElementById("tcp").checked = false;
-      currentLayers = client2.getLayers();
-
-      try {    
-        client2.removeLayers(currentLayers);  
-        client.removeLayer(cablesAllLayer);   
-      } catch {
-          // hides error
-      }
-
-
-      client2.addLayer(cablesDateLayer)
-
-      var pastDateStrings = '';
-      var currentDateString = dateArray[value];
-
-      var colorString = newCable_color;
-      var j = value;
-
-      while(j>0){
-        colorString += ', grey';
-        pastDateStrings += dateArray[j-1];
-        // var colorString = '';
-        j--
-      }
-      colorString += ', transparent';
-
-      cablesDateSytyle.setContent( `
-          #layer{
-            line-width: ramp([date], (3.0,1.0), (`+ currentDateString +`), "=");
-            line-color: ramp([date], (`+colorString+`), (`+ currentDateString +`, `+pastDateStrings+`), "=");
-          }
-          #layer::labels[date=`+currentDateString+`] {
-          text-name: [cablename];
-          text-face-name: 'DejaVu Sans Book';
-          text-size: 14;
-          text-fill: ` + newCable_color + `;
-          text-halo-radius: 1.5;
-          text-halo-fill: lighten(`+ newCable_color +`,40%);
-          text-allow-overlap: false;
-          text-placement: line;
-          text-vertical-alignment: top;
-          text-dy: -3;
-          text-min-path-length: 2;
-          text-min-distance: 10;
-        }
-      `);
-
-              
-      client2.addLayers(Object.values(underseaLayers).slice(0,value+1))
-      client2.addLayer(underseaOutlineLayers[fieldArray[value]])
-      
-      //add label to DOM
-      dateLabel = fieldArray[value].toUpperCase().split('_')
-        
-     // set title with current quarter
-     document.getElementById("current_quarter").innerHTML = dateLabel[1]+' '+dateLabel[0];
-      console.log(fieldArray[value]) 
-    }
-
-    var pausePlayback = false;
-
-    function pauseUndersea(){
-        pausePlayback = true;
-        console.log('Pause click');
-        document.getElementById("playButton").disabled = false;
-    }
-        
-
-    function removeLayers(){
-        client2.removeLayer(cablesDateLayer);
-        client2.addLayer([connectivityLayer]);
-        document.getElementById("current_quarter").innerHTML = "";
-        for (var i=0;i<fieldArray.length;i++){
-              client2.removeLayers([underseaLayers[fieldArray[i]], underseaOutlineLayers[fieldArray[i]]])
-          }
-        document.getElementById("playButton").disabled = false;
-    }
-
+ 
     function setDNSSec(){
         if(document.getElementById("DNS").checked == true){
             // set map
@@ -609,10 +374,11 @@
         labelStyle.setContent(styleString);
         
     }
+
     function setConnectivity(){
-    var connectivityString = ''
+        var connectivityString = ''
     
-    // set label colors  (depends if each box is checked or not)
+        // set label colors  (depends if each box is checked or not)
            if (document.getElementById("fido").checked) {
                 $('#fidoDate').css('color', "white");
                 $('#fidoDate').css('background-color', FIDO_color);
@@ -625,7 +391,6 @@
             if (document.getElementById("tcp").checked) {
                 $('#tcpDate').css('color', "white");
                 $('#tcpDate').css('background-color', TCP_color);
-//                $('#tcpDate').css('color', TCP_color);
             } else {
                 $('#tcpDate').css('color', "#747D82");
                 $('#tcpDate').css('background-color', "transparent");
@@ -639,223 +404,221 @@
                 $('#uucpDate').css('background-color', "transparent");
             };
     
-    // set SVG legend colors (depends on which combo of boxes are checked)
-    if (document.querySelectorAll('input[name="source"]:checked').length > 0){
-     if (document.querySelectorAll('input[name="source"]:checked').length == 1){
-        if (document.getElementById("fido").checked == true){
-            d3.selectAll("#UUCP-area").style("fill", "transparent")
-            d3.selectAll("#FIDO-area").style("fill", FIDO_color)
-            d3.selectAll("#TCP-area").style("fill", "transparent")
-            d3.selectAll("#TU-area").style("fill", "transparent");
-            d3.selectAll("#FU-area").style("fill", "transparent");
-            d3.selectAll("#FT-area").style("fill", "transparent"); 
-            d3.selectAll("#all-area").style("fill", "transparent");
-            
-            connectivityString = `#fido[fido != null ]  {   
-              polygon-fill:  ` + FIDO_color + `;
-              polygon-opacity: 1;
-              line-width: 1.5;
-              line-color: #FFF;
-            }`
-            //document.getElementById("legendImage").src='img/legend-F-01.svg'
-        } else if (document.getElementById("uucp").checked == true) {
-            d3.selectAll("#UUCP-area").style("fill", UUCP_color)
-            d3.selectAll("#FIDO-area").style("fill", "transparent")
-            d3.selectAll("#TCP-area").style("fill", "transparent")
-            d3.selectAll("#TU-area").style("fill", "transparent");
-            d3.selectAll("#FU-area").style("fill", "transparent");
-            d3.selectAll("#FT-area").style("fill", "transparent"); 
-            d3.selectAll("#all-area").style("fill", "transparent");
-            connectivityString = `
-            #uucp[uucp != null ]  {   
-              polygon-fill:  ` + UUCP_color + `;
-              polygon-opacity: 1;
-              line-width: 1.5;
-              line-color: #FFF;
-              }`
-            //document.getElementById("legendImage").src='img/legend-U-01.svg'
-        } else if (document.getElementById("tcp").checked == true){
-            connectivityString = `
-            [tcp_ip != null ] #layer {   
-              polygon-fill:  ` + TCP_color + `;
-              polygon-opacity: 1;
-              line-width: 1.5;
-              line-color: #FFF;
-            }`
-            
-            d3.selectAll("#UUCP-area").style("fill", "transparent")
-            d3.selectAll("#FIDO-area").style("fill", "transparent")
-            d3.selectAll("#TCP-area").style("fill", TCP_color) 
-            d3.selectAll("#TU-area").style("fill", "transparent");
-            d3.selectAll("#FU-area").style("fill", "transparent");
-            d3.selectAll("#FT-area").style("fill", "transparent"); 
-            d3.selectAll("#all-area").style("fill", "transparent"); //document.getElementById("legendImage").src='img/legend-T-01.svg'
-        }
-     } else if(document.querySelectorAll('input[name="source"]:checked').length == 3){
-         // UUCP AND TCP
-            d3.selectAll("#UUCP-area").style("fill", UUCP_color);
-            d3.selectAll("#FIDO-area").style("fill", FIDO_color);
-            d3.selectAll("#TCP-area").style("fill", TCP_color);
-            d3.selectAll("#TU-area").style("fill", TU_color);
-            d3.selectAll("#FU-area").style("fill", FU_color);
-            d3.selectAll("#FT-area").style("fill", FT_color);
-            d3.selectAll("#all-area").style("fill", all_color); 
-         // add selector for all three
-         connectivityString = ` #all[fido != null][ tcp_ip != null][uucp != null ]{   
-              polygon-fill: `+ all_color +`;
-              polygon-opacity: 1;
-              line-width: 1.5;
-              line-color: #FFF;
-
-            }
-        #uucp_tcp[fido = null][uucp != null][ tcp_ip != null]  {   
-              polygon-fill: ` + TU_color +`;
-              polygon-opacity: 1;
-              line-width: 1.5;
-              line-color: #FFF;
-
-            }
-        #fido_tcp[fido != null][uucp = null][ tcp_ip != null]  {   
-              polygon-fill: ` + FT_color + `;
-              polygon-opacity: 1;
-              line-width: 1.5;
-              line-color: #FFF;
-
-            }
-            
-        #tcp[tcp_ip != null ][fido = null][uucp = null ]{   
-              polygon-fill:  ` + TCP_color + `;
-              polygon-opacity: 1;
-              line-width: 1.5;
-              line-color: #FFF;
-
-            }
-        #tcp[tcp_ip = null ][fido != null][uucp = null ]{   
-              polygon-fill:  ` + FIDO_color + `;
-              polygon-opacity: 1;
-              line-width: 1.5;
-              line-color: #FFF;
-
-            }`
-         // document.getElementById("legendImage").src='img/legend-01.svg'
-     } else if(document.querySelectorAll('input[name="source"]:checked').length >1){
-        // add cases for combos of two
-         
-         // FIDO and TCP
-         if (document.getElementById("fido").checked == true && document.getElementById("tcp").checked == true){
-            d3.selectAll("#UUCP-area").style("fill", "transparent");
-             d3.selectAll("#UUCP-area").attr("title", "UUCP color");
-            d3.selectAll("#FIDO-area").style("fill", FIDO_color);
-            d3.selectAll("#TCP-area").style("fill", TCP_color);
-            d3.selectAll("#TU-area").style("fill", "transparent");
-            d3.selectAll("#FU-area").style("fill", "transparent");
-            d3.selectAll("#FT-area").style("fill", FT_color);
-            d3.selectAll("#all-area").style("fill", "transparent");
-            connectivityString += `#fido_tcp[fido != null][ tcp_ip != null]  {   
-              polygon-fill: `+ FT_color+` ;
-              polygon-opacity: 1;
-              line-width: 1.5;
-              line-color: #FFF;
-
-            }
-            #fido[fido != null][ tcp_ip = null]  {   
-              polygon-fill:  ` + FIDO_color + `;
-              polygon-opacity: 1;
-              line-width: 1.5;
-              line-color: #FFF;
-
-            }
-            #tcp[fido = null][ tcp_ip != null]  {   
-              polygon-fill:  ` + TCP_color + `;
-              polygon-opacity: 1;
-              line-width: 1.5;
-              line-color: #FFF;
-
-            }`
-            
-             document.getElementById("legendImage").src='img/legend-FT-01.svg'
-        } else if(document.getElementById("uucp").checked == true && document.getElementById("tcp").checked == true){
-            // UUCP AND TCP
-            d3.selectAll("#UUCP-area").style("fill", UUCP_color);
-            d3.selectAll("#FIDO-area").style("fill", "transparent");
-            d3.selectAll("#TCP-area").style("fill", TCP_color);
-            d3.selectAll("#TU-area").style("fill", TU_color);
-            d3.selectAll("#FU-area").style("fill", "transparent");
-            d3.selectAll("#FT-area").style("fill", "transparent"); d3.selectAll("#all-area").style("fill", "transparent");
-            
-            connectivityString = `#uucp_tcp[uucp != null][ tcp_ip != null]  {   
-              polygon-fill: ` + TU_color+ `;
-              polygon-opacity: 1;
-              line-width: 1.5;
-              line-color: #FFF;
-
-            }
-            #uucp[uucp != null][ tcp_ip = null]  {   
-              polygon-fill:  ` + UUCP_color + `;
-              polygon-opacity: 1;
-              line-width: 1.5;
-              line-color: #FFF;
-
-            }
-            #tcp[uucp = null][ tcp_ip != null]  {   
-              polygon-fill:  ` + TCP_color + `;
-              polygon-opacity: 1;
-              line-width: 1.5;
-              line-color: #FFF;
-
-            }`
-//            document.getElementById("legendImage").src='img/legend-TU-01.svg'
-        }  else if 
-            // UUCP and FIDO
-            (document.getElementById("uucp").checked == true && document.getElementById("fido").checked == true){
-                d3.selectAll("#UUCP-area").style("fill", UUCP_color);
-                d3.selectAll("#FIDO-area").style("fill", FIDO_color);
-                d3.selectAll("#TCP-area").style("fill", "transparent");
+        // set SVG legend colors (depends on which combo of boxes are checked)
+        if (document.querySelectorAll('input[name="source"]:checked').length > 0){
+         if (document.querySelectorAll('input[name="source"]:checked').length == 1){
+            if (document.getElementById("fido").checked == true){
+                d3.selectAll("#UUCP-area").style("fill", "transparent")
+                d3.selectAll("#FIDO-area").style("fill", FIDO_color)
+                d3.selectAll("#TCP-area").style("fill", "transparent")
                 d3.selectAll("#TU-area").style("fill", "transparent");
-                d3.selectAll("#FU-area").style("fill", FU_color);
-                d3.selectAll("#FT-area").style("fill", "transparent"); d3.selectAll("#all-area").style("fill", "transparent");
-                connectivityString = `#uucp_fido[uucp != null][ fido != null]  {   
-                  polygon-fill:` + FU_color + `;
-                  polygon-opacity: 1;
-                  line-width: 1.5;
-                  line-color: #FFF;
-    
-                }
-                #uucp[uucp != null][ fido = null]  {   
-                  polygon-fill:  ` + UUCP_color + `;
-                  polygon-opacity: 1;
-                  line-width: 1.5;
-                  line-color: #FFF;
-    
-                }
-                #tcp[uucp = null][ fido != null]  {   
+                d3.selectAll("#FU-area").style("fill", "transparent");
+                d3.selectAll("#FT-area").style("fill", "transparent"); 
+                d3.selectAll("#all-area").style("fill", "transparent");
+                
+                connectivityString = `#fido[fido != null ]  {   
                   polygon-fill:  ` + FIDO_color + `;
                   polygon-opacity: 1;
                   line-width: 1.5;
                   line-color: #FFF;
-    
                 }`
-//                document.getElementById("legendImage").src='img/legend-FU-01.svg'
+                //document.getElementById("legendImage").src='img/legend-F-01.svg'
+            } else if (document.getElementById("uucp").checked == true) {
+                d3.selectAll("#UUCP-area").style("fill", UUCP_color)
+                d3.selectAll("#FIDO-area").style("fill", "transparent")
+                d3.selectAll("#TCP-area").style("fill", "transparent")
+                d3.selectAll("#TU-area").style("fill", "transparent");
+                d3.selectAll("#FU-area").style("fill", "transparent");
+                d3.selectAll("#FT-area").style("fill", "transparent"); 
+                d3.selectAll("#all-area").style("fill", "transparent");
+                connectivityString = `
+                #uucp[uucp != null ]  {   
+                  polygon-fill:  ` + UUCP_color + `;
+                  polygon-opacity: 1;
+                  line-width: 1.5;
+                  line-color: #FFF;
+                  }`
+                //document.getElementById("legendImage").src='img/legend-U-01.svg'
+            } else if (document.getElementById("tcp").checked == true){
+                connectivityString = `
+                [tcp_ip != null ] #layer {   
+                  polygon-fill:  ` + TCP_color + `;
+                  polygon-opacity: 1;
+                  line-width: 1.5;
+                  line-color: #FFF;
+                }`
+                
+                d3.selectAll("#UUCP-area").style("fill", "transparent")
+                d3.selectAll("#FIDO-area").style("fill", "transparent")
+                d3.selectAll("#TCP-area").style("fill", TCP_color) 
+                d3.selectAll("#TU-area").style("fill", "transparent");
+                d3.selectAll("#FU-area").style("fill", "transparent");
+                d3.selectAll("#FT-area").style("fill", "transparent"); 
+                d3.selectAll("#all-area").style("fill", "transparent"); //document.getElementById("legendImage").src='img/legend-T-01.svg'
             }
-        
-    
-        } // end 2 checkboxes
-    }else {
-         connectivityString = `
-            #layer {   
-              polygon-fill:  transparent;
-            }`
-//          document.getElementById("legendImage").src='img/legend-01.svg'   
-         // UUCP AND TCP
-            d3.selectAll("#UUCP-area").style("fill", UUCP_color);
-            d3.selectAll("#FIDO-area").style("fill", FIDO_color);
-            d3.selectAll("#TCP-area").style("fill", TCP_color);
-            d3.selectAll("#TU-area").style("fill", TU_color);
-            d3.selectAll("#FU-area").style("fill", FU_color);
-            d3.selectAll("#FT-area").style("fill", FT_color);
-            d3.selectAll("#all-area").style("fill", all_color);
+         } else if(document.querySelectorAll('input[name="source"]:checked').length == 3){
+             // UUCP AND TCP
+                d3.selectAll("#UUCP-area").style("fill", UUCP_color);
+                d3.selectAll("#FIDO-area").style("fill", FIDO_color);
+                d3.selectAll("#TCP-area").style("fill", TCP_color);
+                d3.selectAll("#TU-area").style("fill", TU_color);
+                d3.selectAll("#FU-area").style("fill", FU_color);
+                d3.selectAll("#FT-area").style("fill", FT_color);
+                d3.selectAll("#all-area").style("fill", all_color); 
+             // add selector for all three
+             connectivityString = ` #all[fido != null][ tcp_ip != null][uucp != null ]{   
+                  polygon-fill: `+ all_color +`;
+                  polygon-opacity: 1;
+                  line-width: 1.5;
+                  line-color: #FFF;
 
-    }
+                }
+            #uucp_tcp[fido = null][uucp != null][ tcp_ip != null]  {   
+                  polygon-fill: ` + TU_color +`;
+                  polygon-opacity: 1;
+                  line-width: 1.5;
+                  line-color: #FFF;
+
+                }
+            #fido_tcp[fido != null][uucp = null][ tcp_ip != null]  {   
+                  polygon-fill: ` + FT_color + `;
+                  polygon-opacity: 1;
+                  line-width: 1.5;
+                  line-color: #FFF;
+
+                }
+                
+            #tcp[tcp_ip != null ][fido = null][uucp = null ]{   
+                  polygon-fill:  ` + TCP_color + `;
+                  polygon-opacity: 1;
+                  line-width: 1.5;
+                  line-color: #FFF;
+
+                }
+            #tcp[tcp_ip = null ][fido != null][uucp = null ]{   
+                  polygon-fill:  ` + FIDO_color + `;
+                  polygon-opacity: 1;
+                  line-width: 1.5;
+                  line-color: #FFF;
+
+                }`
+             // document.getElementById("legendImage").src='img/legend-01.svg'
+         } else if(document.querySelectorAll('input[name="source"]:checked').length >1){
+            // add cases for combos of two
+             
+             // FIDO and TCP
+             if (document.getElementById("fido").checked == true && document.getElementById("tcp").checked == true){
+                d3.selectAll("#UUCP-area").style("fill", "transparent");
+                 d3.selectAll("#UUCP-area").attr("title", "UUCP color");
+                d3.selectAll("#FIDO-area").style("fill", FIDO_color);
+                d3.selectAll("#TCP-area").style("fill", TCP_color);
+                d3.selectAll("#TU-area").style("fill", "transparent");
+                d3.selectAll("#FU-area").style("fill", "transparent");
+                d3.selectAll("#FT-area").style("fill", FT_color);
+                d3.selectAll("#all-area").style("fill", "transparent");
+                connectivityString += `#fido_tcp[fido != null][ tcp_ip != null]  {   
+                  polygon-fill: `+ FT_color+` ;
+                  polygon-opacity: 1;
+                  line-width: 1.5;
+                  line-color: #FFF;
+
+                }
+                #fido[fido != null][ tcp_ip = null]  {   
+                  polygon-fill:  ` + FIDO_color + `;
+                  polygon-opacity: 1;
+                  line-width: 1.5;
+                  line-color: #FFF;
+
+                }
+                #tcp[fido = null][ tcp_ip != null]  {   
+                  polygon-fill:  ` + TCP_color + `;
+                  polygon-opacity: 1;
+                  line-width: 1.5;
+                  line-color: #FFF;
+
+                }`
+                
+                 document.getElementById("legendImage").src='img/legend-FT-01.svg'
+            } else if(document.getElementById("uucp").checked == true && document.getElementById("tcp").checked == true){
+                // UUCP AND TCP
+                d3.selectAll("#UUCP-area").style("fill", UUCP_color);
+                d3.selectAll("#FIDO-area").style("fill", "transparent");
+                d3.selectAll("#TCP-area").style("fill", TCP_color);
+                d3.selectAll("#TU-area").style("fill", TU_color);
+                d3.selectAll("#FU-area").style("fill", "transparent");
+                d3.selectAll("#FT-area").style("fill", "transparent"); d3.selectAll("#all-area").style("fill", "transparent");
+                
+                connectivityString = `#uucp_tcp[uucp != null][ tcp_ip != null]  {   
+                  polygon-fill: ` + TU_color+ `;
+                  polygon-opacity: 1;
+                  line-width: 1.5;
+                  line-color: #FFF;
+
+                }
+                #uucp[uucp != null][ tcp_ip = null]  {   
+                  polygon-fill:  ` + UUCP_color + `;
+                  polygon-opacity: 1;
+                  line-width: 1.5;
+                  line-color: #FFF;
+
+                }
+                #tcp[uucp = null][ tcp_ip != null]  {   
+                  polygon-fill:  ` + TCP_color + `;
+                  polygon-opacity: 1;
+                  line-width: 1.5;
+                  line-color: #FFF;
+
+                }`
+
+            }  else if 
+                // UUCP and FIDO
+                (document.getElementById("uucp").checked == true && document.getElementById("fido").checked == true){
+                    d3.selectAll("#UUCP-area").style("fill", UUCP_color);
+                    d3.selectAll("#FIDO-area").style("fill", FIDO_color);
+                    d3.selectAll("#TCP-area").style("fill", "transparent");
+                    d3.selectAll("#TU-area").style("fill", "transparent");
+                    d3.selectAll("#FU-area").style("fill", FU_color);
+                    d3.selectAll("#FT-area").style("fill", "transparent"); d3.selectAll("#all-area").style("fill", "transparent");
+                    connectivityString = `#uucp_fido[uucp != null][ fido != null]  {   
+                      polygon-fill:` + FU_color + `;
+                      polygon-opacity: 1;
+                      line-width: 1.5;
+                      line-color: #FFF;
+        
+                    }
+                    #uucp[uucp != null][ fido = null]  {   
+                      polygon-fill:  ` + UUCP_color + `;
+                      polygon-opacity: 1;
+                      line-width: 1.5;
+                      line-color: #FFF;
+        
+                    }
+                    #tcp[uucp = null][ fido != null]  {   
+                      polygon-fill:  ` + FIDO_color + `;
+                      polygon-opacity: 1;
+                      line-width: 1.5;
+                      line-color: #FFF;
+        
+                    }`
+
+                }
+               
+            } // end 2 checkboxes
+        }else {
+             connectivityString = `
+                #layer {   
+                  polygon-fill:  transparent;
+                }`
+             // UUCP AND TCP
+                d3.selectAll("#UUCP-area").style("fill", UUCP_color);
+                d3.selectAll("#FIDO-area").style("fill", FIDO_color);
+                d3.selectAll("#TCP-area").style("fill", TCP_color);
+                d3.selectAll("#TU-area").style("fill", TU_color);
+                d3.selectAll("#FU-area").style("fill", FU_color);
+                d3.selectAll("#FT-area").style("fill", FT_color);
+                d3.selectAll("#all-area").style("fill", all_color);
+
+        }
     connectivityStyle.setContent(connectivityString);  
 }
             
