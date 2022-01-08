@@ -36,6 +36,10 @@
       apiKey: apiKey,
       username: username
     });
+    var client4 = new carto.Client({
+      apiKey: apiKey,
+      username: username
+    });
 
     var sqlOcean = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator FROM ne_50m_ocean`
     
@@ -128,6 +132,7 @@
           line-color: #FFF;
           line-opacity: 0.75;
         }
+
     `);
 
       var labelStyle = new carto.style.CartoCSS(`
@@ -214,6 +219,18 @@
 
        // only set if entering a new country 
        if (currentClickFeature != featureEvent.data.country){
+
+          // set click color
+           var styleString = `
+            #layer::outline[iso_a2 != '`+featureEvent.data.iso_a2+`' ]{   
+                line-color: #FFF; line-width: 1.5;
+            }
+           #layer::outlineSelected[iso_a2 = '`+featureEvent.data.iso_a2+`' ]  {   
+                line-color: #000; line-width: 2.5;
+            }`;
+           borderStyle.setContent(styleString);
+           
+           
          // map.closePopup(popup); 
           currentClickFeature = featureEvent.data.country;
           var fido = (featureEvent.data.fido == null ? "N/A" : featureEvent.data.fido);
@@ -271,25 +288,25 @@
            // set first email data if it exists
            clearEmailPanel();
            if (pingData[country_ISO] != undefined){
-               console.log(country_ISO);
+               //console.log(country_ISO);
                $('#emailInner').css('display', "block");
                $('#noEmail').css('display', "none");
                
                // get email from contact name and email
                var emailFrom = emailContact[pingData[country_ISO].From_code].Name;
                emailFrom += " &lt;" +emailContact[pingData[country_ISO].From_code].Email +"&gt;"
-               
+               console.log(pingData[country_ISO].To_code.split(","))
                // parse email TO list, if not empty, and get contact name and email
                if (pingData[country_ISO].To_code != ""){
                var emailToList = pingData[country_ISO].To_code.split(",");
-               emailToList = emailToList.map(val => " "+ emailContact[val].Name + " &lt;" + emailContact[val].Email +"&gt;");
+               emailToList = emailToList.map(val => " "+ emailContact[val.trim()].Name + " &lt;" + emailContact[val.trim()].Email +"&gt;");
                } else {
                    emailToList = ""
                }
                // parse email CC list, if not empty, and get contact name and email
                if (pingData[country_ISO].CC != ""){
                var emailCCList = pingData[country_ISO].CC.split(",");
-               emailCCList = emailCCList.map(val => " "+ emailContact[val].Name + " &lt;" + emailContact[val].Email +"&gt;");
+               emailCCList = emailCCList.map(val => " "+ emailContact[val.trim()].Name + " &lt;" + emailContact[val.trim()].Email +"&gt;");
                }else {
                    emailCCList = ""
                }
@@ -298,8 +315,7 @@
                //var emailBody = (emailBodyData[country_ISO].text == undefined ? "undefined": "defined");
                var emailBody = (typeof emailBodyData[country_ISO] === "undefined"
                 ? "Email body": emailBodyData[country_ISO].text);
-    //               var emailBody =  "Email Body";
-               
+//                   var emailBody =  "Email Body";
                // set email related spans 
                document.getElementById("firstEmailLink").href = 'https://nsrc.org/db/lookup/report.php?' + pingData[country_ISO].URL
                document.getElementById("firstEmailLink").innerHTML = '<span class="newWindow"></span>'
@@ -326,19 +342,22 @@
                $('#emailInner').css('display', "none");
                $('#noEmail').css('display', "block");
            }
+                      
        }
     }
 
 
-    client.addLayers([regionsLayer, oceanLayer, borderLayer]);
+    client.addLayers([regionsLayer, oceanLayer]);
     client.getLeafletLayer().addTo(map);
 
     client2.addLayer(connectivityLayer);
     client2.getLeafletLayer().addTo(map);
 
-
-    client3.addLayer(labelLayer);
+    client3.addLayer(borderLayer);
     client3.getLeafletLayer().addTo(map);
+
+    client4.addLayer(labelLayer);
+    client4.getLeafletLayer().addTo(map);
  
     // Toggle DNSSEC label colors on map
     function setDNSSec(){
@@ -417,7 +436,7 @@
                 d3.select("#TU-area").style("fill", "transparent");
                 d3.select("#FU-area").style("fill", "transparent");
                 d3.select("#FT-area").style("fill", "transparent"); 
-                d3.select("#all-area").style("fill", "transparent");
+                d3.select("#ALL-area").style("fill", "transparent");
                 
                 connectivityString = `#fido[fido != null ]  {   
                   polygon-fill:  ` + FIDO_color + `;
@@ -433,7 +452,7 @@
                 d3.select("#TU-area").style("fill", "transparent");
                 d3.select("#FU-area").style("fill", "transparent");
                 d3.select("#FT-area").style("fill", "transparent"); 
-                d3.select("#all-area").style("fill", "transparent");
+                d3.select("#ALL-area").style("fill", "transparent");
                 connectivityString = `
                 #uucp[uucp != null ]  {   
                   polygon-fill:  ` + UUCP_color + `;
@@ -457,7 +476,7 @@
                 d3.select("#TU-area").style("fill", "transparent");
                 d3.select("#FU-area").style("fill", "transparent");
                 d3.select("#FT-area").style("fill", "transparent"); 
-                d3.select("#all-area").style("fill", "transparent"); //document.getElementById("legendImage").src='img/legend-T-01.svg'
+                d3.select("#ALL-area").style("fill", "transparent"); //document.getElementById("legendImage").src='img/legend-T-01.svg'
             }
          } else if(document.querySelectorAll('input[name="source"]:checked').length == 3){
              // UUCP AND TCP
@@ -467,7 +486,7 @@
                 d3.select("#TU-area").style("fill", TU_color);
                 d3.select("#FU-area").style("fill", FU_color);
                 d3.select("#FT-area").style("fill", FT_color);
-                d3.select("#all-area").style("fill", all_color); 
+                d3.selectAll("#ALL-area").style("fill", all_color);
              // add selector for all three
              connectivityString = ` #all[fido != null][ tcp_ip != null][uucp != null ]{   
                   polygon-fill: `+ all_color +`;
@@ -518,7 +537,7 @@
                 d3.select("#TU-area").style("fill", "transparent");
                 d3.select("#FU-area").style("fill", "transparent");
                 d3.select("#FT-area").style("fill", FT_color);
-                d3.select("#all-area").style("fill", "transparent");
+                d3.select("#ALL-area").style("fill", "transparent");
                 connectivityString += `#fido_tcp[fido != null][ tcp_ip != null]  {   
                   polygon-fill: `+ FT_color+` ;
                   polygon-opacity: 1;
@@ -550,7 +569,7 @@
                 d3.select("#TU-area").style("fill", TU_color);
                 d3.select("#FU-area").style("fill", "transparent");
                 d3.select("#FT-area").style("fill", "transparent"); 
-                d3.select("#all-area").style("fill", "transparent");
+                d3.select("#ALL-area").style("fill", "transparent");
                 
                 connectivityString = `#uucp_tcp[uucp != null][ tcp_ip != null]  {   
                   polygon-fill: ` + TU_color+ `;
@@ -583,7 +602,7 @@
                     d3.select("#TU-area").style("fill", "transparent");
                     d3.select("#FU-area").style("fill", FU_color);
                     d3.select("#FT-area").style("fill", "transparent"); 
-                    d3.select("#all-area").style("fill", "transparent");
+                    d3.select("#ALL-area").style("fill", "transparent");
                     connectivityString = `#uucp_fido[uucp != null][ fido != null]  {   
                       polygon-fill:` + FU_color + `;
                       polygon-opacity: 1;
@@ -621,7 +640,7 @@
                 d3.select("#TU-area").style("fill", TU_color);
                 d3.select("#FU-area").style("fill", FU_color);
                 d3.select("#FT-area").style("fill", FT_color);
-                d3.select("#all-area").style("fill", all_color);
+                d3.select("#ALL-area").style("fill", all_color);
 
         }
     connectivityStyle.setContent(connectivityString);  
@@ -648,11 +667,12 @@
         d3.select("#TU-area").style("fill", "transparent");
         d3.select("#FU-area").style("fill", "transparent");
         d3.select("#FT-area").style("fill", "transparent");
-        d3.select("#all-area").style("fill", "transparent");
+        d3.select("#ALL-area").style("fill", "transparent");
 
 
         d3.selectAll("[id*='text']").each(function(d) {
           this.classList.add("interactive");
+          this.classList.add("open-sans");
         });
         d3.selectAll("[id*='area']").each(function(d) {
           this.classList.add("interactive");
@@ -674,24 +694,28 @@
 
     // add legend SVG interaction
     function setClickFunctions(){
-
-        d3.select("#FIDO-area", "#FIDO-text").on("click", function() {
+        //"[id*='FIDO']" is wild card selection for all IDs with 'FIDO' selects "#FIDO-area" and "#FIDO-text"
+        d3.selectAll("[id*='FIDO']").on("click", function() {
             document.getElementById("fido").checked = fido.checked ? false : true;
             setConnectivity();
         })
-        d3.select("#UUCP-area").on("click", function() {
+        d3.selectAll("[id*='UUCP']").on("click", function() {
             document.getElementById("uucp").checked = uucp.checked ? false : true;
             setConnectivity();
         })
-        d3.select("#TCP-area").on("click", function() {
+        d3.selectAll("[id*='TCP']").on("click", function() {
             document.getElementById("tcp").checked = tcp.checked ? false : true;
             setConnectivity();
         })
-        d3.select("#all-area").on("click", function() {
+        d3.selectAll("[id*='ALL']").on("click", function() {
                 if (document.querySelectorAll('input[name="source"]:checked').length < 3){
                         document.getElementById("fido").checked = true;
                         document.getElementById("uucp").checked = true;
                         document.getElementById("tcp").checked = true;
+                    } else {
+                        document.getElementById("fido").checked = false;
+                        document.getElementById("uucp").checked = false;
+                        document.getElementById("tcp").checked = false;
                     }
             setConnectivity();
         })
