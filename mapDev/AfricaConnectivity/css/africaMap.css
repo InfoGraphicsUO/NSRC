@@ -1,4 +1,9 @@
- .separator {
+.open-sans{
+    font-family:'Open Sans', 'OpenSans', 'open-sans'!important;
+    font-weight: bold;
+}
+
+.separator {
     min-height: 1px;
     background-color: white;
     margin: 0px 0px 16px 0;   
