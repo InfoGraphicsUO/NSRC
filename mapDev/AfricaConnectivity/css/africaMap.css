@@ -403,7 +403,7 @@ infoPanel{
         /*    modal    */
         .w3-modal-content{
             width:100%!important;
-            max-width: 1000px;
+            max-width: 1400px;
             max-height: 100vh;
         }
         #modalImage{
