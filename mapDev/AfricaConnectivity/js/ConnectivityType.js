@@ -719,5 +719,35 @@
                     }
             setConnectivity();
         })
+        d3.selectAll("[id*='FT']").on("click", function() {
+                if (document.getElementById("fido").checked == true && document.getElementById("tcp").checked == true){
+                        document.getElementById("fido").checked = false;
+                        document.getElementById("tcp").checked = false;
+                    } else {
+                        document.getElementById("fido").checked = true;
+                        document.getElementById("tcp").checked = true;
+                    }
+            setConnectivity();
+        })
+        d3.selectAll("[id*='FU']").on("click", function() {
+                if (document.getElementById("fido").checked == true && document.getElementById("uucp").checked == true){
+                        document.getElementById("fido").checked = false;
+                        document.getElementById("uucp").checked = false;
+                    } else {
+                        document.getElementById("fido").checked = true;
+                        document.getElementById("uucp").checked = true;
+                    }
+            setConnectivity();
+        })
+                d3.selectAll("[id*='TU']").on("click", function() {
+                if (document.getElementById("tcp").checked == true && document.getElementById("uucp").checked == true){
+                        document.getElementById("tcp").checked = false;
+                        document.getElementById("uucp").checked = false;
+                    } else {
+                        document.getElementById("tcp").checked = true;
+                        document.getElementById("uucp").checked = true;
+                    }
+            setConnectivity();
+        })
     }
 
