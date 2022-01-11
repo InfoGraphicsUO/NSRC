@@ -1,4 +1,9 @@
- .separator {
+.open-sans{
+    font-family:'Open Sans', 'OpenSans', 'open-sans'!important;
+    font-weight: bold;
+}
+
+.separator {
     min-height: 1px;
     background-color: white;
     margin: 0px 0px 16px 0;   
@@ -403,7 +408,7 @@ infoPanel{
         /*    modal    */
         .w3-modal-content{
             width:100%!important;
-            max-width: 1000px;
+            max-width: 1400px;
             max-height: 100vh;
         }
         #modalImage{
