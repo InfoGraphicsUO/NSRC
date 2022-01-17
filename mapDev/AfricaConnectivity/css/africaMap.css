@@ -3,6 +3,11 @@
     font-weight: bold;
 }
 
+tspan{
+    font-family:'Open Sans', 'OpenSans', 'open-sans'!important;
+    font-size: 38px
+}
+
 .separator {
     min-height: 1px;
     background-color: white;
