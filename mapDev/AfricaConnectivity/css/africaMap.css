@@ -25,6 +25,9 @@ tspan{
     width: 1.2em;
 }
 
+.fa, .leaflet-control-zoomhome-out, .leaflet-control-zoomhome-in{
+    color: red!important;
+}
 
 .toolbox {
         bottom: 0px;
@@ -124,6 +127,17 @@ tspan{
 */
 
 /***   End slider ***/
+
+/* Zoom controls */
+.leaflet-control-zoomhome a {
+    font: bold 18px "Lucida Console",Monaco,monospace;
+}
+
+a.leaflet-control-zoomhome-in,
+a.leaflet-control-zoomhome-out {
+  font-size: 1.5em;
+  line-height: 26px;
+}
         
 /*** Toggle ***/
         
