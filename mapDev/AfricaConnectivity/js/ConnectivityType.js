@@ -1,17 +1,19 @@
   // colors for maps
-      const UUCP_color = '#8A7FAC'
+      const UUCP_color = '#9d94b9'
       const TCP_color = '#AAD58B'
       const FIDO_color = '#F5BA71'
       const region_color = '#BBB'
       const TU_color = '#9daa9d';
       const FT_color = '#d3c87e';
       const FU_color = '#c49b91';
+      const DNS_color = 'green';
       const all_color = 'rgb(131,121,112)'
       // const underseaConnectivity_color = '#98328c';
       // const newCable_color = '#e4b45e'
         
         
-      const map = L.map('map').setView([2.0, 14.0], 3.5);
+      const map = L.map('map', {
+          zoomControl: false}).setView([2.0, 14.0], 3.5);
       map.scrollWheelZoom.disable();
 
       // L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
@@ -49,8 +51,8 @@
     var oceansData = new carto.source.SQL(sqlOcean);
     var oceanStyle = new  carto.style.CartoCSS(`
        #layer {
-            polygon-fill: #d8dde2;
-            polygon-opacity:0.5;
+            polygon-fill: #eee;
+            polygon-opacity:1;
         }
     `);
       
@@ -120,8 +122,8 @@
         #tcp_ip[tcp_ip != null ]  {   
           polygon-fill:  ` + TCP_color + `;
           polygon-opacity: 1.0;
-          line-width: 1.5;
-          line-color: #FFF;
+          // line-width: 1.5;
+          // line-color: #FFF;
           polygon-comp-op: color-burn;
         }
     `);
@@ -129,7 +131,7 @@
       var borderStyle = new carto.style.CartoCSS(`
        #layer::outline {
           line-width: 1.5;
-          line-color: #FFF;
+          line-color: #888;
           line-opacity: 0.75;
         }
 
@@ -139,7 +141,7 @@
         #layer::labels{
                 text-name: [aff_iso];
                 text-face-name: "Lato Bold";
-                text-fill: ramp([dnssec], (green, white), ("TRUE"), =);
+                text-fill: ramp([dnssec], (#00972a, #222), ("TRUE"), =);
         }
     `); // text-fill: white;
         
@@ -303,10 +305,10 @@ L.Control.zoomHome = L.Control.extend({
           // set click color
            var styleString = `
             #layer::outline[iso_a2 != '`+featureEvent.data.iso_a2+`' ]{   
-                line-color: #FFF; line-width: 1.5;
+                line-color: #888; line-width: 1.5;
             }
            #layer::outlineSelected[iso_a2 = '`+featureEvent.data.iso_a2+`' ]  {   
-                line-color: #000; line-width: 2.5;
+                line-color: #111; line-width: 3;
             }`;
            borderStyle.setContent(styleString);
            
@@ -358,10 +360,10 @@ L.Control.zoomHome = L.Control.extend({
            // put circle around DNS value
            if (dns_sec == "TRUE"){
                document.getElementById("dnsValueF").style.border = "none";
-               document.getElementById("dnsValueT").style.border = "thin solid #889095";
+               document.getElementById("dnsValueT").style.border = "medium solid #111";
            } else{
                document.getElementById("dnsValueT").style.border = "none";
-               document.getElementById("dnsValueF").style.border = "thin solid #889095";
+               document.getElementById("dnsValueF").style.border = "medium solid #111";
            }
 
 
@@ -444,10 +446,12 @@ L.Control.zoomHome = L.Control.extend({
         if(document.getElementById("DNS").checked == true){
             // set map
             styleString = `#layer::labels{
-                text-name: [aff_iso];
-                text-face-name: "Lato Bold";
-                text-fill: ramp([dnssec], (green, white), ("TRUE"), =);
+                text-name: [aff_iso] + &#128274;;
+                text-face-name: "Lato Black";
+                text-fill: ramp([dnssec], (green, #222), ("TRUE"), =);
             }` 
+
+
             
             // set legend
             // add legend values
@@ -461,7 +465,7 @@ L.Control.zoomHome = L.Control.extend({
             styleString = `#layer::labels{
                 text-name: [aff_iso];
                 text-face-name: "Lato Bold";
-                text-fill: white;
+                text-fill: #222;
             }` 
             // remove legend values
             document.getElementById('dns_colon').innerHTML = "&nbsp;"
@@ -510,6 +514,7 @@ L.Control.zoomHome = L.Control.extend({
         if (document.querySelectorAll('input[name="source"]:checked').length > 0){
          if (document.querySelectorAll('input[name="source"]:checked').length == 1){
             if (document.getElementById("fido").checked == true){
+                d3.select("#Outline").style("outline", "#222")
                 d3.select("#UUCP-area").style("fill", "transparent")
                 d3.select("#FIDO-area").style("fill", FIDO_color)
                 d3.select("#TCP-area").style("fill", "transparent")
@@ -521,8 +526,8 @@ L.Control.zoomHome = L.Control.extend({
                 connectivityString = `#fido[fido != null ]  {   
                   polygon-fill:  ` + FIDO_color + `;
                   polygon-opacity: 1;
-                  line-width: 1.5;
-                  line-color: #FFF;
+//                   line-width: 1.5;
+//                  line-color: #FFF;
                 }`
                 //document.getElementById("legendImage").src='img/legend-F-01.svg'
             } else if (document.getElementById("uucp").checked == true) {
@@ -537,8 +542,8 @@ L.Control.zoomHome = L.Control.extend({
                 #uucp[uucp != null ]  {   
                   polygon-fill:  ` + UUCP_color + `;
                   polygon-opacity: 1;
-                  line-width: 1.5;
-                  line-color: #FFF;
+//                   line-width: 1.5;
+//                  line-color: #FFF;
                   }`
                 //document.getElementById("legendImage").src='img/legend-U-01.svg'
             } else if (document.getElementById("tcp").checked == true){
@@ -546,8 +551,8 @@ L.Control.zoomHome = L.Control.extend({
                 [tcp_ip != null ] #layer {   
                   polygon-fill:  ` + TCP_color + `;
                   polygon-opacity: 1;
-                  line-width: 1.5;
-                  line-color: #FFF;
+//                   line-width: 1.5;
+//                  line-color: #FFF;
                 }`
                 
                 d3.select("#UUCP-area").style("fill", "transparent")
@@ -571,37 +576,37 @@ L.Control.zoomHome = L.Control.extend({
              connectivityString = ` #all[fido != null][ tcp_ip != null][uucp != null ]{   
                   polygon-fill: `+ all_color +`;
                   polygon-opacity: 1;
-                  line-width: 1.5;
-                  line-color: #FFF;
+//                   line-width: 1.5;
+//                  line-color: #FFF;
 
                 }
             #uucp_tcp[fido = null][uucp != null][ tcp_ip != null]  {   
                   polygon-fill: ` + TU_color +`;
                   polygon-opacity: 1;
-                  line-width: 1.5;
-                  line-color: #FFF;
+//                   line-width: 1.5;
+//                  line-color: #FFF;
 
                 }
             #fido_tcp[fido != null][uucp = null][ tcp_ip != null]  {   
                   polygon-fill: ` + FT_color + `;
                   polygon-opacity: 1;
-                  line-width: 1.5;
-                  line-color: #FFF;
+//                   line-width: 1.5;
+//                  line-color: #FFF;
 
                 }
                 
             #tcp[tcp_ip != null ][fido = null][uucp = null ]{   
                   polygon-fill:  ` + TCP_color + `;
                   polygon-opacity: 1;
-                  line-width: 1.5;
-                  line-color: #FFF;
+//                   line-width: 1.5;
+//                  line-color: #FFF;
 
                 }
             #tcp[tcp_ip = null ][fido != null][uucp = null ]{   
                   polygon-fill:  ` + FIDO_color + `;
                   polygon-opacity: 1;
-                  line-width: 1.5;
-                  line-color: #FFF;
+//                   line-width: 1.5;
+//                  line-color: #FFF;
 
                 }`
              // document.getElementById("legendImage").src='img/legend-01.svg'
@@ -621,26 +626,26 @@ L.Control.zoomHome = L.Control.extend({
                 connectivityString += `#fido_tcp[fido != null][ tcp_ip != null]  {   
                   polygon-fill: `+ FT_color+` ;
                   polygon-opacity: 1;
-                  line-width: 1.5;
-                  line-color: #FFF;
+//                   line-width: 1.5;
+//                  line-color: #FFF;
 
                 }
                 #fido[fido != null][ tcp_ip = null]  {   
                   polygon-fill:  ` + FIDO_color + `;
                   polygon-opacity: 1;
-                  line-width: 1.5;
-                  line-color: #FFF;
+//                   line-width: 1.5;
+//                  line-color: #FFF;
 
                 }
                 #tcp[fido = null][ tcp_ip != null]  {   
                   polygon-fill:  ` + TCP_color + `;
                   polygon-opacity: 1;
-                  line-width: 1.5;
-                  line-color: #FFF;
+//                   line-width: 1.5;
+//                  line-color: #FFF;
 
                 }`
                 
-                 document.getElementById("legendImage").src='img/legend-FT-01.svg'
+                 document.getElementById("legendImage").src='img/legend-01.svg'
             } else if(document.getElementById("uucp").checked == true && document.getElementById("tcp").checked == true){
                 // UUCP AND TCP
                 d3.select("#UUCP-area").style("fill", UUCP_color);
@@ -654,22 +659,22 @@ L.Control.zoomHome = L.Control.extend({
                 connectivityString = `#uucp_tcp[uucp != null][ tcp_ip != null]  {   
                   polygon-fill: ` + TU_color+ `;
                   polygon-opacity: 1;
-                  line-width: 1.5;
-                  line-color: #FFF;
+//                   line-width: 1.5;
+//                  line-color: #FFF;
 
                 }
                 #uucp[uucp != null][ tcp_ip = null]  {   
                   polygon-fill:  ` + UUCP_color + `;
                   polygon-opacity: 1;
-                  line-width: 1.5;
-                  line-color: #FFF;
+//                   line-width: 1.5;
+//                  line-color: #FFF;
 
                 }
                 #tcp[uucp = null][ tcp_ip != null]  {   
                   polygon-fill:  ` + TCP_color + `;
                   polygon-opacity: 1;
-                  line-width: 1.5;
-                  line-color: #FFF;
+//                   line-width: 1.5;
+//                  line-color: #FFF;
 
                 }`
 
@@ -686,22 +691,22 @@ L.Control.zoomHome = L.Control.extend({
                     connectivityString = `#uucp_fido[uucp != null][ fido != null]  {   
                       polygon-fill:` + FU_color + `;
                       polygon-opacity: 1;
-                      line-width: 1.5;
-                      line-color: #FFF;
+//                      line-width: 1.5;
+//                     line-color: #FFF;
         
                     }
                     #uucp[uucp != null][ fido = null]  {   
                       polygon-fill:  ` + UUCP_color + `;
                       polygon-opacity: 1;
-                      line-width: 1.5;
-                      line-color: #FFF;
+//                       line-width: 1.5;
+//                       line-color: #FFF;
         
                     }
                     #tcp[uucp = null][ fido != null]  {   
                       polygon-fill:  ` + FIDO_color + `;
                       polygon-opacity: 1;
-                      line-width: 1.5;
-                      line-color: #FFF;
+//                      line-width: 1.5;
+//                      line-color: #FFF;
         
                     }`
 

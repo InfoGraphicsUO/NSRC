@@ -15,7 +15,7 @@ tspan{
 }
 
 .box section .separator{
-    background-color: white;
+    background-color: #eee;
 }
 
 #helpButton{
@@ -42,13 +42,14 @@ tspan{
         
         .box{
             margin: 0;
-            background-color: transparent;
-            height:99%
+            background-color: #fff;
+            opacity: 0.7;
+            height:100%
         }
 
         #map{
 /*            position: absolute;*/
-            height: 98%;
+            height: 100%;
             width: 65%;
             z-index: 0;
             cursor: pointer;
@@ -73,6 +74,7 @@ tspan{
         .noUi-vertical{
             width: 10px;
         }
+
 
 
 .noUi-vertical .noUi-handle:after, .noUi-vertical .noUi-handle:before{
@@ -328,7 +330,7 @@ input:checked + .slider:before {
             padding: 0 3px;
         }
         #dnsValueF{
-            color:white;
+            color:#222;
             font-weight: bold;
             border-radius: 30px;
             padding: 0 3px;
