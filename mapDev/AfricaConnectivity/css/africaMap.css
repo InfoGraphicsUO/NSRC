@@ -3,7 +3,7 @@
     font-weight: bold;
 }
 
-tspan{
+.st1, .st3{
     font-family:'Open Sans', 'OpenSans', 'open-sans'!important;
     font-size: 38px
 }
@@ -26,7 +26,7 @@ tspan{
 }
 
 .fa, .leaflet-control-zoomhome-out, .leaflet-control-zoomhome-in{
-    color: red!important;
+    color: #222!important;
 }
 
 .toolbox {
