@@ -743,9 +743,9 @@ L.Control.zoomHome = L.Control.extend({
         d3.select("#FIDO-text").style("fill", FIDO_color);
         d3.select("#UUCP-text").style("fill", UUCP_color);
         d3.select("#TCP-text").style("fill", TCP_color);
-        d3.select(".TU-text").style("fill", TU_color);
-        d3.select(".FU-text").style("fill", FU_color);
-        d3.select(".FT-text").style("fill", FT_color);
+        d3.select("#TU-text").style("fill", TU_color);
+        d3.select("#FU-text").style("fill", FU_color);
+        d3.select("#FT-text").style("fill", FT_color);
         d3.select("#FIDO-area").style("fill", "transparent");
         d3.select("#UUCP-area").style("fill", "transparent");
         d3.select("#TCP-area").style("fill", TCP_color); 
