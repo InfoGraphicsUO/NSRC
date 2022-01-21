@@ -1,21 +1,23 @@
   // colors for maps
-      const UUCP_color = '#8A7FAC'
-      const TCP_color = '#AAD58B'
-      const FIDO_color = '#F5BA71'
+      // const UUCP_color = '#8A7FAC'
+      // const TCP_color = '#AAD58B'
+      // const FIDO_color = '#F5BA71'
       const region_color = '#BBB'
 //      const TU_color = 'mix(' + UUCP_color + ', ' + TCP_color + ', 50%)';
 //      const FT_color = 'mix(' + FIDO_color + ', ' + TCP_color + ', 50%)';
 //      const FU_color = 'mix(' + FIDO_color + ', ' + UUCP_color + ', 50%)';
       // color mixer https://colordesigner.io/color-mixer
-      const TU_color = '#9daa9d';
-      const FT_color = '#d3c87e';
-      const FU_color = '#c49b91';
-      const all_color = 'rgb(131,121,112)'
+      // const TU_color = '#9daa9d';
+      // const FT_color = '#d3c87e';
+      // const FU_color = '#c49b91';
+      // const all_color = 'rgb(131,121,112)'
       const underseaConnectivity_color = '#98328c';
       const newCable_color = '#e4b45e'
         
         
-      const map = L.map('map').setView([2.0, 14.0], 3.5);
+      const map = L.map('map', {
+        zoomControl: false
+      }).setView([2.0, 14.0], 3.5);
       map.scrollWheelZoom.disable();
 
       // L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
@@ -142,15 +144,15 @@
 // polygon-fill: ramp([hascable], (#5F4690, transparent), ("X"), "=");
 // polygon-fill:  ramp([fido], (transparent, #00CCAA), (0), "<");
 // [fido != null ]#layer 
-      var connectivityStyle = new  carto.style.CartoCSS(`
-        #tcp_ip[tcp_ip != null ]  {   
-          polygon-fill:  ` + TCP_color + `;
-          polygon-opacity: 1.0;
-          line-width: 1.5;
-          line-color: #FFF;
-          polygon-comp-op: color-burn;
-        }
-    `);
+    //   var connectivityStyle = new  carto.style.CartoCSS(`
+    //     #tcp_ip[tcp_ip != null ]  {   
+    //       polygon-fill:  ` + TCP_color + `;
+    //       polygon-opacity: 1.0;
+    //       line-width: 1.5;
+    //       line-color: #FFF;
+    //       polygon-comp-op: color-burn;
+    //     }
+    // `);
 
       var borderStyle = new carto.style.CartoCSS(`
        #layer::outline {
@@ -514,6 +516,89 @@
             }
         });
     });
+
+    // add the new zoom control to the map
+var zoomHome = new L.Control.zoomHome();
+zoomHome.addTo(map);
+
+
+
+
+        // custom zoom bar control that includes a Zoom Home function
+L.Control.zoomHome = L.Control.extend({
+  options: {
+      position: 'topright',
+      zoomInText: '<i class="fa fa-plus" style="line-height:1.65;"></i>',
+      zoomInTitle: 'Zoom in',
+      zoomOutText: '<i class="fa fa-minus" style="line-height:1.65;"></i>',
+      zoomOutTitle: 'Zoom out',
+      zoomHomeText: '<i class="fa fa-home" style="line-height:1.65;"></i>',
+      zoomHomeTitle: 'Zoom home'
+  },
+
+  onAdd: function (map) {
+      var controlName = 'gin-control-zoom',
+          container = L.DomUtil.create('div', controlName + ' leaflet-bar'),
+          options = this.options;
+
+      this._zoomInButton = this._createButton(options.zoomInText, options.zoomInTitle,
+      controlName + '-in', container, this._zoomIn);
+      this._zoomHomeButton = this._createButton(options.zoomHomeText, options.zoomHomeTitle,
+      controlName + '-home', container, this._zoomHome);
+      this._zoomOutButton = this._createButton(options.zoomOutText, options.zoomOutTitle,
+      controlName + '-out', container, this._zoomOut);
+
+      this._updateDisabled();
+      map.on('zoomend zoomlevelschange', this._updateDisabled, this);
+
+      return container;
+  },
+
+  onRemove: function (map) {
+      map.off('zoomend zoomlevelschange', this._updateDisabled, this);
+  },
+
+  _zoomIn: function (e) {
+      this._map.zoomIn(e.shiftKey ? 3 : 1);
+  },
+
+  _zoomOut: function (e) {
+      this._map.zoomOut(e.shiftKey ? 3 : 1);
+  },
+
+  _zoomHome: function (e) {
+      map.setView([lat, lng], zoom);
+  },
+
+  _createButton: function (html, title, className, container, fn) {
+      var link = L.DomUtil.create('a', 'className', container);
+      link.innerHTML = html;
+      link.href = '#';
+      link.title = title;
+
+      L.DomEvent.on(link, 'mousedown dblclick', L.DomEvent.stopPropagation)
+          .on(link, 'click', L.DomEvent.stop)
+          .on(link, 'click', fn, this)
+          .on(link, 'click', this._refocusOnMap, this);
+
+      return link;
+  },
+
+  _updateDisabled: function () {
+      var map = this._map,
+          className = 'leaflet-disabled';
+
+      L.DomUtil.removeClass(this._zoomInButton, className);
+      L.DomUtil.removeClass(this._zoomOutButton, className);
+
+      if (map._zoom === map.getMinZoom()) {
+          L.DomUtil.addClass(this._zoomOutButton, className);
+      }
+      if (map._zoom === map.getMaxZoom()) {
+          L.DomUtil.addClass(this._zoomInButton, className);
+      }
+  }
+});
 
 // TO DO USE COUNT ON THE CABLE DATA TO SEE HOW MANY COUNTRIES OF OUR COUNTRIES EACHTOUCHES
 
