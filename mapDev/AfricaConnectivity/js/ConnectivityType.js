@@ -645,7 +645,7 @@ L.Control.zoomHome = L.Control.extend({
 
                 }`
                 
-                 document.getElementById("legendImage").src='img/legend-01.svg'
+                 document.getElementById("legendImage").src='img/legend-02.svg'
             } else if(document.getElementById("uucp").checked == true && document.getElementById("tcp").checked == true){
                 // UUCP AND TCP
                 d3.select("#UUCP-area").style("fill", UUCP_color);
@@ -734,7 +734,7 @@ L.Control.zoomHome = L.Control.extend({
  // legend SVG
             
   // ** INSERT CHART SVG ** //
-  d3.text("https://pages.uoregon.edu/infographics/dev/NSRC/AfricaConnectivity/img/legend-01.svg", function(error, externalSVGText) {
+  d3.text("https://pages.uoregon.edu/infographics/dev/NSRC/AfricaConnectivity/img/legend-02.svg", function(error, externalSVGText) {
          if (error) {console.log(error); return;}
 
         document.getElementById('legendImage').innerHTML=externalSVGText;
