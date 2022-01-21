@@ -25,14 +25,14 @@
 <path id="ALL-area" class="st0" d="M249,165.4c47.2,19.4,80.5,66.8,80.5,122.1c0,5.4-0.3,10.8-1,16C306.7,321.3,279.1,332,249,332
 	s-57.7-10.7-79.6-28.5c-0.6-5.2-0.9-10.6-0.9-16C168.5,232.1,201.8,184.7,249,165.4z"/>
 <text id="FIDO-text" transform="matrix(1 0 0 1 188.8499 57.98)" class="st1 st2">FIDO</text>
-<text id="FU-text_1_" transform="matrix(1 0 0 1 380.6597 148.98)" class="st1 st3">FIDO+</text>
-<text id="FU-text" transform="matrix(1 0 0 1 384.1897 182.98)" class="st1 st3">UUCP</text>
-<text id="TU-text" transform="matrix(1 0 0 1 192.3509 452.98)" class="st1 st3">TCP/IP</text>
-<text id="TU-text_1_" transform="matrix(1 0 0 1 183.1109 486.98)" class="st1 st3">+ UUCP</text>
-<text id="FT-text" transform="matrix(1 0 0 1 5.6597 141.98)" class="st1 st3">FIDO+</text>
-<text id="FT-text_1_" transform="matrix(1 0 0 1 2.6297 175.98)" class="st1 st3">TCP/IP</text>
+<text id="FU-text" transform="matrix(1 0 0 1 380.6597 148.98)" class="st1 st3 FU-text">FIDO+</text>
+<text id="FU-text_1_" transform="matrix(1 0 0 1 384.1897 182.98)" class="st1 st3 FU-text">UUCP</text>
+<text id="TU-text" transform="matrix(1 0 0 1 192.3509 452.98)" class="st1 st3 TU-text">TCP/IP</text>
+<text id="TU-text_1_" transform="matrix(1 0 0 1 183.1109 486.98)" class="st1 st3 TU-text">+ UUCP</text>
+<text id="FT-text" transform="matrix(1 0 0 1 6.2755 141.98)" class="st1 st3 FT-text">FIDO+</text>
+<text id="FT-text_1_" transform="matrix(1 0 0 1 6.2752 175.98)" class="st1 st3 FT-text">TCP/IP</text>
 <text id="ALL-text" transform="matrix(1 0 0 1 218.253 273.98)" class="st1 st3">ALL</text>
-<text id="TCP-text" transform="matrix(1 0 0 1 8.2754 456.98)" class="st1 st2">TCP/IP</text>
+<text id="TCP-text" transform="matrix(1 0 0 1 6.2754 456.98)" class="st1 st2">TCP/IP</text>
 <text id="UUCP-text" transform="matrix(1 0 0 1 358.2754 452.98)" class="st1 st2">UUCP</text>
 <g id="Outline">
 	<g id="Outline_7_">
