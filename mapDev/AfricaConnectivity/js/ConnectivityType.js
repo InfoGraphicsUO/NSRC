@@ -13,7 +13,14 @@
         
         
       const map = L.map('map', {
-          zoomControl: false}).setView([2.0, 14.0], 3.5);
+          zoomControl: false,
+          maxZoom: 6,
+          minZoom: 2.5,
+          maxBounds: ([
+              [43.0, 77.0],
+              [-36, -48]
+          ])
+          }).setView([2.0, 14.0], 3.5);
       map.scrollWheelZoom.disable();
 
       // L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
@@ -327,7 +334,7 @@ L.Control.zoomHome = L.Control.extend({
 
         
             // set Country details   
-            document.getElementById("infoPanel").innerHTML = "Connectivity details in<br><a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' color='red' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b> <span class='newWindow'></span></a>:"
+            document.getElementById("infoPanel").innerHTML = "Connectivity details in<br><a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b> <span class='newWindow'></span></a>:"
            
  
             if (document.getElementById("fido").checked) {
