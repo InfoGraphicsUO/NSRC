@@ -1,6 +1,7 @@
 .open-sans{
     font-family:'Open Sans', 'OpenSans', 'open-sans'!important;
     font-weight: bold;
+    color: #333
 }
 
 .st1, .st3{
@@ -9,7 +10,7 @@
 }
 
 .separator {
-    min-height: 1px;
+    min-height: 0px; 
     background-color: white;
     margin: 0px 0px 16px 0;   
 }
@@ -23,6 +24,10 @@
     cursor: pointer;
     margin-top: 5px;
     width: 1.2em;
+}
+
+#helpWindow{
+    z-index:99999;
 }
 
 .fa, .leaflet-control-zoomhome-out, .leaflet-control-zoomhome-in{
@@ -437,3 +442,8 @@ infoPanel{
             font-weight: bold;
         }
         /*    !modal    */
+
+
+        #mapTitle{
+            font-size: x-large;
+        }

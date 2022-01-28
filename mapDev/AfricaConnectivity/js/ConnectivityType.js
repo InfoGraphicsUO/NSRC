@@ -741,7 +741,7 @@ L.Control.zoomHome = L.Control.extend({
             
  // legend SVG
             
-  // ** INSERT CHART SVG ** //
+  // ** INSERT LEGEND CHART SVG ** //
   d3.text("https://pages.uoregon.edu/infographics/dev/NSRC/AfricaConnectivity/img/legend-02.svg", function(error, externalSVGText) {
          if (error) {console.log(error); return;}
 

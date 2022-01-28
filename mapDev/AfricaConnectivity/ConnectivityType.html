@@ -11,7 +11,7 @@
           <script src="https://unpkg.com/leaflet@1.5.1/dist/leaflet.js"></script>
           <link href="https://unpkg.com/leaflet@1.5.1/dist/leaflet.css" rel="stylesheet">
           <!-- Include leaflet.zoomhome.js -->
-          <link rel="stylesheet" href="css/leaflet.zoomhome.css"/>
+          <!-- <link rel="stylesheet" href="css/leaflet.zoomhome.css"/> -->
           <script src="js/leaflet.zoomhome.min.js"></script>
           <!-- Include CARTO.js -->
           <script src="https://libs.cartocdn.com/carto.js/v4.2.0/carto.min.js"></script>
@@ -21,11 +21,11 @@
           <!-- D3 -->
           <script src="src/d3.v3.min.js"></script>
 
-          <!-- CSS -->
-          <link rel="stylesheet" href="css/africaMap.css">
-
           <!--  Modal    -->
           <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+
+          <!-- CSS -->
+          <link rel="stylesheet" href="css/africaMap.css">
 
           <!-- First Ping and contact data -->
           <script src="data/FirstPingData.json"></script>
@@ -33,52 +33,29 @@
           <!-- Wikipedia links data -->
           <script src="data/AfricaCountriesWikilinks.json"></script>
 
-
-          <style>
-          </style>
       </head>
       <body>
-      <header>
-          <h1><span id="mapTitle">Stepping Stones to the Internet in Africa</span> <span id="current_quarter"></span></h1>
-      </header>
+          
+        <span id="mapTitle">Stepping Stones to the Internet in Africa</span> <span id="current_quarter"></span>
+
           <div class="flex-container">
 
               <div class="flex-child">
                   <!--    Flex Column 1-->
                   <span class="toolbox open-sans">
                       <div class="box">
-                          <!--        <section id="connectivityTools">-->
+
+                          <!--  connectivityTools -->
                           <section id="connectivityTools">
 
 
-                              <!-- Connectivty type -->
+                              <!-- help icon -->
                               <img id="helpButton" onclick="document.getElementById('helpWindow').style.display='block'" src="../AfricaConnectivity/img/infobutton.svg"/>
 
-
-
-
-                              <div id="helpWindow" class="w3-modal">
-                                  <div class="w3-modal-content">
-                                      <div class="w3-container">
-                                          <span onclick="document.getElementById('helpWindow').style.display='none'" class="w3-button w3-display-topright">&times;</span>
-                                          <img id="modalImage" src="img/legendexplained-01.svg">
-                                      </div>
-                                  </div>
-                              </div>
-
-
-
-
-                              <!--            <img style="align: right;" src="img/legend-F-01.svg" width="150px" id="legendImage">-->
+                            <!-- Country and connectivity type info -->
+                            <section id="countryAndConnectivityPopup" style="clear: both;">
                               
-
-
-
-                          <div class="separator"></div>
-                          <!-- Country and connectivity type pop-ups -->
-                          <section id="countryAndConnectivityPopup" style="clear: both;">
-                              
-                              <div id="legendImage" title="Responsive legend displays colors in currently selected connectivity types."></div>
+                              <div id="legendImage" title="Responsive legend displays colors in currently selected connectivity types."><!--legend SVG inserted here via JS --></div>
                               
                               <br>
 
@@ -142,6 +119,14 @@
 
                           </section>
                         
+                          <div id="helpWindow" class="w3-modal">
+                            <div class="w3-modal-content">
+                                <div class="w3-container">
+                                    <span onclick="document.getElementById('helpWindow').style.display='none'" class="w3-button w3-display-topright">&times;</span>
+                                    <img id="modalImage" src="img/legendexplained-01.svg">
+                                </div>
+                            </div>
+                        </div>
                           
                           <footer class="js-footer"></footer>
                       </div>
