@@ -11,7 +11,7 @@
           <script src="https://unpkg.com/leaflet@1.5.1/dist/leaflet.js"></script>
           <link href="https://unpkg.com/leaflet@1.5.1/dist/leaflet.css" rel="stylesheet">
           <!-- Include leaflet.zoomhome.js -->
-          <!-- <link rel="stylesheet" href="css/leaflet.zoomhome.css"/> -->
+          <link rel="stylesheet" href="css/leaflet.zoomhome.css"/> 
           <script src="js/leaflet.zoomhome.min.js"></script>
           <!-- Include CARTO.js -->
           <script src="https://libs.cartocdn.com/carto.js/v4.2.0/carto.min.js"></script>
@@ -118,16 +118,6 @@
                               </div>
 
                           </section>
-                        
-                          <div id="helpWindow" class="w3-modal">
-                            <div class="w3-modal-content">
-                                <div class="w3-container">
-                                    <span onclick="document.getElementById('helpWindow').style.display='none'" class="w3-button w3-display-topright">&times;</span>
-                                    <img id="modalImage" src="img/legendexplained-01.svg">
-                                </div>
-                            </div>
-                        </div>
-                          
                           <footer class="js-footer"></footer>
                       </div>
                   </span>
@@ -139,6 +129,16 @@
                   <!--    Flex Column 2-->
                   <div id="map"></div>
               </div>
+              
+              <!--  help modal -->
+               <div id="helpWindow" class="w3-modal">
+                    <div class="w3-modal-content">
+                        <div class="w3-container">
+                            <span onclick="document.getElementById('helpWindow').style.display='none'" class="w3-button w3-display-topright">&times;</span>
+                            <img id="modalImage" src="img/legendexplained-01.svg">
+                        </div>
+                    </div>
+                </div>
 
           </div>
 
