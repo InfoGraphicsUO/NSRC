@@ -454,9 +454,9 @@ L.Control.zoomHome = L.Control.extend({
         if(document.getElementById("DNS").checked == true){
             // set map
             styleString = `#layer::labels{
-                text-name: [aff_iso] + &#128274;;
+                text-name: [aff_iso];
                 text-face-name: "Lato Black";
-                text-fill: ramp([dnssec], (green, #222), ("TRUE"), =);
+                text-fill: ramp([dnssec], (#128274, #222), ("TRUE"), =);
             }` 
 
 
@@ -465,7 +465,6 @@ L.Control.zoomHome = L.Control.extend({
             // add legend values
             document.getElementById('dns_colon').innerHTML = ":"
             document.getElementById('dnsValueT').style.display = "inline"
-            document.getElementById('dnsValuePipe').style.display = "inline"
             document.getElementById('dnsValueF').style.display = "inline"
 
         } else {
@@ -478,7 +477,6 @@ L.Control.zoomHome = L.Control.extend({
             // remove legend values
             document.getElementById('dns_colon').innerHTML = "&nbsp;"
             document.getElementById('dnsValueT').style.display = "none"
-            document.getElementById('dnsValuePipe').style.display = "none"
             document.getElementById('dnsValueF').style.display = "none"
             
         }
