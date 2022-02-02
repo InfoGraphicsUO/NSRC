@@ -1,0 +1,5 @@
+https://developer.mozilla.org/en-US/docs/Web/CSS/@media
+
+https://www.codecademy.com/learn/fecp-making-a-website-responsive/modules/fecp-layout-with-flexbox/cheatsheet
+ 
+https://dev.to/dawnind/3-ways-to-display-two-divs-side-by-side-3d8b 

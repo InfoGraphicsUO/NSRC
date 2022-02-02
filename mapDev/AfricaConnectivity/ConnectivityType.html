@@ -1,152 +1,179 @@
-      <!DOCTYPE html>
-      <html>
-      <head>
-          <title>NSRC | Africa connectivity</title>
-          <meta name="viewport" content="initial-scale=1.0">
-          <meta charset="utf-8">
-          <!-- Fonts -->
-          <link href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700|Open+Sans:400,600" rel="stylesheet">
-          <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
-          <!-- Include Leaflet -->
-          <script src="https://unpkg.com/leaflet@1.5.1/dist/leaflet.js"></script>
-          <link href="https://unpkg.com/leaflet@1.5.1/dist/leaflet.css" rel="stylesheet">
-          <!-- Include leaflet.zoomhome.js -->
-          <link rel="stylesheet" href="css/leaflet.zoomhome.css"/> 
-          <script src="js/leaflet.zoomhome.min.js"></script>
-          <!-- Include CARTO.js -->
-          <script src="https://libs.cartocdn.com/carto.js/v4.2.0/carto.min.js"></script>
-          <link href="https://carto.com/developers/carto-js/examples/maps/public/style.css" rel="stylesheet">
+  <!DOCTYPE html>
+<html>
+<head>
+    <title>NSRC | Africa connectivity</title>
+    <meta name="viewport" content="initial-scale=1.0">
+    <meta charset="utf-8">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700|Open+Sans:400,600" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
+    <!-- Include Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.5.1/dist/leaflet.js"></script>
+    <link href="https://unpkg.com/leaflet@1.5.1/dist/leaflet.css" rel="stylesheet">
+    <!-- Include leaflet.zoomhome.js -->
+    <link rel="stylesheet" href="css/leaflet.zoomhome.css"/> 
+    <script src="js/leaflet.zoomhome.min.js"></script>
+    <!-- Include CARTO.js -->
+    <script src="https://libs.cartocdn.com/carto.js/v4.2.0/carto.min.js"></script>
+    <link href="https://carto.com/developers/carto-js/examples/maps/public/style.css" rel="stylesheet">
 
 
-          <!-- D3 -->
-          <script src="src/d3.v3.min.js"></script>
+    <!-- D3 -->
+    <script src="src/d3.v3.min.js"></script>
 
-          <!--  Modal    -->
-          <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <!--  Modal    -->
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
 
-          <!-- CSS -->
-          <link rel="stylesheet" href="css/africaMap.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/africaMap.css">
 
-          <!-- First Ping and contact data -->
-          <script src="data/FirstPingData.json"></script>
+    <!-- First Ping and contact data -->
+    <script src="data/FirstPingData.json"></script>
 
-          <!-- Wikipedia links data -->
-          <script src="data/AfricaCountriesWikilinks.json"></script>
+    <!-- Wikipedia links data -->
+    <script src="data/AfricaCountriesWikilinks.json"></script>
 
-      </head>
-      <body>
-          
-        <span id="mapTitle">Stepping Stones to the Internet in Africa</span> <span id="current_quarter"></span>
+</head>
+<body>
+    
+  <span id="mapTitle">Stepping Stones to the Internet in Africa</span> <span id="current_quarter"></span>
 
-          <div class="flex-container">
+    <div class="flex-container">
 
-              <div class="flex-child">
-                  <!--    Flex Column 1-->
-                  <span class="toolbox open-sans">
-                      <div class="box">
+        <div class="flex-child">
+            <!--    Flex Column 1-->
+            <span class="toolbox open-sans">
+                <div class="box">
 
-                          <!--  connectivityTools -->
-                          <section id="connectivityTools">
-
-
-                              <!-- help icon -->
-                              <img id="helpButton" onclick="document.getElementById('helpWindow').style.display='block'" src="../AfricaConnectivity/img/infobutton.svg"/>
-
-                            <!-- Country and connectivity type info -->
-                            <section id="countryAndConnectivityPopup" style="clear: both;">
-                              
-                              <div id="legendImage" title="Responsive legend displays colors in currently selected connectivity types."><!--legend SVG inserted here via JS --></div>
-                              
-                              <br>
-
-                              <div id="countryAndConnectivity">
-                                <table>
-                                <thead>
-                                  <tr>
-                                    <th></th> <!-- empty first heading-->
-                                    <th></th> <!-- empty second heading-->
-                                    <th style="text-align: center;"><span id="infoPanel"><br><br></span></th>
-                                  </tr>
-                                </thead>
-                                <tbody>
-                                  <tr>
-                                    <td><input type="checkbox" name="source" class="interactive" id="fido" onclick="setConnectivity()"></td>
-                                    <td><label>FIDO<span class="colon", style="display: none">:</span> </label></td>
-                                      <td style="text-align: center;"><span id="fidoDate"></span></td>
-                                  </tr>
-                                  <tr>
-                                    <td><input type="checkbox" name="source" class="interactive" id="uucp" onclick="setConnectivity()"></td>
-                                    <td><label>UUCP<span class="colon", style="display: none">:</span></label></td>
-                                    <td style="text-align: center;"><span id="uucpDate"> </span></td>
-                                  </tr>
-                                  <tr>
-                                    <td> <input type="checkbox" name="source" class="interactive" id="tcp" onclick="setConnectivity()" checked></td>
-                                    <td><label>TCP/IP<span class="colon", style="display: none">:</span> </label></td>
-                                    <td style="text-align: center;"><span id="tcpDate"> </span></td>
-                                  </tr>  
-                                    <tr id="dnsTableRow">
-                                    <td><input type="checkbox" name="DNS" class="interactive" id="DNS" onclick="setDNSSec()" checked></td>
-                                    <td><label>DNSSEC<span id="dns_colon", style="display: inline">:</span></label></td>
-                                    <td><span id="dnsValueT">Enabled</span><br><span id="dnsValueF">Not enabled</span></td>
-                                  </tr>
-                                </tbody>
-                                </table>
-                              </div>
-                            </section>
-                         </section> <!-- end connectivity tools -->
-                          <!-- First emails to each country -->
-
-                          <section id="firstEmails" style="clear: both; padding-top: 5px;">
-                              <b>Initial connectivity email</b>&nbsp;<a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab">
-                              </a>
+                    <!--  connectivityTools -->
+                    <section id="connectivityTools">
 
 
-                              <div id="emailBody">
-                                  <span id="noEmail">
-                                      No email available
-                                  </span>
-                                  <span id=emailInner>
-                                      <div><label>From: </label><span id="firstEmailFrom"></span></div>
-                                      <div><label>To:</label><span id="firstEmailTo"></span></div>
-                                      <div><label>CC:</label><span id="firstEmailCC"></span></div>
-                                      <div><label>Date: </label><span id="firstEmailDate"></span></div>
-                                      <div><label>Subject: </label><span id="firstEmailSubject"></span></div>
-                                      <hr>
-                                      <div><span id="firstEmailText"></span></div>
-                                  </span>
+                        <!-- help icon -->
+                        <img id="helpButton" onclick="document.getElementById('helpWindow').style.display='block'" src="../AfricaConnectivity/img/infobutton.svg"/>
 
-                              </div>
+                      <!-- Country and connectivity type info -->
+                      <section id="countryAndConnectivityPopup" style="clear: both;">
+                        
+                        <div id="legendImage" title="Responsive legend displays colors in currently selected connectivity types."><!--legend SVG inserted here via JS --></div>
+                        
+                        <br>
 
-                          </section>
-                          <footer class="js-footer"></footer>
-                      </div>
-                  </span>
-
-
-              </div>
-
-              <div class="flex-child">
-                  <!--    Flex Column 2-->
-                  <div id="map"></div>
-              </div>
-              
-              <!--  help modal -->
-               <div id="helpWindow" class="w3-modal">
-                    <div class="w3-modal-content">
-                        <div class="w3-container">
-                            <span onclick="document.getElementById('helpWindow').style.display='none'" class="w3-button w3-display-topright">&times;</span>
-                            <img id="modalImage" src="img/legendexplained-01.svg">
+                        <div id="countryAndConnectivity">
+                          <table>
+                          <thead>
+                            <tr>
+                              <th></th> <!-- empty first heading-->
+                              <th></th> <!-- empty second heading-->
+                              <th style="text-align: center;"><span id="infoPanel"><br><br></span></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td><input type="checkbox" name="source" class="interactive" id="fido" onclick="setConnectivity()"></td>
+                              <td><label>FIDO<span class="colon", style="display: none">:</span> </label></td>
+                                <td style="text-align: center;"><span id="fidoDate"></span></td>
+                            </tr>
+                            <tr>
+                              <td><input type="checkbox" name="source" class="interactive" id="uucp" onclick="setConnectivity()"></td>
+                              <td><label>UUCP<span class="colon", style="display: none">:</span></label></td>
+                              <td style="text-align: center;"><span id="uucpDate"> </span></td>
+                            </tr>
+                            <tr>
+                              <td> <input type="checkbox" name="source" class="interactive" id="tcp" onclick="setConnectivity()" checked></td>
+                              <td><label>TCP/IP<span class="colon", style="display: none">:</span> </label></td>
+                              <td style="text-align: center;"><span id="tcpDate"> </span></td>
+                            </tr>  
+                              <tr id="dnsTableRow">
+                              <td><input type="checkbox" name="DNS" class="interactive" id="DNS" onclick="setDNSSec()" checked></td>
+                              <td><label>DNSSEC<span id="dns_colon", style="display: inline">:</span></label></td>
+                              <td><span id="dnsValueT">Enabled</span><br><span id="dnsValueF">Not enabled</span></td>
+                            </tr>
+                          </tbody>
+                          </table>
                         </div>
-                    </div>
+                      </section>
+                   </section> <!-- end connectivity tools -->
+                    <!-- First emails to each country -->
+
+                    <section id="firstEmails" style="clear: both; padding-top: 5px;">
+                        <b>Initial connectivity email</b>&nbsp;<a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab">
+                        </a>
+
+
+                        <div id="emailBody">
+                            <span id="noEmail">
+                                No email available
+                            </span>
+                            <span id=emailInner>
+                                <div><label>From: </label><span id="firstEmailFrom"></span></div>
+                                <div><label>To:</label><span id="firstEmailTo"></span></div>
+                                <div><label>CC:</label><span id="firstEmailCC"></span></div>
+                                <div><label>Date: </label><span id="firstEmailDate"></span></div>
+                                <div><label>Subject: </label><span id="firstEmailSubject"></span></div>
+                                <hr>
+                                <div><span id="firstEmailText"></span></div>
+                            </span>
+
+                        </div>
+
+                    </section>
+                    <footer class="js-footer"></footer>
                 </div>
+            </span>
 
+
+        </div>
+
+        <div class="flex-child">
+            <!--    Flex Column 2-->
+            <div id="map"></div>
+        </div>
+        
+        <!--  help modal -->
+         <div id="helpWindow" class="w3-modal">
+              <div class="w3-modal-content">
+                  <div class="w3-container">
+                    <p><b>How to use this map</b></p>
+                      <span onclick="document.getElementById('helpWindow').style.display='none'" class="w3-button w3-display-topright">&times;</span><div class="main_div">             
+                      <div class="first-div">
+                          <!--  put double <br> for space in between -->
+                         <div><b>1.</b> The diagram shows the color of the selected connectivity type. <br><br>
+                          <img src="img\info\info1.jpg" alt="The legend with FIDO selected"> </div>
+                          <div><b>2.</b> Change which connectivity types are displayed by using the check boxes or clicking on the diagram. <br><br>
+                            <img src="img\info\info2.jpg" alt="The legend with FIDO box selected">  </div>
+                          <div><b>3.</b> Countries that have the selected connectivity type(s) are shown on the map. <br><br>
+                            <img src="img\info\info3.jpg" alt="The countries with FIDO selected"> </div> 
+                            <br><br>
+                          <div> <b>4.</b> If two or more connectivy types are selected, the map displays a color for countries with each type of connection and a mixed color for countries with both. <br><br>
+                            <img src="img\info\info4.jpg" alt="The countries and legend with both FIDO and UUCP selected"> </div>
+                          <div> <b>5.</b> When <b>ALL</b> connectivity types are selected the diagram and map show all possible combinations of connection types. <br><br>
+                             <img src="img\info\info5.jpg" alt="The countries and legend with all connectivity type selected"></div>   
+                      </div>
+
+                      <div class="second-div">
+                         <div> <p><b>How to view connectivity dates by country</b></p>
+                          Click on a country and the dates they first received network connectivity appear. The selected connection types are highlighted. <br><br>
+                           <img src="img\info\info6.jpg" alt="The connectivity date of the country selected"> </div>
+                         <div><p><b>How to see DNSSEC status</b></p>
+                          When <b>DNSSEC</b> is checked, countries with Domain Name System Security Extensions (DNSSEC) <b>Enabled</b> on their networks are labed in green. <br> <br>
+                          <img src="img\info\info7.jpg" alt="The legned with DNSSEC status"> </div>
+                      </div>
+                      <!-- Changes by Jack  -->
+                  </div>
+              </div>
           </div>
+    </div>
+    <script src="js/ConnectivityType.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.0.min.js"></script>
 
-
-          <script src="js/ConnectivityType.js"></script>
-          <script src="https://code.jquery.com/jquery-3.5.0.min.js"></script>
-
-      </body>
+</body>
 </html>
 
+<!-- 
 
+
+<img id="modalImage" src="img/legendexplained-01.svg">
+
+
+ -->
