@@ -450,8 +450,8 @@ infoPanel{
         /*  New changes by Jack    */
         .main_div{
             display: inline-flex;
+            align-items: flex-start;
             justify-content: center;
-            align-items: center;
             max-height: 100%;
         }
 
@@ -462,6 +462,7 @@ infoPanel{
             flex-wrap: wrap;
             width: 100%;
             padding: 10px;
+            border-right: 1px solid grey;
         }
 
         .first-div > div{
@@ -478,7 +479,8 @@ infoPanel{
         }
 
         .second-div{
-            display: inline-block;
+            display: inline-flex;
+            align-items: flex-start;
             flex-direction: column;
             width:50%;
             height:min-content;
@@ -494,4 +496,5 @@ infoPanel{
         .second-div > div > img{
             width: 100%;
             flex-shrink: 0;
+            max-width: 250px;
         }
