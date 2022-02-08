@@ -277,7 +277,7 @@ input:checked + .slider:before {
 /*    margin-right: 20px;*/
      flex: 1;
     height: 100%;
-    max-width: 300px;
+    max-width: 25%;
 }
         
 /* end flex */
@@ -448,6 +448,17 @@ infoPanel{
         
 
         /*  New changes by Jack    */
+
+        .modal_title {
+            /*    margin-right: 20px;*/
+                width: 100%
+        }
+        
+        .modal_steps{
+            /*    margin-right: 20px;*/
+                flex-grow: 0;
+        }
+
         .main_div{
             display: inline-flex;
             align-items: flex-start;
