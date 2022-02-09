@@ -9,6 +9,11 @@
       }).setView([2.0, 14.0], 3.5);
       map.scrollWheelZoom.disable();
 
+      const map2 = L.map('map2', {
+        zoomControl: false
+      }).setView([2.0, 14.0], 3.5);
+      map.scrollWheelZoom.disable();
+
       // L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
       //   maxZoom: 18
       // }).addTo(map);
@@ -459,9 +464,10 @@ L.Control.zoomHome = L.Control.extend({
     // end undersea cables
     client.addLayers([regionsLayer, oceanLayer, borderLayer]);
     client.getLeafletLayer().addTo(map);
+    
 
     client2.addLayer(cablesDateLayer);
-    client2.getLeafletLayer().addTo(map);
+    client2.getLeafletLayer().addTo(map2);
 
 
     // client3.addLayer(labelLayer);
