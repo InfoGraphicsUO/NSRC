@@ -37,6 +37,11 @@
       username: username
     });
 
+    var client4 = new carto.Client({
+      apiKey: apiKey,
+      username: username
+    });
+
     var sqlOcean = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator FROM ne_50m_ocean`
     
         
@@ -462,16 +467,33 @@ L.Control.zoomHome = L.Control.extend({
     });
 
     // end undersea cables
+
+    // add layers to maps
     client.addLayers([regionsLayer, oceanLayer, borderLayer]);
     client.getLeafletLayer().addTo(map);
+    // client.getLeafletLayer().addTo(map2);
     
 
     client2.addLayer(cablesDateLayer);
-    client2.getLeafletLayer().addTo(map2);
+    client2.getLeafletLayer().addTo(map);
+    // client2.getLeafletLayer().addTo(map2);
+
+    client3.addLayers([regionsLayer, oceanLayer, borderLayer]);
+    // client3.getLeafletLayer().addTo(map);
+    client3.getLeafletLayer().addTo(map2);
+    
+
+    client4.addLayer(cablesDateLayer);
+    // client4.getLeafletLayer().addTo(map);
+    client4.getLeafletLayer().addTo(map2);
 
 
     // client3.addLayer(labelLayer);
     // client3.getLeafletLayer().addTo(map);
+    // client3.getLeafletLayer().addTo(map2);
+
+
+//*** FUNCTIONS ****/
 
     function setUndersea(value){
       console.log("displaying: " + value + ", " + dateArray[value])
