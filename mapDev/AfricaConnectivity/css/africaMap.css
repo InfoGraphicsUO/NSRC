@@ -470,7 +470,11 @@ infoPanel{
             flex-wrap: wrap;
             width: 100%;
             padding: 10px;
+<<<<<<< HEAD
             min-height: 0px;
+=======
+            border-right: 1px solid grey;
+>>>>>>> e4cdc76b3349d10320b230fead9eb4135f01e36d
         }
 
         .first-div > div{
