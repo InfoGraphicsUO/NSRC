@@ -52,7 +52,16 @@
             height:100%
         }
 
+        /* full width map */
         #map{
+            height: 100%;
+            z-index: 0;
+            cursor: pointer;
+            /* position: relative; */
+        }
+
+        /* 1/2 width map 1 */
+        #map1{
             height: 100%;
             width: 50%;
             z-index: 0;
@@ -60,6 +69,7 @@
             /* position: relative; */
         }
 
+        /* 1/2 width map 1 */
         #map2{
             height: 100%;
             width: 50%;
@@ -470,7 +480,8 @@ infoPanel{
 
         .modal_title {
             /*    margin-right: 20px;*/
-                width: 100%
+                width: 100%;
+                flex: 1 1 100%;
         }
         
         .modal_steps{
@@ -506,7 +517,9 @@ infoPanel{
         }
 
         .first-div > div > img{
-            width: 100%;
+                /* width: 100%; */
+                max-height: 150px;
+                object-fit: contain;
         }
 
         .second-div{
