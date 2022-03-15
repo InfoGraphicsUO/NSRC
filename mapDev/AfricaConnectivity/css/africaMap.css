@@ -19,14 +19,15 @@
     background-color: #eee;
 }
 
-#helpButton{
-    float: left;
+#helpButton, #helpButton2{
+    /* float: left; */
     cursor: pointer;
     margin-top: 5px;
     width: 1.2em;
 }
 
-#helpWindow{
+
+#helpWindow-HowTo, #helpWindow-Protocols{
     z-index:99999;
 }
 
@@ -456,8 +457,9 @@ infoPanel{
         .w3-modal-content{
             width:100%!important;
             max-width: 1400px;
-            max-height: 100vh;
+            max-height: 100vh;       
         }
+
         #modalImage{
             width: 100%;
             height: 100%;
@@ -467,6 +469,7 @@ infoPanel{
             font-size: 20px;
             font-weight: bold;
         }
+
         /*    !modal    */
 
 
@@ -493,14 +496,14 @@ infoPanel{
             padding: 5px;
         }
 
-        .main_div{
+        .main_div, .protocols_div{
             display: inline-flex;
             align-items: flex-start;
             justify-content: center;
             max-height: 100%;
         }
 
-        .first-div{
+        .first-div, .defintion-div{
             display: inline-flex;
             justify-content: center;
             /* flex-direction: column; */
@@ -516,7 +519,7 @@ infoPanel{
             min-height: 0px;
         }
 
-        .first-div > h3{
+        .first-div> h3{
             display: block;
         }
 
