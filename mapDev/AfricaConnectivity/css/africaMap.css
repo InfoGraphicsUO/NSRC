@@ -457,8 +457,9 @@ infoPanel{
         .w3-modal-content{
             width:100%!important;
             max-width: 1400px;
-            max-height: 100vh;
+            max-height: 100vh;       
         }
+
         #modalImage{
             width: 100%;
             height: 100%;
@@ -468,6 +469,7 @@ infoPanel{
             font-size: 20px;
             font-weight: bold;
         }
+
         /*    !modal    */
 
 
@@ -490,14 +492,14 @@ infoPanel{
                 flex-grow: 0;
         }
 
-        .main_div{
+        .main_div, .protocols_div{
             display: inline-flex;
             align-items: flex-start;
             justify-content: center;
             max-height: 100%;
         }
 
-        .first-div{
+        .first-div, .defintion-div{
             display: inline-flex;
             justify-content: center;
             /* flex-direction: column; */
@@ -513,7 +515,7 @@ infoPanel{
             min-height: 0px;
         }
 
-        .first-div > h3{
+        .first-div> h3{
             display: block;
         }
 
@@ -543,24 +545,3 @@ infoPanel{
             flex-shrink: 0;
             max-width: 250px;
         }
-
-    /* Second Protocols Button CSS */
-
-        .protocols_div{
-            display: inline-flex;
-            align-items: flex-start;
-            justify-content: center;
-            max-height: 100%;
-        }
-
-        .defintion-div{
-            display: inline-flex;
-            justify-content: center;
-            /* flex-direction: column; */
-            flex-wrap: wrap;
-            width: 100%;
-            padding: 10px;
-            border-right: 1px solid grey;
-        }
-
-
