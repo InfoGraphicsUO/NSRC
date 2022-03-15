@@ -19,14 +19,15 @@
     background-color: #eee;
 }
 
-#helpButton{
-    float: left;
+#helpButton, #helpButton2{
+    /* float: left; */
     cursor: pointer;
     margin-top: 5px;
     width: 1.2em;
 }
 
-#helpWindow{
+
+#helpWindow-HowTo, #helpWindow-Protocols{
     z-index:99999;
 }
 
@@ -542,3 +543,24 @@ infoPanel{
             flex-shrink: 0;
             max-width: 250px;
         }
+
+    /* Second Protocols Button CSS */
+
+        .protocols_div{
+            display: inline-flex;
+            align-items: flex-start;
+            justify-content: center;
+            max-height: 100%;
+        }
+
+        .defintion-div{
+            display: inline-flex;
+            justify-content: center;
+            /* flex-direction: column; */
+            flex-wrap: wrap;
+            width: 100%;
+            padding: 10px;
+            border-right: 1px solid grey;
+        }
+
+
