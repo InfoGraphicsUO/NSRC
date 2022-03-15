@@ -492,21 +492,21 @@ infoPanel{
                 flex-grow: 0;
         }
 
-        .main_div, .protocols_div{
+        .main_div{
             display: inline-flex;
             align-items: flex-start;
             justify-content: center;
             max-height: 100%;
         }
 
-        .first-div, .defintion-div{
+        .first-div{
             display: inline-flex;
             justify-content: center;
             /* flex-direction: column; */
             flex-wrap: wrap;
             width: 100%;
             padding: 10px;
-            border-right: 1px solid grey;
+            /* border-right: 1px solid grey; */
         }
 
         .first-div > div{
