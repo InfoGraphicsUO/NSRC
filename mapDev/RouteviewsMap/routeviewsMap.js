@@ -1409,7 +1409,7 @@ function expandTools(){
 var refreshNumberOfActivitiesWidget = function(numActivities) {
 	var widget = document.querySelector('#numActivityWidget');
 	$("#activity-count-result").text(Math.floor(numActivities));
-	console.log("Number = " + numActivities);
+//	console.log("Number = " + numActivities);
     numActivities == 1 ? $("#activity-count-tense").text("collector") : $("#activity-count-tense").text("collectors"); 
 };
 
