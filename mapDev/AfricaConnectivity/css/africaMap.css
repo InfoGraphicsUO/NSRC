@@ -458,7 +458,8 @@ infoPanel{
         .w3-modal-content{
             width:100%!important;
             max-width: 1400px;
-            max-height: 100vh;       
+            max-height: 100vh;
+            padding-top: 10px;       
         }
 
         #modalImage{
@@ -469,6 +470,7 @@ infoPanel{
         .w3-display-topright {
             font-size: 20px;
             font-weight: bold;
+            
         }
 
         /*    !modal    */
