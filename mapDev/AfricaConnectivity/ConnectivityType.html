@@ -48,14 +48,18 @@
                     <!--  connectivityTools -->
                     <section id="connectivityTools">
 
-
                         <!-- help icon -->
-                        <img id="helpButton" onclick="document.getElementById('helpWindow-HowTo').style.display='block'" src="../AfricaConnectivity/img/icons8-filled-circle-50.png"/> How to use this map
+                    <div id="helpButton" onclick="document.getElementById('helpWindow-HowTo').style.display='block'">
+                       <img  src="../AfricaConnectivity/img/icons8-filled-circle-50.png" width="20"; height=""> How to use this map
+                    </div>   
+                    <div id="helpButton2" onclick="document.getElementById('helpWindow-Protocols').style.display='block'">
+                      <img  src="../AfricaConnectivity/img/icons8-filled-circle-50.png" width="20"; height=""> Connectivity protocol definitions
+                   </div>   
 
-                      <!-- help Protocols icon -->  
-                        <img id="helpButton2" onclick="document.getElementById('helpWindow-Protocols').style.display='block'" src="../AfricaConnectivity/img/infobutton.svg"/> Connectivity protocol definitions
+<!-- 
+  <span id="helpButton" onclick="document.getElementById('helpWindow-HowTo').style.display='block'" src="../AfricaConnectivity/img/icons8-filled-circle-50.png">How to use this map</span> 
+-->
 
-                        
 
                       <!-- Country and connectivity type info -->
                       <section id="countryAndConnectivityPopup" style="clear: both;">
