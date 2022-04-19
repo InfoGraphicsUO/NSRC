@@ -23,15 +23,37 @@ body{
     background-color: #eee;
 }
 
-#helpButton, #helpButton2{
-    /* float: left; */
+/* Set button side by side */
+
+#helpButton{
+    width: 50%; 
+    float: left;   
     cursor: pointer;
     /* margin-top: 5px; */
     /* width: 1.2em; */
+    /* vertical-align: bottom; */
+    /* display:inline-block; */
+    padding: .5em;
+    align-items: center;
+}
+
+/* Align icon with text  */
+.helpButton>img{
+   vertical-align: middle;
+}
+
+/* Set button side by side */
+
+#helpButton2{
+    width: 50%;
+    float: right; 
+    cursor: pointer;
     vertical-align: bottom;
-    display:inline-block;
+    /* display:inline-block; */
     padding: .5em;
 }
+
+/* Align icon with text  */
 
 
 #helpWindow-HowTo, #helpWindow-Protocols{
@@ -63,6 +85,7 @@ body{
         /* full width map */
         #map{
             height: 100%;
+            width: 50%;
             z-index: 0;
             cursor: pointer;
             /* position: relative; */
@@ -74,7 +97,7 @@ body{
             width: 50%;
             z-index: 0;
             cursor: pointer;
-            /* position: relative; */
+            /* position: relative;  */
         }
 
         /* 1/2 width map 1 */
@@ -505,13 +528,15 @@ infoPanel{
             color:green;
             font-size: 20pt;
             padding: .5em;
-            /* display: inline-flex; */
+            display: inline-block;
+            line-height: normal;
         }
         
         .modal_steps{
-            margin-right: 25px;
+            /* padding-left: 15px; */
             flex-grow: 0;
-            /* max-width: 250px; */
+            width: 100%;
+            display: inline-block;
         }
 
         .main_div{
@@ -535,7 +560,7 @@ infoPanel{
         .first-div {
             display: inline-flex;
             justify-content: center;
-            /* flex-direction: column; */
+            flex-direction: column;
             flex-wrap: wrap;
             width: 100%;
             padding: 10px;
@@ -544,7 +569,7 @@ infoPanel{
 
         .first-div > div{
             min-width: 150px;
-            /*max-width: 250px;*/
+            max-width: 100%;
             min-height: 0px;
         }
 
@@ -556,11 +581,13 @@ infoPanel{
                 /* width: 100%; */
                 max-height: 150px;
                 object-fit: contain;
+                margin-left: 25px;
         }
 
     /* added padding to .modal_steps */
        .first-div > .modal_steps{
            padding: 10px;
+           display: block;
        }
 
         .second-div{
@@ -584,11 +611,16 @@ infoPanel{
             flex-shrink: 0;
             max-width: 250px;
         }
-        /* align text with title */
+        /* align text with title using padding shorthand property */
         .second-div > .modal_steps{
-            padding: 10px;
+            padding: 0px 0px 0px 12px;
+            display: block;          
         }
 
+        /* space between title and text */
+        .second-div> .modal_title, .modal_steps{
+            margin: 20px;
+        }
         /* set two help icons side by side
         #help_Icon{
             display:inline-block;

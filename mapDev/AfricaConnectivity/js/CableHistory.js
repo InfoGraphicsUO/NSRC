@@ -473,23 +473,20 @@ L.Control.zoomHome = L.Control.extend({
     client.getLeafletLayer().addTo(map);
     // client.getLeafletLayer().addTo(map2);
     
+    client2.addLayers([regionsLayer, oceanLayer, borderLayer]);
+    // client2.getLeafletLayer().addTo(map);
+    client2.getLeafletLayer().addTo(map2);
 
-    client2.addLayer(cablesDateLayer);
-    client2.getLeafletLayer().addTo(map);
+    client3.addLayer(cablesDateLayer);
+    client3.getLeafletLayer().addTo(map);
     // client2.getLeafletLayer().addTo(map2);
-
-    client3.addLayers([regionsLayer, oceanLayer, borderLayer]);
-    // client3.getLeafletLayer().addTo(map);
-    client3.getLeafletLayer().addTo(map2);
     
-
     client4.addLayer(cablesDateLayer);
     // client4.getLeafletLayer().addTo(map);
     client4.getLeafletLayer().addTo(map2);
 
-
-    // client3.addLayer(labelLayer);
-    // client3.getLeafletLayer().addTo(map);
+    // client5.addLayer(labelLayer);
+    // client5.getLeafletLayer().addTo(map);
     // client3.getLeafletLayer().addTo(map2);
 
 
