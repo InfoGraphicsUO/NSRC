@@ -29,10 +29,6 @@ body{
     width: 50%; 
     float: left;   
     cursor: pointer;
-    /* margin-top: 5px; */
-    /* width: 1.2em; */
-    /* vertical-align: bottom; */
-    /* display:inline-block; */
     padding: .5em;
     align-items: center;
 }
@@ -619,24 +615,3 @@ infoPanel{
         hr {
            visibility: hidden;
         }
-
-        /* space between title and text */
-        /* .second-div> .modal_title, .modal_steps{
-            margin: 20px;
-        } */
-
-        /* set two help icons side by side
-        #help_Icon{
-            display:inline-block;
-            padding-right: 2em;
-        }
-
-        #Protocals_Icon{
-            display:inline-block;
-            padding-left: 2em;
-        }
-
-        img{
-            width: 15px;
-        } */
-        
