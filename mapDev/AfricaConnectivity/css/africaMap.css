@@ -23,24 +23,28 @@ body{
     background-color: #eee;
 }
 
+.box{
+    padding: 12px;
+}
 /* Set button side by side */
 
 #helpButton{
-    width: 50%; 
+    width: 36%; 
     float: left;   
+    display:inline;
     cursor: pointer;
-    padding: .5em;
+/*    padding: .5em;*/
     align-items: center;
 }
 
 /* Set button side by side */
 
 #helpButton2{
-    width: 50%;
-    float: right; 
+    width: 60%;
+    float: left; 
     cursor: pointer;
     /* display:inline-block; */
-    padding: .5em;
+/*    padding: .5em;*/
     align-items: center;
 }
 
@@ -76,10 +80,10 @@ body{
         /* full width map */
         #map{
             height: 100%;
-            width: 50%;
             z-index: 0;
             cursor: pointer;
-            /* position: relative; */
+            position: relative; 
+            left:0;
         }
 
         /* 1/2 width map 1 */
@@ -293,6 +297,11 @@ input:checked + .slider:before {
         #dnsTableRow>td{
             border-top: 12px solid transparent;
         }
+        .fullWidth{
+            min-width: 80px;
+
+        }
+
 
         table{
             padding-left: 5px;
@@ -304,34 +313,34 @@ input:checked + .slider:before {
 
 
         
-/*        flex*/
-.flex-container {
-    display: flex;
-    height: cacl(100vh - 36px);
-}
+        /* flex  (for main layout) */
+        .flex-container {
+            display: flex;
+            height: calc(100vh - 45px);
+        }
 
-.flex-child {
-    flex: 2;
-    border: 2px solid white;
-    background-color: rgb(219,221,224);
-    height: 100vh;
-    overflow: hidden;
-}  
+        .flex-child {
+            flex: 2;
+            border: 2px solid white;
+            background-color: rgb(219,221,224);
+            height: 100%;
+            overflow: hidden;
+        }  
 
-.flex-child:first-child {
-/*    margin-right: 20px;*/
-     flex: 1;
-    height: 100%;
-    max-width: 25%;
-}
+        .flex-child:first-child {
+        /*    margin-right: 20px;*/
+             flex: 1;
+            max-height: 100%;
+            max-width: 26%;
+        }
 
-.flex-child:second-child{
-    background-color: red;
-    display: flex;
-    flex-direction: row;
-}
-        
-/* end flex */
+        .flex-child:second-child{
+            background-color: red;
+            display: flex;
+            flex-direction: row;
+        }
+
+        /* end flex */
         
         .inline{
             display:inline-block
@@ -369,13 +378,13 @@ input:checked + .slider:before {
             color:green;
             font-weight: bold;
             border-radius: 30px;
-            padding: 0 3px;
+            padding: 0 5px;
         }
         #dnsValueF{
             color:#222;
             font-weight: bold;
             border-radius: 30px;
-            padding: 0 3px;
+            padding: 0 1px;
 
         }
 
@@ -385,35 +394,35 @@ input:checked + .slider:before {
         
         }
 
-/*** New window button style ***/
-.newWindow {
-     position: relative;
-     display: inline-block;
-     border: 1px solid;
-     width: 9px;
-     height: 9px;
-}
+    /*** New window button style ***/
+    .newWindow {
+         position: relative;
+         display: inline-block;
+         border: 1px solid;
+         width: 9px;
+         height: 9px;
+    }
 
-.newWindow:after {
-     position: absolute;
-     top: -8px;
-     right: -3px;
-     content: "\1f855";
-     /*      content:"\2197"; */
-     /*       content:"\2b67";*/
-     font-size: 0.95em;
-}
-.newWindow:before {
-     position: absolute;
-     top: -3px;
-     right: -3px;
-     content: " ";
-     border: 4px solid rgb(219,221,224);
-}
+    .newWindow:after {
+         position: absolute;
+         top: -8px;
+         right: -3px;
+         content: "\1f855";
+         /*      content:"\2197"; */
+         /*       content:"\2b67";*/
+         font-size: 0.95em;
+    }
+    .newWindow:before {
+         position: absolute;
+         top: -3px;
+         right: -3px;
+         content: " ";
+         border: 4px solid rgb(219,221,224);
+    }
 
-infoPanel{
-    
-}
+    infoPanel{
+
+    }
 
 
     /*** end new window style ***/
@@ -428,7 +437,7 @@ infoPanel{
         
         #firstEmails{
             margin-top: 30px;
-            height: 50%;
+            height: 65%;
         }
         #cableInfo{
 /*            margin-top: 30px;*/
@@ -476,11 +485,15 @@ infoPanel{
         
         /*    modal    */
         .w3-modal-content{
-            width:100%!important;
+            width:90%!important;
             max-width: 1200px;
             max-height: 100vh;
             padding-top: 0px;      
-            overflow: scroll; 
+            /* to vertically center */
+            position: relative;
+            top: 50%;
+            transform: translateY(-50%);
+            overflow-y:auto;
         }
 
         .w3-modal{
@@ -533,6 +546,14 @@ infoPanel{
             display: inline-block;
         }
 
+        .modal_steps_half{
+            /* padding-left: 15px; */
+            flex-grow: 0;
+            width: 48%;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
         .main_div{
             display: inline-flex;
             align-items: flex-start;
@@ -554,7 +575,8 @@ infoPanel{
         .first-div {
             display: inline-flex;
             justify-content: center;
-            flex-direction: column;
+/*            flex-direction: column;*/
+            flex-direction: row;
             flex-wrap: wrap;
             width: 100%;
             padding: 10px;
@@ -575,7 +597,7 @@ infoPanel{
                 /* width: 100%; */
                 max-height: 150px;
                 object-fit: contain;
-                margin-left: 25px;
+/*                margin-left: 25px;*/
         }
 
     /* added padding to .modal_steps */
@@ -588,7 +610,7 @@ infoPanel{
             display: inline-flex;
             align-items: flex-start;
             flex-direction: column;
-            width:50%;
+            width:40%;
             height:min-content;
             flex-wrap: wrap;
             flex-shrink: 0;

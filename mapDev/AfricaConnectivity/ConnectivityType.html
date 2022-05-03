@@ -36,8 +36,7 @@
 </head>
 <body>
     
-  <span id="mapTitle">Stepping Stones to the Internet in Africa</span> <span id="current_quarter"></span>
-
+  <span id="mapTitle">Stepping Stones to the Internet in Africa</span>
     <div class="flex-container">
 
         <div class="flex-child">
@@ -48,26 +47,21 @@
                     <section id="connectivityTools">
 
                         <!-- help icon -->
-            
-                          <table style="width:100%">   
+                        
+                          <table style="width:100%">  
                             <tr id="helpButton" onclick="document.getElementById('helpWindow-HowTo').style.display='block'">
                                 <td>
-                                  <img  src="../AfricaConnectivity/img/icons8-filled-circle-50.png" width="20">
-                                </td> 
+                                        <img  src="../AfricaConnectivity/img/icons8-filled-circle-50.png" width="20"> 
+                                 </td>
                                 <td>How to use <br> this map</td>
                             </tr> 
                             <tr id="helpButton2" onclick="document.getElementById('helpWindow-Protocols').style.display='block'">
                                 <td>
-                                  <img src="../AfricaConnectivity/img/icons8-filled-circle-50.png" width="20"> 
-                                </td>
+                                    <img src="../AfricaConnectivity/img/icons8-filled-circle-50.png" width="20"> 
+                               </td>
                                 <td>Connectivity protocol definitions</td>
-                              </tr>  
+                            </tr>  
                           </table>
-
-<!-- 
-  <span id="helpButton" onclick="document.getElementById('helpWindow-HowTo').style.display='block'" src="../AfricaConnectivity/img/icons8-filled-circle-50.png">How to use this map</span> 
--->
-
 
                       <!-- Country and connectivity type info -->
                       <section id="countryAndConnectivityPopup" style="clear: both;">
@@ -104,7 +98,7 @@
                               <tr id="dnsTableRow">
                               <td><input type="checkbox" name="DNS" class="interactive" id="DNS" onclick="setDNSSec()" checked></td>
                               <td><label>DNSSEC<span id="dns_colon", style="display: inline">:</span></label></td>
-                              <td><span id="dnsValueT">Enabled</span><br><span id="dnsValueF">Not enabled</span></td>
+                              <td class="fullWidth"><span id="dnsValueT">Enabled</span><br><span id="dnsValueF">Not enabled</span></td>
                             </tr>
                           </tbody>
                           </table>
@@ -157,25 +151,28 @@
 
                         <div class="first-div">
                               <div class='modal_title'><b>How to use this map</b></div>
-                              <div class='modal_steps'>
-                                  <b>1.</b> The diagram shows the color of the selected connectivity type. <br><br>
-                                  <img src="img\info\info1.jpg" alt="The legend with FIDO selected">
+                              <div class='modal_steps_half'>
+                                  <b>1.</b> The diagram shows the color of the selected connectivity type. Change which connectivity types are displayed by using the check boxes or clicking on the diagram. <br>
                               </div>
-                              <div class='modal_steps'>
-                                  <b>2.</b> Change which connectivity types are displayed by using the check boxes or clicking on the diagram. <br><br>
+                              <div class='modal_steps_half'>
                                   <img src="img\info\info2.jpg" alt="The legend with FIDO box selected">  
                               </div>
-                              <div class='modal_steps'>
-                                  <b>3.</b> Countries that have the selected connectivity type(s) are shown on the map. <br><br>
+                              <div class='modal_steps_half'>
+                                  <b>2.</b> Countries that have the selected connectivity type(s) are shown on the map.
+                                  </div>
+                              <div class='modal_steps_half'>
                                   <img src="img\info\info3.jpg" alt="The countries with FIDO selected">
                               </div> 
-                                <br><br>
-                              <div class='modal_steps'> 
-                                  <b>4.</b> If two or more connectivy types are selected, the map displays a color for countries with each type of connection and a mixed color for countries with both. <br><br>
+                              <div class='modal_steps_half'> 
+                                  <b>3.</b> If two or more connectivy types are selected, the map displays a color for countries with each type of connection and a mixed color for countries with both.
+                                  </div>
+                              <div class='modal_steps_half'>
                                   <img src="img\info\info4.jpg" alt="The countries and legend with both FIDO and UUCP selected"> 
                               </div>
-                              <div class='modal_steps'> 
-                                  <b>5.</b> When <b>ALL</b> connectivity types are selected the diagram and map show all possible combinations of connection types. <br><br>
+                              <div class='modal_steps_half'> 
+                                  <b>4.</b> When <b>ALL</b> connectivity types are selected the diagram and map show all possible combinations of connection types.
+                                  </div>
+                              <div class='modal_steps_half'>
                                   <img src="img\info\info5.jpg" alt="The countries and legend with all connectivity type selected">
                               </div>   
                         </div>

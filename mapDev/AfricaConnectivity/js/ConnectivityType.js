@@ -368,10 +368,10 @@ L.Control.zoomHome = L.Control.extend({
            // put circle around DNS value
            if (dns_sec == "TRUE"){
                document.getElementById("dnsValueF").style.border = "none";
-               document.getElementById("dnsValueT").style.border = "medium solid #111";
+               document.getElementById("dnsValueT").style.border = "medium solid #000";
            } else{
                document.getElementById("dnsValueT").style.border = "none";
-               document.getElementById("dnsValueF").style.border = "medium solid #111";
+               document.getElementById("dnsValueF").style.border = "medium solid #000";
            }
 
 
