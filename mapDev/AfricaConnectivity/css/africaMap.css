@@ -29,17 +29,8 @@ body{
     width: 50%; 
     float: left;   
     cursor: pointer;
-    /* margin-top: 5px; */
-    /* width: 1.2em; */
-    /* vertical-align: bottom; */
-    /* display:inline-block; */
     padding: .5em;
     align-items: center;
-}
-
-/* Align icon with text  */
-.helpButton>img{
-   vertical-align: middle;
 }
 
 /* Set button side by side */
@@ -48,9 +39,9 @@ body{
     width: 50%;
     float: right; 
     cursor: pointer;
-    vertical-align: bottom;
     /* display:inline-block; */
     padding: .5em;
+    align-items: center;
 }
 
 /* Align icon with text  */
@@ -510,14 +501,17 @@ infoPanel{
             
         }
 
+        #DNSSEC_title{
+            padding-top: 40px;
+        }
+
         /*    !modal    */
 
 
         #mapTitle{
             font-size: 30px;
         }
- 
-        
+
 
         /*  New changes by Jack    */
 
@@ -526,7 +520,7 @@ infoPanel{
             width: 100%;
             flex: 1 1 100%;
             color:green;
-            font-size: 20pt;
+            font-size: larger;
             padding: .5em;
             display: inline-block;
             line-height: normal;
@@ -617,22 +611,7 @@ infoPanel{
             display: block;          
         }
 
-        /* space between title and text */
-        .second-div> .modal_title, .modal_steps{
-            margin: 20px;
+        /* hide the hr tag between the divs */
+        hr {
+           visibility: hidden;
         }
-        /* set two help icons side by side
-        #help_Icon{
-            display:inline-block;
-            padding-right: 2em;
-        }
-
-        #Protocals_Icon{
-            display:inline-block;
-            padding-left: 2em;
-        }
-
-        img{
-            width: 15px;
-        } */
-        

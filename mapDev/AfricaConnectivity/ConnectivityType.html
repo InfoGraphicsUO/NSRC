@@ -44,17 +44,25 @@
             <!--    Flex Column 1-->
             <span class="toolbox open-sans">
                 <div class="box">
-
                     <!--  connectivityTools -->
                     <section id="connectivityTools">
 
                         <!-- help icon -->
-                    <div id="helpButton" onclick="document.getElementById('helpWindow-HowTo').style.display='block'">
-                       <img  src="../AfricaConnectivity/img/icons8-filled-circle-50.png" width="15";> How to use <br> this map 
-                    </div>   
-                    <div id="helpButton2" onclick="document.getElementById('helpWindow-Protocols').style.display='block'">
-                      <img src="../AfricaConnectivity/img/icons8-filled-circle-50.png" width="15";> Connectivity protocol definitions
-                    </div>   
+            
+                          <table style="width:100%">   
+                            <tr id="helpButton" onclick="document.getElementById('helpWindow-HowTo').style.display='block'">
+                                <td>
+                                  <img  src="../AfricaConnectivity/img/icons8-filled-circle-50.png" width="20">
+                                </td> 
+                                <td>How to use <br> this map</td>
+                            </tr> 
+                            <tr id="helpButton2" onclick="document.getElementById('helpWindow-Protocols').style.display='block'">
+                                <td>
+                                  <img src="../AfricaConnectivity/img/icons8-filled-circle-50.png" width="20"> 
+                                </td>
+                                <td>Connectivity protocol definitions</td>
+                              </tr>  
+                          </table>
 
 <!-- 
   <span id="helpButton" onclick="document.getElementById('helpWindow-HowTo').style.display='block'" src="../AfricaConnectivity/img/icons8-filled-circle-50.png">How to use this map</span> 
@@ -178,7 +186,7 @@
                                 Click on a country and the dates they first received network connectivity appear. The selected connection types are highlighted. 
                                 <img src="img\info\info6.jpg" alt="The connectivity date of the country selected"> 
                               </div>
-                              <div class='modal_title'><b>How to see DNSSEC status</b></div>
+                              <div id='DNSSEC_title' class='modal_title'><b>How to see DNSSEC status</b></div>
                               <div class='modal_steps'> 
                                 When <b>DNSSEC</b> is checked, countries with Domain Name System Security Extensions (DNSSEC) <b>Enabled</b> on their networks are labed in green. <br> <br>
                                 <img src="img\info\info7.jpg" alt="The legned with DNSSEC status"> 
