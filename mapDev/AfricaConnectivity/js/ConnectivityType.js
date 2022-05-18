@@ -20,7 +20,7 @@
               [43.0, 77.0],
               [-36, -48]
           ])
-          }).setView([2.0, 14.0], 3.5);
+          }).setView([2.0, 14.0], 4);
       map.scrollWheelZoom.disable();
 
       // L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
@@ -218,6 +218,7 @@ L.Control.zoomHome = L.Control.extend({
       zoomOutTitle: 'Zoom out',
       zoomHomeText: '<i class="fa fa-home" style="line-height:1.65;"></i>',
       zoomHomeTitle: 'Zoom home'
+      
   },
 
   onAdd: function (map) {
@@ -342,21 +343,21 @@ L.Control.zoomHome = L.Control.extend({
                 $('#fidoDate').css('background-color', FIDO_color);
                 $('#fidoDate').css('text-align', 'center');
             } else {
-                $('#fidoDate').css('color', "#747D82");
+                $('#fidoDate').css('color', "#5d6468");
                 $('#fidoDate').css('background-color', "transparent");
             };
             if (document.getElementById("tcp").checked) {
                 $('#tcpDate').css('color', "white");
                 $('#tcpDate').css('background-color', TCP_color);
             } else {
-                $('#tcpDate').css('color', "#747D82");
+                $('#tcpDate').css('color', "#5d6468");
                 $('#tcpDate').css('background-color', "transparent");
             };
             if (document.getElementById("uucp").checked) {
                 $('#uucpDate').css('color', "white");
                 $('#uucpDate').css('background-color', UUCP_color);
             } else {
-                $('#uucpDate').css('color', "#747D82");
+                $('#uucpDate').css('color', "#5d6468");
                 $('#uucpDate').css('background-color', "transparent");
             }   
            
@@ -494,7 +495,7 @@ L.Control.zoomHome = L.Control.extend({
                 $('#fidoDate').css('color', "white");
                 $('#fidoDate').css('background-color', FIDO_color);
             } else {
-                $('#fidoDate').css('color', "#747D82");
+                $('#fidoDate').css('color', "#5d6468");
                 $('#fidoDate').css('background-color', "transparent");
 
             };
@@ -503,7 +504,7 @@ L.Control.zoomHome = L.Control.extend({
                 $('#tcpDate').css('color', "white");
                 $('#tcpDate').css('background-color', TCP_color);
             } else {
-                $('#tcpDate').css('color', "#747D82");
+                $('#tcpDate').css('color', "#5d6468");
                 $('#tcpDate').css('background-color', "transparent");
 
             };
@@ -511,7 +512,7 @@ L.Control.zoomHome = L.Control.extend({
                 $('#uucpDate').css('color', "white");
                 $('#uucpDate').css('background-color', UUCP_color);
             } else {
-                $('#uucpDate').css('color', "#747D82");
+                $('#uucpDate').css('color', "#5d6468");
                 $('#uucpDate').css('background-color', "transparent");
             };
     
