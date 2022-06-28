@@ -36,8 +36,7 @@
 </head>
 <body>
     
-  <span id="mapTitle">Stepping Stones to the Internet in Africa</span> <span id="current_quarter"></span>
-
+  <span id="mapTitle">Stepping Stones to the Internet in Africa</span>
     <div class="flex-container">
 
         <div class="flex-child">
@@ -48,26 +47,21 @@
                     <section id="connectivityTools">
 
                         <!-- help icon -->
-            
-                          <table style="width:100%">   
+                        
+                          <table style="width:100%">  
                             <tr id="helpButton" onclick="document.getElementById('helpWindow-HowTo').style.display='block'">
                                 <td>
-                                  <img  src="../AfricaConnectivity/img/icons8-filled-circle-50.png" width="20">
-                                </td> 
+                                        <img  src="../AfricaConnectivity/img/icons8-filled-circle-50.png" width="20"> 
+                                 </td>
                                 <td>How to use <br> this map</td>
                             </tr> 
                             <tr id="helpButton2" onclick="document.getElementById('helpWindow-Protocols').style.display='block'">
                                 <td>
-                                  <img src="../AfricaConnectivity/img/icons8-filled-circle-50.png" width="20"> 
-                                </td>
+                                    <img src="../AfricaConnectivity/img/icons8-filled-circle-50.png" width="20"> 
+                               </td>
                                 <td>Connectivity protocol definitions</td>
-                              </tr>  
+                            </tr>  
                           </table>
-
-<!-- 
-  <span id="helpButton" onclick="document.getElementById('helpWindow-HowTo').style.display='block'" src="../AfricaConnectivity/img/icons8-filled-circle-50.png">How to use this map</span> 
--->
-
 
                       <!-- Country and connectivity type info -->
                       <section id="countryAndConnectivityPopup" style="clear: both;">
@@ -81,8 +75,7 @@
                           <thead>
                             <tr>
                               <th></th> <!-- empty first heading-->
-                              <th></th> <!-- empty second heading-->
-                              <th style="text-align: center;"><span id="infoPanel"><br><br></span></th>
+                              <th colspan="2" style="text-align: center;"><span id="infoPanel"><br><br></span></th>
                             </tr>
                           </thead>
                           <tbody>
@@ -104,7 +97,7 @@
                               <tr id="dnsTableRow">
                               <td><input type="checkbox" name="DNS" class="interactive" id="DNS" onclick="setDNSSec()" checked></td>
                               <td><label>DNSSEC<span id="dns_colon", style="display: inline">:</span></label></td>
-                              <td><span id="dnsValueT">Enabled</span><br><span id="dnsValueF">Not enabled</span></td>
+                              <td class="fullWidth"><span id="dnsValueT">Enabled</span><br><span id="dnsValueF">Not enabled</span></td>
                             </tr>
                           </tbody>
                           </table>
@@ -120,7 +113,7 @@
 
                         <div id="emailBody">
                             <span id="noEmail">
-                                No email available
+                                Click country for email and connectivity details
                             </span>
                             <span id=emailInner>
                                 <div><label>From: </label><span id="firstEmailFrom"></span></div>
@@ -157,25 +150,28 @@
 
                         <div class="first-div">
                               <div class='modal_title'><b>How to use this map</b></div>
-                              <div class='modal_steps'>
-                                  <b>1.</b> The diagram shows the color of the selected connectivity type. <br><br>
-                                  <img src="img\info\info1.jpg" alt="The legend with FIDO selected">
+                              <div class='modal_steps_half'>
+                                  <b>1.</b> The diagram shows the color of the selected connectivity type. Change which connectivity types are displayed by using the check boxes or clicking on the diagram. <br>
                               </div>
-                              <div class='modal_steps'>
-                                  <b>2.</b> Change which connectivity types are displayed by using the check boxes or clicking on the diagram. <br><br>
+                              <div class='modal_steps_half'>
                                   <img src="img\info\info2.jpg" alt="The legend with FIDO box selected">  
                               </div>
-                              <div class='modal_steps'>
-                                  <b>3.</b> Countries that have the selected connectivity type(s) are shown on the map. <br><br>
+                              <div class='modal_steps_half'>
+                                  <b>2.</b> Countries that have the selected connectivity type(s) are shown on the map.
+                                  </div>
+                              <div class='modal_steps_half'>
                                   <img src="img\info\info3.jpg" alt="The countries with FIDO selected">
                               </div> 
-                                <br><br>
-                              <div class='modal_steps'> 
-                                  <b>4.</b> If two or more connectivy types are selected, the map displays a color for countries with each type of connection and a mixed color for countries with both. <br><br>
+                              <div class='modal_steps_half'> 
+                                  <b>3.</b> If two or more connectivity types are selected, the map displays a color for countries with each type of connection and a mixed color for countries with both.
+                                  </div>
+                              <div class='modal_steps_half'>
                                   <img src="img\info\info4.jpg" alt="The countries and legend with both FIDO and UUCP selected"> 
                               </div>
-                              <div class='modal_steps'> 
-                                  <b>5.</b> When <b>ALL</b> connectivity types are selected the diagram and map show all possible combinations of connection types. <br><br>
+                              <div class='modal_steps_half'> 
+                                  <b>4.</b> When <b>ALL</b> connectivity types are selected the diagram and map show all possible combinations of connection types.
+                                  </div>
+                              <div class='modal_steps_half'>
                                   <img src="img\info\info5.jpg" alt="The countries and legend with all connectivity type selected">
                               </div>   
                         </div>
@@ -183,13 +179,13 @@
                         <div class="second-div">
                               <div class='modal_title'><b>How to view connectivity <br> dates by country</b></div>
                               <div class='modal_steps'>
-                                Click on a country and the dates they first received network connectivity appear. The selected connection types are highlighted. 
+                                Click on a country and the dates they first received network connectivity appear. The selected connection types are highlighted. <br> 
                                 <img src="img\info\info6.jpg" alt="The connectivity date of the country selected"> 
                               </div>
                               <div id='DNSSEC_title' class='modal_title'><b>How to see DNSSEC status</b></div>
                               <div class='modal_steps'> 
-                                When <b>DNSSEC</b> is checked, countries with Domain Name System Security Extensions (DNSSEC) <b>Enabled</b> on their networks are labed in green. <br> <br>
-                                <img src="img\info\info7.jpg" alt="The legned with DNSSEC status"> 
+                                When <b>DNSSEC</b> is checked, countries with Domain Name System Security Extensions (DNSSEC) <b>Enabled</b> on their networks are labeled in green. <br> 
+                                <img src="img\info\info7.jpg" alt="The legend with DNSSEC status"> 
                               </div>
                         </div>   
                     </div>
@@ -207,13 +203,16 @@
                     <div class="main_div">
                       <div class="full_div">
                           <div class='modal_title'><h2>FIDO</h2></div>
-                          <div class='modal_steps'>FIDO denfintion<br><br></div>
+                          <div class='modal_steps'>FidoNet is a worldwide computer network that is used for communication between bulletin board systems (BBSes). It uses a store-and-forward system to exchange private (email) and public (forum) messages between the BBSes in the network, as well as other files and protocols in some cases.<small>(https://en.wikipedia.org/wiki/FidoNet)</small>  <br><br></div>
                           <div class='modal_title'><h2>TCP/IP</h2></div>
-                          <div class='modal_steps'>TCP/IP denfintion<br><br></div>
+                          <div class='modal_steps'>The Internet protocol suite, commonly known as TCP/IP, is the set of communications protocols used in the Internet and similar computer networks. The current foundational protocols in the suite are the Transmission Control Protocol (TCP) and the Internet Protocol (IP), as well as the User Datagram Protocol (UDP).<br>
+
+During its development, versions of it were known as the Department of Defense (DoD) model because the development of the networking method was funded by the United States Department of Defense through DARPA. Its implementation is a protocol stack.[1]  <small>(https://en.wikipedia.org/wiki/Internet_protocol_suite)</small> <br><br></div>
                           <div class='modal_title'><h2>UUCP</h2></div>
-                          <div class='modal_steps'>UUCP denfintion<br><br></div>
+                          <div class='modal_steps'>UUCP (UNIX-to-UNIX Copy Protocol) is a set of UNIX programs for copying (sending) files between different UNIX systems and for sending commands to be executed on another system. <small>(https://www.techtarget.com/searchnetworking/definition/UUCP)</small><br>
+                              <a href="https://datatracker.ietf.org/doc/html/rfc976">RFC for UUCP</a><br></div>
                           <div class='modal_title'><h2>DNSSEC</h2></div>
-                          <div class='modal_steps'>DNSSEC denfintion<br><br></div>
+                          <div class='modal_steps'>The Domain Name System Security Extensions (DNSSEC) is a suite of extension specifications by the Internet Engineering Task Force (IETF) for securing data exchanged in the Domain Name System (DNS) in Internet Protocol (IP) networks. The protocol provides cryptographic authentication of data, authenticated denial of existence, and data integrity, but not availability or confidentiality. <small>(https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions)</small><br><br></div>
                       </div>
                     </div>
                 </div>
@@ -226,11 +225,3 @@
 
 </body>
 </html>
-
-<!-- 
-
-
-<img id="modalImage" src="img/legendexplained-01.svg">
-
-
- -->

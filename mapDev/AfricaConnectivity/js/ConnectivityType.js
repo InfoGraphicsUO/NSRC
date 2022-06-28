@@ -8,6 +8,7 @@
       const FU_color = '#c49b91';
       const DNS_color = 'green';
       const all_color = 'rgb(131,121,112)'
+      const ocean_color = '#eee'
       // const underseaConnectivity_color = '#98328c';
       // const newCable_color = '#e4b45e'
         
@@ -20,7 +21,7 @@
               [43.0, 77.0],
               [-36, -48]
           ])
-          }).setView([2.0, 14.0], 3.5);
+          }).setView([2.0, 14.0], 4);
       map.scrollWheelZoom.disable();
 
       // L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
@@ -58,12 +59,20 @@
     var oceansData = new carto.source.SQL(sqlOcean);
     var oceanStyle = new  carto.style.CartoCSS(`
        #layer {
-            polygon-fill: #eee;
+            polygon-fill: `+ ocean_color +`;
             polygon-opacity:1;
         }
     `);
       
-    var oceanLayer = new carto.layer.Layer(oceansData, oceanStyle);
+    var oceanLayer = new carto.layer.Layer(oceansData, oceanStyle,{
+      featureClickColumns: ['the_geom_webmercator']
+    }); // functioning click function requires returning something on the click
+
+
+    oceanLayer.on('featureClicked', function() {
+//        console.log("clickity")
+        clearInfoPanel();
+    });
     // end ocean layer
 
      //background regions
@@ -218,6 +227,7 @@ L.Control.zoomHome = L.Control.extend({
       zoomOutTitle: 'Zoom out',
       zoomHomeText: '<i class="fa fa-home" style="line-height:1.65;"></i>',
       zoomHomeTitle: 'Zoom home'
+      
   },
 
   onAdd: function (map) {
@@ -297,10 +307,37 @@ L.Control.zoomHome = L.Control.extend({
                document.getElementById("firstEmailText").innerHTML = "";
     }
     
-    function cleanInfoPanel(){
-      // Needs more code to clear all the info in info panel
-      // Not currently called in JS, available if we want to clear later
-      $('.colon').css('display', "none");
+    function clearInfoPanel(){
+            // reset map border colors
+            var styleString = `
+               #layer::outline {
+                  line-width: 1.5;
+                  line-color: #888;
+                  line-opacity: 0.75;
+                }
+            `;
+             borderStyle.setContent(styleString);
+           
+            // reset Country details 
+            document.getElementById("infoPanel").innerHTML = "<br><br>"
+            $('.colon').css('display', "none");  
+        
+            $('#fidoDate').css('background-color', "transparent");
+            $('#tcpDate').css('background-color', "transparent");
+            $('#uucpDate').css('background-color', "transparent");
+        
+            document.getElementById("fidoDate").innerHTML = "";
+            document.getElementById("uucpDate").innerHTML = "";
+            document.getElementById("tcpDate").innerHTML = "";
+                      
+           // remove circle from DNS value
+            document.getElementById("dnsValueT").style.border = "none";
+            document.getElementById("dnsValueF").style.border = "none";
+
+           // clear email data 
+            $('#noEmail').css('display', "block");
+            document.getElementById('noEmail').innerHTML = 'Click country for email and connectivity info';
+            $('#emailInner').css('display', "none");
     }
 
     function populateinfoPanel(featureEvent){
@@ -329,8 +366,6 @@ L.Control.zoomHome = L.Control.extend({
           var country_ISO = featureEvent.data.iso_a2.toUpperCase();
           
           $('.colon').css('display', "inline");
-           
-          // var popupContent = "<img width='200' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'><br><b>"+featureEvent.data.country + "</b><br><br>"
 
         
             // set Country details   
@@ -342,21 +377,21 @@ L.Control.zoomHome = L.Control.extend({
                 $('#fidoDate').css('background-color', FIDO_color);
                 $('#fidoDate').css('text-align', 'center');
             } else {
-                $('#fidoDate').css('color', "#747D82");
+                $('#fidoDate').css('color', "#5d6468");
                 $('#fidoDate').css('background-color', "transparent");
             };
             if (document.getElementById("tcp").checked) {
                 $('#tcpDate').css('color', "white");
                 $('#tcpDate').css('background-color', TCP_color);
             } else {
-                $('#tcpDate').css('color', "#747D82");
+                $('#tcpDate').css('color', "#5d6468");
                 $('#tcpDate').css('background-color', "transparent");
             };
             if (document.getElementById("uucp").checked) {
                 $('#uucpDate').css('color', "white");
                 $('#uucpDate').css('background-color', UUCP_color);
             } else {
-                $('#uucpDate').css('color', "#747D82");
+                $('#uucpDate').css('color', "#5d6468");
                 $('#uucpDate').css('background-color', "transparent");
             }   
            
@@ -368,10 +403,10 @@ L.Control.zoomHome = L.Control.extend({
            // put circle around DNS value
            if (dns_sec == "TRUE"){
                document.getElementById("dnsValueF").style.border = "none";
-               document.getElementById("dnsValueT").style.border = "medium solid #111";
+               document.getElementById("dnsValueT").style.border = "medium solid #000";
            } else{
                document.getElementById("dnsValueT").style.border = "none";
-               document.getElementById("dnsValueF").style.border = "medium solid #111";
+               document.getElementById("dnsValueF").style.border = "medium solid #000";
            }
 
 
@@ -385,7 +420,8 @@ L.Control.zoomHome = L.Control.extend({
                // get email from contact name and email
                var emailFrom = emailContact[pingData[country_ISO].From_code].Name;
                emailFrom += " &lt;" +emailContact[pingData[country_ISO].From_code].Email +"&gt;"
-               console.log(pingData[country_ISO].To_code.split(","))
+//               console.log(pingData[country_ISO].To_code.split(","))
+               
                // parse email TO list, if not empty, and get contact name and email
                if (pingData[country_ISO].To_code != ""){
                var emailToList = pingData[country_ISO].To_code.split(",");
@@ -409,7 +445,6 @@ L.Control.zoomHome = L.Control.extend({
                // set email related spans 
                document.getElementById("firstEmailLink").href = 'https://nsrc.org/db/lookup/report.php?' + pingData[country_ISO].URL
                document.getElementById("firstEmailLink").innerHTML = '<span class="newWindow"></span>'
-    //               document.getElementById("connectivityLink").innerHTML = 'connectivity page'
                document.getElementById("firstEmailFrom").innerHTML = emailFrom;
                document.getElementById("firstEmailCC").innerHTML = emailCCList;
                document.getElementById("firstEmailTo").innerHTML = emailToList;
@@ -420,7 +455,6 @@ L.Control.zoomHome = L.Control.extend({
                console.log("No email")
                 // set email related spans 
                document.getElementById("firstEmailLink").innerHTML = "";
-//               document.getElementById("firstConnectivity").href = "";
                document.getElementById("firstEmailFrom").innerHTML = "";
                document.getElementById("firstEmailTo").innerHTML = "";
                document.getElementById("firstEmailCC").innerHTML = "";
@@ -428,9 +462,10 @@ L.Control.zoomHome = L.Control.extend({
                document.getElementById("firstEmailSubject").innerHTML ="";
                document.getElementById("firstEmailText").innerHTML = "";
                
-//               hide inner email 
-               $('#emailInner').css('display', "none");
+               //hide inner email 
+               document.getElementById('noEmail').innerHTML = "No email available";
                $('#noEmail').css('display', "block");
+               $('#emailInner').css('display', "none");
            }
                       
        }
@@ -494,7 +529,7 @@ L.Control.zoomHome = L.Control.extend({
                 $('#fidoDate').css('color', "white");
                 $('#fidoDate').css('background-color', FIDO_color);
             } else {
-                $('#fidoDate').css('color', "#747D82");
+                $('#fidoDate').css('color', "#5d6468");
                 $('#fidoDate').css('background-color', "transparent");
 
             };
@@ -503,7 +538,7 @@ L.Control.zoomHome = L.Control.extend({
                 $('#tcpDate').css('color', "white");
                 $('#tcpDate').css('background-color', TCP_color);
             } else {
-                $('#tcpDate').css('color', "#747D82");
+                $('#tcpDate').css('color', "#5d6468");
                 $('#tcpDate').css('background-color', "transparent");
 
             };
@@ -511,7 +546,7 @@ L.Control.zoomHome = L.Control.extend({
                 $('#uucpDate').css('color', "white");
                 $('#uucpDate').css('background-color', UUCP_color);
             } else {
-                $('#uucpDate').css('color', "#747D82");
+                $('#uucpDate').css('color', "#5d6468");
                 $('#uucpDate').css('background-color', "transparent");
             };
     
