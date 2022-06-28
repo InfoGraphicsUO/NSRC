@@ -78,13 +78,13 @@ body{
         }
 
         /* full width map */
-        #map{
+        /* #map{
             height: 100%;
             z-index: 0;
             cursor: pointer;
             position: relative; 
             left:0;
-        }
+        } */
 
         /* 1/2 width map 1 */
         #map1{
@@ -98,7 +98,7 @@ body{
         /* 1/2 width map 1 */
         #map2{
             height: 100%;
-            width: 50%;
+            /* width: 50%; */
             z-index: 0;
             cursor: pointer;
             /* position: absolute;
