@@ -28,32 +28,7 @@ body{
 }
 /* Set button side by side */
 
-#helpButton{
-    width: 36%; 
-    float: left;   
-    display:inline;
-    cursor: pointer;
-/*    padding: .5em;*/
-    align-items: center;
-}
 
-/* Set button side by side */
-
-#helpButton2{
-    width: 60%;
-    float: left; 
-    cursor: pointer;
-    /* display:inline-block; */
-/*    padding: .5em;*/
-    align-items: center;
-}
-
-/* Align icon with text  */
-
-
-#helpWindow-HowTo, #helpWindow-Protocols{
-    z-index:99999;
-}
 
 .fa, .leaflet-control-zoomhome-out, .leaflet-control-zoomhome-in{
     color: #222!important;
@@ -87,99 +62,26 @@ body{
         } */
 
         /* 1/2 width map 1 */
-        #map1{
+        /* #map1{
             height: 100%;
             width: 50%;
             z-index: 0;
             cursor: pointer;
             /* position: relative;  */
-        }
+        /* } */
 
         /* 1/2 width map 1 */
-        #map2{
-            height: 100%;
+        /* #map2{ */
+            /* height: 100%; */
             /* width: 50%; */
-            z-index: 0;
-            cursor: pointer;
+            /* z-index: 0;
+            cursor: pointer; */
             /* position: absolute;
             top: 0;
             right: 0; */
 
-        }
+        /* } */ 
 
-       /*** Slider ***/
-        #dateSlider {
-        height: 100px;
-            width: 10px;
-        /*margin: 100px auto;*/
-            display:inline-block;
-        }
-        .noUi-connect {
-        background: #3F3418; /*change to notblack*/
-        }
-/*
-        .noUi-target .noUi-ltr .noUi-horizontal{
-        height: 20px;
-        }
-*/
-        .noUi-vertical{
-            width: 10px;
-        }
-
-
-
-.noUi-vertical .noUi-handle:after, .noUi-vertical .noUi-handle:before{
-    width:0px;
-}
-
-        .noUi-tooltip{
-        font-size: 12px;
-        font-weight: bold;
-        padding-bottom: 100%;
-        padding-left: 125%;
-        background: transparent;
-        border: none;
-        }
-        .noUi-base .noUi-handle {
-        border: 1px #ddd solid;
-        border-radius: 12px;
-        box-shadow: none;
-        font-size: 12px;
-        /*circle height*/
-        height: 10px;
-        padding: 0;
-          position: absolute;
-/*        text-align: left;*/
-        width: 20px;
-        z-index: 2;
-        }
-
-        .noUi-vertical .noUi-handle {
-             top: 0px;
-        }
-
-        .noUi-base .noUi-handle:hover {
-        background-color: lightgrey;
-        }
-
-        .noUi-base .noUi-handle:focus {
-        outline: none;
-        }
-
-        .noUi-base .noUi-handle.noUi-active {
-        background-color: darkgrey;
-        z-index: 3;
-        }
-/*
-        .noUi-base .noUi-handle::before {
-        display: none;
-        }
-        .noUi-base .noUi-handle::after {
-        display: none;
-        }
-*/
-
-/***   End slider ***/
         
 /*** Toggle ***/
         
@@ -266,27 +168,7 @@ input:checked + .slider:before {
         
         }
 */
-        
-        .wpr
-        {
-            padding-top: 25px;
-            display: flex;
-            justify-content: center; /* align horizontal */
-            align-items: center; /* align vertical */
 
-        }
-
-        .wpr span
-        {
-            width: 20px;
-            height: 20px;
-            float: left;
-            margin: 0 5px;
-        }
-        
-        .m-0{
-            padding: 0px !important;
-        }
 
     /* Connectivity table and legend*/
 
@@ -346,14 +228,7 @@ input:checked + .slider:before {
             display:inline-block
         }
         
-        #legendImage{
-            min-width:120px;
-/*            height:150px;*/
-            max-width: 175px;
-            float: left;
-            padding: auto;
-            padding-top:5px;
-        }
+
        
         #text{
             margin: auto;
@@ -388,11 +263,7 @@ input:checked + .slider:before {
 
         }
 
-        #current_quarter_label{
-            font-size: 16px;
-            font-weight: 400;
-        
-        }
+
 
     /*** New window button style ***/
     .newWindow {
@@ -429,40 +300,11 @@ input:checked + .slider:before {
     /*** end new window style ***/
 
 
-
-        /*** emails style ***/
-        #firstEmails label{
-            font-weight: bold;
-
-        }
-        
-        #firstEmails{
-            margin-top: 30px;
-            height: 65%;
-            max-height: calc(100vh - 325px);
-        }
-        #cableInfo{
-/*            margin-top: 30px;*/
-            height: 40%;
-        }
-        
-        #noEmail{
-/*            display: none;*/
-        }
-
-        #emailInner {
-            display:none;
-            width: 700px;
-        }
-
-        #emailInner{
-            width: 700px;
-        }
-
         #emailBody{
             font-family: courier;
         }
-        
+
+        /* #cableInfoPanel is for Cable History and #emailBody is for Connectivity Type */
         #emailBody, #cableInfoPanel{
             clear: both;
             background-color: whitesmoke;
@@ -472,16 +314,6 @@ input:checked + .slider:before {
             overflow: scroll;
         }
 
-        #emailInner > hr{
-/*            margin: 0px 10px;*/
-            border-top: 1px solid #999
-        }
-        
-        #cableInfoWindow label{
-            font-weight: bold;
-            padding-left: 5px;
-
-        }
 
         /***  ! email style ***/
         
@@ -516,129 +348,8 @@ input:checked + .slider:before {
             
         }
 
-        #DNSSEC_title{
-            padding-top: 40px;
-        }
-
-        /*    !modal    */
-
-
         #mapTitle{
             font-size: 30px;
-        }
-
-
-        /*  New changes by Jack    */
-
-        .modal_title {
-            width: 100%;
-            flex: 1 1 100%;
-            color:green;
-            font-size: larger;
-            padding: .5em;
-            display: inline-block;
-            line-height: normal;
-        }
-
-        /* adjust padding for headings in helpWindow-Protocols */
-        .full_div > .modal_title{
-            padding-left: 0;
-            padding-bottom: 0;
-            font-weight: bold !important;
-        }
-        
-        .modal_steps{
-            /* padding-left: 15px; */
-            flex-grow: 0;
-            width: 100%;
-            display: inline-block;
-        }
-
-        .modal_steps_half{
-            /* padding-left: 15px; */
-            flex-grow: 0;
-            width: 49%;
-            display: inline-block;
-            padding-bottom: 15px;
-        }
-
-        .main_div{
-            display: inline-flex;
-            align-items: flex-start;
-            justify-content: center;
-            max-height: 100%;
-        }
-
-        .full_div{
-            display: block;
-            /* justify-content: center; */
-            /* flex-direction: column; */
-            /* flex-wrap: wrap; */
-            width: 100%;
-            padding: 10px;
-            /* border-right: 1px solid grey; */
-        }
-
-
-        .first-div {
-            display: inline-flex;
-            justify-content: center;
-/*            flex-direction: column;*/
-            flex-direction: row;
-            flex-wrap: wrap;
-            width: 100%;
-            padding: 10px;
-            border-right: 1px solid grey;
-        }
-
-        .first-div > div{
-            min-width: 150px;
-            max-width: 100%;
-            min-height: 0px;
-        }
-
-        .first-div> h3{
-            display: block;
-        }
-
-        .first-div > div > img{
-                /* width: 100%; */
-                max-height: 150px;
-                object-fit: contain;
-/*                margin-left: 25px;*/
-        }
-
-    /* added padding to .modal_steps */
-       .first-div > .modal_steps{
-           padding: 10px;
-           display: block;
-       }
-
-        .second-div{
-            display: inline-flex;
-            align-items: flex-start;
-            flex-direction: column;
-            width:40%;
-            height:min-content;
-            flex-wrap: wrap;
-            flex-shrink: 0;
-            padding: 10px;
-        }
-
-        .second-div > div{
-            height:min-content;
-            flex-shrink: 0;
-        }
-
-        .second-div > div > img{
-            width: 100%;
-            flex-shrink: 0;
-            max-width: 250px;
-        }
-        /* align text with title using padding shorthand property */
-        .second-div > .modal_steps{
-            padding: 0px 0px 0px 12px;
-            display: block;          
         }
 
         /* hide the hr tag between the divs */

@@ -1,0 +1,121 @@
+
+       /*** Slider ***/
+       #dateSlider {
+        height: 100px;
+            width: 10px;
+        /*margin: 100px auto;*/
+            display:inline-block;
+        }
+        .noUi-connect {
+        background: #3F3418; /*change to notblack*/
+        }
+/*
+        .noUi-target .noUi-ltr .noUi-horizontal{
+        height: 20px;
+        }
+*/
+        .noUi-vertical{
+            width: 10px;
+        }
+
+
+
+.noUi-vertical .noUi-handle:after, .noUi-vertical .noUi-handle:before{
+    width:0px;
+}
+
+        .noUi-tooltip{
+        font-size: 12px;
+        font-weight: bold;
+        padding-bottom: 100%;
+        padding-left: 125%;
+        background: transparent;
+        border: none;
+        }
+        .noUi-base .noUi-handle {
+        border: 1px #ddd solid;
+        border-radius: 12px;
+        box-shadow: none;
+        font-size: 12px;
+        /*circle height*/
+        height: 10px;
+        padding: 0;
+          position: absolute;
+/*        text-align: left;*/
+        width: 20px;
+        z-index: 2;
+        }
+
+        .noUi-vertical .noUi-handle {
+             top: 0px;
+        }
+
+        .noUi-base .noUi-handle:hover {
+        background-color: lightgrey;
+        }
+
+        .noUi-base .noUi-handle:focus {
+        outline: none;
+        }
+
+        .noUi-base .noUi-handle.noUi-active {
+        background-color: darkgrey;
+        z-index: 3;
+        }
+/*
+        .noUi-base .noUi-handle::before {
+        display: none;
+        }
+        .noUi-base .noUi-handle::after {
+        display: none;
+        }
+*/
+
+/***   End slider ***/
+
+#current_quarter_label{
+    font-size: 16px;
+    font-weight: 400;
+
+}
+
+        
+.wpr
+{
+    padding-top: 25px;
+    display: flex;
+    justify-content: center; /* align horizontal */
+    align-items: center; /* align vertical */
+
+}
+
+.wpr span
+{
+    width: 20px;
+    height: 20px;
+    float: left;
+    margin: 0 5px;
+}
+
+.m-0{
+    padding: 0px !important;
+}
+
+        /*** emails style ***/
+        #firstEmails label{
+            font-weight: bold;
+
+        }
+        
+        #firstEmails{
+            margin-top: 30px;
+            height: 65%;
+            max-height: calc(100vh - 325px);
+        }
+
+        
+        #cableInfoWindow label{
+            font-weight: bold;
+            padding-left: 5px;
+
+        }
