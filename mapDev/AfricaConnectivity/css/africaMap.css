@@ -35,94 +35,91 @@ body{
 }
 
 .toolbox {
-        bottom: 0px;
-        left: 0px;
-        top: auto;
-        width: 30%;
-        height:100%;
-/*        min-width: 250px;*/
-        max-width: 500px;
-        background-color: red;
-      }
+    bottom: 0px;
+    left: 0px;
+    top: auto;
+    width: 30%;
+    height:100%;
+/* min-width: 250px;  */
+    max-width: 500px;
+    background-color: red;
+}
         
-        .box{
-            margin: 0;
-            background-color: #fff;
-            opacity: 0.7;
-            height:100%
-        }
+.box{
+    margin: 0;
+    background-color: #fff;
+    opacity: 0.7;
+    height:100%
+}
 
-        /* full width map */
-        /* #map{
-            height: 100%;
-            z-index: 0;
-            cursor: pointer;
-            position: relative; 
-            left:0;
-        } */
+/* full width map */
+/* #map{
+    height: 100%;
+    z-index: 0;
+    cursor: pointer;
+    position: relative; 
+    left:0;
+} */
 
-        /* 1/2 width map 1 */
-        /* #map1{
-            height: 100%;
-            width: 50%;
-            z-index: 0;
-            cursor: pointer;
-            /* position: relative;  */
-        /* } */
+/* 1/2 width map 1 */
+/* #map1{
+    height: 100%;
+    width: 50%;
+    z-index: 0;
+    cursor: pointer;
+    /* position: relative;  */
+/* } */
 
-        /* 1/2 width map 1 */
-        /* #map2{ */
-            /* height: 100%; */
-            /* width: 50%; */
-            /* z-index: 0;
-            cursor: pointer; */
-            /* position: absolute;
-            top: 0;
-            right: 0; */
+/* 1/2 width map 1 */
+/* #map2{ */
+    /* height: 100%; */
+    /* width: 50%; */
+    /* z-index: 0;
+    cursor: pointer; */
+    /* position: absolute;
+    top: 0;
+    right: 0; */
+/* } */ 
 
-        /* } */ 
-
-        
 /*** Toggle ***/
-        
-         /* The switch - the box around the slider */
+/* The switch - the box around the slider */
 .switch {
-  position: relative;
-  display: inline-block;
-  width: 30px;
-  height: 20px;
+    position: relative;
+    display: inline-block;
+    width: 30px;
+    height: 20px;
 }
 
 /* Hide default HTML checkbox */
 .switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
+    opacity: 0;
+    width: 0;
+    height: 0;
 }
 
 /* The slider */
 .slider {
-  position: absolute;
-  cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: #ccc;
-  -webkit-transition: .4s;
-  transition: .4s;
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
 }
 
 .slider:before {
-  position: absolute;
-  content: "";
-  height: 18px;
-  width: 18px;
-  left: 1px;
-  bottom: 1px;
-  background-color: white;
-  -webkit-transition: .4s;
-  transition: .4s;
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 1px;
+    bottom: 1px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
 }
 
 input:checked + .slider {
@@ -130,13 +127,13 @@ input:checked + .slider {
 }
 
 input:focus + .slider {
-  box-shadow: 0 0 1px #2196F3;
+    box-shadow: 0 0 1px #2196F3;
 }
 
 input:checked + .slider:before {
-  -webkit-transform: translateX(10px);
-  -ms-transform: translateX(10px);
-  transform: translateX(10px);
+    -webkit-transform: translateX(10px);
+    -ms-transform: translateX(10px);
+    transform: translateX(10px);
 }
 
 #pauseButton{
@@ -144,126 +141,76 @@ input:checked + .slider:before {
 }
         
 .button {
-     border: 1px solid dimgrey; 
-     color: dimgrey; 
-     background: rgb(250,250,250); 
+    border: 1px solid dimgrey; 
+    color: dimgrey; 
+    background: rgb(250,250,250); 
 }
 
 /* Rounded sliders */
 .slider.round {
-  border-radius: 34px;
+    border-radius: 34px;
 }
 
 .slider.round:before {
-  border-radius: 50%;
+    border-radius: 50%;
 } 
-        /*** End toggle ***/
-/*    .legendbox{
+    /*** End toggle ***/
+.legendbox{
+    display: inline-block;
+    width:20px;
+    height:20px;
+    background-color: purple;
+    margin: 30px 0px 10px 0px;
+}
 
-        display: inline-block;
-        width:20px;
-        height:20px;
-        background-color: purple;
-        margin: 30px 0px 10px 0px;
+/* flex  (for main layout) */
+.flex-container {
+    display: flex;
+    height: calc(100vh - 45px);
+}
+
+.flex-child {
+    flex: 2;
+    border: 2px solid white;
+    background-color: rgb(219,221,224);
+    height: 100%;
+    overflow: hidden;
+}  
+
+.flex-child:first-child {
+/*  margin-right: 20px;*/
+    flex: 1;
+    max-height: 100%;
+    max-width: 28%;
+}
+
+.flex-child:second-child{
+    background-color: red;
+    display: flex;
+    flex-direction: row;
+}
+/* end flex */
         
-        }
-*/
+.inline{
+    display:inline-block
+}
 
+#text{
+    margin: auto;
+}
 
-    /* Connectivity table and legend*/
-
-        tr{
-            text-align: left;
-        }
-
-        #dnsTableRow>td{
-            border-top: 12px solid transparent;
-        }
-        .fullWidth{
-            min-width: 80px;
-
-        }
-
-
-        table{
-            padding-left: 5px;
-        }
-
-        #countryAndConnectivity label{
-            font-weight: bold;
-        }
-
-
-        
-        /* flex  (for main layout) */
-        .flex-container {
-            display: flex;
-            height: calc(100vh - 45px);
-        }
-
-        .flex-child {
-            flex: 2;
-            border: 2px solid white;
-            background-color: rgb(219,221,224);
-            height: 100%;
-            overflow: hidden;
-        }  
-
-        .flex-child:first-child {
-        /*    margin-right: 20px;*/
-             flex: 1;
-            max-height: 100%;
-            max-width: 28%;
-        }
-
-        .flex-child:second-child{
-            background-color: red;
-            display: flex;
-            flex-direction: row;
-        }
-
-        /* end flex */
-        
-        .inline{
-            display:inline-block
-        }
-        
-
-       
-        #text{
-            margin: auto;
-        }
-        
-        
-        @media only screen and (max-width: 850px) {
-
-            .switch{
-                transform: rotate(90deg);
-                margin: 10px auto;
-            }
-            .description{
-                display: grid;
+@media only screen and (max-width: 850px) {
+    .switch{
+        transform: rotate(90deg);
+        margin: 10px auto;
+    }
+    .description{
+        display: grid;
                 text-align: center;
                 
             }
 
 }
-
-        #dnsValueT{
-            color:green;
-            font-weight: bold;
-            border-radius: 30px;
-            padding: 0 5px;
-        }
-        #dnsValueF{
-            color:#222;
-            font-weight: bold;
-            border-radius: 30px;
-            padding: 0 1px;
-
-        }
-
-
 
     /*** New window button style ***/
     .newWindow {
@@ -316,37 +263,13 @@ input:checked + .slider:before {
 
 
         /***  ! email style ***/
-        
-        /*    modal    */
-        .w3-modal-content{
-            width:90%!important;
-            max-width: 1200px;
-            max-height: 100vh;
-            padding-top: 0px;      
-            /* to vertically center */
-            position: relative;
-            top: 50%;
-            transform: translateY(-50%);
-            overflow-y:auto;
-        }
 
-        .w3-modal{
-            max-height: 100vh !important;
-            width:100%!important;
-            padding-top: 0px;     
-            overflow: hidden;
-        }
 
         #modalImage{
             width: 100%;
             height: 100%;
         }
 
-        .w3-display-topright {
-            font-size: 20px;
-            font-weight: bold;
-            
-        }
 
         #mapTitle{
             font-size: 30px;

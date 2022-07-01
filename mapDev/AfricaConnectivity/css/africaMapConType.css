@@ -182,3 +182,67 @@
 
 /*    !modal    */
 
+        .w3-modal-content{
+            width:90%!important;
+            max-width: 1200px;
+            max-height: 100vh;
+            padding-top: 0px;      
+            /* to vertically center */
+            position: relative;
+            top: 50%;
+            transform: translateY(-50%);
+            overflow-y:auto;
+        }
+
+        .w3-modal{
+            max-height: 100vh !important;
+            width:100%!important;
+            padding-top: 0px;     
+            overflow: hidden;
+        }
+
+        .w3-display-topright {
+            font-size: 20px;
+            font-weight: bold;
+            
+        }
+
+        /* DNS value */
+        
+        #dnsValueT{
+            color:green;
+            font-weight: bold;
+            border-radius: 30px;
+            padding: 0 5px;
+        }
+        #dnsValueF{
+            color:#222;
+            font-weight: bold;
+            border-radius: 30px;
+            padding: 0 1px;
+
+        }
+
+    /* Connectivity table and legend*/
+
+    tr{
+        text-align: left;
+    }
+
+    #dnsTableRow>td{
+        border-top: 12px solid transparent;
+    }
+    .fullWidth{
+        min-width: 80px;
+
+    }
+
+
+    table{
+        padding-left: 5px;
+    }
+
+    #countryAndConnectivity label{
+        font-weight: bold;
+    }
+
