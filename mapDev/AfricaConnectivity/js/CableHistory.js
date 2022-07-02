@@ -473,17 +473,17 @@ L.Control.zoomHome = L.Control.extend({
     client.getLeafletLayer().addTo(map);
     // client.getLeafletLayer().addTo(map2);
     
-    client2.addLayers([regionsLayer, oceanLayer, borderLayer]);
-    // client2.getLeafletLayer().addTo(map);
-    client2.getLeafletLayer().addTo(map2);
+    // client2.addLayers([regionsLayer, oceanLayer, borderLayer]);
+    // // client2.getLeafletLayer().addTo(map);
+    // client2.getLeafletLayer().addTo(map2);
 
     client3.addLayer(cablesDateLayer);
     client3.getLeafletLayer().addTo(map);
     // client2.getLeafletLayer().addTo(map2);
     
-    client4.addLayer(cablesDateLayer);
-    // client4.getLeafletLayer().addTo(map);
-    client4.getLeafletLayer().addTo(map2);
+    // client4.addLayer(cablesDateLayer);
+    // // client4.getLeafletLayer().addTo(map);
+    // client4.getLeafletLayer().addTo(map2);
 
     // client5.addLayer(labelLayer);
     // client5.getLeafletLayer().addTo(map);
@@ -672,6 +672,7 @@ L.Control.zoomHome = L.Control.extend({
   }
   var date = new Date();
 
+  // slider for map 1
   var dateSlider = document.getElementById('dateSlider');
   noUiSlider.create(dateSlider, {
       start: [0.0],
@@ -703,6 +704,8 @@ L.Control.zoomHome = L.Control.extend({
   });
 
 
+
+
   dateSlider.noUiSlider.on('set',function(values, handle){
       // console.log(values[0])
       console.log("slide index: " + fieldArray.indexOf(values[0].toLowerCase().replace(' ', '_')));
@@ -711,3 +714,45 @@ L.Control.zoomHome = L.Control.extend({
     });
 
   // *** END TIME SLIDER ***
+
+  // slider for map 2
+  var date2 = new Date();
+
+  var dateSlider2 = document.getElementById('dateSlider2');
+  noUiSlider.create(dateSlider2, {
+      start: [0.0],
+      tooltips: [true],
+      orientation: 'vertical',
+      step: 1,
+      range: {
+        'min': 0,
+        'max': fieldArray.length-1
+      },
+      pips: {
+        mode: 'positions',
+        values: fieldArray,
+        density: 6
+      },
+      format: { //integer values only
+          //'from' the formatted value.
+          // Receives a string, should return a number.
+          from: function(value) {
+              value = value.toLowerCase().replace(' ','_')
+              return fieldArray.indexOf(value)
+          },
+          // 'to' the formatted value. Receives a number.
+          to: function(value) {
+              value = fieldArray[parseInt(value)].replace('_', ' ');
+              return value.toUpperCase()
+          }
+      }
+  });
+
+  dateSlider2.noUiSlider.on('set',function(values, handle){
+      // console.log(values[0])
+      console.log("slide index: " + fieldArray.indexOf(values[0].toLowerCase().replace(' ', '_')));
+      console.log("slide value: " + fieldArray[0]);
+      setUndersea(fieldArray.indexOf(values[0].toLowerCase().replace(' ', '_')))
+    });
+
+  // *** END TIME SLIDER 2 ***
