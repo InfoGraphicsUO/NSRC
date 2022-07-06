@@ -9,10 +9,10 @@
       }).setView([2.0, 14.0], 3.5);
       map.scrollWheelZoom.disable();
 
-     const map2 = L.map('map2', {
-       zoomControl: false
-     }).setView([2.0, 14.0], 3.5);
-     map2.scrollWheelZoom.disable();
+      const map2 = L.map('map2', {
+        zoomControl: false
+      }).setView([2.0, 14.0], 3.5);
+      map2.scrollWheelZoom.disable();
 
       // L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
       //   maxZoom: 18
@@ -104,7 +104,7 @@
     const fieldArray = ['q1_2001','q2_2003', 'q4_2005','q2_2009','q3_2009','q4_2009', 'q3_2010', 'q4_2010', 'q1_2011','q2_2012','q4_2013','q1_2016', 'q1_2017', 'q2_2017', 'q3_2018','q4_2018','q4_2019', 'q2_2020','q3_2020','q4_2020']
 
         // all dates
-   const fieldArrayFull = ['q1_2001','q2_2001','q3_2001','q2_2003', 'q4_2005','q2_2009','q3_2009','q4_2009', 'q3_2010', 'q4_2010', 'q1_2011','q2_2012','q4_2013','q1_2016', 'q1_2017', 'q2_2017', 'q3_2018','q4_2018','q4_2019', 'q2_2020','q3_2020','q4_2020']// const fieldArray = ['q1_2001','q2_2003', 'q4_2005','q2_2009']
+    const fieldArrayFull = ['q1_2001','q2_2001','q3_2001','q2_2003', 'q4_2005','q2_2009','q3_2009','q4_2009', 'q3_2010', 'q4_2010', 'q1_2011','q2_2012','q4_2013','q1_2016', 'q1_2017', 'q2_2017', 'q3_2018','q4_2018','q4_2019', 'q2_2020','q3_2020','q4_2020']// const fieldArray = ['q1_2001','q2_2003', 'q4_2005','q2_2009']
 
     var dateArray= []
     // find date equivalents for quarters in the fieldArray
@@ -118,7 +118,7 @@
           case 'q1':
             return "-01-01 00:00:00+00'";
           case 'q2':
-             return "-04-01 00:00:00+00'";
+            return "-04-01 00:00:00+00'";
           case 'q3':
             return "-07-01 00:00:00+00'";
           case 'q4':
@@ -469,21 +469,22 @@ L.Control.zoomHome = L.Control.extend({
     // end undersea cables
 
     // add layers to maps
+    // client 1-2 for map 1, client 3-4 for map 2
     client.addLayers([regionsLayer, oceanLayer, borderLayer]);
     client.getLeafletLayer().addTo(map);
     // client.getLeafletLayer().addTo(map2);
-    
-    // client2.addLayers([regionsLayer, oceanLayer, borderLayer]);
-    // // client2.getLeafletLayer().addTo(map);
-    // client2.getLeafletLayer().addTo(map2);
 
-    client3.addLayer(cablesDateLayer);
-    client3.getLeafletLayer().addTo(map);
+    client2.addLayer(cablesDateLayer);
+    client2.getLeafletLayer().addTo(map);
     // client2.getLeafletLayer().addTo(map2);
     
-    // client4.addLayer(cablesDateLayer);
-    // // client4.getLeafletLayer().addTo(map);
-    // client4.getLeafletLayer().addTo(map2);
+    client3.addLayers([regionsLayer, oceanLayer, borderLayer]);
+    // client2.getLeafletLayer().addTo(map);
+    client3.getLeafletLayer().addTo(map2);
+    
+    client4.addLayer(cablesDateLayer);
+    // client4.getLeafletLayer().addTo(map);
+    client4.getLeafletLayer().addTo(map2);
 
     // client5.addLayer(labelLayer);
     // client5.getLeafletLayer().addTo(map);
@@ -492,21 +493,39 @@ L.Control.zoomHome = L.Control.extend({
 
 //*** FUNCTIONS ****/
 
-    function setUndersea(value){
+    function setUndersea(value,thisMap){
+      console.log("slider "+ thisMap)
       console.log("displaying: " + value + ", " + dateArray[value])
 
 //      document.getElementById("playButton").disabled = true;
       // document.getElementById("fido").checked = false;
       // document.getElementById("uucp").checked = false;
       // document.getElementById("tcp").checked = false;
-      currentLayers = client2.getLayers();
-
-      try {    
-        client2.removeLayers(currentLayers);  
-        client.removeLayer(cablesAllLayer);   
-      } catch {
-          // hides error
+      
+      // currentLayers = client2.getLayers();
+      if (thisMap == 1){
+        // Gettting the date layer in the map
+        currentLayers = client2.getLayers()
+        try {    
+          client2.removeLayers(currentLayers);  
+          client.removeLayer(cablesAllLayer);   
+        } catch {
+            // hides error
+        }
       }
+
+      else if (thisMap == 2){
+        // Gettting the date layer in the map          
+        currentLayers = client4.getLayers()
+        try {    
+          client4.removeLayers(currentLayers);  
+          client3.removeLayer(cablesAllLayer);   
+        } catch {
+            // hides error
+        }
+      }
+
+      
 
 
       client2.addLayer(cablesDateLayer)
@@ -565,8 +584,12 @@ L.Control.zoomHome = L.Control.extend({
       dateLabel = fieldArray[value].toUpperCase().split('_')
         
      // set title with current quarter
-     document.getElementById("current_quarter").innerHTML = dateLabel[1]+' '+dateLabel[0];
+      // document.getElementById("current_quarter").innerHTML = dateLabel[1]+' '+dateLabel[0];
       console.log(fieldArray[value]) 
+
+      // set title for current quarter (map2)
+      // document.getElementById("current_quarter2").innerHTML = dateLabel[1]+' '+dateLabel[0];
+      // console.log(fieldArray[value]) 
     }
 
     var pausePlayback = false;
@@ -627,6 +650,17 @@ L.Control.zoomHome = L.Control.extend({
           }
         document.getElementById("playButton").disabled = false;
     }
+
+    // remove layer for map2
+  //   function removeLayers(){
+  //     client3.removeLayer(cablesDateLayer);
+  //     client3.addLayer([connectivityLayer]);
+  //     document.getElementById("current_quarter2").innerHTML = "";
+  //     for (var i=0;i<fieldArray.length;i++){
+  //           client3.removeLayers([underseaLayers[fieldArray[i]], underseaOutlineLayers[fieldArray[i]]])
+  //       }
+  //     document.getElementById("playButton").disabled = false;
+  // }
         
     // *** Tool toggle *** //
     function toggleTools(){
@@ -647,7 +681,20 @@ L.Control.zoomHome = L.Control.extend({
             }` 
             labelStyle.setContent(styleString);
             
-             currentLayers = client2.getLayers();
+            // if else statement (similar to function setUndersea)
+
+            currentLayers = client2.getLayers();
+
+            // if (thisMap == 1){
+            //   // currentLayers = client.getLayers()
+            //   currentLayers = client2.getLayers()
+            // }
+      
+            // else if (thisMap == 2){
+            //     // currentLayers = client3.getLayers()
+            //     currentLayers = client4.getLayers()
+            // }
+            
             try {    
                 client2.removeLayers(currentLayers);  
 //                client.removeLayer(cablesAllLayer);   
@@ -656,7 +703,6 @@ L.Control.zoomHome = L.Control.extend({
             }
                 
             client2.addLayer(cablesDateLayer)
-             
             dateSlider.noUiSlider.set(fieldArray[0]) // SET INITIAL VALUE
           }
     } 
@@ -705,12 +751,12 @@ L.Control.zoomHome = L.Control.extend({
 
 
 
-
+  // get slider label value, look up and find value index in data array, run setUndersea on index value (slider 1)
   dateSlider.noUiSlider.on('set',function(values, handle){
       // console.log(values[0])
       console.log("slide index: " + fieldArray.indexOf(values[0].toLowerCase().replace(' ', '_')));
-      console.log("slide value: " + fieldArray[0]);
-      setUndersea(fieldArray.indexOf(values[0].toLowerCase().replace(' ', '_')))
+      console.log("slide value: " + values[0]);
+      setUndersea(fieldArray.indexOf(values[0].toLowerCase().replace(' ', '_')),1)
     });
 
   // *** END TIME SLIDER ***
@@ -748,11 +794,12 @@ L.Control.zoomHome = L.Control.extend({
       }
   });
 
+  // get slider label value, look up and find value index in data array, run setUndersea on index value  
   dateSlider2.noUiSlider.on('set',function(values, handle){
       // console.log(values[0])
       console.log("slide index: " + fieldArray.indexOf(values[0].toLowerCase().replace(' ', '_')));
-      console.log("slide value: " + fieldArray[0]);
-      setUndersea(fieldArray.indexOf(values[0].toLowerCase().replace(' ', '_')))
+      console.log("slide value: " + values[0]);
+      setUndersea(fieldArray.indexOf(values[0].toLowerCase().replace(' ', '_')),2)
     });
 
   // *** END TIME SLIDER 2 ***
