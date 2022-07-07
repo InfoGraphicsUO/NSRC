@@ -12,8 +12,9 @@
     height: 100px;
     width: 10px;
     padding: 2px;
-    /* margin-left: 50px; */
-    /*margin: 100px auto;*/
+    margin: auto;
+    /* padding-left: 20px; */
+    /* margin-left: 20px; */
     /* display:inline-block; */
     /* float: right; */
     /* margin-right: 20px; */
@@ -88,24 +89,26 @@
 /***   End slider ***/
 
 /* Quarter Label */
-#current_quarter_label, #current_quarter_label2{
+#current_quarter_label{
     font-size: 16px;
     font-weight: 400;
     padding: 2px;
+    margin: auto;
     /* float: left; */
     /* width: 75%; */
     /* display: inline-block; */
 }
 
-/* #current_quarter_label2{
+#current_quarter_label2{
     font-size: 16px;
     font-weight: 400;
-    padding: 2px;
+    /* padding: 2px;
+    margin: auto; */
     /* float: right; */
     /* width: 25%; */
-    /* margin-left: 50px; */
+    margin-left: 20px;
     /* display: inline-block; */
-/* } */
+}
 
 
 /* Slider Label */
