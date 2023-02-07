@@ -822,57 +822,46 @@ L.Control.zoomHome = L.Control.extend({
     function setClickFunctions(){
         //"[id*='FIDO']" is wild card selection for all IDs with 'FIDO' selects "#FIDO-area" and "#FIDO-text"
         d3.selectAll("[id*='FIDO']").on("click", function() {
-            document.getElementById("fido").checked = fido.checked ? false : true;
+            document.getElementById("fido").checked = true;
+            document.getElementById("uucp").checked = false;
+            document.getElementById("tcp").checked = false;
+            
             setConnectivity();
         })
         d3.selectAll("[id*='UUCP']").on("click", function() {
-            document.getElementById("uucp").checked = uucp.checked ? false : true;
+            document.getElementById("fido").checked = false;
+            document.getElementById("uucp").checked = true;
+            document.getElementById("tcp").checked = false;
             setConnectivity();
         })
         d3.selectAll("[id*='TCP']").on("click", function() {
-            document.getElementById("tcp").checked = tcp.checked ? false : true;
+            document.getElementById("fido").checked = false;
+            document.getElementById("uucp").checked = false;
+            document.getElementById("tcp").checked = true;
             setConnectivity();
         })
         d3.selectAll("[id*='ALL']").on("click", function() {
-                if (document.querySelectorAll('input[name="source"]:checked').length < 3){
-                        document.getElementById("fido").checked = true;
-                        document.getElementById("uucp").checked = true;
-                        document.getElementById("tcp").checked = true;
-                    } else {
-                        document.getElementById("fido").checked = false;
-                        document.getElementById("uucp").checked = false;
-                        document.getElementById("tcp").checked = false;
-                    }
+            document.getElementById("fido").checked = true;
+            document.getElementById("uucp").checked = true;
+            document.getElementById("tcp").checked = true;
             setConnectivity();
         })
         d3.selectAll("[id*='FT']").on("click", function() {
-                if (document.getElementById("fido").checked == true && document.getElementById("tcp").checked == true){
-                        document.getElementById("fido").checked = false;
-                        document.getElementById("tcp").checked = false;
-                    } else {
-                        document.getElementById("fido").checked = true;
-                        document.getElementById("tcp").checked = true;
-                    }
+            document.getElementById("fido").checked = true;
+            document.getElementById("uucp").checked = false;
+            document.getElementById("tcp").checked = true;
             setConnectivity();
         })
         d3.selectAll("[id*='FU']").on("click", function() {
-                if (document.getElementById("fido").checked == true && document.getElementById("uucp").checked == true){
-                        document.getElementById("fido").checked = false;
-                        document.getElementById("uucp").checked = false;
-                    } else {
-                        document.getElementById("fido").checked = true;
-                        document.getElementById("uucp").checked = true;
-                    }
+            document.getElementById("fido").checked = true;
+            document.getElementById("uucp").checked = true;
+            document.getElementById("tcp").checked = false;
             setConnectivity();
         })
-                d3.selectAll("[id*='TU']").on("click", function() {
-                if (document.getElementById("tcp").checked == true && document.getElementById("uucp").checked == true){
-                        document.getElementById("tcp").checked = false;
-                        document.getElementById("uucp").checked = false;
-                    } else {
-                        document.getElementById("tcp").checked = true;
-                        document.getElementById("uucp").checked = true;
-                    }
+        d3.selectAll("[id*='TU']").on("click", function() {
+            document.getElementById("fido").checked = false;
+            document.getElementById("uucp").checked = true;
+            document.getElementById("tcp").checked = true;
             setConnectivity();
         })
     }
