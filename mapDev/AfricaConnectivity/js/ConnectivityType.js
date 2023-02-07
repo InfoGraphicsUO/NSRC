@@ -157,7 +157,9 @@
         #layer::labels{
                 text-name: [aff_iso];
                 text-face-name: "Lato Bold";
-                text-fill: ramp([dnssec], (#00972a, #222), ("TRUE"), =);
+                text-fill: ramp([dnssec], (#FFF, #222), ("TRUE"), =);
+                text-halo-fill: ramp([dnssec], (#128274, #222), ("TRUE"), =);
+                text-halo-radius: ramp([dnssec], (1.5, 0), ("TRUE"), =);
         }
     `); // text-fill: white;
         
@@ -491,7 +493,9 @@ L.Control.zoomHome = L.Control.extend({
             styleString = `#layer::labels{
                 text-name: [aff_iso];
                 text-face-name: "Lato Black";
-                text-fill: ramp([dnssec], (#128274, #222), ("TRUE"), =);
+                text-fill: ramp([dnssec], (#FFF, #222), ("TRUE"), =);
+                text-halo-fill: ramp([dnssec], (#128274, #222), ("TRUE"), =);
+                text-halo-radius: ramp([dnssec], (1.5, 0), ("TRUE"), =);
             }` 
 
 
@@ -508,6 +512,7 @@ L.Control.zoomHome = L.Control.extend({
                 text-name: [aff_iso];
                 text-face-name: "Lato Bold";
                 text-fill: #222;
+                text-halo-radius:0;
             }` 
             // remove legend values
             document.getElementById('dns_colon').innerHTML = "&nbsp;"
