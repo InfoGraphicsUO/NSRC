@@ -32,6 +32,7 @@ h4 {
 .h1, h1 {
 	font-family: Montserrat;
     font-size: 32px;
+    text-align: center;
     /*color: rgb(0,89,176);*/
 }
 
@@ -105,7 +106,7 @@ h6 {
 }
     
 label{
-   font-weight: normal !important;
+  font-weight: normal !important;
    line-height: 1;
 }
 
@@ -173,7 +174,6 @@ label{
 #showRegionsWidget, #ActivityTypeWidget, #RegionsWidget, #TimeSeriesWidget {
   border-radius: 8px;
   color: #222222;
-
 }
 
 /*
@@ -555,7 +555,9 @@ form{
     padding-left: 10px;
     width: auto;
    flex-direction: row;
-   justify-content: space-between;
+   justify-content: space-evenly;
+    text-align: center;
+    align-items: flex-start;
 
 /*    border: 1px solid green;*/
 }
@@ -566,7 +568,7 @@ form{
 
 .toggleName {
 /*
-        display:inline-block;
+    display:inline-block;
     align-items: center;
 */
 /*    border: 1px solid red;*/
@@ -682,7 +684,7 @@ a {
 
 #attribution{
     font-size: smaller;
-    
+
 }
 
 /* used for highstocks graphs */
@@ -812,7 +814,7 @@ and (max-device-width : 480px){
     
     #search-toggle-text {
     font-size: smaller;
-    }
+}
 
 
 /* SAVE MAP FILE TYPE DROPDOWN */
@@ -987,7 +989,7 @@ input:checked + .slider:before {
 }*/
 
 #buttonGroup{
-  position: absolute;
+  position: absolute;!important;
   top: 10px;
   left:300px;
   z-index: 99;
@@ -1017,7 +1019,6 @@ input:checked + .slider:before {
   color: dimgray !important;
   font-family: "Open sans", Helvetica, Arial, sans-serif;
 }
-
 /* legend */
 .dotSmall {
   height: 5px;

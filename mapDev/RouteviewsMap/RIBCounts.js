@@ -212,16 +212,23 @@ $("#collectorList").on('change', function(){
     console.log("redraw");
     //alert('f')
     var selVal = $("#collectorList").val();
-//    if(selVal == "0" || selVal == '')
-//    {
+    var selLabel = $("#collectorList :selected").text().trim();
+    
+    if (seriesOptions[selVal]!=undefined){
         collcterChart.series[0].update({name:seriesOptions[selVal][0]["name"]});
         collcterChart.series[0].setData(seriesOptions[selVal][0]["data"]);
         collcterChart.series[1].update({name:seriesOptions[selVal][1]["name"]});
         collcterChart.series[1].setData(seriesOptions[selVal][1]["data"]);
         collcterChart.redraw();
-//}
+    } else {
+        alert("Data for selected collector not available.")
+    }
     collcterChart.redraw();
     console.log("redraw");
+       
+    parent.runLayerQuery(selLabel) // trigger search on map
+    parent.document.getElementById("keyword").value = selLabel; // set parent search value in search box
+    
 });
 
 // ** Load data ** //
@@ -239,8 +246,10 @@ $("#collectorList").on('change', function(){
 function selectInfo(){
     var min = collcterChart.xAxis[0].getExtremes().min;
     var max = collcterChart.xAxis[0].getExtremes().max;
+    console.log("max: " + max)
     
     var listItem = document.getElementById("collectorList");
+   console.log(collcterChart.series[0])
     var textListItem = listItem.options[listItem.selectedIndex].text;
     alert(textListItem + '\n' + Highcharts.dateFormat('%d-%m-%Y',min) +' to '+  Highcharts.dateFormat('%d-%m-%Y',max) );
 }

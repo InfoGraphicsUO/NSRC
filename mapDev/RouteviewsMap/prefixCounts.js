@@ -207,6 +207,8 @@ function success1(data) {
 $("#collectorList").on('change', function(){
     console.log("redraw");
     var selVal = $("#collectorList").val();
+    var selLabel = $("#collectorList :selected").text().trim();
+    
     if (seriesOptions[selVal]!=undefined){
         collcterChart.series[0].update({name:seriesOptions[selVal][0]["name"]});
         collcterChart.series[0].setData(seriesOptions[selVal][0]["data"]);
@@ -217,6 +219,9 @@ $("#collectorList").on('change', function(){
         alert("Data for selected collector not available.")
     }
     collcterChart.redraw();
+    
+    parent.runLayerQuery(selLabel) // trigger search on map
+    parent.document.getElementById("keyword").value = selLabel; // set parent search value in search box
 });
 
 // ** Load data ** //
