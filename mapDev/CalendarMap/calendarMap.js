@@ -2008,7 +2008,7 @@ function buildTextSearch(sql, search){
     keyword = search;
     
     if (agType == 'city'){
-        
+        // aggregation level is "city"
         var sql_tmpl = sql + " AND to_tsvector('english', title) || to_tsvector('english', country) || to_tsvector('english', location_label) || to_tsvector('english', city) || to_tsvector('english', language1) || to_tsvector('english', language2 || to_tsvector('english', language3) || to_tsvector('english', other_language))";
         
         // THIS IS POSTGRESQL THE @@ PART 
@@ -2016,6 +2016,7 @@ function buildTextSearch(sql, search){
 	   sql_tmpl += " ORDER BY Random() LIMIT 10000";
         
     } else if (agType == 'country'){
+        // aggregation level is "country"
         var sql_tmpl = sql + " AND to_tsvector('english', title) || to_tsvector('english', W.country) || to_tsvector('english', location_label) || to_tsvector('english', city) || to_tsvector('english', language1) || to_tsvector('english', language2 || to_tsvector('english', language3) || to_tsvector('english', other_language))";
         
         // THIS IS POSTGRESQL THE @@ PART 
