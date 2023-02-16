@@ -53,13 +53,13 @@
                           <table style="width:100%">  
                             <tr id="helpButton" onclick="document.getElementById('helpWindow-HowTo').style.display='block'">
                                 <td>
-                                        <img  src="../AfricaConnectivity/img/icons8-filled-circle-50.png" width="20"> 
+                                        <img  src="img/icons8-filled-circle-50.png" width="20"> 
                                  </td>
                                 <td>How to use <br> this map</td>
                             </tr> 
                             <tr id="helpButton2" onclick="document.getElementById('helpWindow-Protocols').style.display='block'">
                                 <td>
-                                    <img src="../AfricaConnectivity/img/icons8-filled-circle-50.png" width="20"> 
+                                    <img src="img/icons8-filled-circle-50.png" width="20"> 
                                </td>
                                 <td>Connectivity protocol definitions</td>
                             </tr>  
@@ -77,7 +77,7 @@
                           <thead>
                             <tr>
                               <th></th> <!-- empty first heading-->
-                              <th colspan="2" style="text-align: center;"><span id="infoPanel"><br><br></span></th>
+                              <th colspan="2" style="text-align: center; padding-bottom: 15px;"><span id="infoPanel"><br><br></span></th>
                             </tr>
                           </thead>
                           <tbody>
@@ -97,23 +97,35 @@
                               <td style="text-align: center;"><span id="tcpDate"> </span></td>
                             </tr>  
                               <tr id="dnsTableRow">
-                              <td><input type="checkbox" name="DNS" class="interactive" id="DNS" onclick="setDNSSec()" checked></td>
-                              <td><label>DNSSEC<span id="dns_colon", style="display: inline">:</span></label></td>
-                              <td class="fullWidth"><span id="dnsValueT">Enabled</span><br><span id="dnsValueF">Not enabled</span></td>
+                              <td><input type="checkbox" name="DNS" class="interactive" id="DNS" onclick="setDNSSec()"></td>
+                              <td><label>DNSSEC<span id="dns_colon", style="display: inline">&nbsp;</span></label></td>
+                              <td class="fullWidth"><span id="dnsValueT" style="display: none">Enabled</span><br><span id="dnsValueF" style="display: none">Not enabled</span></td>
                             </tr>
                           </tbody>
                           </table>
                         </div>
                       </section>
                    </section> <!-- end connectivity tools -->
+
                     <!-- First emails to each country -->
-
                     <section id="firstEmails" style="clear: both; padding-top: 5px;">
-                        <b>Initial connectivity email</b>&nbsp;<a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab">
-                        </a>
+                      <table id="showOnCountrySelect" style="width:100%">
+                        <tr id="helpButton" onclick="clearInfoPanel()">
+                          <td>
+                                  <img  src="img/clearIcon.png" width="18"> 
+                           </td>
+                          <td>Clear Selection</td>
+                        </tr> 
+                        <tr id="helpButton" onclick="document.getElementById('EmailModal').style.display='block'">
+                            <td>
+                                    <img  src="img/NewWindowIcon.png" width="20"> 
+                             </td>
+                            <td>View Email in Window</td>
+                        </tr> 
+                      </table>
 
-
-                        <div id="emailBody">
+                      <b>Initial connectivity email</b>&nbsp;<a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab"></a>
+                      <div id="emailBody">
                             <span id="noEmail">
                                 Click country for email and connectivity details
                             </span>
@@ -126,9 +138,7 @@
                                 <hr>
                                 <div><span id="firstEmailText"></span></div>
                             </span>
-
                         </div>
-
                     </section>
                     <footer class="js-footer"></footer>
                 </div>
@@ -143,7 +153,7 @@
         </div>
         
         <!--  helpWindow-HowTo window -->
-         <div id="helpWindow-HowTo" class="w3-modal">
+        <div id="helpWindow-HowTo" class="w3-modal">
            <div class="w3-modal-content">
                   <div class="w3-container">
                     
@@ -220,6 +230,35 @@ During its development, versions of it were known as the Department of Defense (
                 </div>
            </div>
         </div> <!-- end helpWindow-Protocols -->
+
+      <!-- EmailModal -->
+      <div id="EmailModal" class="w3-modal">
+        <div class="w3-modal-content">
+          <div class="w3-container">
+            
+            <!-- Close Button -->
+            <span onclick="document.getElementById('EmailModal').style.display='none'" class="w3-button w3-display-topright">&times;</span>
+            
+            <div class="emailModalDiv"> 
+              <div class='emailModalTitle'><b id="ModalTitleInner">Click a Country To See Its First Email</b></div>
+                <section id="firstEmails" style="clear: both;">
+                  <div id="emailBodyModal">
+                      <span id=ModalemailInner>
+                          <div><label>From: </label><span id="ModalfirstEmailFrom"></span></div>
+                          <div><label>To:</label><span id="ModalfirstEmailTo"></span></div>
+                          <div><label>CC:</label><span id="ModalfirstEmailCC"></span></div>
+                          <div><label>Date: </label><span id="ModalfirstEmailDate"></span></div>
+                          <div><label>Subject: </label><span id="ModalfirstEmailSubject"></span></div>
+                          <hr>
+                          <div><span id="ModalfirstEmailText"></span></div>
+                      </span>
+                  </div>
+                </section>
+            </div>
+
+          </div>
+        </div>
+      </div>  <!-- end EmailModal -->
     </div> <!-- end flex-container -->
   
     <script src="js/ConnectivityType.js"></script>

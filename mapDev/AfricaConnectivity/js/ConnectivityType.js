@@ -1,16 +1,16 @@
-  // colors for maps
-      const UUCP_color = '#9d94b9'
-      const TCP_color = '#AAD58B'
-      const FIDO_color = '#F5BA71'
-      const region_color = '#BBB'
-      const TU_color = '#9daa9d';
-      const FT_color = '#d3c87e';
-      const FU_color = '#c49b91';
-      const DNS_color = 'green';
-      const all_color = 'rgb(131,121,112)'
-      const ocean_color = '#eee'
-      // const underseaConnectivity_color = '#98328c';
-      // const newCable_color = '#e4b45e'
+// colors for maps
+const UUCP_color = '#86a5e3'
+const TCP_color = '#AAD58B'
+const FIDO_color = '#e38686'
+const region_color = '#BBB'
+const TU_color = '#96bbbb';
+const FT_color = '#d3c87e';
+const FU_color = '#b496b4';
+const DNS_color = 'green';
+const all_color = '#B2AAA6'
+const ocean_color = '#eee'
+//const underseaConnectivity_color = '#98328c';
+//const newCable_color = '#e4b45e'
         
         
       const map = L.map('map', {
@@ -75,12 +75,12 @@
     });
     // end ocean layer
 
-     //background regions
+    //background regions
 
     var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, region, url FROM regions_dissolved`
 
     var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
-    var regionsStyle = new  carto.style.CartoCSS(`
+    var regionsStyle = new carto.style.CartoCSS(`
         #layer::glow{ 
           line-join: round;
           line-cap: round;
@@ -119,22 +119,22 @@
 
 
     // // SQL connectivity start
-      var sqlConnectivity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, country, aff_iso, iso_a2, cctld, dns_name, uucp, tcp_ip, fido, hascable, dnssec`;
+    var sqlConnectivity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, country, aff_iso, iso_a2, cctld, dns_name, uucp, tcp_ip, fido, hascable, dnssec`;
 
     //   fieldArray.forEach(function (item, index) {
     //     sqlConnectivity += ',' + item;
     //   });
 
-      sqlConnectivity += ` FROM africaconnectivity_july9_2021`;
-     // SQL connectivity end
+    sqlConnectivity += ` FROM africaconnectivity_july9_2021`;
+    // SQL connectivity end
 
-     // connectivity layer
-      var connectivityData = new carto.source.SQL(sqlConnectivity);
+    // connectivity layer
+    var connectivityData = new carto.source.SQL(sqlConnectivity);
     // other style options (not currently used)
     // polygon-fill: ramp([hascable], (#5F4690, transparent), ("X"), "=");
     // polygon-fill:  ramp([fido], (transparent, #00CCAA), (0), "<");
     // [fido != null ]#layer 
-      var connectivityStyle = new  carto.style.CartoCSS(`
+    var connectivityStyle = new  carto.style.CartoCSS(`
         #tcp_ip[tcp_ip != null ]  {   
           polygon-fill:  ` + TCP_color + `;
           polygon-opacity: 1.0;
@@ -144,22 +144,21 @@
         }
     `);
 
-      var borderStyle = new carto.style.CartoCSS(`
+    var borderStyle = new carto.style.CartoCSS(`
        #layer::outline {
           line-width: 1.5;
           line-color: #888;
           line-opacity: 0.75;
         }
-
     `);
 
-      var labelStyle = new carto.style.CartoCSS(`
+    var labelStyle = new carto.style.CartoCSS(`
         #layer::labels{
                 text-name: [aff_iso];
                 text-face-name: "Lato Bold";
-                text-fill: ramp([dnssec], (#FFF, #222), ("TRUE"), =);
+                text-fill: ramp([dnssec], (#222, #222), ("TRUE"), =);
                 text-halo-fill: ramp([dnssec], (#128274, #222), ("TRUE"), =);
-                text-halo-radius: ramp([dnssec], (1.5, 0), ("TRUE"), =);
+                text-halo-radius: ramp([dnssec], (0, 0), ("TRUE"), =);
         }
     `); // text-fill: white;
         
@@ -182,8 +181,8 @@
     // Hover functions
     var currentClickFeature = "";
     const popup = L.popup({
-	closeButon: false
-});
+        closeButon: false
+    });
            
     labelLayer.on('featureClicked', function(featureEvent) {
         populateinfoPanel(featureEvent);
@@ -296,182 +295,215 @@ L.Control.zoomHome = L.Control.extend({
   }
 });
 
-
+    function clearSelection(){
+        clearEmailPanel()
+        // clear email related spans and prompt with instructions
+        document.getElementById("firstEmailLink").innerHTML = "";
+        document.getElementById("firstEmailFrom").innerHTML = "Click country for email and connectivity details";
+        document.getElementById("firstEmailTo").innerHTML = "";
+        document.getElementById("firstEmailCC").innerHTML = "";
+        document.getElementById("firstEmailDate").innerHTML ="";
+        document.getElementById("firstEmailSubject").innerHTML ="";
+        document.getElementById("firstEmailText").innerHTML = "";
+    }
         
     function clearEmailPanel(){
-         // set email related spans 
-               document.getElementById("firstEmailLink").innerHTML = "";
-               document.getElementById("firstEmailFrom").innerHTML = "";
-               document.getElementById("firstEmailTo").innerHTML = "";
-               document.getElementById("firstEmailCC").innerHTML = "";
-               document.getElementById("firstEmailDate").innerHTML ="";
-               document.getElementById("firstEmailSubject").innerHTML ="";
-               document.getElementById("firstEmailText").innerHTML = "";
+        // clear email related spans 
+        document.getElementById("firstEmailLink").innerHTML = "";
+        document.getElementById("firstEmailFrom").innerHTML = "";
+        document.getElementById("firstEmailTo").innerHTML = "";
+        document.getElementById("firstEmailCC").innerHTML = "";
+        document.getElementById("firstEmailDate").innerHTML ="";
+        document.getElementById("firstEmailSubject").innerHTML ="";
+        document.getElementById("firstEmailText").innerHTML = "";
+
+        // clear ModalEmail related spans 
+        document.getElementById("ModalTitleInner").innerHTML = "No email to display";
+        document.getElementById("ModalfirstEmailFrom").innerHTML = "";
+        document.getElementById("ModalfirstEmailCC").innerHTML = "";
+        document.getElementById("ModalfirstEmailTo").innerHTML = "";
+        document.getElementById("ModalfirstEmailDate").innerHTML = "";
+        document.getElementById("ModalfirstEmailSubject").innerHTML = "";
+        document.getElementById("ModalfirstEmailText").innerHTML = "";
     }
     
-    function clearInfoPanel(){
-            // reset map border colors
-            var styleString = `
-               #layer::outline {
-                  line-width: 1.5;
-                  line-color: #888;
-                  line-opacity: 0.75;
-                }
-            `;
-             borderStyle.setContent(styleString);
-           
-            // reset Country details 
-            document.getElementById("infoPanel").innerHTML = "<br><br>"
-            $('.colon').css('display', "none");  
-        
-            $('#fidoDate').css('background-color', "transparent");
-            $('#tcpDate').css('background-color', "transparent");
-            $('#uucpDate').css('background-color', "transparent");
-        
-            document.getElementById("fidoDate").innerHTML = "";
-            document.getElementById("uucpDate").innerHTML = "";
-            document.getElementById("tcpDate").innerHTML = "";
-                      
-           // remove circle from DNS value
-            document.getElementById("dnsValueT").style.border = "none";
-            document.getElementById("dnsValueF").style.border = "none";
+function clearInfoPanel(){
+    // reset map border colors
+    var styleString = 
+        `#layer::outline {
+            line-width: 1.5;
+            line-color: #888;
+            line-opacity: 0.75;
+        }`;
+    borderStyle.setContent(styleString);
+    
+    // reset Country details 
+    document.getElementById("infoPanel").innerHTML = "<br><br>"
+    $('.colon').css('display', "none");  
 
-           // clear email data 
-            $('#noEmail').css('display', "block");
-            document.getElementById('noEmail').innerHTML = 'Click country for email and connectivity info';
-            $('#emailInner').css('display', "none");
-    }
+    $('#fidoDate').css('background-color', "transparent");
+    $('#tcpDate').css('background-color', "transparent");
+    $('#uucpDate').css('background-color', "transparent");
 
-    function populateinfoPanel(featureEvent){
-        //console.log(featureEvent);
+    document.getElementById("fidoDate").innerHTML = "";
+    document.getElementById("uucpDate").innerHTML = "";
+    document.getElementById("tcpDate").innerHTML = "";
+                
+    // remove circle from DNS value
+    document.getElementById("dnsValueT").style.border = "none";
+    document.getElementById("dnsValueF").style.border = "none";
 
-       // only set if entering a new country 
-       if (currentClickFeature != featureEvent.data.country){
+    // clear email data 
+    $('#noEmail').css('display', "block");
+    document.getElementById('noEmail').innerHTML = 'Click country for email and connectivity info';
+    $('#emailInner').css('display', "none");
 
-          // set click color
-           var styleString = `
+    clearEmailPanel()
+}
+    
+function populateinfoPanel(featureEvent){
+    // only set if entering a new country 
+    if (currentClickFeature != featureEvent.data.country){
+
+        // set click color
+        var styleString = `
             #layer::outline[iso_a2 != '`+featureEvent.data.iso_a2+`' ]{   
                 line-color: #888; line-width: 1.5;
             }
-           #layer::outlineSelected[iso_a2 = '`+featureEvent.data.iso_a2+`' ]  {   
+            #layer::outlineSelected[iso_a2 = '`+featureEvent.data.iso_a2+`' ]  {   
                 line-color: #111; line-width: 3;
             }`;
-           borderStyle.setContent(styleString);
+        borderStyle.setContent(styleString);
            
            
-         // map.closePopup(popup); 
-          currentClickFeature = featureEvent.data.country;
-          var fido = (featureEvent.data.fido == null ? "N/A" : featureEvent.data.fido);
-          var uucp = (featureEvent.data.uucp == null ? "N/A" : featureEvent.data.uucp);
-          var tcp_ip = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
-          var dns_sec = (featureEvent.data.dnssec);
-          var country_ISO = featureEvent.data.iso_a2.toUpperCase();
+        // map.closePopup(popup); 
+        currentClickFeature = featureEvent.data.country;
+        var fido = (featureEvent.data.fido == null ? "N/A" : featureEvent.data.fido);
+        var uucp = (featureEvent.data.uucp == null ? "N/A" : featureEvent.data.uucp);
+        var tcp_ip = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
+        var dns_sec = (featureEvent.data.dnssec);
+        var country_ISO = featureEvent.data.iso_a2.toUpperCase();
           
-          $('.colon').css('display', "inline");
+        $('.colon').css('display', "inline");
 
         
-            // set Country details   
-            document.getElementById("infoPanel").innerHTML = "Connectivity details in<br><a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b> <span class='newWindow'></span></a>:"
-           
- 
-            if (document.getElementById("fido").checked) {
-                $('#fidoDate').css('color', "white");
-                $('#fidoDate').css('background-color', FIDO_color);
-                $('#fidoDate').css('text-align', 'center');
-            } else {
-                $('#fidoDate').css('color', "#5d6468");
-                $('#fidoDate').css('background-color', "transparent");
-            };
-            if (document.getElementById("tcp").checked) {
-                $('#tcpDate').css('color', "white");
-                $('#tcpDate').css('background-color', TCP_color);
-            } else {
-                $('#tcpDate').css('color', "#5d6468");
-                $('#tcpDate').css('background-color', "transparent");
-            };
-            if (document.getElementById("uucp").checked) {
-                $('#uucpDate').css('color', "white");
-                $('#uucpDate').css('background-color', UUCP_color);
-            } else {
-                $('#uucpDate').css('color', "#5d6468");
-                $('#uucpDate').css('background-color', "transparent");
-            }   
-           
-            document.getElementById("connectivityLink").href = 'https://nsrc.org/db/lookup/country.php?ISO=' + country_ISO
-            document.getElementById("fidoDate").innerHTML = fido;
-            document.getElementById("uucpDate").innerHTML = uucp;
-            document.getElementById("tcpDate").innerHTML = tcp_ip;
+        // set Country details   
+        document.getElementById("infoPanel").innerHTML = "Connectivity details in<br><a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b> <span class='newWindow'></span></a>:"
+        
+
+        if (document.getElementById("fido").checked) {
+            $('#fidoDate').css('color', "white");
+            $('#fidoDate').css('background-color', FIDO_color);
+            $('#fidoDate').css('text-align', 'center');
+        } else {
+            $('#fidoDate').css('color', "#5d6468");
+            $('#fidoDate').css('background-color', "transparent");
+        }
+        
+        if (document.getElementById("tcp").checked) {
+            $('#tcpDate').css('color', "white");
+            $('#tcpDate').css('background-color', TCP_color);
+        } else {
+            $('#tcpDate').css('color', "#5d6468");
+            $('#tcpDate').css('background-color', "transparent");
+        }
+
+        if (document.getElementById("uucp").checked) {
+            $('#uucpDate').css('color', "white");
+            $('#uucpDate').css('background-color', UUCP_color);
+        } else {
+            $('#uucpDate').css('color', "#5d6468");
+            $('#uucpDate').css('background-color', "transparent");
+        }   
+        
+
+        document.getElementById("connectivityLink").href = 'https://nsrc.org/db/lookup/country.php?ISO=' + country_ISO
+        document.getElementById("fidoDate").innerHTML = "&nbsp" + fido + "&nbsp&nbsp";
+        document.getElementById("uucpDate").innerHTML = "&nbsp" + uucp + "&nbsp&nbsp";
+        document.getElementById("tcpDate").innerHTML = "&nbsp" + tcp_ip + "&nbsp&nbsp";
+        
+
+        // put circle around DNS value
+        if (dns_sec == "TRUE"){
+            document.getElementById("dnsValueF").style.border = "none";
+            document.getElementById("dnsValueT").style.border = "medium solid #000";
+        } else{
+            document.getElementById("dnsValueT").style.border = "none";
+            document.getElementById("dnsValueF").style.border = "medium solid #000";
+        }
+
+
+        // set first email data if it exists
+        clearEmailPanel();
+        if (pingData[country_ISO] != undefined){
+            $('#emailInner').css('display', "block");
+            $('#noEmail').css('display', "none");
+
+        
+            // get senders name and email
+            var emailFrom = emailContact[pingData[country_ISO].From_code].Name;
+            emailFrom += " &lt;" + emailContact[pingData[country_ISO].From_code].Email +"&gt;"
             
-           // put circle around DNS value
-           if (dns_sec == "TRUE"){
-               document.getElementById("dnsValueF").style.border = "none";
-               document.getElementById("dnsValueT").style.border = "medium solid #000";
-           } else{
-               document.getElementById("dnsValueT").style.border = "none";
-               document.getElementById("dnsValueF").style.border = "medium solid #000";
-           }
+
+            // get emailTo list, if not empty, and get contact name and email
+            if (pingData[country_ISO].To_code != ""){
+                var emailToList = pingData[country_ISO].To_code.split(",");
+                emailToList = emailToList.map(val => " "+ emailContact[val.trim()].Name + " &lt;" + emailContact[val.trim()].Email + "&gt;");
+            }else{
+                emailToList = ""
+            }
 
 
-           // set first email data if it exists
-           clearEmailPanel();
-           if (pingData[country_ISO] != undefined){
-               //console.log(country_ISO);
-               $('#emailInner').css('display', "block");
-               $('#noEmail').css('display', "none");
-               
-               // get email from contact name and email
-               var emailFrom = emailContact[pingData[country_ISO].From_code].Name;
-               emailFrom += " &lt;" +emailContact[pingData[country_ISO].From_code].Email +"&gt;"
-//               console.log(pingData[country_ISO].To_code.split(","))
-               
-               // parse email TO list, if not empty, and get contact name and email
-               if (pingData[country_ISO].To_code != ""){
-               var emailToList = pingData[country_ISO].To_code.split(",");
-               emailToList = emailToList.map(val => " "+ emailContact[val.trim()].Name + " &lt;" + emailContact[val.trim()].Email +"&gt;");
-               } else {
-                   emailToList = ""
-               }
-               // parse email CC list, if not empty, and get contact name and email
-               if (pingData[country_ISO].CC != ""){
-               var emailCCList = pingData[country_ISO].CC.split(",");
-               emailCCList = emailCCList.map(val => " "+ emailContact[val.trim()].Name + " &lt;" + emailContact[val.trim()].Email +"&gt;");
-               }else {
-                   emailCCList = ""
-               }
-               
-               // email body text if it exists
-               //var emailBody = (emailBodyData[country_ISO].text == undefined ? "undefined": "defined");
-               var emailBody = (typeof emailBodyData[country_ISO] === "undefined"
-                ? "Email body": emailBodyData[country_ISO].text);
-//                   var emailBody =  "Email Body";
-               // set email related spans 
-               document.getElementById("firstEmailLink").href = 'https://nsrc.org/db/lookup/report.php?' + pingData[country_ISO].URL
-               document.getElementById("firstEmailLink").innerHTML = '<span class="newWindow"></span>'
-               document.getElementById("firstEmailFrom").innerHTML = emailFrom;
-               document.getElementById("firstEmailCC").innerHTML = emailCCList;
-               document.getElementById("firstEmailTo").innerHTML = emailToList;
-               document.getElementById("firstEmailDate").innerHTML = pingData[country_ISO].Date;
-               document.getElementById("firstEmailSubject").innerHTML = pingData[country_ISO].Subject;
-               document.getElementById("firstEmailText").innerHTML = emailBody;
-           } else {
-               console.log("No email")
-                // set email related spans 
-               document.getElementById("firstEmailLink").innerHTML = "";
-               document.getElementById("firstEmailFrom").innerHTML = "";
-               document.getElementById("firstEmailTo").innerHTML = "";
-               document.getElementById("firstEmailCC").innerHTML = "";
-               document.getElementById("firstEmailDate").innerHTML ="";
-               document.getElementById("firstEmailSubject").innerHTML ="";
-               document.getElementById("firstEmailText").innerHTML = "";
-               
-               //hide inner email 
-               document.getElementById('noEmail').innerHTML = "No email available";
-               $('#noEmail').css('display', "block");
-               $('#emailInner').css('display', "none");
-           }
-                      
-       }
+            // get email CC list, if not empty, and get contact name and email
+            if (pingData[country_ISO].CC != ""){
+                var emailCCList = pingData[country_ISO].CC.split(",");
+                emailCCList = emailCCList.map(val => " "+ emailContact[val.trim()].Name + " &lt;" + emailContact[val.trim()].Email + "&gt;");
+            }else{
+                emailCCList = ""
+            }
+            
+
+            // get email body text if it exists
+            var emailBody = (typeof emailBodyData[country_ISO] === "undefined" ? "Email body": emailBodyData[country_ISO].text);
+
+            // set email related spans 
+            document.getElementById("firstEmailLink").href = 'https://nsrc.org/db/lookup/report.php?' + pingData[country_ISO].URL
+            document.getElementById("firstEmailLink").innerHTML = '<span class="newWindow"></span>'
+            document.getElementById("firstEmailFrom").innerHTML = emailFrom;
+            document.getElementById("firstEmailCC").innerHTML = emailCCList;
+            document.getElementById("firstEmailTo").innerHTML = emailToList;
+            document.getElementById("firstEmailDate").innerHTML = pingData[country_ISO].Date;
+            document.getElementById("firstEmailSubject").innerHTML = pingData[country_ISO].Subject;
+            document.getElementById("firstEmailText").innerHTML = emailBody;
+
+            // set ModalEmail related spans 
+            document.getElementById("ModalTitleInner").innerHTML = "First Email From: " + currentClickFeature;
+            document.getElementById("ModalfirstEmailFrom").innerHTML = emailFrom;
+            document.getElementById("ModalfirstEmailCC").innerHTML = emailCCList;
+            document.getElementById("ModalfirstEmailTo").innerHTML = emailToList;
+            document.getElementById("ModalfirstEmailDate").innerHTML = pingData[country_ISO].Date;
+            document.getElementById("ModalfirstEmailSubject").innerHTML = pingData[country_ISO].Subject;
+            document.getElementById("ModalfirstEmailText").innerHTML = emailBody;
+
+        } else {
+            console.log("No email")
+
+            // set email related spans
+            document.getElementById("firstEmailLink").innerHTML = "";
+            document.getElementById("firstEmailFrom").innerHTML = "";
+            document.getElementById("firstEmailTo").innerHTML = "";
+            document.getElementById("firstEmailCC").innerHTML = "";
+            document.getElementById("firstEmailDate").innerHTML ="";
+            document.getElementById("firstEmailSubject").innerHTML ="";
+            document.getElementById("firstEmailText").innerHTML = "";
+            
+            //hide inner email 
+            document.getElementById('noEmail').innerHTML = "No email available";
+            $('#noEmail').css('display', "block");
+            $('#emailInner').css('display', "none");
+        }    
     }
+}
 
 
     client.addLayers([regionsLayer, oceanLayer]);
@@ -497,9 +529,6 @@ L.Control.zoomHome = L.Control.extend({
                 text-halo-fill: ramp([dnssec], (#128274, #222), ("TRUE"), =);
                 text-halo-radius: ramp([dnssec], (1.5, 0), ("TRUE"), =);
             }` 
-
-
-            
             // set legend
             // add legend values
             document.getElementById('dns_colon').innerHTML = ":"
@@ -818,56 +847,55 @@ L.Control.zoomHome = L.Control.extend({
             d3.select(this).style("cursor", "default"); 
           }
         });
-
         setClickFunctions();
 });
 
 
-    // add legend SVG interaction
-    function setClickFunctions(){
-        //"[id*='FIDO']" is wild card selection for all IDs with 'FIDO' selects "#FIDO-area" and "#FIDO-text"
-        d3.selectAll("[id*='FIDO']").on("click", function() {
-            document.getElementById("fido").checked = true;
-            document.getElementById("uucp").checked = false;
-            document.getElementById("tcp").checked = false;
-            
-            setConnectivity();
-        })
-        d3.selectAll("[id*='UUCP']").on("click", function() {
-            document.getElementById("fido").checked = false;
-            document.getElementById("uucp").checked = true;
-            document.getElementById("tcp").checked = false;
-            setConnectivity();
-        })
-        d3.selectAll("[id*='TCP']").on("click", function() {
-            document.getElementById("fido").checked = false;
-            document.getElementById("uucp").checked = false;
-            document.getElementById("tcp").checked = true;
-            setConnectivity();
-        })
-        d3.selectAll("[id*='ALL']").on("click", function() {
-            document.getElementById("fido").checked = true;
-            document.getElementById("uucp").checked = true;
-            document.getElementById("tcp").checked = true;
-            setConnectivity();
-        })
-        d3.selectAll("[id*='FT']").on("click", function() {
-            document.getElementById("fido").checked = true;
-            document.getElementById("uucp").checked = false;
-            document.getElementById("tcp").checked = true;
-            setConnectivity();
-        })
-        d3.selectAll("[id*='FU']").on("click", function() {
-            document.getElementById("fido").checked = true;
-            document.getElementById("uucp").checked = true;
-            document.getElementById("tcp").checked = false;
-            setConnectivity();
-        })
-        d3.selectAll("[id*='TU']").on("click", function() {
-            document.getElementById("fido").checked = false;
-            document.getElementById("uucp").checked = true;
-            document.getElementById("tcp").checked = true;
-            setConnectivity();
-        })
-    }
+// add legend SVG interaction
+function setClickFunctions(){
+    //"[id*='FIDO']" is wild card selection for all IDs with 'FIDO' selects "#FIDO-area" and "#FIDO-text"
+    d3.selectAll("[id*='FIDO']").on("click", function() {
+        document.getElementById("fido").checked = true;
+        document.getElementById("uucp").checked = false;
+        document.getElementById("tcp").checked = false;
+        
+        setConnectivity();
+    })
+    d3.selectAll("[id*='UUCP']").on("click", function() {
+        document.getElementById("fido").checked = false;
+        document.getElementById("uucp").checked = true;
+        document.getElementById("tcp").checked = false;
+        setConnectivity();
+    })
+    d3.selectAll("[id*='TCP']").on("click", function() {
+        document.getElementById("fido").checked = false;
+        document.getElementById("uucp").checked = false;
+        document.getElementById("tcp").checked = true;
+        setConnectivity();
+    })
+    d3.selectAll("[id*='ALL']").on("click", function() {
+        document.getElementById("fido").checked = true;
+        document.getElementById("uucp").checked = true;
+        document.getElementById("tcp").checked = true;
+        setConnectivity();
+    })
+    d3.selectAll("[id*='FT']").on("click", function() {
+        document.getElementById("fido").checked = true;
+        document.getElementById("uucp").checked = false;
+        document.getElementById("tcp").checked = true;
+        setConnectivity();
+    })
+    d3.selectAll("[id*='FU']").on("click", function() {
+        document.getElementById("fido").checked = true;
+        document.getElementById("uucp").checked = true;
+        document.getElementById("tcp").checked = false;
+        setConnectivity();
+    })
+    d3.selectAll("[id*='TU']").on("click", function() {
+        document.getElementById("fido").checked = false;
+        document.getElementById("uucp").checked = true;
+        document.getElementById("tcp").checked = true;
+        setConnectivity();
+    })
+}
 
