@@ -166,7 +166,7 @@ input:checked + .slider:before {
 /* flex  (for main layout) */
 .flex-container {
     display: flex;
-    height: calc(100vh - 45px);
+    height: 100vh;
 }
 
 .flex-child {
@@ -239,8 +239,9 @@ input:checked + .slider:before {
     }
 
     #infoPanel > a{
-         text-decoration: none;
+        text-decoration: none;
         border-bottom: 2.5px solid black;
+        padding-bottom:2px;
     }
 
 
