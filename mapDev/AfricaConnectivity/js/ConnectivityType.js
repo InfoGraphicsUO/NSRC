@@ -477,7 +477,7 @@ function populateinfoPanel(featureEvent){
             document.getElementById("firstEmailText").innerHTML = emailBody;
 
             // set ModalEmail related spans 
-            document.getElementById("ModalTitleInner").innerHTML = "First Email From: " + currentClickFeature;
+            document.getElementById("ModalTitleInner").innerHTML = "Initial TCP/IP connectivity email from " + currentClickFeature;
             document.getElementById("ModalfirstEmailFrom").innerHTML = emailFrom;
             document.getElementById("ModalfirstEmailCC").innerHTML = emailCCList;
             document.getElementById("ModalfirstEmailTo").innerHTML = emailToList;

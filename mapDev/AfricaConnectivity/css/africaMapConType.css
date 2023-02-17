@@ -45,10 +45,6 @@
   width: 700px;
 }
 
-#emailInner {
-  width: 700px;
-}
-
 #emailInner > hr {
   /*margin: 0px 10px;*/
   border-top: 1px solid #999;
@@ -61,7 +57,8 @@
   width: 100%;
   max-height: inherit;
   overflow: scroll;
-  font-family: courier;
+  font-family: courier !important;
+
 }
 
 .emailModalDiv {
