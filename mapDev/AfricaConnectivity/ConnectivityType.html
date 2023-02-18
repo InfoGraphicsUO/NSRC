@@ -55,12 +55,6 @@
                                         <img  src="img/icons8-filled-circle-50.png" width="20"> 
                                  </td>
                                 <td>How to use <br> this map</td>
-                            </tr> 
-                            <tr id="helpButton2" onclick="document.getElementById('helpWindow-Protocols').style.display='block'">
-                                <td>
-                                    <img src="img/icons8-filled-circle-50.png" width="20"> 
-                               </td>
-                                <td>Connectivity protocol definitions</td>
                             </tr>  
                           </table>
 
@@ -95,8 +89,8 @@
                               <td><label>TCP/IP<span class="colon", style="display: none">:</span> </label></td>
                               <td style="text-align: center;"><span id="tcpDate"> </span></td>
                             </tr>  
-                              <tr id="dnsTableRow">
-                              <td><input type="checkbox" name="DNS" class="interactive" id="DNS" onclick="setDNSSec()"></td>
+                            <tr id="dnsTableRow">
+                              <td><input style="display: flex; min-height: 2.2rem;" type="checkbox" name="DNS" class="interactive" id="DNS" onclick="setDNSSec()"></td>
                               <td><label>DNSSEC<span id="dns_colon", style="display: inline">&nbsp;</span></label></td>
                               <td class="fullWidth"><span id="dnsValueT" style="display: none">Enabled</span><br><span id="dnsValueF" style="display: none">Not enabled</span></td>
                             </tr>
@@ -113,13 +107,13 @@
                           <td>
                                   <img  src="img/clearIcon.png" width="18"> 
                            </td>
-                          <td>Clear Selection</td>
+                          <td>Clear selection</td>
                         </tr> 
                         <tr id="helpButton" onclick="document.getElementById('EmailModal').style.display='block'">
                             <td>
                                     <img  src="img/NewWindowIcon.png" width="20"> 
                              </td>
-                            <td>Expand email</td>
+                            <td>Expand<br>email</td>
                         </tr> 
                       </table>
 
@@ -203,32 +197,6 @@
                   </div>
            </div>
         </div>  <!-- end helpWindow-HowTo -->
-
-        <!-- helpWindow-Protocols window-->
-
-        <div id="helpWindow-Protocols" class="w3-modal">
-            <div class="w3-modal-content">
-                <div class="w3-container">
-
-                    <span onclick="document.getElementById('helpWindow-Protocols').style.display='none'" class="w3-button w3-display-topright">&times;</span>
-                    <div class="main_div">
-                      <div class="full_div">
-                          <div class='modal_title'><h2>FIDO</h2></div>
-                          <div class='modal_steps'>FidoNet is a worldwide computer network that is used for communication between bulletin board systems (BBSes). It uses a store-and-forward system to exchange private (email) and public (forum) messages between the BBSes in the network, as well as other files and protocols in some cases.<small>(https://en.wikipedia.org/wiki/FidoNet)</small>  <br><br></div>
-                          <div class='modal_title'><h2>TCP/IP</h2></div>
-                          <div class='modal_steps'>The Internet protocol suite, commonly known as TCP/IP, is the set of communications protocols used in the Internet and similar computer networks. The current foundational protocols in the suite are the Transmission Control Protocol (TCP) and the Internet Protocol (IP), as well as the User Datagram Protocol (UDP).<br>
-
-During its development, versions of it were known as the Department of Defense (DoD) model because the development of the networking method was funded by the United States Department of Defense through DARPA. Its implementation is a protocol stack.[1]  <small>(https://en.wikipedia.org/wiki/Internet_protocol_suite)</small> <br><br></div>
-                          <div class='modal_title'><h2>UUCP</h2></div>
-                          <div class='modal_steps'>UUCP (UNIX-to-UNIX Copy Protocol) is a set of UNIX programs for copying (sending) files between different UNIX systems and for sending commands to be executed on another system. <small>(https://www.techtarget.com/searchnetworking/definition/UUCP)</small><br>
-                              <a href="https://datatracker.ietf.org/doc/html/rfc976">RFC for UUCP</a><br></div>
-                          <div class='modal_title'><h2>DNSSEC</h2></div>
-                          <div class='modal_steps'>The Domain Name System Security Extensions (DNSSEC) is a suite of extension specifications by the Internet Engineering Task Force (IETF) for securing data exchanged in the Domain Name System (DNS) in Internet Protocol (IP) networks. The protocol provides cryptographic authentication of data, authenticated denial of existence, and data integrity, but not availability or confidentiality. <small>(https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions)</small><br><br></div>
-                      </div>
-                    </div>
-                </div>
-           </div>
-        </div> <!-- end helpWindow-Protocols -->
 
       <!-- EmailModal -->
       <div id="EmailModal" class="w3-modal">

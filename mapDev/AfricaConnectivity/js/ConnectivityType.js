@@ -70,7 +70,6 @@ const ocean_color = '#eee'
 
 
     oceanLayer.on('featureClicked', function() {
-//        console.log("clickity")
         clearInfoPanel();
     });
     // end ocean layer
@@ -328,6 +327,9 @@ L.Control.zoomHome = L.Control.extend({
     }
     
 function clearInfoPanel(){
+    // reset click feature
+    currentClickFeature = "";
+    
     // reset map border colors
     var styleString = 
         `#layer::outline {
