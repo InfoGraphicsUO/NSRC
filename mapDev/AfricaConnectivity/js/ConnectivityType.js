@@ -304,6 +304,7 @@ L.Control.zoomHome = L.Control.extend({
         document.getElementById("firstEmailDate").innerHTML ="";
         document.getElementById("firstEmailSubject").innerHTML ="";
         document.getElementById("firstEmailText").innerHTML = "";
+        document.getElementById('clearButton').style.display='none';
     }
         
     function clearEmailPanel(){
@@ -327,6 +328,8 @@ L.Control.zoomHome = L.Control.extend({
     }
     
 function clearInfoPanel(){
+    document.getElementById('clearButton').style.display='none';
+    
     // reset click feature
     currentClickFeature = "";
     
@@ -366,6 +369,8 @@ function clearInfoPanel(){
 function populateinfoPanel(featureEvent){
     // only set if entering a new country 
     if (currentClickFeature != featureEvent.data.country){
+        // add "clear selection button"
+        document.getElementById('clearButton').style.display='block'
 
         // set click color
         var styleString = `
