@@ -139,7 +139,7 @@ var pingData = {
     "From_code": 1,
     "To_code": "2, 3",
     "Date": "Mon, 22 Jan 1996 12:44:31 +0000",
-    "CC": null,
+    "CC": "",
     "Subject": "First Ping BJ - Benin (1996.01.22)",
     "Subject from email header": false
   },
@@ -161,7 +161,7 @@ var pingData = {
     "From_code": 1,
     "To_code": "2, 3",
     "Date": "Wed, 17 Apr 1996 02:53:49 +0100",
-    "CC": null,
+    "CC": "",
     "Subject": "First Ping BF - Burkina Faso on line (1996.04.09)",
     "Subject from email header": false
   },
@@ -172,7 +172,7 @@ var pingData = {
     "From_code": 1,
     "To_code": "3",
     "Date": "Wed, 26 Mar 1997 13:33:18 +0000",
-    "CC": null,
+    "CC": "",
     "Subject": "First Ping CM - Cameroon with FI (1997.03.26)",
     "Subject from email header": false
   },
@@ -183,7 +183,7 @@ var pingData = {
     "From_code": 1,
     "To_code": "2, 3",
     "Date": "Fri, 26 Apr 1996 16:38:18 +0100",
-    "CC": null,
+    "CC": "",
     "Subject": "First Ping CF - Central African Republic (1996.04.26)",
     "Subject from email header": false
   },

@@ -16,12 +16,12 @@ const ocean_color = '#eee'
       const map = L.map('map', {
           zoomControl: false,
           maxZoom: 6,
-          minZoom: 2.5,
+          minZoom: 3,
           maxBounds: ([
-              [43.0, 77.0],
+              [43.0, 85.0],
               [-36, -48]
           ])
-          }).setView([2.0, 14.0], 4);
+          }).setView([2.0, 28], 3.5);
       map.scrollWheelZoom.disable();
 
       // L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
