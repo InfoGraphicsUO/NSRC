@@ -1,33 +1,15 @@
 var emailBodyData = {
    "GM":{
-      "text":"<p>hello steve</p>
-      <p>i am just getting ready to leave the site, the bandwidth to <br />gamtel gateway is 128k, gamtel has 512 k feed into teleblobe.</p>
-      <p>this isp has started offering a service already today. the first<br />commercial isp in gambia.</p>
-      <p>Thanks for the support from oregon.</p>
-      <p>regards</p>
-      <p>william</p>"
+      "text":"<p>hello steve</p>       <p>i am just getting ready to leave the site, the bandwidth to <br />gamtel gateway is 128k, gamtel has 512 k feed into teleblobe.</p>      <p>this isp has started offering a service already today. the first<br />commercial isp in gambia.</p>      <p>Thanks for the support from oregon.</p>      <p>regards</p>      <p>william</p>"
    },
    "GA":{
-      "text":"<p>Mike Jensen reports that service went live to Gabon in March 1997 with a<br />128Kbps link to MCI.</p>
-      <p>PING komo.tiggabon.com (208.148.44.1): 56 data bytes<br />64 bytes from 208.148.44.1: icmp_seq=1 ttl=241 time=669.5 ms<br />64 bytes from 208.148.44.1: icmp_seq=2 ttl=241 time=668.193 ms<br />64 bytes from 208.148.44.1: icmp_seq=3 ttl=241 time=663.804 ms<br />64 bytes from 208.148.44.1: icmp_seq=4 ttl=241 time=663.513 ms<br />64 bytes from 208.148.44.1: icmp_seq=5 ttl=241 time=655.821 ms<br />64 bytes from 208.148.44.1: icmp_seq=6 ttl=241 time=651.36 ms</p>
-      <p>--- komo.tiggabon.com ping statistics ---<br />7 packets transmitted, 6 packets received, 14% packet loss<br />round-trip min/avg/max = 651.36/662.031/669.5 ms</p>
-      <p><br />psg.com:/usr/home/sghuter&gt; traceroute 208.148.44.1<br />traceroute to 208.148.44.1 (208.148.44.1), 30 hops max, 40 byte packets<br /> 1 gw.psg.com (147.28.0.58) 203.075 ms 101.495 ms 2.58 ms<br /> 2 fr0.sea.verio.net (205.238.52.65) 25.074 ms 7.81 ms 7.503 ms<br /> 3 sea.kirk.verio.net (205.238.56.69) 70.431 ms 9.201 ms 9.284 ms<br /> 4 kirk.mae-west.verio.net (205.238.56.61) 33.989 ms 31.858 ms 26.903 ms<br /> 5 fddi1-0.maew2.sf.cerf.net (134.24.88.100) 28.585 ms 47.329 ms 29.193 ms<br /> 6 fddi0-0.maew.sf.cerf.net (134.24.88.200) 40.189 ms 54.968 ms 51.716 ms<br /> 7 atm2-0.nynap.ny.cerf.net (134.24.17.200) 270.492 ms 479.495 ms 447.857 ms<br /> 8 1-sprint-nap.internetmci.net (192.157.69.11) 283.432 ms 218.919 ms 232.224 ms<br /> 9 core3-hssi3-0.WestOrange.mci.net (204.70.1.209) 88.553 ms 98.741 ms 89.034 ms<br />10 core1.WestOrange.mci.net (204.70.4.181) 85.993 ms 93.842 ms 86.275 ms<br />11 border1-fddi-0.WestOrange.mci.net (204.70.64.18) 90.82 ms 86.788 ms 89.533 ms<br />12 tig-gabon.WestOrange.mci.net (204.70.65.158) 653.525 ms 702.98 ms 651.815 ms<br />13 komo.tiggabon.com (208.148.44.1) 643.005 ms 668.759 ms 680.848 ms</p>
-      <p>Steve Huter<br />The Network Startup Resource Center (NSRC)<br />http://www.nsrc.org/</p>"
+      "text":"<p>Mike Jensen reports that service went live to Gabon in March 1997 with a<br />128Kbps link to MCI.</p>      <p>PING komo.tiggabon.com (208.148.44.1): 56 data bytes<br />64 bytes from 208.148.44.1: icmp_seq=1 ttl=241 time=669.5 ms<br />64 bytes from 208.148.44.1: icmp_seq=2 ttl=241 time=668.193 ms<br />64 bytes from 208.148.44.1: icmp_seq=3 ttl=241 time=663.804 ms<br />64 bytes from 208.148.44.1: icmp_seq=4 ttl=241 time=663.513 ms<br />64 bytes from 208.148.44.1: icmp_seq=5 ttl=241 time=655.821 ms<br />64 bytes from 208.148.44.1: icmp_seq=6 ttl=241 time=651.36 ms</p>      <p>--- komo.tiggabon.com ping statistics ---<br />7 packets transmitted, 6 packets received, 14% packet loss<br />round-trip min/avg/max = 651.36/662.031/669.5 ms</p>      <p><br />psg.com:/usr/home/sghuter&gt; traceroute 208.148.44.1<br />traceroute to 208.148.44.1 (208.148.44.1), 30 hops max, 40 byte packets<br /> 1 gw.psg.com (147.28.0.58) 203.075 ms 101.495 ms 2.58 ms<br /> 2 fr0.sea.verio.net (205.238.52.65) 25.074 ms 7.81 ms 7.503 ms<br /> 3 sea.kirk.verio.net (205.238.56.69) 70.431 ms 9.201 ms 9.284 ms<br /> 4 kirk.mae-west.verio.net (205.238.56.61) 33.989 ms 31.858 ms 26.903 ms<br /> 5 fddi1-0.maew2.sf.cerf.net (134.24.88.100) 28.585 ms 47.329 ms 29.193 ms<br /> 6 fddi0-0.maew.sf.cerf.net (134.24.88.200) 40.189 ms 54.968 ms 51.716 ms<br /> 7 atm2-0.nynap.ny.cerf.net (134.24.17.200) 270.492 ms 479.495 ms 447.857 ms<br /> 8 1-sprint-nap.internetmci.net (192.157.69.11) 283.432 ms 218.919 ms 232.224 ms<br /> 9 core3-hssi3-0.WestOrange.mci.net (204.70.1.209) 88.553 ms 98.741 ms 89.034 ms<br />10 core1.WestOrange.mci.net (204.70.4.181) 85.993 ms 93.842 ms 86.275 ms<br />11 border1-fddi-0.WestOrange.mci.net (204.70.64.18) 90.82 ms 86.788 ms 89.533 ms<br />12 tig-gabon.WestOrange.mci.net (204.70.65.158) 653.525 ms 702.98 ms 651.815 ms<br />13 komo.tiggabon.com (208.148.44.1) 643.005 ms 668.759 ms 680.848 ms</p>      <p>Steve Huter<br />The Network Startup Resource Center (NSRC)<br />http://www.nsrc.org/</p>"
    },
    "ER":{
-      "text":"<p>Greetings Steve and Randy,</p>
-      <p>Our wireless link to the gateway is at 216.147.138.129 and our webserver is<br />at 216.147.138.130</p>
-      <p>Check out our website at 216.147.138.130/web/index.html</p>
-      <p>WARNING: your ping times may be too long and our website is still fluid.</p>
-      <p>cheers,</p>
-      <p>Tewelde<br />&lt;tewelde@gemel.com.er&gt;</p>"
+      "text":"<p>Greetings Steve and Randy,</p>      <p>Our wireless link to the gateway is at 216.147.138.129 and our webserver is<br />at 216.147.138.130</p>      <p>Check out our website at 216.147.138.130/web/index.html</p>      <p>WARNING: your ping times may be too long and our website is still fluid.</p>      <p>cheers,</p>      <p>Tewelde<br />&lt;tewelde@gemel.com.er&gt;</p>"
    },
    "DZ":{
-      "text":"<p>I just received news from one of the networkers in Brazzaville that<br />the first TCP/IP link to the country is now operational.</p>
-      <p>bash-2.03$ ping congonet.cg<br />PING congonet.cg (196.15.248.225): 56 data bytes<br />64 bytes from 196.15.248.225: icmp_seq=0 ttl=239 time=1557.427 ms<br />64 bytes from 196.15.248.225: icmp_seq=1 ttl=239 time=1620.728 ms<br />64 bytes from 196.15.248.225: icmp_seq=2 ttl=239 time=1550.140 ms<br />64 bytes from 196.15.248.225: icmp_seq=3 ttl=239 time=1578.609 ms<br />64 bytes from 196.15.248.225: icmp_seq=4 ttl=239 time=1549.411 ms<br />64 bytes from 196.15.248.225: icmp_seq=5 ttl=239 time=1538.639 ms<br />^C<br />--- congonet.cg ping statistics ---<br />7 packets transmitted, 6 packets received, 14% packet loss<br />round-trip min/avg/max/stddev = 1538.639/1565.826/1620.728/27.395 ms</p>
-      <p>bash-2.03$ traceroute congonet.cg<br />traceroute to congonet.cg (196.15.248.225), 30 hops max, 40 byte packets<br /> 1 psg0.psg.com (147.28.0.58) 0.543 ms 0.432 ms 0.416 ms<br /> 2 psg.sea-oob.verio.net (129.250.16.237) 5.506 ms 10.005 ms 5.357 ms<br /> 3 f4-0-1.sea0.verio.net (129.250.15.33) 6.270 ms 5.223 ms 5.599 ms<br /> 4 sea0.sea2.verio.net (129.250.3.50) 13.697 ms 5.349 ms 5.132 ms<br /> 5 sea2.cw.verio.net (129.250.9.38) 495.889 ms 518.164 ms 491.403 ms<br /> 6 ngcore2.Seattle.cw.net (204.70.9.130) 476.961 ms 473.333 ms 488.778<br />ms<br /> 7 corerouter1.WestOrange.cw.net (204.70.9.138) 557.939 ms 589.776 ms<br />632.693 ms<br /> 8 bordercore6.WestOrange.cw.net (166.48.144.1) 658.024 ms 639.460 ms<br />608.444 ms<br /> 9 mcii-telkom-south-africa.WestOrange.cw.net (166.48.144.106) 620.766<br />ms * 586.364 ms<br />10 ndf-core1.gt.saix.net (196.25.0.221) 968.573 ms ndf-core1.gt.saix.net<br />(196.25.0.225) 973.387 ms *<br />11 * ndf-access2.gt.saix.net (196.25.253.43) 947.299 ms 942.782 ms<br />12 * congo-gw.gt.saix.net (196.25.132.94) 1609.585 ms 1656.187 ms<br />13 196.15.248.225 (196.15.248.225) 1502.740 ms 1717.879 ms 1757.932 ms</p>
-      <p>Web site is: www.congonet.cg</p>
-      <p><br />Steve Huter<br />The Network Startup Resource Center (NSRC)<br />http://www.nsrc.org/</p>"
+      "text":"<p>I just received news from one of the networkers in Brazzaville that<br />the first TCP/IP link to the country is now operational.</p>      <p>bash-2.03$ ping congonet.cg<br />PING congonet.cg (196.15.248.225): 56 data bytes<br />64 bytes from 196.15.248.225: icmp_seq=0 ttl=239 time=1557.427 ms<br />64 bytes from 196.15.248.225: icmp_seq=1 ttl=239 time=1620.728 ms<br />64 bytes from 196.15.248.225: icmp_seq=2 ttl=239 time=1550.140 ms<br />64 bytes from 196.15.248.225: icmp_seq=3 ttl=239 time=1578.609 ms<br />64 bytes from 196.15.248.225: icmp_seq=4 ttl=239 time=1549.411 ms<br />64 bytes from 196.15.248.225: icmp_seq=5 ttl=239 time=1538.639 ms<br />^C<br />--- congonet.cg ping statistics ---<br />7 packets transmitted, 6 packets received, 14% packet loss<br />round-trip min/avg/max/stddev = 1538.639/1565.826/1620.728/27.395 ms</p>      <p>bash-2.03$ traceroute congonet.cg<br />traceroute to congonet.cg (196.15.248.225), 30 hops max, 40 byte packets<br /> 1 psg0.psg.com (147.28.0.58) 0.543 ms 0.432 ms 0.416 ms<br /> 2 psg.sea-oob.verio.net (129.250.16.237) 5.506 ms 10.005 ms 5.357 ms<br /> 3 f4-0-1.sea0.verio.net (129.250.15.33) 6.270 ms 5.223 ms 5.599 ms<br /> 4 sea0.sea2.verio.net (129.250.3.50) 13.697 ms 5.349 ms 5.132 ms<br /> 5 sea2.cw.verio.net (129.250.9.38) 495.889 ms 518.164 ms 491.403 ms<br /> 6 ngcore2.Seattle.cw.net (204.70.9.130) 476.961 ms 473.333 ms 488.778<br />ms<br /> 7 corerouter1.WestOrange.cw.net (204.70.9.138) 557.939 ms 589.776 ms<br />632.693 ms<br /> 8 bordercore6.WestOrange.cw.net (166.48.144.1) 658.024 ms 639.460 ms<br />608.444 ms<br /> 9 mcii-telkom-south-africa.WestOrange.cw.net (166.48.144.106) 620.766<br />ms * 586.364 ms<br />10 ndf-core1.gt.saix.net (196.25.0.221) 968.573 ms ndf-core1.gt.saix.net<br />(196.25.0.225) 973.387 ms *<br />11 * ndf-access2.gt.saix.net (196.25.253.43) 947.299 ms 942.782 ms<br />12 * congo-gw.gt.saix.net (196.25.132.94) 1609.585 ms 1656.187 ms<br />13 196.15.248.225 (196.15.248.225) 1502.740 ms 1717.879 ms 1757.932 ms</p>      <p>Web site is: www.congonet.cg</p>      <p><br />Steve Huter<br />The Network Startup Resource Center (NSRC)<br />http://www.nsrc.org/</p>"
    },
    "AO":{
        "text":"<p>An update from Tibor Gruber &lt;tgruber@cs.elte.hu&gt;:<br /><br />Angola (ao) seems to be with FI, host:<br /><br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; luanda.diee.fe.uan.ao<br /><br /><br />Actually, the connection is still a little unstable. A few other<br />hosts like rginga.kwanzanet.ao also exist.<br /><br />-- <br />Olivier M.J. Crepin-Leblond, EE Dept | Also: Global Information Highway Ltd.<br />Imperial College of Science, Tech. &amp; |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Mobile: +44 (0)956 84 1113 <br />Medicine, London&nbsp; SW7 2BT, UK&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fax:&nbsp;&nbsp;&nbsp; +44 (0)171 581 4851<br />&lt;foobar@ic.ac.uk&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; In Funk We Trust&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;foobar@gih.com&gt;<br /><br /></p>"
@@ -193,32 +175,6 @@ var pingData = {
      "Subject": "First Ping BF - Burkina Faso on line (1996.04.09)",
      "Subject from email header": false
    },
-   "BI": {
-     "Country": "Burundi",
-     "DNS Name": null,
-     "URL (https://nsrc.org/db/lookup/report.php?)": null,
-     "From_code": null,
-     "From Name": null,
-     "From Email": null,
-     "To_code": null,
-     "Date": null,
-     "CC": null,
-     "Subject": null,
-     "Subject from email header": null
-   },
-   "CV": {
-     "Country": "Cabo Verde",
-     "DNS Name": null,
-     "URL (https://nsrc.org/db/lookup/report.php?)": null,
-     "From_code": null,
-     "From Name": null,
-     "From Email": null,
-     "To_code": null,
-     "Date": null,
-     "CC": null,
-     "Subject": null,
-     "Subject from email header": null
-   },
    "CM": {
      "Country": "Cameroon",
      "DNS Name": ".cm",
@@ -257,6 +213,231 @@ var pingData = {
      "CC": "3",
      "Subject": "First Ping TD - Chad with FI (1997.11.04)",
      "Subject from email header": false
+   },
+   "KM": {
+      "URL": "id=900200752745:489000829&fromISO=KM",
+      "From_code": 3,
+      "To_code": "4",
+      "Date": "Fri, 10 Jul 1998 05:56:26 -0700 (PDT)",
+      "CC": "19, 5",
+      "Subject": "Comoros on the Net - First Ping (11.07.98)",
+      "Subject from email header": true
+   },
+   "CI": {
+      "URL": "id=890202290718:497427335&fromISO=CI",
+      "From_code": 1,
+      "To_code": "2, 3",
+      "Date": "Thu, 1 Feb 1996 14:57:20 +0000",
+      "CC": "",
+      "Subject": "First ping CI - Ivory Coast (Cote d'Ivoire) (1996.02.01)",
+      "Subject from email header": false
+   },
+   "CD": {
+      "URL": "id=890202289188:497425678&fromISO=CD",
+      "From_code": 1,
+      "To_code": "4",
+      "Date": "Wed, 9 Oct 1996 17:55:39 +0100",
+      "CC": "3",
+      "Subject": "First ping ZR - Zaire On Line (1996.10.09)",
+      "Subject from email header": false
+   },
+   "DJ": {
+      "URL": "id=890202294310:497427018&fromISO=DJ",
+      "From_code": 1,
+      "To_code": "4",
+      "Date": "Mon, 17 Jun 1996 14:26:20 +0100",
+      "CC": "3",
+      "Subject": "First ping DJ - Djibouti up and running (1996.06.16)",
+      "Subject from email header": false
+   },
+    "DZ":{
+      "URL": "id=890202295388:497427583&fromISO=DZ",
+      "From_code": 22,
+      "To_code": "22",
+      "Date":  "Mon, 24 Oct 1994 16:14:31 +0000 (GMT)",
+      "CC": "23",
+      "Subject": "Algeria has full connection to Internet",
+      "Subject from email header": false
+    },
+   "EG": {
+      "URL": "id=898021425803:489051968&fromISO=EG",
+      "From_code": 2,
+      "To_code": "7",
+      "Date": "Sun, 31 Oct 1993 18:47:34 -0800 (PST)",
+      "CC": "8",
+      "Subject": "First Ping to Egypt (31 Oct 1993)",
+      "Subject from email header": false
+   },
+   "GQ": {
+      "URL": "id=890202303392:497428453&fromISO=GQ",
+      "From_code": 1,
+      "To_code": "3",
+      "Date": "Mon, 14 Jul 1997 21:56:21 +0100",
+      "CC": "",
+      "Subject": "First Ping GQ - Equatorial Guinea with Full Internet (1997.07.14)",
+      "Subject from email header": false
+   },
+   "ET": {
+      "URL": "id=890202297563:497427124&fromISO=ET",
+      "From_code": 1,
+      "To_code": "3",
+      "Date": "Thu, 28 Nov 1996 00:53:29 +0000",
+      "CC": "",
+      "Subject": "First Ping ET - Ethiopia now with full IP (1996.11.28)",
+      "Subject from email header": false
+   },
+   "KE": {
+      "URL": "id=890202304774:497426444&fromISO=KE",
+      "From_code": 3,
+      "To_code": "2,9",
+      "Date": "Tue, 24 Oct 1995 21:23:45 -0800",
+      "CC": "19,3",
+      "Subject": "KE - First Ping/Traceroute, 24 October 1995",
+      "Subject from email header": false
+   },
+   "LY": {
+      "URL": "id=956161202558:488741086&fromISO=LY",
+      "From_code": 19,
+      "To_code": "4",
+      "Date": "Wed, 22 Mar 2000 16:43:48 -0000",
+      "CC": "3,10",
+      "Subject": "First Ping LY - Libya with Full Internet (2000.03.22)",
+      "Subject from email header": true
+   },
+   "MG": {
+      "URL": "id=890202308941:497424509&fromISO=MG",
+      "From_code": 1,
+      "To_code": "2,3",
+      "Date": "Thu, 1 Feb 1996 14:53:00 +0000",
+      "CC": "",
+      "Subject": "First ping MG - Madagascar on the net (1996.02.01)",
+      "Subject from email header": false
+   },
+   "MW": {
+      "URL": "id=890202313222:497428446&fromISO=MW",
+      "From_code": 1,
+      "To_code": "4",
+      "Date": "Wed, 2 Jul 1997 22:19:43 +0100",
+      "CC": "3",
+      "Subject": "First Ping MW - Malawi with Full Internet (1997.07.02)",
+      "Subject from email header": false
+   },
+   "ML": {
+      "URL": "id=890202309933:497426779&fromISO=ML",
+      "From_code": 1,
+      "To_code": "4",
+      "Date": "Fri, 17 May 1996 19:13:40 +0100",
+      "CC": "3",
+      "Subject": "First Ping ML - Mali is up and running (1996.05.17)",
+      "Subject from email header": false
+   },
+   "MU": {
+      "URL": "id=890202312509:497424306&fromISO=MU",
+      "From_code": 1,
+      "To_code": "2,3",
+      "Date": "Fri, 26 Jan 1996 12:47:12 +0000",
+      "CC": "",
+      "Subject": "First Ping MU - Mauritius (1996.01.26)",
+      "Subject from email header": false
+   },
+   "NA": {
+      "URL": "id=890202315844:497428410&fromISO=NA",
+      "From_code": 1,
+      "To_code": "2,3",
+      "Date": "Tue, 26 Sep 1995 16:13:25 +0100",
+      "CC": "",
+      "Subject": "First Ping NA, 26 September 1995",
+      "Subject from email header": false
+   },
+   "NE": {
+      "URL": "id=890202316514:497428627&fromISO=NE",
+      "From_code": 1,
+      "To_code": "3,4",
+      "Date": "Thu, 16 May 1996 16:48:21 +0100",
+      "CC": "",
+      "Subject": "First Ping NE - Orstom Niger (1996.05.16)",
+      "Subject from email header": false
+   },
+   "NG": {
+      "URL": "id=890202317235:497428543&fromISO=NG",
+      "From_code": 3,
+      "To_code": "4",
+      "Date": "Fri, 10 Jan 1997 10:13:49 -0500",
+      "CC": "19,2",
+      "Subject": "First Ping NG - Nigeria (10 January 1997)",
+      "Subject from email header": false
+   },
+   "ST": {
+      "URL": "id=949341889279:488977032&fromISO=ST",
+      "From_code": 19,
+      "To_code": "4",
+      "Date": "Sun, 30 Jan 2000 04:36:15 -0000",
+      "CC": "",
+      "Subject": "First Ping ST - St. Tome & Principe with Full Internet (2000.01.29)",
+      "Subject from email header": true
+   },
+   "SN": {
+      "URL": "id=890202322913:497425616&fromISO=SN",
+      "From_code": 1,
+      "To_code": "3",
+      "Date": "Fri, 1 Sep 1995 15:07:19 +0100",
+      "CC": "2",
+      "Subject": "First ping SN - 1995.09.01",
+      "Subject from email header": false
+   },
+   "SC": {
+      "URL": "id=890202319709:497428477&fromISO=SC",
+      "From_code": 1,
+      "To_code": "4",
+      "Date": "Fri, 15 Nov 1996 20:07:32 +0000",
+      "CC": "3",
+      "Subject": "First Ping SC - Seychelles on line (1996.11.15)",
+      "Subject from email header": false
+   },
+   "ZA": {
+      "URL": "id=896820262105:488982630&fromISO=ZA",
+      "From_code": 2,
+      "To_code": "",
+      "Date": "Tue, 12 Nov 91 0:57:21 PST",
+      "CC": "11,12,13,14,15",
+      "Subject": "The First Ping to South Africa (12 Nov 1991)",
+      "Subject from email header": true
+   },
+   "SD": {
+      "URL": "id=890202320365:497428662&fromISO=SD",
+      "From_code": 3,
+      "To_code": "4",
+      "Date": "Sun, 25 May 1997 12:22:40 -0500",
+      "CC": "1,2",
+      "Subject": "First Ping SD - Sudan with Full Internet (97.05.25)",
+      "Subject from email header": false
+   },
+   "SZ": {
+      "URL": "id=890202323927:497424346&fromISO=SZ",
+      "From_code": 1,
+      "To_code": "2,3",
+      "Date": " Mon, 29 Jan 1996 12:24:45 +0000",
+      "CC": "",
+      "Subject": "First Ping SZ - Swaziland (1996.01.29)",
+      "Subject from email header": false
+   },
+   "TZ": {
+      "URL": "id=890202327271:497425829&fromISO=TZ",
+      "From_code": 3,
+      "To_code": "4",
+      "Date": "Mon, 26 Aug 96 20:10 PDT",
+      "CC": "",
+      "Subject": "First Ping TZ - Tanzania on line (26 August 1996)",
+      "Subject from email header": false
+   },
+   "TG": {
+      "URL": "id=890202325055:497426996&fromISO=TG",
+      "From_code": 3,
+      "To_code": "4,16,17 ",
+      "Date": "Tue, 05 Aug 1997 14:16:44 -0700",
+      "CC": "2,19,6,18",
+      "Subject": "Full IP in Togo (First Ping - 5 August 1997)",
+      "Subject from email header": false
    }
 }
 
