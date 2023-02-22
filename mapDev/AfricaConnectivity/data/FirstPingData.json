@@ -110,119 +110,116 @@ var emailBodyData = {
 }
 
 var pingData = {
-   "DZ": {
-     "Country": "Algeria",
-     "DNS Name": ".dz",
-     "URL (https://nsrc.org/db/lookup/report.php?)": "id=890202295388:497427583&fromISO=DZ",
-     "From_code": 21,
-     "From Name": null,
-     "From Email": null,
-     "To_code": "22",
-     "Date": "Mon, 24 Oct 1994 16:14:31 +0000 (GMT)",
-     "CC": "23",
-     "Subject": "Algeria has full connection to Internet",
-     "Subject from email header": false
-   },
-   "AO": {
-     "Country": "Angola",
-     "DNS Name": ".ao",
-     "URL (https://nsrc.org/db/lookup/report.php?)": "id=890202284228:497427592&fromISO=AO",
-     "From_code": 1,
-     "From Name": "Olivier MJ Crepin-Leblond",
-     "From Email": null,
-     "To_code": "4",
-     "Date": "Wed, 11 Sep 1996 17:23:42 +0100",
-     "CC": "3",
-     "Subject": "New IP Hosts AO - Angola up and running (1996.09.11)",
-     "Subject from email header": false
-   },
-   "BJ": {
-     "Country": "Benin",
-     "DNS Name": ".bj",
-     "URL (https://nsrc.org/db/lookup/report.php?)": "id=890202287335:497425325&fromISO=BJ",
-     "From_code": 1,
-     "From Name": "Olivier MJ Crepin-Leblond",
-     "From Email": "o.crepin-leblond@ic.ac.uk",
-     "To_code": "2, 3",
-     "Date": "Mon, 22 Jan 1996 12:44:31 +0000",
-     "CC": null,
-     "Subject": "First Ping BJ - Benin (1996.01.22)",
-     "Subject from email header": false
-   },
-   "BW": {
-     "Country": "Botswana",
-     "DNS Name": ".bw",
-     "URL (https://nsrc.org/db/lookup/report.php?)": "id=890202288097:497425167&fromISO=BW",
-     "From_code": 1,
-     "From Name": "Olivier MJ Crepin-Leblond",
-     "From Email": "o.crepin-leblond@ic.ac.uk",
-     "To_code": "4",
-     "Date": "Thu, 28 Nov 1996 01:04:53 +0000",
-     "CC": "3",
-     "Subject": "First Ping BW - Info Botswana IBIS (1996.11.28)",
-     "Subject from email header": false
-   },
-   "BF": {
-     "Country": "Burkina Faso",
-     "DNS Name": ".bf",
-     "URL (https://nsrc.org/db/lookup/report.php?)": "id=890202285555:497420146&fromISO=BF",
-     "From_code": 1,
-     "From Name": "Olivier MJ Crepin-Leblond",
-     "From Email": "o.crepin-leblond@ic.ac.uk",
-     "To_code": "2, 3",
-     "Date": "Wed, 17 Apr 1996 02:53:49 +0100",
-     "CC": null,
-     "Subject": "First Ping BF - Burkina Faso on line (1996.04.09)",
-     "Subject from email header": false
-   },
-   "CM": {
-     "Country": "Cameroon",
-     "DNS Name": ".cm",
-     "URL (https://nsrc.org/db/lookup/report.php?)": "id=890202292321:497427308&fromISO=CM",
-     "From_code": 1,
-     "From Name": "Olivier MJ Crepin-Leblond",
-     "From Email": "o.crepin-leblond@ic.ac.uk",
-     "To_code": "3",
-     "Date": "Wed, 26 Mar 1997 13:33:18 +0000",
-     "CC": null,
-     "Subject": "First Ping CM - Cameroon with FI (1997.03.26)",
-     "Subject from email header": false
-   },
-   "CF": {
-     "Country": "Central African Republic",
-     "DNS Name": ".cf",
-     "URL (https://nsrc.org/db/lookup/report.php?)": "id=890202289597:497428496&fromISO=CF",
-     "From_code": 1,
-     "From Name": "Olivier MJ Crepin-Leblond",
-     "From Email": "o.crepin-leblond@ic.ac.uk",
-     "To_code": "2, 3",
-     "Date": "Fri, 26 Apr 1996 16:38:18 +0100",
-     "CC": null,
-     "Subject": "First Ping CF - Central African Republic (1996.04.26)",
-     "Subject from email header": false
-   },
-   "TD": {
-     "Country": "Chad",
-     "DNS Name": ".td",
-     "URL (https://nsrc.org/db/lookup/report.php?)": "id=890202324503:497428441&fromISO=TD",
-     "From_code": 19,
-     "From Name": "Olivier MJ Crepin-Leblond",
-     "From Email": "ocl@gih.com",
-     "To_code": "4",
-     "Date": "Tue, 4 Nov 1997 16:54:42 +0000",
-     "CC": "3",
-     "Subject": "First Ping TD - Chad with FI (1997.11.04)",
-     "Subject from email header": false
-   },
-   "KM": {
-      "URL": "id=900200752745:489000829&fromISO=KM",
-      "From_code": 3,
-      "To_code": "4",
-      "Date": "Fri, 10 Jul 1998 05:56:26 -0700 (PDT)",
-      "CC": "19, 5",
-      "Subject": "Comoros on the Net - First Ping (11.07.98)",
-      "Subject from email header": true
-   },
+  "DZ": {
+    "Country": "Algeria",
+    "DNS Name": ".dz",
+    "URL": "id=890202295388:497427583&fromISO=DZ",
+    "From_code": 21,
+    "To_code": "22",
+    "Date": "Mon, 24 Oct 1994 16:14:31 +0000 (GMT)",
+    "CC": "23",
+    "Subject": "Algeria has full connection to Internet",
+    "Subject from email header": false
+  },
+  "AO": {
+    "Country": "Angola",
+    "DNS Name": ".ao",
+    "URL": "id=890202284228:497427592&fromISO=AO",
+    "From_code": 1,
+    "To_code": "4",
+    "Date": "Wed, 11 Sep 1996 17:23:42 +0100",
+    "CC": "3",
+    "Subject": "New IP Hosts AO - Angola up and running (1996.09.11)",
+    "Subject from email header": false
+  },
+  "BJ": {
+    "Country": "Benin",
+    "DNS Name": ".bj",
+    "URL": "id=890202287335:497425325&fromISO=BJ",
+    "From_code": 1,
+    "To_code": "2, 3",
+    "Date": "Mon, 22 Jan 1996 12:44:31 +0000",
+    "CC": null,
+    "Subject": "First Ping BJ - Benin (1996.01.22)",
+    "Subject from email header": false
+  },
+  "BW": {
+    "Country": "Botswana",
+    "DNS Name": ".bw",
+    "URL": "id=890202288097:497425167&fromISO=BW",
+    "From_code": 1,
+    "To_code": "4",
+    "Date": "Thu, 28 Nov 1996 01:04:53 +0000",
+    "CC": "3",
+    "Subject": "First Ping BW - Info Botswana IBIS (1996.11.28)",
+    "Subject from email header": false
+  },
+  "BF": {
+    "Country": "Burkina Faso",
+    "DNS Name": ".bf",
+    "URL": "id=890202285555:497420146&fromISO=BF",
+    "From_code": 1,
+    "To_code": "2, 3",
+    "Date": "Wed, 17 Apr 1996 02:53:49 +0100",
+    "CC": null,
+    "Subject": "First Ping BF - Burkina Faso on line (1996.04.09)",
+    "Subject from email header": false
+  },
+  "CM": {
+    "Country": "Cameroon",
+    "DNS Name": ".cm",
+    "URL": "id=890202292321:497427308&fromISO=CM",
+    "From_code": 1,
+    "To_code": "3",
+    "Date": "Wed, 26 Mar 1997 13:33:18 +0000",
+    "CC": null,
+    "Subject": "First Ping CM - Cameroon with FI (1997.03.26)",
+    "Subject from email header": false
+  },
+  "CF": {
+    "Country": "Central African Republic",
+    "DNS Name": ".cf",
+    "URL": "id=890202289597:497428496&fromISO=CF",
+    "From_code": 1,
+    "To_code": "2, 3",
+    "Date": "Fri, 26 Apr 1996 16:38:18 +0100",
+    "CC": null,
+    "Subject": "First Ping CF - Central African Republic (1996.04.26)",
+    "Subject from email header": false
+  },
+  "TD": {
+    "Country": "Chad",
+    "DNS Name": ".td",
+    "URL": "id=890202324503:497428441&fromISO=TD",
+    "From_code": 19,
+    "To_code": "4",
+    "Date": "Tue, 4 Nov 1997 16:54:42 +0000",
+    "CC": "3",
+    "Subject": "First Ping TD - Chad with FI (1997.11.04)",
+    "Subject from email header": false
+  },
+  "KM": {
+    "Country": "Comoros",
+    "DNS Name": ".km",
+    "URL": "id=900200752745:489000829&fromISO=KM",
+    "From_code": 3,
+    "To_code": "4",
+    "Date": "Fri, 10 Jul 1998 05:56:26 -0700 (PDT)",
+    "CC": "19, 5",
+    "Subject": "Comoros on the Net - First Ping (11.07.98)",
+    "Subject from email header": true
+  },
+  "CG": {
+    "Country": "Congo",
+    "DNS Name": ".cg",
+    "URL": "id=940369901499:488984627&fromISO=CG",
+    "From_code": 3,
+    "To_code": "4, 19, 24",
+    "Date": "Tue, 19 Oct 1999 14:05:14 -0700 (PDT)",
+    "CC": "25, 26, 27",
+    "Subject": "Congo, Brazzaville (CG) now with full IP (1999.10.19)",
+    "Subject from email header": true
+  },
    "CI": {
       "URL": "id=890202290718:497427335&fromISO=CI",
       "From_code": 1,
@@ -250,15 +247,6 @@ var pingData = {
       "Subject": "First ping DJ - Djibouti up and running (1996.06.16)",
       "Subject from email header": false
    },
-    "DZ":{
-      "URL": "id=890202295388:497427583&fromISO=DZ",
-      "From_code": 22,
-      "To_code": "22",
-      "Date":  "Mon, 24 Oct 1994 16:14:31 +0000 (GMT)",
-      "CC": "23",
-      "Subject": "Algeria has full connection to Internet",
-      "Subject from email header": false
-    },
    "EG": {
       "URL": "id=898021425803:489051968&fromISO=EG",
       "From_code": 2,
@@ -321,7 +309,40 @@ var pingData = {
       "CC": "3",
       "Subject": "First Ping MW - Malawi with Full Internet (1997.07.02)",
       "Subject from email header": false
-   },
+   },   
+   "ER": {
+    "Country": "Eritrea",
+    "DNS Name": ".er",
+    "URL": "id=998367067328:488818392&fromISO=ER",
+    "From_code": 28,
+    "To_code": "3",
+    "Date": "Fri, 3 Nov 2000 11:17:26 +0300",
+    "CC": "29",
+    "Subject": "RE: Eritrea now pingable (3 November 2000)",
+    "Subject from email header": true
+  },  
+  "GA": {
+    "Country": "Gabon",
+    "DNS Name": ".ga",
+    "URL (https://nsrc.org/db/lookup/report.php?)": "id=890202298599:497428374&fromISO=GA",
+    "From_code": 3,
+    "To_code": "4",
+    "Date": "Thu, 03 Jul 1997 14:05:30 -0700",
+    "CC": "25, 19",
+    "Subject": "Gabon with Full Internet",
+    "Subject from email header": false
+  },
+  "GM": {
+    "Country": "Gambia",
+    "DNS Name": ".gm",
+    "URL (https://nsrc.org/db/lookup/report.php?)": "id=907869828489:489019371&fromISO=GM",
+    "From_code": 30,
+    "To_code": "3",
+    "Date": "Wed, 07 Oct 1998 14:17:24 PDT",
+    "CC": "",
+    "Subject": "Re: Full IP established in the Gambia",
+    "Subject from email header": true
+  },
    "ML": {
       "URL": "id=890202309933:497426779&fromISO=ML",
       "From_code": 1,
