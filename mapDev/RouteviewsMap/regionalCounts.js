@@ -109,48 +109,55 @@ function success(data) {
   }
 }
 
+// path for data. path is relative if on pages (""), path is absolute for dev ()
+var devPath = "";
+if (window.location.href.includes("mapDev")|| window.location.href.includes("/dev/")){ devPath = "https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/"} // absolute path to data on dev server
+else { devPath = "https://pages.uoregon.edu/infographics/NSRC/RouteviewsMap/"} // absolute path to data on production server
+
+console.log (window.location.href)
+
 //console.log("1!")
 Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/afrinicv4-c.json',
+  devPath+'data/afrinicv4-c.json',
   success
 );
 Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/afrinicv6-c.json',
+  devPath+'data/afrinicv6-c.json',
   success
 );
 Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/apnicv4-c.json',
+  devPath+'data/apnicv4-c.json',
   success
 );
 Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/apnicv6-c.json',
+  devPath+'data/apnicv6-c.json',
   success
 );
 Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/arinv4-c.json',
+  devPath+'data/arinv4-c.json',
   success
 );
 Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/arinv6-c.json',
+  devPath+'data/arinv6-c.json',
   success
 );
 Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/ripev4-c.json',
+  devPath+'data/ripev4-c.json',
   success
 );
 Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/ripev6-c.json',
+  devPath+'data/ripev6-c.json',
   success
 );
 Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/lacnicv4-c.json',
+  devPath+'data/lacnicv4-c.json',
   success
 );
 Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/lacnicv6-c.json',
+  devPath+'data/lacnicv6-c.json',
   success
 );
 Highcharts.getJSON(
-  'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/other-c.json',
+  devPath+'data/other-c.json',
   success
 );
