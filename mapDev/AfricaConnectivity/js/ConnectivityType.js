@@ -395,7 +395,7 @@ function populateinfoPanel(featureEvent){
 
         
         // set Country details   
-        document.getElementById("infoPanel").innerHTML = "Connectivity details in<br><a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b> <span class='newWindow'></span></a>:"
+        document.getElementById("infoPanel").innerHTML = "Connectivity details in<br><a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b> <img src='img/NewWindowIcon.png' class='expandButton'></a>"
         
 
         if (document.getElementById("fido").checked) {
@@ -475,7 +475,7 @@ function populateinfoPanel(featureEvent){
 
             // set email related spans 
             document.getElementById("firstEmailLink").href = 'https://nsrc.org/db/lookup/report.php?' + pingData[country_ISO].URL
-            document.getElementById("firstEmailLink").innerHTML = '<span class="newWindow"></span>'
+            document.getElementById("firstEmailLink").innerHTML = '<img src="img/NewWindowIcon.png" class="expandButton">'
             document.getElementById("firstEmailFrom").innerHTML = emailFrom;
             document.getElementById("firstEmailCC").innerHTML = emailCCList;
             document.getElementById("firstEmailTo").innerHTML = emailToList;

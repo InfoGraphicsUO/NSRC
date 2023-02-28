@@ -1,3 +1,5 @@
+
+
 #legendImage {
   min-width: 120px;
   /*            height:150px;*/
@@ -25,6 +27,18 @@
   /*    padding: .5em;*/
   align-items: center;
 }
+
+#clearButton {
+  cursor: pointer;
+}
+
+.expandButton {
+  width: 13px;
+  height: 13px;
+  cursor: pointer;
+}
+
+
 
 
 
