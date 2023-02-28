@@ -28,20 +28,25 @@
   align-items: center;
 }
 
-#clearButton {
+#clearButton, #expandEmailButton {
   cursor: pointer;
 }
+
+
 
 .expandButton {
   width: 13px;
   height: 13px;
   cursor: pointer;
+    
+}
+#expandEmailButton{
+  width: 100%;
 }
 
-
-
-
-
+#firstEmailLinkButton > td > a {
+    text-decoration: none;
+}
 
 /*** Email Style ***/
 #firstEmails label {
@@ -49,7 +54,7 @@
 }
 
 #firstEmails {
-  margin-top: 30px;
+  margin-top: 20px;
   height: 65%;
   max-height: calc(100vh - 325px);
 }
@@ -265,7 +270,7 @@ tr {
 }
 
 #dnsTableRow > td {
-  border-top: 12px solid transparent;
+  border-top: 8px solid transparent;
 }
 .fullWidth {
   min-width: 80px;

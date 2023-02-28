@@ -70,7 +70,7 @@ const ocean_color = '#eee'
 
 
     oceanLayer.on('featureClicked', function() {
-        clearInfoPanel();
+        clearSelection();
     });
     // end ocean layer
 
@@ -294,22 +294,14 @@ L.Control.zoomHome = L.Control.extend({
   }
 });
 
-    function clearSelection(){
-        clearEmailPanel()
-        // clear email related spans and prompt with instructions
-        document.getElementById("firstEmailLink").innerHTML = "";
-        document.getElementById("firstEmailFrom").innerHTML = "Click country for email and connectivity details";
-        document.getElementById("firstEmailTo").innerHTML = "";
-        document.getElementById("firstEmailCC").innerHTML = "";
-        document.getElementById("firstEmailDate").innerHTML ="";
-        document.getElementById("firstEmailSubject").innerHTML ="";
-        document.getElementById("firstEmailText").innerHTML = "";
-        document.getElementById('clearButton').style.display='none';
-    }
         
     function clearEmailPanel(){
+        // reset email buttons
+        $('#noEmail').css('display', "block");
+        $('#emailInner').css('display', "none");
+        
         // clear email related spans 
-        document.getElementById("firstEmailLink").innerHTML = "";
+        document.getElementById('noEmail').innerHTML = 'Click country for email and connectivity info';
         document.getElementById("firstEmailFrom").innerHTML = "";
         document.getElementById("firstEmailTo").innerHTML = "";
         document.getElementById("firstEmailCC").innerHTML = "";
@@ -327,8 +319,11 @@ L.Control.zoomHome = L.Control.extend({
         document.getElementById("ModalfirstEmailText").innerHTML = "";
     }
     
-function clearInfoPanel(){
-    document.getElementById('clearButton').style.display='none';
+function clearSelection(){
+   // clear context buttons
+   document.getElementById('clearButton').style.display='none';
+    document.getElementById('firstEmailLinkButton').style.display='none';
+    document.getElementById('expandEmailButton').style.display='none';
     
     // reset click feature
     currentClickFeature = "";
@@ -357,11 +352,6 @@ function clearInfoPanel(){
     // remove circle from DNS value
     document.getElementById("dnsValueT").style.border = "none";
     document.getElementById("dnsValueF").style.border = "none";
-
-    // clear email data 
-    $('#noEmail').css('display', "block");
-    document.getElementById('noEmail').innerHTML = 'Click country for email and connectivity info';
-    $('#emailInner').css('display', "none");
 
     clearEmailPanel()
 }
@@ -394,10 +384,10 @@ function populateinfoPanel(featureEvent){
         $('.colon').css('display', "inline");
 
         
-        // set Country details   
+        // set Country heading   
         document.getElementById("infoPanel").innerHTML = "Connectivity details in<br><a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b> <img src='img/NewWindowIcon.png' class='expandButton'></a>"
         
-
+        // set Country details  
         if (document.getElementById("fido").checked) {
             $('#fidoDate').css('color', "white");
             $('#fidoDate').css('background-color', FIDO_color);
@@ -423,7 +413,7 @@ function populateinfoPanel(featureEvent){
             $('#uucpDate').css('background-color', "transparent");
         }   
         
-
+        
         document.getElementById("connectivityLink").href = 'https://nsrc.org/db/lookup/country.php?ISO=' + country_ISO
         document.getElementById("fidoDate").innerHTML = "&nbsp" + fido + "&nbsp&nbsp";
         document.getElementById("uucpDate").innerHTML = "&nbsp" + uucp + "&nbsp&nbsp";
@@ -474,8 +464,12 @@ function populateinfoPanel(featureEvent){
             var emailBody = (typeof emailBodyData[country_ISO] === "undefined" ? "Email body": emailBodyData[country_ISO].text);
 
             // set email related spans 
-            document.getElementById("firstEmailLink").href = 'https://nsrc.org/db/lookup/report.php?' + pingData[country_ISO].URL
-            document.getElementById("firstEmailLink").innerHTML = '<img src="img/NewWindowIcon.png" class="expandButton">'
+            document.getElementById('firstEmailLink').href = 'https://nsrc.org/db/lookup/report.php?' + pingData[country_ISO].URL
+           
+            $('#expandEmailButton').css('display', "block");
+            $('#firstEmailLinkButton').css('display', "block");
+            
+            
             document.getElementById("firstEmailFrom").innerHTML = emailFrom;
             document.getElementById("firstEmailCC").innerHTML = emailCCList;
             document.getElementById("firstEmailTo").innerHTML = emailToList;
@@ -496,7 +490,6 @@ function populateinfoPanel(featureEvent){
             console.log("No email")
 
             // set email related spans
-            document.getElementById("firstEmailLink").innerHTML = "";
             document.getElementById("firstEmailFrom").innerHTML = "";
             document.getElementById("firstEmailTo").innerHTML = "";
             document.getElementById("firstEmailCC").innerHTML = "";

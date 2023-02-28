@@ -4,8 +4,12 @@ body{
 
 .open-sans{
     font-family:'Open Sans', 'OpenSans', 'open-sans'!important;
-    font-weight: bold;
+    font-weight: 600;
     color: #333
+}
+
+b{
+    font-weight: 800!important;
 }
 
 .st1, .st3{
@@ -247,10 +251,6 @@ input:checked + .slider:before {
 
     /*** end new window style ***/
 
-
-        #emailBody{
-            font-family: courier;
-        }
 
         /* #cableInfoPanel is for Cable History and #emailBody is for Connectivity Type */
         #emailBody, #cableInfoPanel{

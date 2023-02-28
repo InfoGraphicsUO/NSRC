@@ -49,16 +49,16 @@
 
                         <!-- help icon -->
                         
-                          <table style="width:100%">  
+                          <table style="width:100%" >  
                             <tr id="helpButton" onclick="document.getElementById('helpWindow-HowTo').style.display='block'">
                                 <td>
-                                        <img  src="img/icons8-filled-circle-50.png" width="20"> 
+                                        <img  src="img/icons8-filled-circle-50.png" width="17"> 
                                  </td>
                                 <td>How to use <br> this map</td>
                               </tr>
-                              <tr id="clearButton" style="padding-top: 5px; display: none" onclick="clearInfoPanel()">
+                              <tr id="clearButton" style="padding-top: 5px; display: none; " onclick="clearSelection()">
                                 <td>
-                                  <img  src="img/clearIcon.png" width="20"> 
+                                  <img  src="img/clearIcon.png" width="17"> 
                                 </td>
                                     <td>Clear selection</td>
                             </tr>  
@@ -107,17 +107,9 @@
                    </section> <!-- end connectivity tools -->
 
                     <!-- First emails to each country -->
+
                     <section id="firstEmails" style="clear: both; padding-top: 5px;">
-                      <table id="showOnCountrySelect" style="width:100%">
-                        <tr id="helpButton" onclick="document.getElementById('EmailModal').style.display='block'">
-                            <td>
-                              <img  src="img/NewWindowIcon.png" class="expandButton">
-                            </td>
-                            <td>Expand email</td>
-                        </tr> 
-                      </table>
-                      <br>
-                      <b>Initial TCP/IP connectivity email</b>&nbsp;<a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab"></a>
+                      <b>Initial TCP/IP connectivity email</b>
                       <div id="emailBody">
                             <span id="noEmail">
                                 Click country for email and connectivity details
@@ -132,6 +124,18 @@
                                 <div><span id="firstEmailText"></span></div>
                             </span>
                         </div>
+                        <table id="showOnCountrySelect" style="width:100%">
+                          <tr id="expandEmailButton" onclick="document.getElementById('EmailModal').style.display='block'" style= "display:none">
+                            <td>
+                              <img  src="img/NewWindowIcon.png" class="expandButton"> Expand email
+                            </td>
+                          </tr>
+                          <tr id='firstEmailLinkButton'  style= "display:none">
+                            <td>
+                               <a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab"><img  src="img/NewWindowIcon.png" class="expandButton"> Open NSRC first ping page in a new tab</a>
+                            </td>
+                          </tr>
+                      </table>
                     </section>
                     <footer class="js-footer"></footer>
                 </div>
