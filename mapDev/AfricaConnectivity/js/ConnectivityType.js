@@ -195,12 +195,60 @@ const ocean_color = '#eee'
     var currentHoverFeature = "";
     connectivityLayer.on('featureOver', function(featureEvent) {
         popup.setLatLng(featureEvent.latLng);
-        // console.log(featureEvent.data.country)
+//        console.log(featureEvent.data)
+        
+        var fido_str = (featureEvent.data.fido == null ? "N/A" : featureEvent.data.fido);
+        var fido_hover_style = (fido.checked ?  'style="background-color:'+FIDO_color +'"' :"");
+        console.log(fido_hover_style)
+        
+        var uucp_str = (featureEvent.data.uucp == null ? "N/A" : featureEvent.data.uucp);
+        var uucp_hover_style = (uucp.checked ? 'style="background-color:'+UUCP_color +'"':"");
+        console.log(uucp_hover_style)
+        
+        var tcp_ip_str = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
+        var tcp_hover_style = (tcp.checked ? 'style="background-color:'+TCP_color +'"':"");
+        console.log(tcp_hover_style)
+        
+        var dns_sec_str = (featureEvent.data.dnssec);
+        var country_ISO = featureEvent.data.iso_a2.toUpperCase();
+        
+
+        
         if(currentHoverFeature != featureEvent.data.country){
             currentHoverFeature = featureEvent.data.country;
             currentcountry_ISO = featureEvent.data.iso_a2.toUpperCase(); 
-            // console.log(featureEvent.data.country);    
-            popup.setContent("<h4>"+currentHoverFeature+" <img width='20' src='https://nsrc.org/nsrc_images/flags/"+currentcountry_ISO+".gif'></h4>Click for connectivity details");
+            // console.log(featureEvent.data.country);
+            var popupContent = "<h4>"+currentHoverFeature+" <img width='20' src='https://nsrc.org/nsrc_images/flags/"+currentcountry_ISO+".gif'></h4>"
+            popupContent +=`
+                        <table>
+                          <thead>
+                            <tr>
+                              <th colspan="2" style="text-align: center;"><span id="infoPanel"></span></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td><label>FIDO:<span class="colon" style="display: none">:</span> </label></td>
+                                <td style="text-align: center; "><span id="fidoDate"`+fido_hover_style+`>`+fido_str+`</span></td>
+                            </tr>
+                            <tr>
+                              <td><label>UUCP:<span class="colon" style="display: none">:</span></label></td>
+                              <td style="text-align: center;"><span id="uucpDate"`+uucp_hover_style+`>`+uucp_str+`</span></td>
+                            </tr>
+                            <tr>
+                              <td><label>TCP/IP:<span class="colon" style="display: none">:</span> </label></td>
+                              <td style="text-align: center;"><span id="tcpDate"`+tcp_hover_style+`>`+tcp_ip_str+`</span></td>
+                            </tr>  
+                            <tr>
+                              <td><label>DNSSEC:</label></td>
+                              <td style="text-align: center;">`+dns_sec_str+`</td>
+                            </tr>
+                          </tbody>
+                          </table>`
+            
+            popupContent += "<br>Click to display first TCP/IP connectivity email<br> and set connectivity details in panel";
+            
+            popup.setContent(popupContent);
             popup.setLatLng(featureEvent.latLng);
             if (!popup.isOpen()){ 
               popup.openOn(map);
