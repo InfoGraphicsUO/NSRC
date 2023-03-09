@@ -118,13 +118,13 @@ const ocean_color = '#eee'
 
 
     // // SQL connectivity start
-    var sqlConnectivity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, country, aff_iso, iso_a2, cctld, dns_name, uucp, tcp_ip, fido, hascable, dnssec`;
+    var sqlConnectivity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, country, aff_iso, iso_a2, cctld, dns_name, TO_CHAR(uucp, 'YYYY-MM-DD') as uucp, TO_CHAR(tcp_ip, 'YYYY-MM-DD') as tcp_ip, TO_CHAR(fido, 'YYYY-MM-DD') as fido, hascable, dnssec`;
 
     //   fieldArray.forEach(function (item, index) {
     //     sqlConnectivity += ',' + item;
     //   });
 
-    sqlConnectivity += ` FROM africaconnectivity_july9_2021`;
+    sqlConnectivity += ` FROM africaconnectivity_mar_2023`;
     // SQL connectivity end
 
     // connectivity layer
