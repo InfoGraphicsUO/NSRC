@@ -70,7 +70,7 @@
 }
 
 #emailBody{
-   font-family: courier;
+   font-family: courier!important;
 }
 
 /*** Email Modal Style ***/
