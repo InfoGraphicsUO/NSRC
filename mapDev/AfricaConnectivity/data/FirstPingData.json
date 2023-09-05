@@ -1,4 +1,25 @@
 var emailBodyData = {
+   "LR":{"text":"<p>For the record, here is the first successful connection with Monrovia,<br />97.3.25<br /><br />rg.net:/usr/local/lib/lserv/lists# /usr/libexec/uucico -x4 -r1 -sliberia<br />Remote = liberia<br />Pid = 14601, login name = root, uid = 0<br />CallOK =&gt; 0<br />MaxGrade=0177'?', PktZ=1024, Windows=7, Proto=&lt;null&gt;, Retry=600, Debug=0<br />call no. int-231-2-27084 for sys liberia<br />Using ACU to call<br />Dialing 011-231-2-27084<br />Using hayestone<br />dc - /dev/ttya0<br />SetupTty baud/no. =&gt; 38400/38400<br />dochat called 10<br />sent &ldquo;ATV1E0Q0r&ldquo;<br />wanted OK<br />got that<br />sent &ldquo;ATM1L1X4r&ldquo;<br />wanted OK<br />got that<br />sent &ldquo;ATV1E0�15&ldquo;<br />wanted OK�15�12<br />got that<br />sent &ldquo;ATH�15&ldquo;<br />wanted OK�15�12<br />got that<br />sent &ldquo;ATDT&ldquo;<br />sent &ldquo;011-231-2-27084&ldquo;<br />sent &ldquo;�15&ldquo;<br />GOT: CONNECT 19200/ARQ/V34/LAPM/V42BIS<br />hayes ok<br />sent &ldquo;dr&ldquo;<br />wanted ogin:<br />got that<br />sent &ldquo;&lt;bleep&gt;r&ldquo;<br />wanted word:<br />got that<br />sent &ldquo;&lt;bleep&gt;r&ldquo;<br />tty connection [/dev/ttya0]<br />ttyn set to ttya0<br />open log file 5 &lt;= /var/log/uucp/uucico/liberia<br />log 5: SUCCEEDED (call to liberia via ACU ttya0)<br />InMesg &lt;Shere=liberia&gt;<br />OutMesg &lt;�20Sroute -Q0 �00&gt;<br />InMesg &lt;ROK&gt;<br />chdir =&gt; /var/spool/uucp/liberia/<br />Rmtname liberia, Role MASTER, Ifn - 4, Loginuser - liberia, Time -<br />970325104536.0773<br />receive_msg 'P'<br />InMesg &lt;PiagGjfvy&gt;<br />got PiagGjfvy<br />send_msg 'U' &lt;g&gt;<br />OutMesg &lt;�20Ug�00&gt;<br />Accepting 7 windows<br />Accepting packet size 1024<br />Sending 7 windows<br />Sending packet size 1024<br />Protocol started 'g'<br />log 5: OK (startup ttya0 38400 bps)<br />status =&gt; liberia out ttya0 0 859315541 43200 3 17 TALKING<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />listbuild found 12 C. files<br />FindFile(C.) =&gt; C.liberiaAom65<br />log 5: REQUEST (S D.routeXom60 X.routeAom64 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeXom60 X.routeAom64 root - D.routeXom60 0666&gt;<br />New output buffer [1024]<br />receive_msg 'S'<br />New input buffer [1024]<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />status =&gt; liberia out ttya0 0 859315542 43200 3 17 MASTER SENDING<br />New output buffer [1024]<br />sent data 61 bytes 0.03 secs 19505 bps<br />open log file 9 &lt;= /var/log/uucp/xferstats/liberia<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />FindFile(C.) =&gt; C.liberiaAomY5<br />log 5: REQUEST (S D.routeBomY2 D.routeSomY3 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeBomY2 D.routeSomY3 root - D.routeBomY2 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />New output buffer [1024]<br />New output buffer [1024]<br />New output buffer [1024]<br />New output buffer [1024]<br />New output buffer [1024]<br />sent data 9097 bytes 3.67 secs 19832 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />log 5: REQUEST (S D.routeXomY0 X.routeAomY4 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeXomY0 X.routeAomY4 root - D.routeXomY0 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 61 bytes 0.03 secs 15581 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />FindFile(C.) =&gt; C.liberiaAomy5<br />log 5: REQUEST (S D.routeBomy2 D.routeSomy3 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeBomy2 D.routeSomy3 root - D.routeBomy2 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 955 bytes 0.01 secs 1133194 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />log 5: REQUEST (S D.routeXomy0 X.routeAomy4 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeXomy0 X.routeAomy4 root - D.routeXomy0 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 61 bytes 0.01 secs 36234 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />FindFile(C.) =&gt; C.liberiaAoxl5<br />log 5: REQUEST (S D.routeBoxl2 D.routeSoxl3 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeBoxl2 D.routeSoxl3 root - D.routeBoxl2 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 819 bytes 0.02 secs 361569 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />log 5: REQUEST (S D.routeXoxl0 X.routeAoxl4 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeXoxl0 X.routeAoxl4 root - D.routeXoxl0 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 61 bytes 0.03 secs 15683 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />FindFile(C.) =&gt; C.liberiaAp2a5<br />log 5: REQUEST (S D.routeBp2a2 D.routeSp2a3 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeBp2a2 D.routeSp2a3 root - D.routeBp2a2 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 654 bytes 0.13 secs 41138 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />log 5: REQUEST (S D.routeXp2a0 X.routeAp2a4 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeXp2a0 X.routeAp2a4 root - D.routeXp2a0 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 61 bytes 0.02 secs 26441 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />FindFile(C.) =&gt; C.liberiaAp485<br />log 5: REQUEST (S D.routeBp482 D.routeSp483 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeBp482 D.routeSp483 root - D.routeBp482 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 1366 bytes 0.02 secs 673902 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />log 5: REQUEST (S D.routeXp480 X.routeAp484 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeXp480 X.routeAp484 root - D.routeXp480 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 61 bytes 0.04 secs 12239 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />FindFile(C.) =&gt; C.liberiaAp4r5<br />log 5: REQUEST (S D.routeBp4r2 D.routeSp4r3 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeBp4r2 D.routeSp4r3 root - D.routeBp4r2 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 484 bytes 0.02 secs 224672 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />log 5: REQUEST (S D.routeXp4r0 X.routeAp4r4 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeXp4r0 X.routeAp4r4 root - D.routeXp4r0 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 61 bytes 0.04 secs 12054 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />FindFile(C.) =&gt; C.liberiaApI45<br />log 5: REQUEST (S D.routeBpI42 D.routeSpI43 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeBpI42 D.routeSpI43 root - D.routeBpI42 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 866 bytes 0.01 secs 676232 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />log 5: REQUEST (S D.routeXpI40 X.routeApI44 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeXpI40 X.routeApI44 root - D.routeXpI40 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 61 bytes 0.03 secs 14700 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />FindFile(C.) =&gt; C.liberiaApOt5<br />log 5: REQUEST (S D.routeBpOt2 D.routeSpOt3 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeBpOt2 D.routeSpOt3 root - D.routeBpOt2 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 999 bytes 0.02 secs 384267 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />log 5: REQUEST (S D.routeXpOt0 X.routeApOt4 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeXpOt0 X.routeApOt4 root - D.routeXpOt0 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 61 bytes 0.03 secs 16085 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />FindFile(C.) =&gt; C.liberiaApSR5<br />log 5: REQUEST (S D.routeBpSR2 D.routeSpSR3 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeBpSR2 D.routeSpSR3 root - D.routeBpSR2 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 897 bytes 0.02 secs 434935 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />log 5: REQUEST (S D.routeXpSR0 X.routeApSR4 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeXpSR0 X.routeApSR4 root - D.routeXpSR0 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 61 bytes 0.03 secs 14778 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />FindFile(C.) =&gt; C.liberiaApSw5<br />log 5: REQUEST (S D.routeBpSw2 D.routeSpSw3 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeBpSw2 D.routeSpSw3 root - D.routeBpSw2 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 655 bytes 0.02 secs 250155 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />log 5: REQUEST (S D.routeXpSw0 X.routeApSw4 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeXpSw0 X.routeApSw4 root - D.routeXpSw0 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 61 bytes 0.02 secs 25811 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />FindFile(C.) =&gt; C.liberiaApaK5<br />log 5: REQUEST (S D.routeBpaK2 D.routeSpaK3 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeBpaK2 D.routeSpaK3 root - D.routeBpaK2 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 497 bytes 0.01 secs 293150 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />log 5: REQUEST (S D.routeXpaK0 X.routeApaK4 root)<br />setline - S<br />wrktype - S<br />send_msg 'S' &lt; D.routeXpaK0 X.routeApaK4 root - D.routeXpaK0 0666&gt;<br />receive_msg 'S'<br />got SY<br />PROCESS: msg - SY<br />SNDFILE:<br />sent data 61 bytes 0.02 secs 22382 bps<br />receive_msg 'C'<br />got CY<br />PROCESS: msg - CY<br />RQSTCMPT:<br />*** TOP ***&nbsp; -&nbsp; role=MASTER<br />setline - X<br />listbuild found 0 C. files<br />FindFile(C.) =&gt; NONE<br />chdir =&gt; /var/spool/uucp/liberia/<br />listbuild found 0 C. files<br />FindFile(C.) =&gt; NONE<br />send_msg 'H' &lt;&gt;<br />receive_msg 'H'<br />got HY<br />PROCESS: msg - HY<br />HUP:<br />send_msg 'H' &lt;Y&gt;<br />cntrl - 0<br />log 5: OK (conversation complete 18021 sent 0 received 0 bps)<br />status =&gt; liberia out ttya0 859315606 859315606 600 0 0 CONVERSATION COMPLETE<br />send OO 0<br />OutMesg &lt;�20OOOOOO�00&gt;<br />InMesg &lt;�01c'�07BHY&gt;<br />OutMesg &lt;�20OOOOOO�00&gt;<br />InMesg &lt;�11 &ldquo; *�10�11�11   &ldquo; *�10�11OOOOOOO&gt;<br />OutMesg &lt;�20OOOOOO�00&gt;<br />InMesg &lt;OOOOOOO&gt;<br />Hanging up fd = 4<br />sent  &ldquo; +++ &ldquo; <br />sent   &ldquo; ATH�15 &ldquo; <br />sent   &ldquo; ATZ�15 &ldquo; <br />wanted OK�15�12<br />got that<br />finished<br />close log file 5</p>"
+
+   },
+
+   "SL":{"text":"<p>The BBC has reported a week ago that Somalia has gone (or is currently going) online.</p>		<p>Olympic Computers Network Administrator Ibrahim Abdulkadir Sheikh has informed the BBC that his company will not only provide Internet connectivity within Mogadishu, but also in other towns such as Merca Town, Borama, and the capital city of the breakaway republic of Somaliland, Hargeisa. This is quite a feat since we all have to remember that Somalia still has no sustainable infrastructure, and is subject to constant fighting, and no overall government.</p>		<p>25 customers have already been connected, and the current aim is to have 100 people across the country benefit from the service. That said, it *is* rather expensive for the local population: an installation fee of US$ 100, a monthly rental of US$ 30, and most costly of all, the communications cost of 75 cents a minute.</p>		<p>The sales manager of Olympic Computers, Mr. Mahmud Nur Olow mentioned that the company would bring down costs once the number of customers exceeds 300.</p>		<p>Until then, I think that the largest use of Internet in Somalia will be for E-mail only. Still, I am sure that it will bring a breath of fresh air to that region of the world that has so-far been firmly in the &quot;have-nots&quot; camp.</p>		<p>Sorry I don't know any Web site or E-mail address yet.</p>		<p>Cheers,</p>		<p>-- Olivier MJ Crepin-Leblond, Ph.D. |--> Global Information Highway Limited Phone: +44 (0)956 84 1113 | http://www.gih.com/ | E-mail: <ocl@gih.com> Fax : +44 (0)207 937 7666 | Emporium: http://www.mobile-emporium.com</p>"
+   },
+   "GN":{"text":"<p>update from Tibor Gruber <tgruber@cs.elte.hu>:</p>		<p>GUINEA (gn):  labe.mirinet.net.gn</p>		<p> - ---</p>		<p>I have conducted a traceroute from this side of the Atlantic:</p>		<p>[ocl@uranus.ee.ic.ac.uk]$ traceroute labe.mirinet.net.gn traceroute to labe.mirinet.net.gn (206.98.254.66), 30 hops max, 40 byte packets  1 mercury (155.198.136.1) 1.569 ms 1.26 ms 1.217 ms  2 ee-gw.ic.ac.uk (155.198.120.1) 2.568 ms 2.591 ms 2.57 ms  3 cisco-xr4.net.ic.ac.uk (155.198.1.14) 4.408 ms 3.343 ms 3.265 ms  4 ulcc.lonman.ja.net (194.83.100.58) 4.237 ms 4.375 ms 4.106 ms  5 tglobe-gw.ja.net (193.63.94.85) 5.597 ms 4.923 ms 6.396 ms  6 gin-ppt-bb1.Teleglobe.net (207.45.206.241) 85.689 ms 84.631 ms 83.701 ms  7 gin-nyy-bb3.Teleglobe.net (207.45.206.222) 99.243 ms 100.456 ms 98.97 ms  8 207.45.198.34 (207.45.198.34) 100.186 ms 99.371 ms 98.804 ms  9 bordercore4-hssi5-0-2.WestOrange.mci.net (166.48.10.9) 114.067 ms 111.693 ms 114.669 ms 10 core1-hssi-3.WestOrange.mci.net (204.70.10.14) 112.917 ms 117.829 ms 113.306 ms 11 border1-fddi-0.WestOrange.mci.net (204.70.64.18) 113.692 ms 112.892 ms 119.649 ms 12 * * * 13 * * * 14 206.98.254.66 (206.98.254.66) 683.799 ms 671.663 ms 666.765 ms</p>		<p> Hop 12 and 13 missing, I have checked from MAE-East, using the DIGEX/Looking Glass page:</p>		<p>Tracing the route to labe.mirinet.net.gn (206.98.254.66)</p>		<p> 1 mae-east-plusplus.washington.mci.net (192.41.177.181) [AS 1800] 4 msec 0 msec 0 msec  2 core4-hssi1-0.Washington.mci.net (204.70.1.17) [AS 3561] 0 msec 4 msec 4 msec  3 core1.WestOrange.mci.net (204.70.4.181) [AS 3561] 24 msec 300 msec 16 msec  4 border1-fddi-0.WestOrange.mci.net (204.70.64.18) [AS 3561] 8 msec 8 msec 8 msec  5 10.0.1.2 564 msec 576 msec 564 msec  6 10.0.1.2 560 msec 564 msec 560 msec  7 labe.mirinet.net.gn (206.98.254.66) [AS 3561] 564 msec 568 msec 648 msec</p>		<p> The Web site for MiriNet is: http://www.mirinet.net.gn</p>		<p> NOTE: Guinea (GN) has been marked as &quot;Provisional FI&quot; for a long time due to early efforts to have a PPP link set-up. The First Ping was back on 12th September 1994, hence the subject of the present message not being &quot;First Ping&quot;.</p>		<p>For more information, consult the NSRC's Web site which contains a description of work by local folks with help from Randy Bush.</p>		<p>Of particular interest is Randy's message dated 15 Sep 94:</p>		<p>gopher://gopher.nsrc.org:70/0R0-2961-/AFRICA/GN/netactivity</p>		<p>- -- Olivier MJ Crepin-Leblond, PhD |-----> Global Information Highway Limited Phone: +44 (0)956 84 1113 | Always 60 seconds | E-mail: <ocl@gih.com> Fax : +44 (0)171 937 7666 | ahead of the past | Web: http://www.gih.com/</p>"
+   },
+   "MR":{
+      "text":"<p>Bonjour;</p>  <p>La date de Mars 97 initialement prevue pour l'installation d'un noeud  en Mauritanie a ete recule pour Juin 97. D'apres les responsables de  l'Office des Postes et Telecommunications (OPT) ce retard est due a  quelques problemes techniques. Nous esperons que cette nouvelle date  soit respecte et que MR soit connecte en full-IP a partir de Juin  prochain.</p>   <p>Amicalement, Sid'Ahmed</p>"
+   },
+   "MA":{
+      "text":"<p>roam.psg.com:/usr/home/randy> traceroute nsrc.org traceroute to nsrc.org (147.28.0.33), 30 hops max, 40 byte packets  1 193.194.63.49 (193.194.63.49) 3.227 ms 2.419 ms 2.335 ms  2 193.194.63.114 (193.194.63.114) 5.065 ms 4.415 ms 4.262 ms  3 Etoile0.FR.EU.net (193.107.192.109) 61.951 ms 61.773 ms 62.009 ms  4 Etoile0.FR.EU.net (192.134.192.121) 62.477 ms 67.413 ms 62.575 ms  5 Amsterdam5.NL.EU.net (134.222.30.1) 113.689 ms 109.249 ms 116.729 ms  6 Vienna2.VA.US.EU.net (134.222.228.18) 173.88 ms 219.557 ms 290.516 ms  7 cpe2.Washington.mci.net (192.41.177.181) 205.787 ms 240.566 ms 198.533 ms  8 border2-hssi4-0.Washington.mci.net (204.70.57.9) 202.063 ms 250.371  ms 205.933 ms  9 core-fddi-1.Washington.mci.net (204.70.3.1) 209.664 ms 226.515 ms  196.706 ms 10 core2-aip-4.Washington.mci.net (204.70.1.74) 271.342 ms 248.328 ms  235.499 ms 11 core2-hssi-3.WestOrange.mci.net (204.70.1.105) 192.175 ms 239.841  ms 230.711 ms 12 core-hssi-3.Denver.mci.net (204.70.1.109) 236.735 ms 285.901 ms  258.809 ms 13 core2-aip-4.Denver.mci.net (204.70.1.58) 254.484 ms 267.281 ms  403.227 ms 14 core-hssi-4.Seattle.mci.net (204.70.1.90) 288.589 ms 340.32 ms * 15 border1-fddi-0.Seattle.mci.net (204.70.2.146) 293.083 ms 290.46 ms  275.688 ms 16 rgnet-b1-serial2-3.Seattle.mci.net (204.70.52.22) 288.973 ms  280.509 ms 281.792 ms 17 e0.r5.pdx.rain.rg.net (199.2.96.36) 308.866 ms 302.377 ms 265.33 ms 18 s0.r0.psg.rain.rg.net (199.2.96.130) 306.813 ms 297.575 ms 301.748 ms 19 nsrc.org (147.28.0.33) 295.084 ms 319.975 ms 309.105 ms</p>"
+   },
+   "SL":{
+      "text":"<p>1% traceroute www.sierratel.sl traceroute to slnews.sierratel.sl (194.133.124.19), 30 hops max, 40 byte packets  1 cisco3-gw.uoregon.edu (128.223.142.1) 2 ms 2 ms 1 ms  2 cisco7-gw.uoregon.edu (128.223.3.7) 2 ms 1 ms 1 ms  3 eugene-isp.nero.net (207.98.66.19) 2 ms 2 ms 2 ms  4 166.48.14.5 (166.48.14.5) 28 ms 16 ms 20 ms  5 core4.SanFrancisco.mci.net (204.70.4.81) 392 ms 14 ms 16 ms  6 sl-stk-1-H9-0-T3.sprintlink.net (206.157.77.66) 16 ms 17 ms 16 ms  7 sl-bb21-stk-1-3.sprintlink.net (144.232.4.1) 17 ms 17 ms 16 ms  8 sl-bb7-stk-0-0-0.sprintlink.net (144.232.4.38) 17 ms 15 ms 18 ms  9 sl-bb6-dc-1-1-0-T3.sprintlink.net (144.228.10.1) 82 ms 85 ms 88 ms 10 gip-dc-4-fddi0-0.gip.net (204.59.144.200) 170 ms 171 ms 159 ms 11 204.59.225.78 (204.59.225.78) 673 ms * 634 ms 12 194.133.124.5 (194.133.124.5) 640 ms 635 ms * 13 194.133.124.19 (194.133.124.19) 651 ms 629 ms 641 ms</p>  <p>3% telnet slnews.sierratel.sl 25 Trying 194.133.124.19... Connected to slnews.sierratel.sl. Escape character is '^]'. 220 slnews.sierratel.sl Sendmail SMI-8.6/SMI-SVR4 ready at Fri, 24 Apr  1998 17:29:09 GMT</p>  <p>9% ping -s slnews.sierratel.sl PING slnews.sierratel.sl: 56 data bytes 64 bytes from 194.133.124.19: icmp_seq=0. time=680. ms 64 bytes from 194.133.124.19: icmp_seq=1. time=726. ms 64 bytes from 194.133.124.19: icmp_seq=2. time=719. ms 64 bytes from 194.133.124.19: icmp_seq=3. time=756. ms 64 bytes from 194.133.124.19: icmp_seq=4. time=741. ms ^C ----slnews.sierratel.sl PING Statistics---- 7 packets transmitted, 5 packets received, 28% packet loss round-trip (ms) min/avg/max = 680/724/756</p> <p> Steve Huter, NSRC http://nsrc.org/</p>"
+   },
+   "GH":{
+      "text":"<p>Hi Randy,</p>       <p>We have today succeeded in getting our international lease line connection to carry IP packets successfully. Our services have now been moved onto the link.</p>       <p>In case you like to ping our nodes, the primary server in Accra is austin with IP number 196.3.64.1 and our mail POP server is mantse with IP number 196.3.64.2 Our subscriber list has reached 82 and growing.</p>       <p>Regards,</p>       <p>nii</p>"
+
+   },
    "GM":{
       "text":"<p>hello steve</p>       <p>i am just getting ready to leave the site, the bandwidth to <br />gamtel gateway is 128k, gamtel has 512 k feed into teleblobe.</p>      <p>this isp has started offering a service already today. the first<br />commercial isp in gambia.</p>      <p>Thanks for the support from oregon.</p>      <p>regards</p>      <p>william</p>"
    },
@@ -106,10 +127,85 @@ var emailBodyData = {
    },
    "TG":{
       "text": "Des bonnes nouvelles de nos amis togolais...!<br>psg.com:/usr/home/sghuter> ping toffa.cafe.tg<br>PING toffa.cafe.tg (208.224.122.3): 56 data bytes<br>64 bytes from 208.224.122.3: icmp_seq=0 ttl=242 time=651.154 ms<br>64 bytes from 208.224.122.3: icmp_seq=1 ttl=242 time=653.479 ms<br>64 bytes from 208.224.122.3: icmp_seq=2 ttl=242 time=659.31 ms<br>64 bytes from 208.224.122.3: icmp_seq=3 ttl=242 time=659.536 ms<br>64 bytes from 208.224.122.3: icmp_seq=4 ttl=242 time=645.851 ms<br>64 bytes from 208.224.122.3: icmp_seq=5 ttl=242 time=666.42 ms<br>64 bytes from 208.224.122.3: icmp_seq=6 ttl=242 time=642.382 ms<br>64 bytes from 208.224.122.3: icmp_seq=7 ttl=242 time=704.412 ms<br>- - --- toffa.cafe.tg ping statistics ---<br>8 packets transmitted, 8 packets received, 0% packet loss<br>round-trip min/avg/max = 642.382/660.318/704.412 ms<br>psg.com:/usr/home/sghuter> traceroute toffa.cafe.tg<br>traceroute to toffa.cafe.tg (208.224.122.3), 30 hops max, 40 byte packets<br>1  gw.psg.com (147.28.0.58)  2.319 ms  2.958 ms  2.163 ms<br>2  fr0.sea.verio.net (205.238.52.65)  7.557 ms  6.989 ms  7.264 ms<br>3  sea.kirk.verio.net (205.238.56.69)  8.431 ms  8.054 ms  7.764 ms<br>4  kirk.mae-west.verio.net (205.238.56.61)  26.955 ms  29.654 ms  28.583 ms<br>5  mae-west.mae-west1.verio.net (205.238.56.82)  26.992 ms  26.836 ms<br>28.522 ms<br>6  mae-west.paix.verio.net (205.238.56.30)  38.025 ms  29.996 ms  28.153 ms<br>7  paix.paix1.verio.net (205.238.56.90)  27.732 ms  28.834 ms  27.972 ms<br>8  palo-alto.west.cix.net (198.32.176.6)  27.661 ms  28.176 ms  29.337 ms<br>9  San-Jose7.CA.Alter.Net (149.20.64.6)  56.22 ms  97.781 ms  76.213 ms<br>10  431.atm11-0.cr1.sjc1.alter.net (137.39.13.121)  233.564 ms  292.958 ms<br>293.941 ms<br>11  199.Hssi4-0.CR1.ATL1.Alter.Net (137.39.72.150)  381.878 ms  112.245 ms<br>421.072 ms<br>12  Fddi0-0.GW1.ATL1.Alter.Net (137.39.37.67)  114.937 ms  104.766 ms<br>116.966 ms<br>13  208.224.122.4 (208.224.122.4)  642.343 ms  637.679 ms  648.279 ms<br>14  208.224.122.3 (208.224.122.3)  647.02 ms  723.106 ms  634.878 ms<br>Web access is http://www.cafe.tg/<br>Steve Huter<br>The Network Startup Resource Center (NSRC)<br>http://www.nsrc.org/"
+   },
+   "ZM":{
+      "text":"<p>&gt; The link to Zambia is now up, over an analogue leased line between Lusaka<br>&gt; and Cape Town. &nbsp;196.7.240.1 is the ethernet port of ZamNet&apos;s router in<br>&gt; Lusaka.<br><br>Congratulations!<br><br>rip% ping -s 196.7.240.1<br>PING 196.7.240.1: 56 data bytes<br>64 bytes from 196.7.240.1: icmp_seq=0. time=5029. ms<br>64 bytes from 196.7.240.1: icmp_seq=1. time=4875. ms<br>64 bytes from 196.7.240.1: icmp_seq=2. time=4531. ms<br>64 bytes from 196.7.240.1: icmp_seq=3. time=4064. ms<br>64 bytes from 196.7.240.1: icmp_seq=6. time=4263. ms<br>64 bytes from 196.7.240.1: icmp_seq=9. time=3829. ms<br>64 bytes from 196.7.240.1: icmp_seq=10. time=4535. ms<br>64 bytes from 196.7.240.1: icmp_seq=11. time=4178. ms<br><br>randy</p>"
+   },
+   "MZ":{
+      "text":"<p>&gt;From the traceroute, the route is via South Africa.<br><br>venus:~&gt; traceroute dzowo.uem.mz<br>traceroute to dzowo.uem.mz (196.24.128.66), 30 hops max, 40 byte packets<br>&nbsp;1 &nbsp;mercury.ee.ic.ac.uk (155.198.136.1) &nbsp;1.828 ms &nbsp;1.815 ms &nbsp;1.833 ms<br>&nbsp;2 &nbsp;ee-gw.ic.ac.uk (155.198.120.1) &nbsp;2.949 ms &nbsp;2.735 ms &nbsp;2.702 ms<br>&nbsp;3 &nbsp;cisco-xr2.ic.ac.uk (155.198.1.8) &nbsp;3.955 ms &nbsp;3.161 ms &nbsp;4.513 ms<br>&nbsp;4 &nbsp;smds-gw.ulcc.ja.net (193.63.203.33) &nbsp;9.615 ms &nbsp;11.125 ms &nbsp;9.103 ms<br>&nbsp;5 &nbsp;icm-lon-1.icp.net (193.63.94.8) &nbsp;8.048 ms &nbsp;7.626 ms &nbsp;11.244 ms<br>&nbsp;6 &nbsp;icm-dc-1-S3/2-1984k.icp.net (192.157.65.113) &nbsp;169.907 ms &nbsp;194.604 ms<br>169.046 ms<br>&nbsp;7 &nbsp;* * icm-dc-2b-F2/0.icp.net (198.67.131.34) &nbsp;165.384 ms<br>&nbsp;8 &nbsp;sl-dc-2-F0.sprintlink.net (144.228.20.2) &nbsp;293.597 ms &nbsp;245.1 ms &nbsp;283.283 ms<br>&nbsp;9 &nbsp;* * *<br>10 &nbsp;* e0.ru01.uni.net.za (155.232.248.6) &nbsp;1197.67 ms *<br>11 &nbsp;* s0.und01.uni.net.za (155.232.32.2) &nbsp;1401.13 ms *<br>12 &nbsp;s0.uem00.uni.net.za (155.232.66.2) &nbsp;1556.65 ms * *<br>13 &nbsp;* 196.24.128.66 (196.24.128.66) &nbsp;1655.93 ms &nbsp;1775.64 ms<br>venus:~&gt;<br><br></p>"
+   },
+   "CG":{
+      "text":"<p>I just received news from one of the networkers in Brazzaville that<br>the first TCP/IP link to the country is now operational.<br><br>bash-2.03$ ping congonet.cg<br>PING congonet.cg (196.15.248.225): 56 data bytes<br>64 bytes from 196.15.248.225: icmp_seq=0 ttl=239 time=1557.427 ms<br>64 bytes from 196.15.248.225: icmp_seq=1 ttl=239 time=1620.728 ms<br>64 bytes from 196.15.248.225: icmp_seq=2 ttl=239 time=1550.140 ms<br>64 bytes from 196.15.248.225: icmp_seq=3 ttl=239 time=1578.609 ms<br>64 bytes from 196.15.248.225: icmp_seq=4 ttl=239 time=1549.411 ms<br>64 bytes from 196.15.248.225: icmp_seq=5 ttl=239 time=1538.639 ms<br>^C<br>--- congonet.cg ping statistics ---<br>7 packets transmitted, 6 packets received, 14% packet loss<br>round-trip min/avg/max/stddev = 1538.639/1565.826/1620.728/27.395 ms<br><br>bash-2.03$ traceroute congonet.cg<br>traceroute to congonet.cg (196.15.248.225), 30 hops max, 40 byte packets<br>&nbsp;1 &nbsp;psg0.psg.com (147.28.0.58) &nbsp;0.543 ms &nbsp;0.432 ms &nbsp;0.416 ms<br>&nbsp;2 &nbsp;psg.sea-oob.verio.net (129.250.16.237) &nbsp;5.506 ms &nbsp;10.005 ms &nbsp;5.357 ms<br>&nbsp;3 &nbsp;f4-0-1.sea0.verio.net (129.250.15.33) &nbsp;6.270 ms &nbsp;5.223 ms &nbsp;5.599 ms<br>&nbsp;4 &nbsp;sea0.sea2.verio.net (129.250.3.50) &nbsp;13.697 ms &nbsp;5.349 ms &nbsp;5.132 ms<br>&nbsp;5 &nbsp;sea2.cw.verio.net (129.250.9.38) &nbsp;495.889 ms &nbsp;518.164 ms &nbsp;491.403 ms<br>&nbsp;6 &nbsp;ngcore2.Seattle.cw.net (204.70.9.130) &nbsp;476.961 ms &nbsp;473.333 ms &nbsp;488.778<br>ms<br>&nbsp;7 &nbsp;corerouter1.WestOrange.cw.net (204.70.9.138) &nbsp;557.939 ms &nbsp;589.776 ms<br>632.693 ms<br>&nbsp;8 &nbsp;bordercore6.WestOrange.cw.net (166.48.144.1) &nbsp;658.024 ms &nbsp;639.460 ms<br>608.444 ms<br>&nbsp;9 &nbsp;mcii-telkom-south-africa.WestOrange.cw.net (166.48.144.106) &nbsp;620.766<br>ms * &nbsp;586.364 ms<br>10 &nbsp;ndf-core1.gt.saix.net (196.25.0.221) &nbsp;968.573 ms ndf-core1.gt.saix.net<br>(196.25.0.225) &nbsp;973.387 ms *<br>11 &nbsp;* ndf-access2.gt.saix.net (196.25.253.43) &nbsp;947.299 ms &nbsp;942.782 ms<br>12 &nbsp;* congo-gw.gt.saix.net (196.25.132.94) &nbsp;1609.585 ms &nbsp;1656.187 ms<br>13 &nbsp;196.15.248.225 (196.15.248.225) &nbsp;1502.740 ms &nbsp;1717.879 ms &nbsp;1757.932 ms<br><br>Web site is: <a data-fr-linked=&#34;true&#34; href=&#34;//www.congonet.cg&#34;>www.congonet.cg</a><br><br><br>Steve Huter<br>The Network Startup Resource Center (NSRC)<br><a data-fr-linked=&#34;true&#34; href=&#34;http://www.nsrc.org/&#34;>http://www.nsrc.org/</a></p>"
    }
-}
+};
 
 var pingData = {
+   "LR":{
+      "Country": "Liberia",
+        "DNS Name": ".lr",
+        "URL": "id=890202306204:497425879&fromISO=LR",
+        "From_code": 2,
+        "To_code": "35",
+        "Date": "Tue, 25 Mar 97 14:06 PST",
+        "CC": "",
+        "Subject": "LR - Liberia, first connection",
+        "Subject from email header": "FALSE"
+   },
+   "SL":{
+        "Country": "Sierra Leone",
+        "DNS Name": ".sl",
+        "URL": "id=893439780714:488986657&fromISO=SL",
+        "From_code": 33,
+        "To_code": "4",
+        "Date": "Fri, 24 Apr 1998 17:29:09 GMT",
+        "CC": "19,29",
+        "Subject": "Full IP in Sierra Leone via Sierratel (24.04.98)",
+        "Subject from email header": "TRUE"
+   },
+   "MA":{
+        "Country": "Morocco",
+        "DNS Name": ".ma",
+        "URL": "id=890202308099:497425714&fromISO=MA",
+        "From_code": 31,
+        "To_code": "",
+        "Date": "Thu, 21 Sep 95 03:52 PDT",
+        "CC": "",
+        "Subject": "Morocco traceroute",
+        "Subject from email header": "FALSE"
+    },
+   "MR": {
+        "Country": "Mauritania",
+        "DNS Name": ".mr",
+        "URL": "id=890202311563:497428558&fromISO=MR",
+        "From_code": 36,
+        "To_code": "33",
+        "Date": "18-Mar-97",
+        "CC":"",
+        "Subject": "Connectivite en Mauritanie (3/97)",
+        "Subject from email header": "FALSE"
+    },
+   "GN": {
+        "Country": "Guinea",
+        "DNS Name": ".gn",
+        "URL": "id=890202302818:497428515&fromISO=GN",
+        "From_code": 19,
+        "To_code": "4",
+        "Date": "Tue, 7 Oct 1997 09:34:02 +0100",
+        "CC": "3",
+        "Subject": "Update on Full Internet in Guinea (GN) - (1997.10.07)",
+        "Subject from email header": "FALSE"
+    },
+   "SO":{
+        "Country": "Somalia",
+        "DNS Name": ".so",
+        "URL": "id=942876603411:488939344&fromISO=SO",
+        "From_code": 19,
+        "To_code": "4",
+        "Date": "Tue, 5 Oct 1999 23:49:32 +0100",
+        "CC": "",
+        "Subject": "Somalia to go on line (1999.10.05)",
+        "Subject from email header": "TRUE"
+    },
   "DZ": {
     "Country": "Algeria",
     "DNS Name": ".dz",
@@ -254,6 +350,15 @@ var pingData = {
       "Date": "Sun, 31 Oct 1993 18:47:34 -0800 (PST)",
       "CC": "8",
       "Subject": "First Ping to Egypt (31 Oct 1993)",
+      "Subject from email header": false
+   },
+   "GH":{
+      "URL": "890202300248:497426195&fromISO=GH",
+      "From_code": 31,
+      "To_code": "32",
+      "Date": "Mon, 21 Aug 1995 19:57:31 GMT",
+      "CC": "",
+      "Subject": "Ghana in on-line, pingable (21 August 1995)",
       "Subject from email header": false
    },
    "GQ": {
@@ -459,7 +564,29 @@ var pingData = {
       "CC": "2,19,6,18",
       "Subject": "Full IP in Togo (First Ping - 5 August 1997)",
       "Subject from email header": false
-   }
+   },
+    "ZM":{
+        "Country": "Zambia",
+        "DNS Name": ".zm",
+        "URL": "id=890202332930:497428499&fromISO=ZM",
+        "From_code": 31,
+        "To_code": "13",
+        "Date": "Tue, 22 Nov 94 06:24 PST",
+        "CC": "33,1",
+        "Subject": "Zambia pingable 94.11.22",
+        "Subject from email header": "FALSE"
+    },
+    "MZ":{
+      "Country": "Mozambique",
+        "DNS Name": ".mz",
+        "URL": "id=890202314327:497426987&fromISO=MZ",
+        "From_code": 33,
+        "To_code": "29,3",
+        "Date": "Fri, 5 May 1995 14:32:33 +0100",
+        "CC": "",
+        "Subject": "Gossip MZ - Mozambique with Full Internet (1995.05.05)",
+        "Subject from email header": "FALSE"
+    }
 }
 
 var emailContact = {
@@ -586,5 +713,25 @@ var emailContact = {
    "31": {
       "Name": "Randy Bush",
       "Email": "randy@psg.com"
+   },
+   "32": {
+      "Name": "Dr Nii Quaynor",
+      "Email": "quaynor@ncs.com.gh"
+   },
+   "33": {
+      "Name": "Steven Huter",
+      "Email": "sghuter@darkwing.uoregon.edu"
+   },
+   "34": {
+      "Name": "Tibor Gruber",
+      "Email": "sghuter@darkwing.uoregon.edu"
+   },
+   "35": {
+      "Name": "Steven G Huter",
+      "Email": "sghuter@darkwing.uoregon.edu"
+   },
+   "36": {
+      "Name": "",
+      "Email": "fadel@deyloul.univ-nkc.mr"
    }
-}
+};

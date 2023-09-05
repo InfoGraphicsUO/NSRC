@@ -38,18 +38,18 @@
 </head>
 <body>
     
-    <div class="flex-container">
+    <div id="parent" class="flex-container">
 
         <div class="flex-child">
             <!--    Flex Column 1-->
             <span class="toolbox open-sans">
-                <div class="box">
+                <div id="box" class="flex-container">
                     <!--  connectivityTools -->
                     <section id="connectivityTools">
 
                         <!-- help icon -->
                         
-                          <table style="width:100%" >  
+                          <table class="hiddenOnMobile" style="width:100%" >  
                             <tr id="helpButton" onclick="document.getElementById('helpWindow-HowTo').style.display='block'">
                                 <td>
                                         <img  src="img/icons8-filled-circle-50.png" width="17"> 
@@ -66,16 +66,16 @@
 
                       <!-- Country and connectivity type info -->
                       <section id="countryAndConnectivityPopup" style="clear: both;">
-                        
+                        <img class="displayOnMobile" src="img/icons8-filled-circle-50.png" width="17" onclick="document.getElementById('helpWindow-HowTo').style.display='block'" title="How to use this map"> 
+                      
                         <div id="legendImage" title="Responsive legend displays colors in currently selected connectivity types."><!--legend SVG inserted here via JS --></div>
                         
-                        <br>
 
                         <div id="countryAndConnectivity">
                           <table>
                           <thead>
                             <tr>
-                              <th></th> <!-- empty first heading-->
+                              <th><img src="img/clearIcon.png" width="17" class="displayOnMobile clearButton" onclick="clearSelection()" title="Clear selection" id="clearButton2" style="display: none;" ></th> <!-- empty first heading-->
                               <th colspan="2" style="text-align: center; padding-bottom: 15px;"><span id="infoPanel"><br><br></span></th>
                             </tr>
                           </thead>
@@ -108,7 +108,7 @@
 
                     <!-- First emails to each country -->
 
-                    <section id="firstEmails" style="clear: both; padding-top: 5px;">
+                    <section id="firstEmails" style="clear: both; padding-top: 5px;" class="hiddenOnMobile">
                       <b>Initial TCP/IP connectivity email</b>
                       <div id="emailBody">
                             <span id="noEmail">
@@ -137,6 +137,18 @@
                           </tr>
                       </table>
                     </section>
+                                        <table id="showOnCountrySelect" class="displayOnMobile" style="width:100%">
+                          <tr id="expandEmailButton" onclick="document.getElementById('EmailModal').style.display='block'" style= "display:none">
+                            <td>
+                              <img  src="img/NewWindowIcon.png" class="expandButton"> Expand email
+                            </td>
+                          </tr>
+                          <tr id='firstEmailLinkButton'  style= "display:none">
+                            <td>
+                               <a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab"><img  src="img/NewWindowIcon.png" class="expandButton"> Open NSRC first ping page in a new tab</a>
+                            </td>
+                          </tr>
+                      </table>
                     <footer class="js-footer"></footer>
                 </div>
             </span>

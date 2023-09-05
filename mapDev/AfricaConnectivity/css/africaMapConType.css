@@ -1,5 +1,3 @@
-
-
 #legendImage {
   min-width: 120px;
   /*            height:150px;*/
@@ -57,11 +55,12 @@
   margin-top: 20px;
   height: 65%;
   max-height: calc(100vh - 325px);
+  flex:1;
 }
 
 #emailInner {
   display: none;
-  width: 700px;
+  min-width: 700px;
 }
 
 #emailInner > hr {
@@ -139,7 +138,15 @@
   flex-grow: 0;
   width: 49%;
   display: inline-block;
-  padding-bottom: 15px;
+  margin-bottom: 5px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #eee
+}
+
+.modal_steps{
+  margin-bottom: 5px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #eee  
 }
 
 .main_div {
@@ -228,7 +235,7 @@
 
 /*    !modal    */
 .w3-modal-content {
-  width: 90% !important;
+  width: 90%;
   max-width: 1200px;
   max-height: 100vh;
   padding-top: 0px;
@@ -286,4 +293,37 @@ table {
 
 #countryAndConnectivity label {
   font-weight: bold;
+}
+
+/* tooltips */
+
+#uucpDate, #tcpDate, #fidoDate{
+    padding: 0px;
+}
+
+@media only screen and (max-width: 850px) {
+    #dnsTableRow > td {
+      border-top: 2px solid transparent;
+    }
+    
+    #connectivityTools{
+      border-right: 2px solid #eee;
+      margin-right: 10px;
+    }
+    
+     table {
+      padding-left: 0px;
+    }
+    #dnsValueF{
+        font-size: 11px;
+    }
+    
+}
+
+@media only screen and (max-width: 600px) {
+    #connectivityTools{
+        flex: 1;
+        border-right: none;
+        margin-right: 0px;
+    }
 }

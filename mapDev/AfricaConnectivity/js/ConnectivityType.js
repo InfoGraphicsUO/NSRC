@@ -221,7 +221,7 @@ const text_color = '#333'
             // console.log(featureEvent.data.country);
             var popupContent = "<h4>"+currentHoverFeature+" <img width='20' src='https://nsrc.org/nsrc_images/flags/"+currentcountry_ISO+".gif'></h4>"
             popupContent +=`
-                        <table>
+                        <table class="hiddenOnMobile">
                           <thead>
                             <tr>
                               <th colspan="2" style="text-align: center;"><span id="infoPanel"></span></th>
@@ -247,7 +247,7 @@ const text_color = '#333'
                           </tbody>
                           </table>`
             
-            popupContent += "<br>Click to display first TCP/IP connectivity email<br> and set connectivity details in panel";
+            popupContent += "<br><span class='hiddenOnMobile'>Click to display first TCP/IP connectivity email<br> and set connectivity details in panel</span>";
             
             popup.setContent(popupContent);
             popup.setLatLng(featureEvent.latLng);
@@ -359,7 +359,7 @@ L.Control.zoomHome = L.Control.extend({
         document.getElementById("firstEmailText").innerHTML = "";
 
         // clear ModalEmail related spans 
-        document.getElementById("ModalTitleInner").innerHTML = "No email to display";
+        document.getElementById("ModalTitleInner").innerHTML = "No connectivity email to display";
         document.getElementById("ModalfirstEmailFrom").innerHTML = "";
         document.getElementById("ModalfirstEmailCC").innerHTML = "";
         document.getElementById("ModalfirstEmailTo").innerHTML = "";
@@ -371,6 +371,7 @@ L.Control.zoomHome = L.Control.extend({
 function clearSelection(){
    // clear context buttons
    document.getElementById('clearButton').style.display='none';
+   document.getElementById('clearButton2').style.display='none';
     document.getElementById('firstEmailLinkButton').style.display='none';
     document.getElementById('expandEmailButton').style.display='none';
     
@@ -391,8 +392,11 @@ function clearSelection(){
     $('.colon').css('display', "none");  
 
     $('#fidoDate').css('background-color', "transparent");
+    $('#fidoDate').css('padding', '0px');
     $('#tcpDate').css('background-color', "transparent");
+    $('#tcpDate').css('padding', '0px');
     $('#uucpDate').css('background-color', "transparent");
+    $('#uucpDate').css('padding', '0px');
 
     document.getElementById("fidoDate").innerHTML = "";
     document.getElementById("uucpDate").innerHTML = "";
@@ -410,6 +414,7 @@ function populateinfoPanel(featureEvent){
     if (currentClickFeature != featureEvent.data.country){
         // add "clear selection button"
         document.getElementById('clearButton').style.display='block'
+        document.getElementById('clearButton2').style.display='block'
 
         // set click color
         var styleString = `
@@ -441,32 +446,38 @@ function populateinfoPanel(featureEvent){
             $('#fidoDate').css('color', "white");
             $('#fidoDate').css('background-color', FIDO_color);
             $('#fidoDate').css('text-align', 'center');
+            $('#fidoDate').css('padding', '0px 5px');
         } else {
             $('#fidoDate').css('color', "#5d6468");
             $('#fidoDate').css('background-color', "transparent");
+            $('#fidoDate').css('padding', '0px');
         }
         
         if (document.getElementById("tcp").checked) {
             $('#tcpDate').css('color', "white");
             $('#tcpDate').css('background-color', TCP_color);
+            $('#tcpDate').css('padding', '0px 5px');
         } else {
             $('#tcpDate').css('color', "#5d6468");
             $('#tcpDate').css('background-color', "transparent");
+            $('#tcpDate').css('padding', '0px');
         }
 
         if (document.getElementById("uucp").checked) {
             $('#uucpDate').css('color', "white");
             $('#uucpDate').css('background-color', UUCP_color);
+            $('#uucpDate').css('padding', '0px 5px');
         } else {
             $('#uucpDate').css('color', "#5d6468");
             $('#uucpDate').css('background-color', "transparent");
+            $('#uucpDate').css('padding', '0px');
         }   
         
         
         document.getElementById("connectivityLink").href = 'https://nsrc.org/db/lookup/country.php?ISO=' + country_ISO
-        document.getElementById("fidoDate").innerHTML = "&nbsp" + fido + "&nbsp&nbsp";
-        document.getElementById("uucpDate").innerHTML = "&nbsp" + uucp + "&nbsp&nbsp";
-        document.getElementById("tcpDate").innerHTML = "&nbsp" + tcp_ip + "&nbsp&nbsp";
+        document.getElementById("fidoDate").innerHTML = fido ;
+        document.getElementById("uucpDate").innerHTML =  uucp;
+        document.getElementById("tcpDate").innerHTML = tcp_ip;
         
 
         // put circle around DNS value
@@ -547,7 +558,7 @@ function populateinfoPanel(featureEvent){
             document.getElementById("firstEmailText").innerHTML = "";
             
             //hide inner email 
-            document.getElementById('noEmail').innerHTML = "No email available";
+            document.getElementById('noEmail').innerHTML = "No connectivity email to display";
             $('#noEmail').css('display', "block");
             $('#emailInner').css('display', "none");
         }    

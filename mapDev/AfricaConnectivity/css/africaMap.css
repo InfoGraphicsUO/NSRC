@@ -23,20 +23,29 @@ b{
     margin: 0px 0px 16px 0;   
 }
 
-.box section .separator{
-    background-color: #eee;
-}
-
-.box{
-    padding: 12px;
-}
-/* Set button side by side */
-
-
 
 .fa, .leaflet-control-zoomhome-out, .leaflet-control-zoomhome-in{
     color: #222!important;
 }
+
+
+#box section .separator{
+    background-color: #eee;
+}
+
+#box{
+    margin: 0;
+    margin: 0;
+    background-color: #fff;
+    opacity: 0.7;
+    margin: 0 0 24px;
+    padding: 12px;
+    height:100%;
+    display:flex;
+    flex-direction: column;
+}
+
+/* Set button side by side */
 
 .toolbox {
     bottom: 0px;
@@ -49,21 +58,15 @@ b{
     background-color: red;
 }
         
-.box{
-    margin: 0;
-    background-color: #fff;
-    opacity: 0.7;
-    height:100%
-}
 
 /* full width map */
-/* #map{
+ #map{
+    position: relative;
     height: 100%;
+    width: 100%;
     z-index: 0;
     cursor: pointer;
-    position: relative; 
-    left:0;
-} */
+} 
 
 /* 1/2 width map 1 */
 /* #map1{
@@ -189,7 +192,7 @@ input:checked + .slider:before {
 }
 
 .flex-child:second-child{
-    background-color: red;
+/*    background-color: red;*/
     display: flex;
     flex-direction: row;
 }
@@ -199,21 +202,12 @@ input:checked + .slider:before {
     display:inline-block
 }
 
+.displayOnMobile{
+        display:none;
+    }
+
 #text{
     margin: auto;
-}
-
-@media only screen and (max-width: 850px) {
-    .switch{
-        transform: rotate(90deg);
-        margin: 10px auto;
-    }
-    .description{
-        display: grid;
-                text-align: center;
-                
-            }
-
 }
 
     /*** New window button style ***/
@@ -247,8 +241,6 @@ input:checked + .slider:before {
         border-bottom: 2.5px solid black;
         padding-bottom:2px;
     }
-
-
     /*** end new window style ***/
 
 
@@ -264,8 +256,6 @@ input:checked + .slider:before {
 
 
         /***  ! email style ***/
-
-
         #modalImage{
             width: 100%;
             height: 100%;
@@ -280,3 +270,75 @@ input:checked + .slider:before {
         hr {
            visibility: hidden;
         }
+
+@media only screen and (max-width: 850px) {
+    #parent{
+        flex-direction: column;
+    }
+    
+    #box{
+        flex-direction: row;
+        padding: 6px;
+    }
+    .toolbox, .flex-child:first-child{
+        max-width: 100%;
+        min-height: 300px;
+    }
+    
+    .flex-child:second-child{
+     max-height: 60vh;
+    }
+    
+    .hiddenOnMobile{
+        display:none;
+    }
+    .displayOnMobile{
+        display:inline;
+    }
+    
+    #clearButton {
+        padding-top: 0px!important;
+    }
+
+    .switch{
+        transform: rotate(90deg);
+        margin: 10px auto;
+    }
+    .description{
+        display: grid;
+        text-align: center;    
+    }
+        /* info modal */
+    .main_div{
+      flex-wrap: wrap!important;
+      width: 100%!important;
+    }
+    .first-div {
+        border-right: none!important;
+    }
+    .second-div{
+        width: 100% !important;
+    }
+    
+    .modal_steps_half{
+        padding: 5px 0px!important;
+    }
+    
+}
+    
+@media only screen and (max-width: 600px) {
+    .w3-container{
+        padding: 10px;
+    }
+    .w3-modal-content{
+        margin: auto 0px;
+        width: 100% !important;
+    }
+    .modal_steps_half{
+    width: 100%;
+    }
+     .modal_steps_half:nth-child(even) {
+        border-bottom:none;
+    }
+
+}
