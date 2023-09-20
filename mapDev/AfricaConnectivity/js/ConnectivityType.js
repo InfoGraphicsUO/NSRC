@@ -12,7 +12,7 @@ const ocean_color = '#eee'
 const text_color = '#333'
 //const underseaConnectivity_color = '#98328c';
 //const newCable_color = '#e4b45e'
-        
+
         
       const map = L.map('map', {
           zoomControl: false,
@@ -178,8 +178,9 @@ const text_color = '#333'
     });
 
    
-    // Hover functions
+    // Hover/click functions
     var currentClickFeature = "";
+    var currentClickCountryCode = ""
     const popup = L.popup({
         closeButon: false
     });
@@ -344,29 +345,32 @@ L.Control.zoomHome = L.Control.extend({
 });
 
         
-    function clearEmailPanel(){
-        // reset email buttons
-        $('#noEmail').css('display', "block");
-        $('#emailInner').css('display', "none");
-        
-        // clear email related spans 
-        document.getElementById('noEmail').innerHTML = 'Click country for email and connectivity info';
-        document.getElementById("firstEmailFrom").innerHTML = "";
-        document.getElementById("firstEmailTo").innerHTML = "";
-        document.getElementById("firstEmailCC").innerHTML = "";
-        document.getElementById("firstEmailDate").innerHTML ="";
-        document.getElementById("firstEmailSubject").innerHTML ="";
-        document.getElementById("firstEmailText").innerHTML = "";
+function clearEmailPanel(){
+    // reset email buttons
+    $('#noEmail').css('display', "block");
+    $('#emailInner').css('display', "none");
+    
+    // clear email related spans 
+    document.getElementById('noEmail').innerHTML = 'Click country for email and connectivity info';
+    document.getElementById("firstEmailFrom").innerHTML = "";
+    document.getElementById("firstEmailTo").innerHTML = "";
+    document.getElementById("firstEmailCC").innerHTML = "";
+    document.getElementById("firstEmailDate").innerHTML ="";
+    document.getElementById("firstEmailSubject").innerHTML ="";
+    document.getElementById("firstEmailText").innerHTML = "";
 
-        // clear ModalEmail related spans 
-        document.getElementById("ModalTitleInner").innerHTML = "No connectivity email to display";
-        document.getElementById("ModalfirstEmailFrom").innerHTML = "";
-        document.getElementById("ModalfirstEmailCC").innerHTML = "";
-        document.getElementById("ModalfirstEmailTo").innerHTML = "";
-        document.getElementById("ModalfirstEmailDate").innerHTML = "";
-        document.getElementById("ModalfirstEmailSubject").innerHTML = "";
-        document.getElementById("ModalfirstEmailText").innerHTML = "";
-    }
+    // clear ModalEmail related spans 
+    document.getElementById("ModalTitleInner").innerHTML = "No connectivity email to display";
+    document.getElementById("ModalfirstEmailFrom").innerHTML = "";
+    document.getElementById("ModalfirstEmailCC").innerHTML = "";
+    document.getElementById("ModalfirstEmailTo").innerHTML = "";
+    document.getElementById("ModalfirstEmailDate").innerHTML = "";
+    document.getElementById("ModalfirstEmailSubject").innerHTML = "";
+    document.getElementById("ModalfirstEmailText").innerHTML = "";
+
+    // clear email data header
+    document.getElementById("emailDataHeader").innerHTML = "Email Data:";
+}
     
 function clearSelection(){
    // clear context buttons
@@ -377,6 +381,7 @@ function clearSelection(){
     
     // reset click feature
     currentClickFeature = "";
+    currentClickCountryCode = "";
     
     // reset map border colors
     var styleString = 
@@ -429,6 +434,9 @@ function populateinfoPanel(featureEvent){
            
         // map.closePopup(popup); 
         currentClickFeature = featureEvent.data.country;
+        currentClickCountryCode = featureEvent.data.iso_a2
+        //console.log(featureEvent.data); // debug
+
         var fido = (featureEvent.data.fido == null ? "N/A" : featureEvent.data.fido);
         var uucp = (featureEvent.data.uucp == null ? "N/A" : featureEvent.data.uucp);
         var tcp_ip = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
@@ -492,76 +500,169 @@ function populateinfoPanel(featureEvent){
 
         // set first email data if it exists
         clearEmailPanel();
-        if (pingData[country_ISO] != undefined){
-            $('#emailInner').css('display', "block");
-            $('#noEmail').css('display', "none");
+        setEmailPanel(country_ISO);
 
+        // email button functionality
+        document.getElementById('tcpEmailButton').addEventListener('click', function() {
+            setEmailPanel(country_ISO);
+            updateEmailHeaderText("Email: First TCP/IP ping");
+        });
+
+        document.getElementById('firstEmailButton').addEventListener('click', function() {
+            setFirstEmailPanel(country_ISO);
+            updateEmailHeaderText("Email: First known message");
+        });
+    }
+}
+
+// Function to update the email header text
+function updateEmailHeaderText(newText) {
+    document.getElementById("emailDataHeader").textContent = newText;
+}
+
+function setEmailPanel(country_ISO){
+    if (pingData[country_ISO] != undefined){
+        $('#emailInner').css('display', "block");
+        $('#noEmail').css('display', "none");
+
+    
+        // get senders name and email
+        var emailFrom = emailContact[pingData[country_ISO].From_code].Name;
+        emailFrom += " &lt;" + emailContact[pingData[country_ISO].From_code].Email +"&gt;"
         
-            // get senders name and email
-            var emailFrom = emailContact[pingData[country_ISO].From_code].Name;
-            emailFrom += " &lt;" + emailContact[pingData[country_ISO].From_code].Email +"&gt;"
-            
 
-            // get emailTo list, if not empty, and get contact name and email
-            if (pingData[country_ISO].To_code != ""){
-                var emailToList = pingData[country_ISO].To_code.split(",");
-                emailToList = emailToList.map(val => " "+ emailContact[val.trim()].Name + " &lt;" + emailContact[val.trim()].Email + "&gt;");
-            }else{
-                emailToList = ""
-            }
+        // get emailTo list, if not empty, and get contact name and email
+        if (pingData[country_ISO].To_code != ""){
+            var emailToList = pingData[country_ISO].To_code.split(",");
+            emailToList = emailToList.map(val => " "+ emailContact[val.trim()].Name + " &lt;" + emailContact[val.trim()].Email + "&gt;");
+        }else{
+            emailToList = ""
+        }
 
 
-            // get email CC list, if not empty, and get contact name and email
-            if (pingData[country_ISO].CC != ""){
-                var emailCCList = pingData[country_ISO].CC.split(",");
-                emailCCList = emailCCList.map(val => " "+ emailContact[val.trim()].Name + " &lt;" + emailContact[val.trim()].Email + "&gt;");
-            }else{
-                emailCCList = ""
-            }
-            
+        // get email CC list, if not empty, and get contact name and email
+        if (pingData[country_ISO].CC != ""){
+            var emailCCList = pingData[country_ISO].CC.split(",");
+            emailCCList = emailCCList.map(val => " "+ emailContact[val.trim()].Name + " &lt;" + emailContact[val.trim()].Email + "&gt;");
+        }else{
+            emailCCList = ""
+        }
+        
 
-            // get email body text if it exists
-            var emailBody = (typeof tcpBodyData[country_ISO] === "undefined" ? "Email body": tcpBodyData[country_ISO].text);
+        // get email body text if it exists
+        var emailBody = (typeof tcpBodyData[country_ISO] === "undefined" ? "Email body": tcpBodyData[country_ISO].text);
 
-            // set email related spans 
-            document.getElementById('firstEmailLink').href = 'https://nsrc.org/db/lookup/report.php?' + pingData[country_ISO].URL
-           
-            $('#expandEmailButton').css('display', "block");
-            $('#firstEmailLinkButton').css('display', "block");
-            
-            
-            document.getElementById("firstEmailFrom").innerHTML = emailFrom;
-            document.getElementById("firstEmailCC").innerHTML = emailCCList;
-            document.getElementById("firstEmailTo").innerHTML = emailToList;
-            document.getElementById("firstEmailDate").innerHTML = pingData[country_ISO].Date;
-            document.getElementById("firstEmailSubject").innerHTML = pingData[country_ISO].Subject;
-            document.getElementById("firstEmailText").innerHTML = emailBody;
+        // set email related spans 
+        document.getElementById('firstEmailLink').href = 'https://nsrc.org/db/lookup/report.php?' + pingData[country_ISO].URL
+       
+        $('#expandEmailButton').css('display', "block");
+        $('#firstEmailLinkButton').css('display', "block");
+        
+        
+        document.getElementById("firstEmailFrom").innerHTML = emailFrom;
+        document.getElementById("firstEmailCC").innerHTML = emailCCList;
+        document.getElementById("firstEmailTo").innerHTML = emailToList;
+        document.getElementById("firstEmailDate").innerHTML = pingData[country_ISO].Date;
+        document.getElementById("firstEmailSubject").innerHTML = pingData[country_ISO].Subject;
+        document.getElementById("firstEmailText").innerHTML = emailBody;
 
-            // set ModalEmail related spans 
-            document.getElementById("ModalTitleInner").innerHTML = "Initial TCP/IP connectivity email from " + currentClickFeature;
-            document.getElementById("ModalfirstEmailFrom").innerHTML = emailFrom;
-            document.getElementById("ModalfirstEmailCC").innerHTML = emailCCList;
-            document.getElementById("ModalfirstEmailTo").innerHTML = emailToList;
-            document.getElementById("ModalfirstEmailDate").innerHTML = pingData[country_ISO].Date;
-            document.getElementById("ModalfirstEmailSubject").innerHTML = pingData[country_ISO].Subject;
-            document.getElementById("ModalfirstEmailText").innerHTML = emailBody;
+        // set ModalEmail related spans 
+        document.getElementById("ModalTitleInner").innerHTML = "Initial TCP/IP connectivity email from " + currentClickFeature;
+        document.getElementById("ModalfirstEmailFrom").innerHTML = emailFrom;
+        document.getElementById("ModalfirstEmailCC").innerHTML = emailCCList;
+        document.getElementById("ModalfirstEmailTo").innerHTML = emailToList;
+        document.getElementById("ModalfirstEmailDate").innerHTML = pingData[country_ISO].Date;
+        document.getElementById("ModalfirstEmailSubject").innerHTML = pingData[country_ISO].Subject;
+        document.getElementById("ModalfirstEmailText").innerHTML = emailBody;
 
-        } else {
-            console.log("No email")
+    } else {
+        console.log("No email")
 
-            // set email related spans
-            document.getElementById("firstEmailFrom").innerHTML = "";
-            document.getElementById("firstEmailTo").innerHTML = "";
-            document.getElementById("firstEmailCC").innerHTML = "";
-            document.getElementById("firstEmailDate").innerHTML ="";
-            document.getElementById("firstEmailSubject").innerHTML ="";
-            document.getElementById("firstEmailText").innerHTML = "";
-            
-            //hide inner email 
-            document.getElementById('noEmail').innerHTML = "No connectivity email to display";
-            $('#noEmail').css('display', "block");
-            $('#emailInner').css('display', "none");
-        }    
+        // set email related spans
+        document.getElementById("firstEmailFrom").innerHTML = "";
+        document.getElementById("firstEmailTo").innerHTML = "";
+        document.getElementById("firstEmailCC").innerHTML = "";
+        document.getElementById("firstEmailDate").innerHTML ="";
+        document.getElementById("firstEmailSubject").innerHTML ="";
+        document.getElementById("firstEmailText").innerHTML = "";
+        
+        //hide inner email 
+        document.getElementById('noEmail').innerHTML = "No connectivity email to display";
+        $('#noEmail').css('display', "block");
+        $('#emailInner').css('display', "none");
+    }
+}
+
+function setFirstEmailPanel(country_ISO){
+    if (firstEmailData[country_ISO] != undefined){
+        $('#emailInner').css('display', "block");
+        $('#noEmail').css('display', "none");
+
+    
+        // get senders name and email
+        var emailFrom = emailContact[firstEmailData[country_ISO].From_code].Name;
+        emailFrom += " &lt;" + emailContact[firstEmailData[country_ISO].From_code].Email +"&gt;"
+        
+
+        // get emailTo list, if not empty, and get contact name and email
+        if (firstEmailData[country_ISO].To_code != ""){
+            var emailToList = firstEmailData[country_ISO].To_code.split(",");
+            emailToList = emailToList.map(val => " "+ emailContact[val.trim()].Name + " &lt;" + emailContact[val.trim()].Email + "&gt;");
+        }else{
+            emailToList = ""
+        }
+
+
+        // get email CC list, if not empty, and get contact name and email
+        if (firstEmailData[country_ISO].CC != ""){
+            var emailCCList = firstEmailData[country_ISO].CC.split(",");
+            emailCCList = emailCCList.map(val => " "+ emailContact[val.trim()].Name + " &lt;" + emailContact[val.trim()].Email + "&gt;");
+        }else{
+            emailCCList = ""
+        }
+        
+
+        // get email body text if it exists
+        var emailBody = (typeof emailBodyData[country_ISO] === "undefined" ? "Email body": emailBodyData[country_ISO].text);
+
+        // set email related spans 
+        document.getElementById('firstEmailLink').href = 'https://nsrc.org/db/lookup/report.php?' + firstEmailData[country_ISO].URL
+       
+        $('#expandEmailButton').css('display', "block");
+        $('#firstEmailLinkButton').css('display', "block");
+        
+        
+        document.getElementById("firstEmailFrom").innerHTML = emailFrom;
+        document.getElementById("firstEmailCC").innerHTML = emailCCList;
+        document.getElementById("firstEmailTo").innerHTML = emailToList;
+        document.getElementById("firstEmailDate").innerHTML = firstEmailData[country_ISO].Date;
+        document.getElementById("firstEmailSubject").innerHTML = firstEmailData[country_ISO].Subject;
+        document.getElementById("firstEmailText").innerHTML = emailBody;
+
+        // set ModalEmail related spans 
+        document.getElementById("ModalTitleInner").innerHTML = "Initial TCP/IP connectivity email from " + currentClickFeature;
+        document.getElementById("ModalfirstEmailFrom").innerHTML = emailFrom;
+        document.getElementById("ModalfirstEmailCC").innerHTML = emailCCList;
+        document.getElementById("ModalfirstEmailTo").innerHTML = emailToList;
+        document.getElementById("ModalfirstEmailDate").innerHTML = firstEmailData[country_ISO].Date;
+        document.getElementById("ModalfirstEmailSubject").innerHTML = firstEmailData[country_ISO].Subject;
+        document.getElementById("ModalfirstEmailText").innerHTML = emailBody;
+
+    } else {
+        console.log("No email")
+
+        // set email related spans
+        document.getElementById("firstEmailFrom").innerHTML = "";
+        document.getElementById("firstEmailTo").innerHTML = "";
+        document.getElementById("firstEmailCC").innerHTML = "";
+        document.getElementById("firstEmailDate").innerHTML ="";
+        document.getElementById("firstEmailSubject").innerHTML ="";
+        document.getElementById("firstEmailText").innerHTML = "";
+        
+        //hide inner email 
+        document.getElementById('noEmail').innerHTML = "No connectivity email to display";
+        $('#noEmail').css('display', "block");
+        $('#emailInner').css('display', "none");
     }
 }
 

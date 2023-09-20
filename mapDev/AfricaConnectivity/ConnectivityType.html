@@ -81,6 +81,10 @@
                           </thead>
                           <tbody>
                             <tr>
+                              <td><label>First Email<span class="colon" style="display: none">:</span></label></td>
+                              <td style="text-align: center;"> <span id=""></span> <img id= "firstEmailButton" src="img/icons8-email-50.png" width="17" title="Display first known email content" style = "float: right;"></td>
+                            </tr>
+                            <tr>
                               <td><input type="checkbox" name="source" class="interactive" id="fido" onclick="setConnectivity()"></td>
                               <td><label>FIDO<span class="colon" style="display: none">:</span> </label></td>
                                 <td style="text-align: center;"><span id="fidoDate"></span></td>
@@ -93,7 +97,7 @@
                             <tr>
                               <td> <input type="checkbox" name="source" class="interactive" id="tcp" onclick="setConnectivity()" checked></td>
                               <td><label>TCP/IP<span class="colon" style="display: none">:</span> </label></td>
-                              <td style="text-align: center;"><span id="tcpDate"> </span></td>
+                              <td style="text-align: center;"><span id="tcpDate"> </span> <img id="tcpEmailButton" src="img/icons8-email-50.png" width="17" title="Display TCP/IP email content"></td>
                             </tr>  
                             <tr id="dnsTableRow">
                               <td><input style="display: flex; min-height: 2.2rem;" type="checkbox" name="DNS" class="interactive" id="DNS" onclick="setDNSSec()"></td>
@@ -109,7 +113,7 @@
                     <!-- First emails to each country -->
 
                     <section id="firstEmails" style="clear: both; padding-top: 5px;">
-                      <b>Initial TCP/IP connectivity email</b>
+                      <span id="emailDataHeader"><b>Email Data:</b></section></span>
                       <div id="emailBody">
                             <span id="noEmail">
                                 Click country for email and connectivity details
