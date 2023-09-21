@@ -3,6 +3,7 @@ const UUCP_color = '#86a5e3'
 const TCP_color = '#AAD58B'
 const FIDO_color = '#e38686'
 const region_color = '#BBB'
+const null_color = '#d3d3d3'
 const TU_color = '#96bbbb';
 const FT_color = '#d3c87e';
 const FU_color = '#b496b4';
@@ -137,11 +138,15 @@ const text_color = '#333'
     var connectivityStyle = new  carto.style.CartoCSS(`
         #tcp_ip[tcp_ip != null ]  {   
           polygon-fill:  ` + TCP_color + `;
-          polygon-opacity: 1.0;
-          // line-width: 1.5;
-          // line-color: #FFF;
+          polygon-opacity: 1;
           polygon-comp-op: color-burn;
         }
+        #other[tcp_ip = null ]  {   
+          polygon-fill: ` + null_color +`;
+          polygon-opacity: 1;
+          polygon-comp-op: color-burn;
+        }
+
     `);
 
     var borderStyle = new carto.style.CartoCSS(`
@@ -184,21 +189,27 @@ const text_color = '#333'
     const popup = L.popup({
         closeButon: false
     });
-           
+    
+
     labelLayer.on('featureClicked', function(featureEvent) {
         populateinfoPanel(featureEvent);
+        console.log('label layer clicked')
     });
 
     connectivityLayer.on('featureClicked', function(featureEvent) {
         populateinfoPanel(featureEvent);
         currentHoverFeature = "";
+        console.log('connectivity layer clicked')
     });
 
     var currentHoverFeature = "";
+
+
     connectivityLayer.on('featureOver', function(featureEvent) {
+                
         popup.setLatLng(featureEvent.latLng);
 //        console.log(featureEvent.data)
-        
+
         var fido_str = (featureEvent.data.fido == null ? "N/A" : featureEvent.data.fido);
         var fido_hover_style = (fido.checked ?  'style="background-color:'+FIDO_color +'"' :"");
 //        console.log(fido_hover_style)
@@ -253,8 +264,8 @@ const text_color = '#333'
             popup.setContent(popupContent);
             popup.setLatLng(featureEvent.latLng);
             if (!popup.isOpen()){ 
-              popup.openOn(map);
-            }     
+                popup.openOn(map);
+            } 
         }
     });
 
@@ -369,7 +380,7 @@ function clearEmailPanel(){
     document.getElementById("ModalfirstEmailText").innerHTML = "";
 
     // clear email data header
-    document.getElementById("emailDataHeader").innerHTML = "Email Data:";
+    document.getElementById("emailDataHeader").innerHTML = "Email Transcript:";
 }
     
 function clearSelection(){
@@ -749,6 +760,7 @@ function setFirstEmailPanel(country_ISO){
         // set SVG legend colors (depends on which combo of boxes are checked)
         if (document.querySelectorAll('input[name="source"]:checked').length > 0){
          if (document.querySelectorAll('input[name="source"]:checked').length == 1){
+            // Only FIDO
             if (document.getElementById("fido").checked == true){
                 d3.select("#Outline").style("outline", "#222")
                 d3.select("#UUCP-area").style("fill", "transparent")
@@ -763,11 +775,15 @@ function setFirstEmailPanel(country_ISO){
                 connectivityString = `#fido[fido != null ]  {   
                   polygon-fill:  ` + FIDO_color + `;
                   polygon-opacity: 1;
-//                   line-width: 1.5;
-//                  line-color: #FFF;
+                }
+                  #other[fido = null ]  {   
+                    polygon-fill:  `+ null_color + `;
+                    polygon-opacity: 1;
+                    polygon-comp-op: color-burn;
                 }`
                 //document.getElementById("legendImage").src='img/legend-F-01.svg'
             } else if (document.getElementById("uucp").checked == true) {
+                //Only UUCP
                 d3.select("#UUCP-area").style("fill", UUCP_color)
                 d3.select("#FIDO-area").style("fill", "transparent")
                 d3.select("#TCP-area").style("fill", "transparent")
@@ -780,17 +796,24 @@ function setFirstEmailPanel(country_ISO){
                 #uucp[uucp != null ]  {   
                   polygon-fill:  ` + UUCP_color + `;
                   polygon-opacity: 1;
-//                   line-width: 1.5;
-//                  line-color: #FFF;
-                  }`
+                  }
+                #other[uucp = null]{
+                  polygon-fill: ` + null_color + `;
+                  polygon-opacity: 1;
+                  polygon-comp-op: color-burn;
+                }`
                 //document.getElementById("legendImage").src='img/legend-U-01.svg'
             } else if (document.getElementById("tcp").checked == true){
+                // Only TCP
                 connectivityString = `
                 [tcp_ip != null ] #layer {   
                   polygon-fill:  ` + TCP_color + `;
                   polygon-opacity: 1;
-//                   line-width: 1.5;
-//                  line-color: #FFF;
+                }
+                #other[tcp_ip = null]{
+                  polygon-fill: ` + null_color + `;
+                  polygon-opacity: 1;
+                  polygon-comp-op: color-burn;
                 }`
                 
                 d3.select("#UUCP-area").style("fill", "transparent")
@@ -817,39 +840,32 @@ function setFirstEmailPanel(country_ISO){
              connectivityString = ` #all[fido != null][ tcp_ip != null][uucp != null ]{   
                   polygon-fill: `+ all_color +`;
                   polygon-opacity: 1;
-//                   line-width: 1.5;
-//                  line-color: #FFF;
-
                 }
             #uucp_tcp[fido = null][uucp != null][ tcp_ip != null]  {   
                   polygon-fill: ` + TU_color +`;
                   polygon-opacity: 1;
-//                   line-width: 1.5;
-//                  line-color: #FFF;
 
                 }
             #fido_tcp[fido != null][uucp = null][ tcp_ip != null]  {   
                   polygon-fill: ` + FT_color + `;
                   polygon-opacity: 1;
-//                   line-width: 1.5;
-//                  line-color: #FFF;
 
                 }
                 
             #tcp[tcp_ip != null ][fido = null][uucp = null ]{   
                   polygon-fill:  ` + TCP_color + `;
                   polygon-opacity: 1;
-//                   line-width: 1.5;
-//                  line-color: #FFF;
 
                 }
             #tcp[tcp_ip = null ][fido != null][uucp = null ]{   
                   polygon-fill:  ` + FIDO_color + `;
                   polygon-opacity: 1;
-//                   line-width: 1.5;
-//                  line-color: #FFF;
 
-                }`
+                }
+            #other[tcp_ip = null][fido = null][uucp = null]{
+                  polygon-fill: `+ null_color +`;
+                  polygon-opacity: 1;
+            }`
              // document.getElementById("legendImage").src='img/legend-01.svg'
          } else if(document.querySelectorAll('input[name="source"]:checked').length >1){
             // add cases for combos of two
@@ -857,7 +873,7 @@ function setFirstEmailPanel(country_ISO){
              // FIDO and TCP
              if (document.getElementById("fido").checked == true && document.getElementById("tcp").checked == true){
                 d3.select("#UUCP-area").style("fill", "transparent");
-                 d3.select("#UUCP-area").attr("title", "UUCP color");
+                d3.select("#UUCP-area").attr("title", "UUCP color");
                 d3.select("#FIDO-area").style("fill", FIDO_color);
                 d3.select("#TCP-area").style("fill", TCP_color);
                 d3.select("#TU-area").style("fill", "transparent");
@@ -867,24 +883,23 @@ function setFirstEmailPanel(country_ISO){
                 connectivityString += `#fido_tcp[fido != null][ tcp_ip != null]  {   
                   polygon-fill: `+ FT_color+` ;
                   polygon-opacity: 1;
-//                   line-width: 1.5;
-//                  line-color: #FFF;
 
                 }
                 #fido[fido != null][ tcp_ip = null]  {   
                   polygon-fill:  ` + FIDO_color + `;
                   polygon-opacity: 1;
-//                   line-width: 1.5;
-//                  line-color: #FFF;
 
                 }
                 #tcp[fido = null][ tcp_ip != null]  {   
                   polygon-fill:  ` + TCP_color + `;
                   polygon-opacity: 1;
-//                   line-width: 1.5;
-//                  line-color: #FFF;
 
-                }`
+                }
+                #other[fido = null][tcp_ip = null]{
+                  polygon-fill: ` + null_color + `;
+                  polygon-opacity: 1;
+                }
+                `
                 
                  document.getElementById("legendImage").src='img/legend-02.svg'
             } 
@@ -918,6 +933,10 @@ function setFirstEmailPanel(country_ISO){
 //                   line-width: 1.5;
 //                  line-color: #FFF;
 
+                }
+                #other[uucp = null][tcp_ip = null]{
+                  polygon-fill: `+ null_color +`;
+                  polygon-opacity: 1;
                 }`
 
             }  
@@ -951,7 +970,12 @@ function setFirstEmailPanel(country_ISO){
 //                      line-width: 1.5;
 //                      line-color: #FFF;
         
-                    }`
+                    }
+                    #other[uucp = null][fido = null]{
+                      polygon-fill: ` + null_color + `;
+                      polygon-opacity: 1;
+                    }
+                    `
 
                 }
                
