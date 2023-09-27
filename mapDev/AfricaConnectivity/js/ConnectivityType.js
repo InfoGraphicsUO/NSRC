@@ -526,6 +526,30 @@ function populateinfoPanel(featureEvent){
     }
 }
 
+
+// Function to toggle email icon display
+    function buttonToggle(){
+        var firstIcon = document.getElementById("firstEmailButton");
+        var tcpIcon = document.getElementById("tcpEmailButton");
+
+        const fidoCheckbox = document.getElementById('fido');
+        const uucpCheckbox = document.getElementById('uucp');
+        const tcpCheckbox = document.getElementById('tcp');
+
+        // check if email panal has text?
+        var emailPanel = document.getElementById("emailBody");
+
+        if ((fidoCheckbox.checked || uucpCheckbox.checked || tcpCheckbox.checked) && (emailPanel.innerText != "")){
+            firstIcon.style.display = "block";
+            tcpIcon.style.display = "block";
+        }
+        else{
+            firstIcon.style.display = "none";
+            tcpIcon.style.display = "none";
+        };
+    };
+
+
 // Function to update the email header text
 function updateEmailHeaderText(newText) {
     document.getElementById("emailDataHeader").textContent = newText;

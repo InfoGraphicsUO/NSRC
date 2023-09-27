@@ -82,22 +82,22 @@
                           <tbody>
                             <tr>
                               <td><label>First Email<span class="colon" style="display: none">:</span></label></td>
-                              <td style="text-align: center;"> <span id=""></span> <img id= "firstEmailButton" src="img/icons8-email-50.png" width="17" title="Display first known email content" style = "float: right;"></td>
+                              <td style="text-align: center;"> <span id=""></span> <img id= "firstEmailButton" src="img/icons8-email-50.png" width="17" title="Display first known email content" style="display: none"></td>
                             </tr>
                             <tr>
-                              <td><input type="checkbox" name="source" class="interactive" id="fido" onclick="setConnectivity()"></td>
+                              <td><input type="checkbox" name="source" class="interactive" id="fido" onclick="setConnectivity();buttonToggle()"></td>
                               <td><label>FIDO<span class="colon" style="display: none">:</span> </label></td>
                                 <td style="text-align: center;"><span id="fidoDate"></span></td>
                             </tr>
                             <tr>
-                              <td><input type="checkbox" name="source" class="interactive" id="uucp" onclick="setConnectivity()"></td>
+                              <td><input type="checkbox" name="source" class="interactive" id="uucp" onclick="setConnectivity();buttonToggle()"></td>
                               <td><label>UUCP<span class="colon" style="display: none">:</span></label></td>
                               <td style="text-align: center;"><span id="uucpDate"> </span></td>
                             </tr>
                             <tr>
-                              <td> <input type="checkbox" name="source" class="interactive" id="tcp" onclick="setConnectivity()" checked></td>
+                              <td> <input type="checkbox" name="source" class="interactive" id="tcp" onclick="setConnectivity();buttonToggle()" checked></td>
                               <td><label>TCP/IP<span class="colon" style="display: none">:</span> </label></td>
-                              <td style="text-align: center;"><span id="tcpDate"> </span> <img id="tcpEmailButton" src="img/icons8-email-50.png" width="17" title="Display TCP/IP email content"></td>
+                              <td style="text-align: center;"><span id="tcpDate"> </span> <img id="tcpEmailButton" src="img/icons8-email-50.png" width="17" title="Display TCP/IP email content" style="display: none"></td>
                             </tr>  
                             <tr id="dnsTableRow">
                               <td><input style="display: flex; min-height: 2.2rem;" type="checkbox" name="DNS" class="interactive" id="DNS" onclick="setDNSSec()"></td>
