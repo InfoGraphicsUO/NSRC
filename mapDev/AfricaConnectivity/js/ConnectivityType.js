@@ -193,13 +193,13 @@ const text_color = '#333'
 
     labelLayer.on('featureClicked', function(featureEvent) {
         populateinfoPanel(featureEvent);
-        console.log('label layer clicked')
+        // console.log('label layer clicked')
     });
 
     connectivityLayer.on('featureClicked', function(featureEvent) {
         populateinfoPanel(featureEvent);
         currentHoverFeature = "";
-        console.log('connectivity layer clicked')
+        // console.log('connectivity layer clicked')
     });
 
     var currentHoverFeature = "";
@@ -380,7 +380,10 @@ function clearEmailPanel(){
     document.getElementById("ModalfirstEmailText").innerHTML = "";
 
     // clear email data header
-    document.getElementById("emailDataHeader").innerHTML = "Email Transcript:";
+    document.getElementById("emailDataHeader").innerHTML = "Email transcript:";
+
+    // clear email icons
+    buttonToggle();
 }
     
 function clearSelection(){
@@ -451,6 +454,9 @@ function populateinfoPanel(featureEvent){
         var fido = (featureEvent.data.fido == null ? "N/A" : featureEvent.data.fido);
         var uucp = (featureEvent.data.uucp == null ? "N/A" : featureEvent.data.uucp);
         var tcp_ip = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
+        // testing for first email date
+        // var first = (featureEvent.data.uucp == null ? "N/A" : featureEvent.data.uucp);     
+
         var dns_sec = (featureEvent.data.dnssec);
         var country_ISO = featureEvent.data.iso_a2.toUpperCase();
           
@@ -498,6 +504,10 @@ function populateinfoPanel(featureEvent){
         document.getElementById("uucpDate").innerHTML =  uucp;
         document.getElementById("tcpDate").innerHTML = tcp_ip;
         
+        // testing adding first email date
+        // currently incorrect set at fido date, but displaying in correct format -> adding more data? Ex: Ghana FIDO date year at 1993, but clicking first email button icon displays 1992 in panel
+        document.getElementById("firstDate").innerHTML = fido;
+        
 
         // put circle around DNS value
         if (dns_sec == "TRUE"){
@@ -512,6 +522,9 @@ function populateinfoPanel(featureEvent){
         // set first email data if it exists
         clearEmailPanel();
         setEmailPanel(country_ISO);
+
+        // set email icons if data exists
+        buttonToggle();
 
         // email button functionality
         document.getElementById('tcpEmailButton').addEventListener('click', function() {
@@ -537,11 +550,13 @@ function populateinfoPanel(featureEvent){
         const tcpCheckbox = document.getElementById('tcp');
 
         // check if email panal has text?
-        var emailPanel = document.getElementById("emailBody");
+        var emailPanel = document.getElementById("firstEmailText");
 
-        if ((fidoCheckbox.checked || uucpCheckbox.checked || tcpCheckbox.checked) && (emailPanel.innerText != "")){
-            firstIcon.style.display = "block";
-            tcpIcon.style.display = "block";
+        // length of email panel is checked for chars so the email icon displays if there is an actual email, and does not display for the panal info of "no email" or "Click country for..."
+        if ((fidoCheckbox.checked || uucpCheckbox.checked || tcpCheckbox.checked) && emailPanel.innerHTML.trim().length > 60){
+            console.log(emailPanel.innerHTML.trim());
+            firstIcon.style.display = "inline";
+            tcpIcon.style.display = "inline";
         }
         else{
             firstIcon.style.display = "none";
@@ -559,6 +574,9 @@ function setEmailPanel(country_ISO){
     if (pingData[country_ISO] != undefined){
         $('#emailInner').css('display', "block");
         $('#noEmail').css('display', "none");
+
+        // console.log('setEmailPanal off')
+        buttonToggle();
 
     
         // get senders name and email
