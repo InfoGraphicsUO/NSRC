@@ -420,6 +420,7 @@ function clearSelection(){
     document.getElementById("fidoDate").innerHTML = "";
     document.getElementById("uucpDate").innerHTML = "";
     document.getElementById("tcpDate").innerHTML = "";
+    document.getElementById("firstDate").innerHTML = "";
                 
     // remove circle from DNS value
     document.getElementById("dnsValueT").style.border = "none";
@@ -451,11 +452,24 @@ function populateinfoPanel(featureEvent){
         currentClickCountryCode = featureEvent.data.iso_a2
         //console.log(featureEvent.data); // debug
 
+        
+        // Set date values
         var fido = (featureEvent.data.fido == null ? "N/A" : featureEvent.data.fido);
         var uucp = (featureEvent.data.uucp == null ? "N/A" : featureEvent.data.uucp);
         var tcp_ip = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
         // testing for first email date
-        // var first = (featureEvent.data.uucp == null ? "N/A" : featureEvent.data.uucp);     
+        var first = "TBD"
+        var tcp_ip = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
+        //"first" is currently a long string that needs to be formatted:
+        if (first != undefined){
+            first = firstEmailData[featureEvent.data.iso_a2].Date;
+//            console.log(first);
+            var firstDateObj = new Date(first);
+//            console.log(firstDateObj);
+            first = firstDateObj.toLocaleDateString("sv-SE")
+        }
+        
+        
 
         var dns_sec = (featureEvent.data.dnssec);
         var country_ISO = featureEvent.data.iso_a2.toUpperCase();
@@ -506,7 +520,7 @@ function populateinfoPanel(featureEvent){
         
         // testing adding first email date
         // currently incorrect set at fido date, but displaying in correct format -> adding more data? Ex: Ghana FIDO date year at 1993, but clicking first email button icon displays 1992 in panel
-        document.getElementById("firstDate").innerHTML = fido;
+        document.getElementById("firstDate").innerHTML = first;
         
 
         // put circle around DNS value
@@ -522,6 +536,7 @@ function populateinfoPanel(featureEvent){
         // set first email data if it exists
         clearEmailPanel();
         setEmailPanel(country_ISO);
+        //updateEmailHeaderText("Email: First TCP/IP ping");
 
         // set email icons if data exists
         buttonToggle();
@@ -549,12 +564,12 @@ function populateinfoPanel(featureEvent){
         const uucpCheckbox = document.getElementById('uucp');
         const tcpCheckbox = document.getElementById('tcp');
 
-        // check if email panal has text?
+        // check if email panel has text?
         var emailPanel = document.getElementById("firstEmailText");
 
         // length of email panel is checked for chars so the email icon displays if there is an actual email, and does not display for the panal info of "no email" or "Click country for..."
         if ((fidoCheckbox.checked || uucpCheckbox.checked || tcpCheckbox.checked) && emailPanel.innerHTML.trim().length > 60){
-            console.log(emailPanel.innerHTML.trim());
+            //console.log(emailPanel.innerHTML.trim());
             firstIcon.style.display = "inline";
             tcpIcon.style.display = "inline";
         }
@@ -577,12 +592,12 @@ function setEmailPanel(country_ISO){
 
         // console.log('setEmailPanal off')
         buttonToggle();
+        
 
-    
         // get senders name and email
         var emailFrom = emailContact[pingData[country_ISO].From_code].Name;
         emailFrom += " &lt;" + emailContact[pingData[country_ISO].From_code].Email +"&gt;"
-        
+    
 
         // get emailTo list, if not empty, and get contact name and email
         if (pingData[country_ISO].To_code != ""){
