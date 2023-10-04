@@ -428,15 +428,16 @@ function clearSelection(){
 
     clearEmailPanel()
 }
-    
+
+// Trigger function by clicking on a country
 function populateinfoPanel(featureEvent){
     // only set if entering a new country 
     if (currentClickFeature != featureEvent.data.country){
         // add "clear selection button"
         document.getElementById('clearButton').style.display='block'
-        document.getElementById('clearButton2').style.display='block'
+        // document.getElementById('clearButton2').style.display='block' // for mobile
 
-        // set click color
+        // set click color to country on the map
         var styleString = `
             #layer::outline[iso_a2 != '`+featureEvent.data.iso_a2+`' ]{   
                 line-color: #888; line-width: 1.5;
@@ -448,8 +449,8 @@ function populateinfoPanel(featureEvent){
            
            
         // map.closePopup(popup); 
-        currentClickFeature = featureEvent.data.country;
-        currentClickCountryCode = featureEvent.data.iso_a2
+        currentClickFeature = featureEvent.data.country; // get map data
+        currentClickCountryCode = featureEvent.data.iso_a2; // get map data
         //console.log(featureEvent.data); // debug
 
         
@@ -461,7 +462,7 @@ function populateinfoPanel(featureEvent){
         var first = "TBD"
         var tcp_ip = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
         //"first" is currently a long string that needs to be formatted:
-        if (first != undefined){
+        if (firstEmailData[featureEvent.data.iso_a2] != undefined){
             first = firstEmailData[featureEvent.data.iso_a2].Date;
 //            console.log(first);
             var firstDateObj = new Date(first);
