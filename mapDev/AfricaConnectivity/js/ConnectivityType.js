@@ -536,16 +536,12 @@ function populateinfoPanel(featureEvent){
 
 
         // set first email data if it exists
-        console.log("clearEmailPanel() in populateinfo")
         clearEmailPanel();
         setEmailPanel(country_ISO);
         //updateEmailHeaderText("Email: First TCP/IP ping");
 
         // set email icons if data exists
         buttonToggle();
-
-        // test sortRowsByDate()      
-        sortRowsByDate(featureEvent);
 
         console.log("Table elements after sorting:");
         console.log(document.getElementById('fido').closest('tbody'))
@@ -565,61 +561,6 @@ function populateinfoPanel(featureEvent){
     
     // Once the infoPanel is populated, sort the rows
     sortTableByDate()
-}
-
-// Function to sort FIDO, UUCP, TCP/IP, First Email, DNSSEC tables dynamically by date
-function sortRowsByDate(data) {
-  var firstObject = document.getElementById("firstDate").textContent
-  var firstTarget = firstObject.split('-')[0]
-
-
-  console.log("Table elements before sorting:");
-  console.log("fido row", document.getElementById('fido').closest('tr'));
-  console.log("uucp row",document.getElementById('uucp').closest('tr'));
-  console.log("tcp row",document.getElementById('tcp').closest('tr'));
-  console.log("firstDate row",document.getElementById('firstDate').closest('tr'));
-  console.log("dns row",document.getElementById('DNS').closest('tr'));
-  console.log("before creating table", data.data);
-
-  console.log("pre parseYear test data.fido =", data.data.fido)
-
-  // an array to hold the row elements along with their  date values
-  const table = [
-    console.log("still alive"),
-    {
-      row: document.getElementById('fido').closest('tr'),
-      date: parseInt(data.data.fido.split('-')[0]),
-    },
-    console.log("fido row date", parseInt(data.data.fido.split('-')[0])),
-    {
-      row: document.getElementById('uucp').closest('tr'),
-      date: parseInt(data.data.uucp.split('-')[0]),
-    },
-    console.log("uucp row date",  parseInt(data.data.uucp.split('-')[0])),
-    {
-      row: document.getElementById('tcp').closest('tr'),
-      date: parseInt(data.data.tcp_ip.split('-')[0]),
-    },
-    console.log("tcp row date", parseInt(data.data.tcp_ip.split('-')[0])),
-    {
-      // date as fido for testing
-      row: document.getElementById('firstDate').closest('tr'),
-      date: parseInt(firstTarget),
-    },
-    console.log("end of table constr")
-  ];
-  
-  // Sort the tables array by date in ascending order (oldest to most recent)
-  table.sort((a, b) => a.date - b.date);
-
-  // Remove the existing tables from the parent container
-  const parentContainer = document.getElementById('fido').closest('tbody');
-  parentContainer.innerHTML = '';
-
-  // Append the tables in the sorted order to the parent container
-  table.forEach((item) => {
-    parentContainer.appendChild(item.row);
-  });
 }
 
 
