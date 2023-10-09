@@ -79,26 +79,26 @@
                               <th colspan="2" style="text-align: center; padding-bottom: 15px;"><span id="infoPanel"><br><br></span></th>
                             </tr>
                           </thead>
-                          <tbody>
+                          <tbody id="connectivityTableBody">
                             <tr>
                               <td><input type="checkbox" name="source" class="interactive" id="fido" onclick="setConnectivity();buttonToggle()"></td>
                               <td><label>FIDO<span class="colon" style="display: none">:</span> </label></td>
-                                <td style="text-align: center;"><span id="fidoDate"></span></td>
+                                <td><span id="fidoDate" class="conDate"></span></td>
                             </tr>
                             <tr>
                               <td><input type="checkbox" name="source" class="interactive" id="uucp" onclick="setConnectivity();buttonToggle()"></td>
                               <td><label>UUCP<span class="colon" style="display: none">:</span></label></td>
-                              <td style="text-align: center;"><span id="uucpDate"> </span></td>
+                              <td><span id="uucpDate" class="conDate"> </span></td>
                             </tr>
                             <tr>
                               <td> <input type="checkbox" name="source" class="interactive" id="tcp" onclick="setConnectivity();buttonToggle()" checked></td>
                               <td><label>TCP/IP<span class="colon" style="display: none">:</span> </label></td>
-                              <td style="text-align: center;"><span id="tcpDate"> </span> <img id="tcpEmailButton" src="img/icons8-email-50.png" width="17" title="Display TCP/IP email content" style="display: none"></td>
+                              <td><span id="tcpDate" class="conDate"> </span> <img id="tcpEmailButton" src="img/icons8-email-50.png" width="17" title="Display TCP/IP email content" style="display: none"></td>
                             </tr>
                             <tr>
                               <td></td>
                               <td><label>First Email<span class="colon" style="display: none">:</span></label></td>
-                              <td style="text-align: center;"><span id="firstDate"> </span> <img id= "firstEmailButton" src="img/icons8-email-50.png" width="17" title="Display first known email content" style="display: none"></td>
+                              <td><span id="firstDate" class="conDate"> </span> <img id= "firstEmailButton" src="img/icons8-email-50.png" width="17" title="Display first known email content" style="display: none"></td>
                             </tr>
                             <tr id="dnsTableRow">
                               <td><input style="display: flex; min-height: 2.2rem;" type="checkbox" name="DNS" class="interactive" id="DNS" onclick="setDNSSec()"></td>

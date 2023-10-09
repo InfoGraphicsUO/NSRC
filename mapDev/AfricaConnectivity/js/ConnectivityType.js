@@ -21,9 +21,9 @@ const text_color = '#333'
           minZoom: 3,
           maxBounds: ([
               [43.0, 85.0],
-              [-36, -48]
+              [-45, -55]
           ])
-          }).setView([2.0, 28], 3.5);
+          }).setView([2, 10.5], 3.5);
       map.scrollWheelZoom.disable();
 
       // L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
@@ -246,15 +246,15 @@ const text_color = '#333'
                             </tr>
                             <tr>
                               <td><label>UUCP:<span class="colon" style="display: none">:</span></label></td>
-                              <td style="text-align: center;"><span id="uucpDate"`+uucp_hover_style+`>`+uucp_str+`</span></td>
+                             <td><span id="uucpDate"`+uucp_hover_style+`>`+uucp_str+`</span></td>
                             </tr>
                             <tr>
                               <td><label>TCP/IP:<span class="colon" style="display: none">:</span> </label></td>
-                              <td style="text-align: center;"><span id="tcpDate"`+tcp_hover_style+`>`+tcp_ip_str+`</span></td>
+                             <td><span id="tcpDate"`+tcp_hover_style+`>`+tcp_ip_str+`</span></td>
                             </tr>  
                             <tr>
                               <td><label>DNSSEC:</label></td>
-                              <td style="text-align: center;">`+dns_sec_str+`</td>
+                             <td>`+dns_sec_str+`</td>
                             </tr>
                           </tbody>
                           </table>`
@@ -416,7 +416,7 @@ function clearSelection(){
     $('#tcpDate').css('padding', '0px');
     $('#uucpDate').css('background-color', "transparent");
     $('#uucpDate').css('padding', '0px');
-
+    
     document.getElementById("fidoDate").innerHTML = "";
     document.getElementById("uucpDate").innerHTML = "";
     document.getElementById("tcpDate").innerHTML = "";
@@ -454,11 +454,11 @@ function populateinfoPanel(featureEvent){
         //console.log(featureEvent.data); // debug
 
         
-        // Set date values
+        // Set connectivity date values from map data
         var fido = (featureEvent.data.fido == null ? "N/A" : featureEvent.data.fido);
         var uucp = (featureEvent.data.uucp == null ? "N/A" : featureEvent.data.uucp);
         var tcp_ip = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
-        // testing for first email date
+        // testing for first email date from email JSON data
         var first = "TBD"
         var tcp_ip = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
         //"first" is currently a long string that needs to be formatted:
@@ -469,8 +469,7 @@ function populateinfoPanel(featureEvent){
 //            console.log(firstDateObj);
             first = firstDateObj.toLocaleDateString("sv-SE")
         }
-        
-        
+
 
         var dns_sec = (featureEvent.data.dnssec);
         var country_ISO = featureEvent.data.iso_a2.toUpperCase();
@@ -490,7 +489,7 @@ function populateinfoPanel(featureEvent){
         } else {
             $('#fidoDate').css('color', "#5d6468");
             $('#fidoDate').css('background-color', "transparent");
-            $('#fidoDate').css('padding', '0px');
+            $('#fidoDate').css('padding', '0px 5px');
         }
         
         if (document.getElementById("tcp").checked) {
@@ -500,7 +499,7 @@ function populateinfoPanel(featureEvent){
         } else {
             $('#tcpDate').css('color', "#5d6468");
             $('#tcpDate').css('background-color', "transparent");
-            $('#tcpDate').css('padding', '0px');
+            $('#tcpDate').css('padding', '0px 5px');
         }
 
         if (document.getElementById("uucp").checked) {
@@ -510,7 +509,7 @@ function populateinfoPanel(featureEvent){
         } else {
             $('#uucpDate').css('color', "#5d6468");
             $('#uucpDate').css('background-color', "transparent");
-            $('#uucpDate').css('padding', '0px');
+            $('#uucpDate').css('padding', '0px 5px');
         }   
         
         
@@ -520,7 +519,6 @@ function populateinfoPanel(featureEvent){
         document.getElementById("tcpDate").innerHTML = tcp_ip;
         
         // testing adding first email date
-        // currently incorrect set at fido date, but displaying in correct format -> adding more data? Ex: Ghana FIDO date year at 1993, but clicking first email button icon displays 1992 in panel
         document.getElementById("firstDate").innerHTML = first;
         
 
@@ -553,11 +551,14 @@ function populateinfoPanel(featureEvent){
             updateEmailHeaderText("Email: First known message");
         });
     }
+    
+    // Once the infoPanel is populated, sort the rows
+    sortTableByDate()
 }
 
 
 // Function to toggle email icon display
-    function buttonToggle(){
+function buttonToggle(){
         var firstIcon = document.getElementById("firstEmailButton");
         var tcpIcon = document.getElementById("tcpEmailButton");
 
@@ -1151,3 +1152,21 @@ function setClickFunctions(){
     })
 }
 
+
+function sortTableByDate(){
+    const tbody = $('#connectivityTableBody');
+    const rows = tbody.find('tr').sort(function(a, b) {
+        let ap = $(a).find('.conDate');
+        let bp = $(b).find('.conDate');
+        
+        // if inner HTML exists (length > 0) 
+        if (ap.length && bp.length) {
+//            console.log (ap[0].innerHTML)
+//            console.log (bp[0].innerHTML)
+            return ap[0].innerHTML > bp[0].innerHTML ? 1 : -1;
+        }
+    });
+    
+    // add the sorted rows
+    tbody.append(rows);
+}

@@ -188,7 +188,7 @@ input:checked + .slider:before {
 /*  margin-right: 20px;*/
     flex: 1;
     max-height: 100%;
-    max-width: 28%;
+    max-width: 32%;
 }
 
 .flex-child:second-child{
