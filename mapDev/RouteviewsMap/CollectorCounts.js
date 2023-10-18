@@ -208,7 +208,7 @@ function success1(data) {
 // the list action
 $("#collectorList").on('change', function(){
     console.log("redraw");
-    var selVal = $("#collectorList").val();
+    var selVal = $("#collectorList").val(); // selector value
     if (seriesOptions[selVal]!=undefined){
         collcterChart.series[0].update({name:seriesOptions[selVal][0]["name"]});
         collcterChart.series[0].setData(seriesOptions[selVal][0]["data"]);

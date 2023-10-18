@@ -1563,17 +1563,20 @@ var calEndDate = null;
 function buildTimeQuery() {
 	var sql = "";
 	if (calStartDate != null && calEndDate != null) {
-		var thisStartDate = "DATE'" + calStartDate + "'";
+		var thisStartDate = "DATE'" + calStartDate + "'"; // calendar picker start date
 		console.log(thisStartDate);
-		var thisEndDate = "DATE'" + calEndDate + "'";
-		var sql = " TO_DATE(installed,'YYYY-MM-DD') >" + thisStartDate + " AND TO_DATE(installed,'YYYY-MM-DD') < " + thisEndDate;
+		var thisEndDate = "DATE'" + calEndDate + "'"; // calendar picker end date
+//		var sql = " TO_DATE(installed,'YYYY-MM-DD') >" + thisStartDate + " AND TO_DATE(installed,'YYYY-MM-DD') < " + thisEndDate; // if carto is reading date as a string
+		var sql = " installed >" + thisStartDate + " AND installed < " + thisEndDate; // if carto is reading date as a "date"
 		activityDataset.setQuery(sqlActivities);
 	} else if (calStartDate != null) {
 		var thisStartDate = "DATE'" + calStartDate + "'";
-		var sql = " TO_DATE(installed,'YYYY-MM-DD') >" + thisStartDate;
+//		var sql = " TO_DATE(installed,'YYYY-MM-DD') >" + thisStartDate; // if carto is reading date as a string
+		var sql = " installed >" + thisStartDate;  // if carto is reading date as a "date"
 	} else if (calEndDate != null) {
 		var thisEndDate = "DATE'" + calEndDate + "'";
-		var sql = " TO_DATE(installed,'YYYY-MM-DD') <" + thisEndDate;
+//		var sql = " TO_DATE(installed,'YYYY-MM-DD') <" + thisEndDate; // if carto is reading date as a string
+		var sql = " installed <" + thisEndDate;  // if carto is reading date as a "date"
 	}
 	// run the query
 	return sql;
