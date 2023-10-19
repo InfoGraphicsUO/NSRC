@@ -90,8 +90,59 @@ function createChart() {
 
 function success(data) {
 //  console.log("loaded")
-    var name = this.url.match(/(afrinicv4|afrinicv6|apnicv4|apnicv6|arinv4|arinv6|lacnicv4|lacnicv6|ripev4|ripev6|other)/)[0].toUpperCase();
-  var i = names.indexOf(name);
+ var name='';
+ console.log(this.url)
+
+ switch (this.url) {
+  case 'https://drive.google.com/uc?export=download&id=1TG_qZPZkAEPWnH2ICK3D0DIbsh08Ef0h':
+    name = "afrinicv4".toUpperCase();
+    i = 0;
+    break;
+  case 'https://drive.google.com/uc?export=download&id=1QMIIDxpf93L2UdlLZXvx48cPnoVK0VvI':
+    name = 'afrinicv6'.toUpperCase();
+    i = 1;
+    break;
+  case 'https://drive.google.com/uc?export=download&id=1GfdojCY3RMRrAl8yl8jzmnKt7y2eVClk':
+    name = 'apnicv4'.toUpperCase();
+    i = 2;
+    break;
+  case 'https://drive.google.com/uc?export=download&id=1YUy3jJs2ejs8WZARF2grWzLCv_oS6X13':
+    name = 'apnicv6'.toUpperCase();
+    i = 3;
+    break;
+  case 'https://drive.google.com/uc?export=download&id=1zTIZvtp4AInEjMW4WghvYYe4Z8APnR52':
+    name = 'arinv4'.toUpperCase();
+    i = 4;
+    break;
+  case 'https://drive.google.com/uc?export=download&id=13y_u7Q8gQB1FDmv0xeMezropopIjDzmT':
+    name = 'arinv6'.toUpperCase();
+    i = 5;
+    break;
+  case 'https://drive.google.com/uc?export=download&id=10pBecANm3d01neHkzjmB3rV-d1nylI0e':
+    name = 'lacnicv4'.toUpperCase();
+    i = 6;
+    break;
+  case 'https://drive.google.com/uc?export=download&id=1Fq-CnHNZkCgr_A6UiJdBygxm2wolbXB2':
+    name = 'lacnicv6'.toUpperCase();
+    i = 7
+    break;
+  case 'https://drive.google.com/uc?export=download&id=1aLDsz3MtVJ1Qkb9sVMVCl4rHKK_-7rTj':
+    name = 'ripev4'.toUpperCase();
+    i = 8;
+    break;
+  case 'https://drive.google.com/uc?export=download&id=1Dn6S1lyfAu5MoHyTsKM8esOeqdbNWx81':
+    name = 'ripev6'.toUpperCase();
+    i = 9;
+    break;
+  case 'https://drive.google.com/uc?export=download&id=1t2HgOprXckPyIpQNq4x9GzjMZIAdk-Nm':
+    name = 'other'.toUpperCase();
+    i = 10;
+    break;
+  default:
+    name = this.url.match(/(afrinicv4|afrinicv6|apnicv4|apnicv6|arinv4|arinv6|lacnicv4|lacnicv6|ripev4|ripev6|other)/)[0].toUpperCase();
+    var i = names.indexOf(name);
+ }
+ 
   seriesOptions[i] = {
     name: name,
     data: data
@@ -116,48 +167,57 @@ else { devPath = "https://pages.uoregon.edu/infographics/NSRC/RouteviewsMap/"} /
 
 console.log (window.location.href)
 
-//console.log("1!")
+console.log("1!")
 Highcharts.getJSON(
-  devPath+'data/afrinicv4-c.json',
+  //devPath+'data/afrinicv4-c.json',
+  'https://drive.google.com/uc?export=download&id=1TG_qZPZkAEPWnH2ICK3D0DIbsh08Ef0h',
   success
 );
-Highcharts.getJSON(
-  devPath+'data/afrinicv6-c.json',
+console.log("2!")
+
+ Highcharts.getJSON(
+  'https://drive.google.com/uc?export=download&id=1QMIIDxpf93L2UdlLZXvx48cPnoVK0VvI',
   success
 );
-Highcharts.getJSON(
-  devPath+'data/apnicv4-c.json',
-  success
-);
-Highcharts.getJSON(
-  devPath+'data/apnicv6-c.json',
-  success
-);
-Highcharts.getJSON(
-  devPath+'data/arinv4-c.json',
-  success
-);
-Highcharts.getJSON(
-  devPath+'data/arinv6-c.json',
-  success
-);
-Highcharts.getJSON(
-  devPath+'data/ripev4-c.json',
-  success
-);
-Highcharts.getJSON(
-  devPath+'data/ripev6-c.json',
-  success
-);
-Highcharts.getJSON(
-  devPath+'data/lacnicv4-c.json',
-  success
-);
-Highcharts.getJSON(
-  devPath+'data/lacnicv6-c.json',
-  success
-);
-Highcharts.getJSON(
-  devPath+'data/other-c.json',
-  success
-);
+console.log("3!")
+
+// Highcharts.getJSON(
+//   'https://drive.google.com/uc?export=download&id=1GfdojCY3RMRrAl8yl8jzmnKt7y2eVClk',
+//   success
+// );
+// console.log("4!")
+
+// Highcharts.getJSON(
+//   'https://drive.google.com/uc?export=download&id=1YUy3jJs2ejs8WZARF2grWzLCv_oS6X13',
+//   success
+// );
+// console.log("1!")
+
+// Highcharts.getJSON(
+//   'https://drive.google.com/uc?export=download&id=1zTIZvtp4AInEjMW4WghvYYe4Z8APnR52',
+//   success
+// );
+// Highcharts.getJSON(
+//   'https://drive.google.com/uc?export=download&id=13y_u7Q8gQB1FDmv0xeMezropopIjDzmT',
+//   success
+// );
+// Highcharts.getJSON(
+//   'https://drive.google.com/uc?export=download&id=10pBecANm3d01neHkzjmB3rV-d1nylI0e',
+//   success
+// );
+// Highcharts.getJSON(
+//   'https://drive.google.com/uc?export=download&id=1Fq-CnHNZkCgr_A6UiJdBygxm2wolbXB2',
+//   success
+// );
+// Highcharts.getJSON(
+//   'https://drive.google.com/uc?export=download&id=1aLDsz3MtVJ1Qkb9sVMVCl4rHKK_-7rTj',
+//   success
+// );
+// Highcharts.getJSON(
+//   'https://drive.google.com/uc?export=download&id=1Dn6S1lyfAu5MoHyTsKM8esOeqdbNWx81',
+//   success
+// );
+// Highcharts.getJSON(
+//   'https://drive.google.com/uc?export=download&id=1t2HgOprXckPyIpQNq4x9GzjMZIAdk-Nm',
+//   success
+// );
