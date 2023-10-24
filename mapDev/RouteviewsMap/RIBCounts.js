@@ -206,14 +206,48 @@ function success1(data) {
 //  }
 }
 
+var GDriveIDs =
+  {
+    "1": {
+      "GDriveID_IPV4_PeerCount": "1HSOix5MZcuQccFmtrBecyCv_YmeaPxAT",
+      "GDriveID_IPV6_Peercount": "1-SWd_-l6cv4xHNBrzsp8zjVaIk6nDevz",
+      "GDriveID_IPV4_RIBCount": "1sIauUqzb1T9MrEhqg7eWGTm-Tz2cQ6kj",
+      "GDriveID_IPV6_RIBCount": "1YLkHwIkW5Tp4zvexquyBPhKg3UOyFyQp",
+    },
+    "2": {
+      "GDriveID_IPV4_PeerCount": "1Gs_MrFHl_kSB9qly0xMEAaPjyrrpwqgS",
+      "GDriveID_IPV6_Peercount": "192OpBzUTJ7S0H8V7GJPhOSuXw8TgxS4k",
+      "GDriveID_IPV4_RIBCount": "1VvjnNhWW-UFQYTA-MpIYZhKDv0jyzKEA",
+      "GDriveID_IPV6_RIBCount": "1qd3XcA3F-WUMhBl5WkC7rhz26iLyQ7Af"
+    },
+    "3": {
+      "GDriveID_IPV4_PeerCount": "1bWAkPOLVzkr0rHqqld8Zv7XhvUsPsiVt",
+      "GDriveID_IPV6_Peercount": "1QswenL1UcVK6uJAP_kJo5CDJQMfqKHNu",
+      "GDriveID_IPV4_RIBCount": "15RhpeJJE8bMxPXkJi7S1VAW3YjMufeog",
+      "GDriveID_IPV6_RIBCount": "1U87MwKSfELfASH9UW8ofqZiwSmrI7sE9"
+    }
+  }
 
 // the list action
 $("#collectorList").on('change', function(){
-    console.log("redraw");
+    console.log("redraw1");
     //alert('f')
-    var selVal = $("#collectorList").val();
-    var selLabel = $("#collectorList :selected").text().trim();
+    var selVal = $("#collectorList").val(); // value from picker e.g. 2
+    var selLabel = $("#collectorList :selected").text().trim(); // label from picker e.g. "Chile"
     
+    // load data from google drive here
+    console.log("Big Data:", GDriveIDs[selVal])
+
+    var ipv4StrT = 'https://drive.google.com/uc?export=download&id='+GDriveIDs[selVal]["GDriveID_IPV4_RIBCount"];
+    var ipv6StrT = 'https://drive.google.com/uc?export=download&id='+GDriveIDs[selVal]["GDriveID_IPV6_RIBCount"];
+
+    console.log("testing ipv4", ipv4StrT)
+    console.log("testing ipv6", ipv6StrT)
+    
+    Highcharts.getJSON(ipv6StrT,success);
+    Highcharts.getJSON(ipv4StrT,success);
+    // end load data
+
     if (seriesOptions[selVal]!=undefined){
         collcterChart.series[0].update({name:seriesOptions[selVal][0]["name"]});
         collcterChart.series[0].setData(seriesOptions[selVal][0]["data"]);
@@ -224,23 +258,23 @@ $("#collectorList").on('change', function(){
         alert("Data for selected collector not available.")
     }
     collcterChart.redraw();
-    console.log("redraw");
+    console.log("redraw2");
        
-    parent.runLayerQuery(selLabel) // trigger search on map
+    parent.runLayerQuery(selLabel) // trigger search on map - currently causes CORS error. TO FIX.
     parent.document.getElementById("keyword").value = selLabel; // set parent search value in search box
     
 });
 
-// ** Load data ** //
-    for (var i = 0; i < inputList.length; i++) {
-        if (skipList.includes(i)) continue; // skip values in the skiplist (e.g. no collector 31)
-        var ipv4Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv4_rib_count-c.json';
-        var ipv6Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv6_rib_count-c.json';
+// ** Load data ** //  suggest don't load in advance
+    // for (var i = 0; i < inputList.length; i++) {
+    //     if (skipList.includes(i)) continue; // skip values in the skiplist (e.g. no collector 31)
+    //     var ipv4Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv4_rib_count-c.json';
+    //     var ipv6Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv6_rib_count-c.json';
         
-        Highcharts.getJSON(ipv6Str,success);
-        Highcharts.getJSON(ipv4Str,success);
+    //     Highcharts.getJSON(ipv6Str,success);
+    //     Highcharts.getJSON(ipv4Str,success);
         
-    }
+    // }
 
 //Script info select button
 function selectInfo(){

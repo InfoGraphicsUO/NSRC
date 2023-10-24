@@ -167,57 +167,49 @@ else { devPath = "https://pages.uoregon.edu/infographics/NSRC/RouteviewsMap/"} /
 
 console.log (window.location.href)
 
-console.log("1!")
+// load graph data onto chart.
 Highcharts.getJSON(
   //devPath+'data/afrinicv4-c.json',
   'https://drive.google.com/uc?export=download&id=1TG_qZPZkAEPWnH2ICK3D0DIbsh08Ef0h',
   success
 );
-console.log("2!")
-
- Highcharts.getJSON(
+Highcharts.getJSON(
   'https://drive.google.com/uc?export=download&id=1QMIIDxpf93L2UdlLZXvx48cPnoVK0VvI',
   success
 );
-console.log("3!")
-
-// Highcharts.getJSON(
-//   'https://drive.google.com/uc?export=download&id=1GfdojCY3RMRrAl8yl8jzmnKt7y2eVClk',
-//   success
-// );
-// console.log("4!")
-
-// Highcharts.getJSON(
-//   'https://drive.google.com/uc?export=download&id=1YUy3jJs2ejs8WZARF2grWzLCv_oS6X13',
-//   success
-// );
-// console.log("1!")
-
-// Highcharts.getJSON(
-//   'https://drive.google.com/uc?export=download&id=1zTIZvtp4AInEjMW4WghvYYe4Z8APnR52',
-//   success
-// );
-// Highcharts.getJSON(
-//   'https://drive.google.com/uc?export=download&id=13y_u7Q8gQB1FDmv0xeMezropopIjDzmT',
-//   success
-// );
-// Highcharts.getJSON(
-//   'https://drive.google.com/uc?export=download&id=10pBecANm3d01neHkzjmB3rV-d1nylI0e',
-//   success
-// );
-// Highcharts.getJSON(
-//   'https://drive.google.com/uc?export=download&id=1Fq-CnHNZkCgr_A6UiJdBygxm2wolbXB2',
-//   success
-// );
-// Highcharts.getJSON(
-//   'https://drive.google.com/uc?export=download&id=1aLDsz3MtVJ1Qkb9sVMVCl4rHKK_-7rTj',
-//   success
-// );
-// Highcharts.getJSON(
-//   'https://drive.google.com/uc?export=download&id=1Dn6S1lyfAu5MoHyTsKM8esOeqdbNWx81',
-//   success
-// );
-// Highcharts.getJSON(
-//   'https://drive.google.com/uc?export=download&id=1t2HgOprXckPyIpQNq4x9GzjMZIAdk-Nm',
-//   success
-// );
+Highcharts.getJSON(
+  'https://drive.google.com/uc?export=download&id=1GfdojCY3RMRrAl8yl8jzmnKt7y2eVClk',
+  success
+);
+Highcharts.getJSON(
+  'https://drive.google.com/uc?export=download&id=1YUy3jJs2ejs8WZARF2grWzLCv_oS6X13',
+  success
+);
+Highcharts.getJSON(
+  'https://drive.google.com/uc?export=download&id=1zTIZvtp4AInEjMW4WghvYYe4Z8APnR52',
+  success
+);
+Highcharts.getJSON(
+  'https://drive.google.com/uc?export=download&id=13y_u7Q8gQB1FDmv0xeMezropopIjDzmT',
+  success
+);
+Highcharts.getJSON(
+  'https://drive.google.com/uc?export=download&id=10pBecANm3d01neHkzjmB3rV-d1nylI0e',
+  success
+);
+Highcharts.getJSON(
+  'https://drive.google.com/uc?export=download&id=1Fq-CnHNZkCgr_A6UiJdBygxm2wolbXB2',
+  success
+);
+Highcharts.getJSON(
+  'https://drive.google.com/uc?export=download&id=1aLDsz3MtVJ1Qkb9sVMVCl4rHKK_-7rTj',
+  success
+);
+Highcharts.getJSON(
+  'https://drive.google.com/uc?export=download&id=1Dn6S1lyfAu5MoHyTsKM8esOeqdbNWx81',
+  success
+);
+Highcharts.getJSON(
+  'https://drive.google.com/uc?export=download&id=1t2HgOprXckPyIpQNq4x9GzjMZIAdk-Nm',
+  success
+);
