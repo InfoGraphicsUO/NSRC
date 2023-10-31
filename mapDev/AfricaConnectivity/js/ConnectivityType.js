@@ -577,7 +577,7 @@ function buttonToggle(){
         var emailPanel = document.getElementById("firstEmailText");
 
         // length of email panel is checked for chars so the email icon displays if there is an actual email, and does not display for the panal info of "no email" or "Click country for..."
-        if ((fidoCheckbox.checked || uucpCheckbox.checked || tcpCheckbox.checked) && emailPanel.innerHTML.trim().length > 60){
+        if ((fidoCheckbox.checked || uucpCheckbox.checked || tcpCheckbox.checked)){
             //console.log(emailPanel.innerHTML.trim());
             firstIcon.style.display = "inline";
             tcpIcon.style.display = "inline";
