@@ -573,17 +573,32 @@ function buttonToggle(country_ISO){
         const fidoCheckbox = document.getElementById('fido');
         const uucpCheckbox = document.getElementById('uucp');
         const tcpCheckbox = document.getElementById('tcp');
-        // check if email panel has text?
-        var emailPanel = document.getElementById("firstEmailText");
         // console.log("emailPanel trim =", emailPanel);
+        var emailPanel = document.getElementById("firstEmailText")
         // console.log("country iso", country_ISO)
         // console.log("Button toggle PRE CONDITIONAL")
         // length of email panel is checked for chars so the email icon displays if there is an actual email, and does not display for the panal info of "no email" or "Click country for..."
-        if ( (fidoCheckbox.checked || uucpCheckbox.checked || tcpCheckbox.checked) && (emailPanel.innerHTML.trim().length > 20 || emailBodyData[country_ISO].text.length > 10) ){
-            // console.log(emailPanel.innerHTML.trim());
-            // console.log("BUTTON ON")
+        if (( fidoCheckbox.checked || uucpCheckbox.checked || tcpCheckbox.checked) && (emailPanel.innerHTML.trim().length > 20 || emailBodyData[country_ISO].text.length > 10)){
             firstIcon.style.display = "inline";
             tcpIcon.style.display = "inline";
+
+            // console.log(emailPanel.innerHTML.trim());
+            // console.log("BUTTON ON")
+            // if(emailPanel.innerHTML.trim().length > 10 && emailBodyData[country_ISO].text.length > 10){
+            //     console.log("tcp and first data")
+            //     firstIcon.style.display = "inline";
+            //     tcpIcon.style.display = "inline";
+            // }
+            // else if(tcpBodyData[country_ISO].text.length == null && emailBodyData[country_ISO].text.length > 10){
+            //     console.log("just first data")
+            //     tcpIcon.style.display = "none"
+            //     firstIcon.style.display = "inline";
+            // }
+            // else if(tcpBodyData[country_ISO].text.length > 10 && emailBodyData[country_ISO].text.length == null){
+            //     console.log("just tcp data")
+            //     tcpIcon.style.display = "inline"
+            //     firstIcon.style.display = "none";
+            // }
         }
         else{
             // console.log("BUTTON OFF")
