@@ -435,7 +435,6 @@ function clearSelection(){
 
 // Trigger function by clicking on a country
 function populateinfoPanel(featureEvent){
-    console.log("YEAHHHHHH")
 
     // only set if entering a new country 
     if (currentClickFeature != featureEvent.data.country){
@@ -546,6 +545,7 @@ function populateinfoPanel(featureEvent){
         // set email icons if data exists
         buttonToggle(country_ISO);
 
+
         // console.log("Table elements after sorting:");
         // console.log(document.getElementById('fido').closest('tbody'))
       
@@ -577,13 +577,19 @@ function buttonToggle(country_ISO){
         var emailPanel = document.getElementById("firstEmailText")
         // console.log("country iso", country_ISO)
         // console.log("Button toggle PRE CONDITIONAL")
+
         // length of email panel is checked for chars so the email icon displays if there is an actual email, and does not display for the panal info of "no email" or "Click country for..."
         if (( fidoCheckbox.checked || uucpCheckbox.checked || tcpCheckbox.checked) && (emailPanel.innerHTML.trim().length > 20 || emailBodyData[country_ISO].text.length > 10)){
             firstIcon.style.display = "inline";
             tcpIcon.style.display = "inline";
 
             // console.log(emailPanel.innerHTML.trim());
-            // console.log("BUTTON ON")
+            console.log("BUTTON ON")
+            if(emailPanel.innerHTML === "" && emailBodyData[country_ISO].text.length > 10){
+                console.log("hit")
+                firstIcon.style.display = "inline";
+                tcpIcon.style.display = "none";
+            }
             // if(emailPanel.innerHTML.trim().length > 10 && emailBodyData[country_ISO].text.length > 10){
             //     console.log("tcp and first data")
             //     firstIcon.style.display = "inline";
@@ -614,6 +620,9 @@ function secondButtonToggle(){
     const fidoCheckbox = document.getElementById('fido');
     const uucpCheckbox = document.getElementById('uucp');
     const tcpCheckbox = document.getElementById('tcp');
+
+    console.log("SECOND button toggle")
+
     if (fidoCheckbox.checked || uucpCheckbox.checked || tcpCheckbox.checked){
         firstIcon.style.display = "inline";
         tcpIcon.style.display = "inline";
