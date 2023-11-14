@@ -387,6 +387,9 @@ function clearEmailPanel(){
     document.getElementById("firstEmailButton").style.display = "none"
     document.getElementById("tcpEmailButton").style.display = "none"
 
+    // clear hidden html code
+    document.getElementById("countryCode").innerHTML = ""
+
 }
     
 function clearSelection(){
@@ -545,7 +548,6 @@ function populateinfoPanel(featureEvent){
         // set email icons if data exists
         buttonToggle(country_ISO);
 
-
         // console.log("Table elements after sorting:");
         // console.log(document.getElementById('fido').closest('tbody'))
       
@@ -559,6 +561,11 @@ function populateinfoPanel(featureEvent){
             setFirstEmailPanel(country_ISO);
             updateEmailHeaderText("Email: First known message");
         });
+
+        // Hidden html element of country code
+        document.getElementById("countryCode").innerHTML = country_ISO
+        document.getElementById("countryCode").style.display = "none"
+
     }
     
     // Once the infoPanel is populated, sort the rows
@@ -573,44 +580,29 @@ function buttonToggle(country_ISO){
         const fidoCheckbox = document.getElementById('fido');
         const uucpCheckbox = document.getElementById('uucp');
         const tcpCheckbox = document.getElementById('tcp');
-        // console.log("emailPanel trim =", emailPanel);
         var emailPanel = document.getElementById("firstEmailText")
-        // console.log("country iso", country_ISO)
+        // console.log("(first toggle) emailPanel =", emailPanel.innerHTML)
+        console.log("(first toggle) country iso = "+country_ISO)
         // console.log("Button toggle PRE CONDITIONAL")
 
         // length of email panel is checked for chars so the email icon displays if there is an actual email, and does not display for the panal info of "no email" or "Click country for..."
-        if (( fidoCheckbox.checked || uucpCheckbox.checked || tcpCheckbox.checked) && (emailPanel.innerHTML.trim().length > 20 || emailBodyData[country_ISO].text.length > 10)){
-            firstIcon.style.display = "inline";
-            tcpIcon.style.display = "inline";
-
+        if (( fidoCheckbox.checked || uucpCheckbox.checked || tcpCheckbox.checked) ){
+            // firstIcon.style.display = "inline";
+            // tcpIcon.style.display = "inline";
             // console.log(emailPanel.innerHTML.trim());
-            console.log("BUTTON ON")
-            if(emailPanel.innerHTML === "" && emailBodyData[country_ISO].text.length > 10){
+            console.log("BUTTON TIME (first toggle)")
+            // country has ONLY first email data
+            if((emailPanel.innerHTML === "" || emailPanel.innerHTML === "Email body") && emailBodyData[country_ISO].text.length > 10){
                 console.log("hit")
-                firstIcon.style.display = "inline";
                 tcpIcon.style.display = "none";
+                firstIcon.style.display = "inline"
             }
-            // if(emailPanel.innerHTML.trim().length > 10 && emailBodyData[country_ISO].text.length > 10){
-            //     console.log("tcp and first data")
-            //     firstIcon.style.display = "inline";
-            //     tcpIcon.style.display = "inline";
-            // }
-            // else if(tcpBodyData[country_ISO].text.length == null && emailBodyData[country_ISO].text.length > 10){
-            //     console.log("just first data")
-            //     tcpIcon.style.display = "none"
-            //     firstIcon.style.display = "inline";
-            // }
-            // else if(tcpBodyData[country_ISO].text.length > 10 && emailBodyData[country_ISO].text.length == null){
-            //     console.log("just tcp data")
-            //     tcpIcon.style.display = "inline"
-            //     firstIcon.style.display = "none";
-            // }
+            // country has both tcp and first email data
+            else{
+                tcpIcon.style.display = "inline"
+                firstIcon.style.display = "inline"
+            }
         }
-        else{
-            // console.log("BUTTON OFF")
-            firstIcon.style.display = "none";
-            tcpIcon.style.display = "none";
-        };
     };
 
 // Function specifically for html button toggle
@@ -620,14 +612,14 @@ function secondButtonToggle(){
     const fidoCheckbox = document.getElementById('fido');
     const uucpCheckbox = document.getElementById('uucp');
     const tcpCheckbox = document.getElementById('tcp');
-
-    console.log("SECOND button toggle")
-
+    const country_ISO = document.getElementById("countryCode").innerHTML
+    console.log("(secondButtonToggle) country code =", country_ISO)
+    
     if (fidoCheckbox.checked || uucpCheckbox.checked || tcpCheckbox.checked){
-        firstIcon.style.display = "inline";
-        tcpIcon.style.display = "inline";
+        buttonToggle(country_ISO)
     }
     else{
+        console.log("(second toggle) clear icons")
         firstIcon.style.display = "none";
         tcpIcon.style.display = "none";
     };
@@ -645,8 +637,7 @@ function setEmailPanel(country_ISO){
         $('#noEmail').css('display', "none");
 
         // console.log('setEmailPanal off')
-        buttonToggle(country_ISO);
-        
+        // buttonToggle(country_ISO);
 
         // get senders name and email
         var emailFrom = emailContact[pingData[country_ISO].From_code].Name;
