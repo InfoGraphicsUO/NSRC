@@ -81,17 +81,17 @@
                           </thead>
                           <tbody id="connectivityTableBody">
                             <tr>
-                              <td><input type="checkbox" name="source" class="interactive" id="fido" onclick="setConnectivity();buttonToggle()"></td>
+                              <td><input type="checkbox" name="source" class="interactive" id="fido" onclick="setConnectivity();secondButtonToggle()"></td>
                               <td><label>FIDO<span class="colon" style="display: none">:</span> </label></td>
                                 <td><span id="fidoDate" class="conDate"></span></td>
                             </tr>
                             <tr>
-                              <td><input type="checkbox" name="source" class="interactive" id="uucp" onclick="setConnectivity();buttonToggle()"></td>
+                              <td><input type="checkbox" name="source" class="interactive" id="uucp" onclick="setConnectivity();secondButtonToggle()"></td>
                               <td><label>UUCP<span class="colon" style="display: none">:</span></label></td>
                               <td><span id="uucpDate" class="conDate"> </span></td>
                             </tr>
                             <tr>
-                              <td> <input type="checkbox" name="source" class="interactive" id="tcp" onclick="setConnectivity();buttonToggle()" checked></td>
+                              <td> <input type="checkbox" name="source" class="interactive" id="tcp" onclick="setConnectivity();secondButtonToggle()" checked></td>
                               <td><label>TCP/IP<span class="colon" style="display: none">:</span> </label></td>
                               <td><span id="tcpDate" class="conDate"> </span> <img id="tcpEmailButton" src="img/icons8-email-50.png" width="17" title="Display TCP/IP email content" style="display: none"></td>
                             </tr>
@@ -120,6 +120,7 @@
                                 Click country for email and connectivity details
                             </span>
                             <span id=emailInner>
+                                <div id="countryCode"></div>
                                 <div><label>From: </label><span id="firstEmailFrom"></span></div>
                                 <div><label>To:</label><span id="firstEmailTo"></span></div>
                                 <div><label>CC:</label><span id="firstEmailCC"></span></div>
