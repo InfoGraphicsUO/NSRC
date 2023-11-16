@@ -202,9 +202,14 @@ input:checked + .slider:before {
     display:inline-block
 }
 
-.displayOnMobile{
+.displayOnMobile .show{
+        display:inline-block;
+    }
+
+.displayOnMobile .none{
         display:none;
     }
+
 
 #text{
     margin: auto;
@@ -282,18 +287,28 @@ input:checked + .slider:before {
     }
     .toolbox, .flex-child:first-child{
         max-width: 100%;
-        min-height: 300px;
+/*        min-height: 300px;*/
+         min-height:45vh;
     }
     
     .flex-child:second-child{
      max-height: 60vh;
     }
     
-    .hiddenOnMobile{
+    .displayOnMobile .show{
+        display:inline-block;
+    }
+
+    .displayOnMobile .none{
         display:none;
     }
-    .displayOnMobile{
-        display:inline;
+    
+    
+    .hiddenOnMobile .show{
+        display:none;
+    }
+    .hiddenOnMobile .none{
+        display:none;
     }
     
     #clearButton {

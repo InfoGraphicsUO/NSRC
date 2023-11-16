@@ -75,7 +75,7 @@
                           <table>
                           <thead>
                             <tr>
-                              <th><img src="img/clearIcon.png" width="17" class="displayOnMobile clearButton" onclick="clearSelection()" title="Clear selection" id="clearButton2" style="display: none;" ></th> <!-- empty first heading-->
+                              <th><img src="img/clearIcon.png" width="17" class="displayOnMobile clearButton none" onclick="clearSelection()" title="Clear selection" id="clearButton2" ></th> <!-- empty first heading-->
                               <th colspan="2" style="text-align: center; padding-bottom: 15px;"><span id="infoPanel"><br><br></span></th>
                             </tr>
                           </thead>
@@ -93,12 +93,12 @@
                             <tr>
                               <td> <input type="checkbox" name="source" class="interactive" id="tcp" onclick="setConnectivity();secondButtonToggle()" checked></td>
                               <td><label>TCP/IP<span class="colon" style="display: none">:</span> </label></td>
-                              <td><span id="tcpDate" class="conDate"> </span> <img id="tcpEmailButton" src="img/icons8-email-50.png" width="17" title="Display TCP/IP email content" style="display: none"></td>
+                              <td><span id="tcpDate" class="conDate"> </span> <img id="tcpEmailButton" src="img/icons8-email-50.png" title="Display TCP/IP email content" style="display: none"></td>
                             </tr>
-                            <tr>
-                              <td></td>
-                              <td><label>First Email<span class="colon" style="display: none">:</span></label></td>
-                              <td><span id="firstDate" class="conDate"> </span> <img id= "firstEmailButton" src="img/icons8-email-50.png" width="17" title="Display first known email content" style="display: none"></td>
+                            <tr id="emailTableRow" style="display: none">
+                              <td></td> <!-- empty checkbox column-->
+                              <td><label>First Email:</label></td>
+                              <td><span id="firstDate" class="conDate"> </span> <img id= "firstEmailButton" src="img/icons8-email-50.png" title="Display first known email content" style="display: none"></td>
                             </tr>
                             <tr id="dnsTableRow">
                               <td><input style="display: flex; min-height: 2.2rem;" type="checkbox" name="DNS" class="interactive" id="DNS" onclick="setDNSSec()"></td>
@@ -113,11 +113,11 @@
 
                     <!-- First emails to each country -->
 
-                    <section id="firstEmails" style="clear: both; padding-top: 5px;">
-                      <span id="emailDataHeader"><b>Email transcript:</b></section></span>
+                    <section id="firstEmails" style="clear: both; padding-top: 5px;" class="hiddenOnMobile">
+                      <span id="emailDataHeader"><b>Email transcript:</b></span>
                       <div id="emailBody">
                             <span id="noEmail">
-                                Click country for email and connectivity details
+                                Click country for email and connectivity timeline
                             </span>
                             <span id=emailInner>
                                 <div id="countryCode"></div>
@@ -141,9 +141,10 @@
                                <a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab"><img  src="img/NewWindowIcon.png" class="expandButton"> Open NSRC first ping page in a new tab</a>
                             </td>
                           </tr>
-                      </table>
+                    </table>
                     </section>
-                                        <table id="showOnCountrySelect" class="displayOnMobile" style="width:100%">
+                    <section>
+                         <table id="showOnCountrySelect" class="displayOnMobile" style="width:100%">
                           <tr id="expandEmailButton" onclick="document.getElementById('EmailModal').style.display='block'" style= "display:none">
                             <td>
                               <img  src="img/NewWindowIcon.png" class="expandButton"> Expand email
@@ -155,6 +156,7 @@
                             </td>
                           </tr>
                       </table>
+                        </section>
                     <footer class="js-footer"></footer>
                 </div>
             </span>

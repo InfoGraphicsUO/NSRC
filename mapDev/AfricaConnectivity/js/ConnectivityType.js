@@ -259,7 +259,7 @@ const text_color = '#333'
                           </tbody>
                           </table>`
             
-            popupContent += "<br><span class='hiddenOnMobile'>Click to display first TCP/IP connectivity email<br> and set connectivity details in panel</span>";
+            popupContent += "<br><span class='hiddenOnMobile'>Click to display first TCP/IP connectivity email<br> and set connectivity timeline in panel</span>";
             
             popup.setContent(popupContent);
             popup.setLatLng(featureEvent.latLng);
@@ -394,8 +394,10 @@ function clearEmailPanel(){
     
 function clearSelection(){
    // clear context buttons
-   document.getElementById('clearButton').style.display='none';
-   document.getElementById('clearButton2').style.display='none';
+   document.getElementById('clearButton').classList.add("none")
+   document.getElementById('clearButton2').classList.add("none")
+   document.getElementById('clearButton').classList.add("show")
+   document.getElementById('clearButton2').classList.add("show")
     document.getElementById('firstEmailLinkButton').style.display='none';
     document.getElementById('expandEmailButton').style.display='none';
     
@@ -415,6 +417,7 @@ function clearSelection(){
     // reset Country details 
     document.getElementById("infoPanel").innerHTML = "<br><br>"
     $('.colon').css('display', "none");  
+    $('#emailTableRow').css('display', "none");
 
     $('#fidoDate').css('background-color', "transparent");
     $('#fidoDate').css('padding', '0px');
@@ -441,9 +444,12 @@ function populateinfoPanel(featureEvent){
 
     // only set if entering a new country 
     if (currentClickFeature != featureEvent.data.country){
-        // add "clear selection button"
-        document.getElementById('clearButton').style.display='block'
-        // document.getElementById('clearButton2').style.display='block' // for mobile
+        // display correct "clear selection button"
+        document.getElementById('clearButton').classList.add("show")
+        document.getElementById('clearButton2').classList.add("show") // for mobile
+        document.getElementById('clearButton').classList.add("none")
+        document.getElementById('clearButton2').classList.add("none") // for mobile
+        
 
         // set click color to country on the map
         var styleString = `
@@ -469,6 +475,8 @@ function populateinfoPanel(featureEvent){
         // testing for first email date from email JSON data
         var first = "TBD"
         var tcp_ip = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
+
+        // Check there is data for this coutnry, if so, check for an email string
         //"first" is currently a long string that needs to be formatted:
         if (firstEmailData[featureEvent.data.iso_a2] != undefined){
             first = firstEmailData[featureEvent.data.iso_a2].Date;
@@ -483,10 +491,10 @@ function populateinfoPanel(featureEvent){
         var country_ISO = featureEvent.data.iso_a2.toUpperCase();
           
         $('.colon').css('display', "inline");
-
+        $('#emailTableRow').css('display', "table-row");
         
         // set Country heading   
-        document.getElementById("infoPanel").innerHTML = "Connectivity details in<br><a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b> <img src='img/NewWindowIcon.png' class='expandButton'></a>"
+        document.getElementById("infoPanel").innerHTML = "Connectivity timeline<br><a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b> <img src='img/NewWindowIcon.png' class='expandButton'></a>"
         
         // set Country details  
         if (document.getElementById("fido").checked) {
@@ -526,7 +534,7 @@ function populateinfoPanel(featureEvent){
         document.getElementById("uucpDate").innerHTML =  uucp;
         document.getElementById("tcpDate").innerHTML = tcp_ip;
         
-        // testing adding first email date
+        // add first email date
         document.getElementById("firstDate").innerHTML = first;
         
 
@@ -635,6 +643,7 @@ function setEmailPanel(country_ISO){
     if (pingData[country_ISO] != undefined){
         $('#emailInner').css('display', "block");
         $('#noEmail').css('display', "none");
+        updateEmailHeaderText("Email: First TCP/IP ping");
 
         // console.log('setEmailPanal off')
         // buttonToggle(country_ISO);

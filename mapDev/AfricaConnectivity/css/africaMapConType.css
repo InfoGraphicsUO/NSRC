@@ -46,6 +46,12 @@
     text-decoration: none;
 }
 
+#firstEmailButton, #tcpEmailButton{
+    cursor: pointer;
+    width: 14px;
+    
+}
+
 /*** Email Style ***/
 #firstEmails label {
   font-weight: bold;
