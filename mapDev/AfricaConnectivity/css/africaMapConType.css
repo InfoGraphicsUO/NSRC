@@ -312,6 +312,12 @@ table {
     padding: 0px 5px;
 }
 
+@media only screen and (min-width: 851px){
+  #mobileHelpButton{
+    display: none;
+  }
+}
+
 @media only screen and (max-width: 850px) {
     #dnsTableRow > td {
       border-top: 2px solid transparent;
@@ -334,6 +340,9 @@ table {
       min-width: 300px;
     }
 
+    #helpButton{
+      display: none !important;
+    }
     
 }
 

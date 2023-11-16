@@ -444,11 +444,11 @@ function populateinfoPanel(featureEvent){
 
     // only set if entering a new country 
     if (currentClickFeature != featureEvent.data.country){
-        // display correct "clear selection button"
-        document.getElementById('clearButton').classList.add("show")
-        document.getElementById('clearButton2').classList.add("show") // for mobile
-        document.getElementById('clearButton').classList.add("none")
-        document.getElementById('clearButton2').classList.add("none") // for mobile
+        // // display correct "clear selection button"
+        // document.getElementById('clearButton').classList.add("show")
+        // document.getElementById('clearButton2').classList.add("show") // for mobile
+        // document.getElementById('clearButton').classList.add("none")
+        // document.getElementById('clearButton2').classList.add("none") // for mobile
         
 
         // set click color to country on the map
