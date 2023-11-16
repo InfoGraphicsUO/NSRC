@@ -390,6 +390,10 @@ function clearEmailPanel(){
     // clear hidden html code
     document.getElementById("countryCode").innerHTML = ""
 
+    // clear both selection buttons
+    // document.getElementById("clearButton").style.display = "none"
+    // document.getElementById("clearButton2").style.display = "none"
+
 }
     
 function clearSelection(){
@@ -436,6 +440,11 @@ function clearSelection(){
     document.getElementById("dnsValueF").style.border = "none";
 
     clearEmailPanel()
+
+    // clear both selection buttons
+    document.getElementById("clearButton").style.display = "none"
+    document.getElementById("clearButton2").style.display = "none"
+
 }
 
 
@@ -449,8 +458,18 @@ function populateinfoPanel(featureEvent){
         // document.getElementById('clearButton2').classList.add("show") // for mobile
         // document.getElementById('clearButton').classList.add("none")
         // document.getElementById('clearButton2').classList.add("none") // for mobile
-        
 
+        console.log(screen.width)
+        
+        if(screen.width >= 851){
+            document.getElementById("clearButton").style.display = "inline"
+            document.getElementById("clearButton2").style.display = "none"
+        }
+        if(screen.width <= 850){
+            document.getElementById("clearButton2").style.display = "inline"
+            document.getElementById("clearButton").style.display = "none"
+        }
+        
         // set click color to country on the map
         var styleString = `
             #layer::outline[iso_a2 != '`+featureEvent.data.iso_a2+`' ]{   
