@@ -1,18 +1,24 @@
 // **  Adapted from  https://www.highcharts.com/stock/demo/compare **//
 var chartCreated = false;
+var numCollectors = $("#collectorList option").length + 1 // +1 because we know ID 31 is missing
+
 //inputList = ["ALL","1","2","3","4",..."33"];
-var inputList = Array.from(Array(33).keys()).map(String);
+var inputList = Array.from(Array(numCollectors).keys()).map(String);
 inputList[0] = "ALL";
 
-//urls = ["all","1","2","3","4",..."10"];
-var urls = inputList.slice(); // url list (a copy of the inputlist, but with lowercase) regex needs one per input
-urls[0] = "all";
+//fileNames = ["all","1","2","3","4",..."10"];
+var fileNames = inputList.slice(); // url list (a copy of the inputlist, but with lowercase) regex needs one per input
+fileNames[0] = "all";
 
-var seriesOptions =  [...Array(inputList.length)].map(e => Array(2)), // empty array 3x2. Need one pair per input.
-  seriesCounter = [],
-  names = [...Array(inputList.length)].map(e => Array(2)); // empty array 3x2. Need one pair per input.
+var seriesOptionsPeerCount =  [...Array(inputList.length)].map(e => Array(2)), // empty array, length x 2. Need one pair per input.
+// As we're loading the data asynchronously, we don't know what order it
+// will arrive. So we keep a counter and create the chart when all the data is loaded. 
+// We need 2 series per name in the list to either succeed or fail
+//  seriesCounter = [], // if keeping track as individuals
+  seriesCounter = 0, // if keeping track by counting
+  names = [...Array(inputList.length)].map(e => Array(3)); // empty array, length x 3. Need one pair per input.
 
-var collcterChart;
+var collectorChart;
 
 // make names lists
 //  EG
@@ -33,14 +39,14 @@ for (var i = 0; i < inputList.length; i++) {
    //console.log(inputList[i]);
    var str = ""; // start with an empty string
    var newString = str.concat('collector_',inputList[i].toLowerCase(),'_ipv6_peer_count|collector_',inputList[i].toLowerCase(),'_ipv4_peer_count');
-   urls[i] = newString;
-//   console.log(urls[i]);
+   fileNames[i] = newString;
+//   console.log(fileNames[i]);
 }
 
-// set series counters at 0
-for (var i = 0; i < names.length; i++) {
-    seriesCounter[i] = 0;
-}
+//// set series counters at 0, if keeping track as individuals
+//for (var i = 0; i < names.length; i++) {
+//    seriesCounter[i] = 0;
+//}
 
 
 Highcharts.setOptions({
@@ -55,7 +61,7 @@ Highcharts.setOptions({
  */
 function createChart() {
   console.log("creating chart");
-  collcterChart = new Highcharts.stockChart('container', {
+  collectorChart = new Highcharts.stockChart('container', {
 
     rangeSelector: {
       selected: 4 ,
@@ -130,114 +136,177 @@ function createChart() {
       split: true
     },
 
-    series: seriesOptions[0]
+    series: seriesOptionsPeerCount[0]
   });
 }
 
 function success(data) {
 //  console.log("loaded")
     
-    // check each series
-    for (var i = 0; i < urls.length; i++) {
-//         console.log("this url is " + this.url);
-         //console.log(urls[i]);
+    // check each series to find which we just returned
+    for (var i = 0; i < fileNames.length; i++) {
+         console.log("this url is " + this.url);
+         //console.log(fileNames[i]);
         
-          thisRegEx = new RegExp(urls[i])
-//          console.log(thisRegEx);
+         thisRegEx = new RegExp(fileNames[i]) // e.g. /collector_2_ipv6_peer_count|collector_2_ipv4_peer_count/
+         //console.log(thisRegEx);
 
-//          var name = this.url.match(/(collector\_all\_ipv6\_peer\_count|collector\_all\_ipv4\_peer\_count)/)[0].toUpperCase();
+          //var name = this.url.match(/(collector\_all\_ipv6\_peer\_count|collector\_all\_ipv4\_peer\_count)/)[0].toUpperCase();
           var match = this.url.match(thisRegEx)
-//          console.log(match);
+          //console.log(match);
         
-          if (match == null) continue; // no match move on
+          if (match == null){
+              continue; // no match move on
+          } else {
         
-          var name = match[0].toUpperCase();
-//          console.log("name: " + name);
-          var j = names[i].indexOf(name);
-//          console.log(j);
-        
-          var label =  name.replace(/\_/g, ' ') // remove the underscores from the series name  (g for global to replace all) 
-          label =  label.replace(/\PEER COUNT/g, '') // shorten the label (remove "PEER COUNT")
-          label =  label.replace(/\COLLECTOR ALL/g, 'ALL COLLECTORS') // shorten the label (remove "PEER COUNT")
-//          console.log(label);
+          
+              var matchValue = match[0].toUpperCase(); 
+              console.log("matchValue: " + matchValue);
+              console.log("collectorNumber: " + i )
 
-          seriesOptions[i][j] = {
-            name: label, 
-            data: data
+              var colNumber = names[i].indexOf(matchValue); // col 0 for ipv6 and col 1 for ipv4
+    //          console.log(colNumber);        
+              var collectorName = $("#collectorList")[0].options[i].text  // get names from the selector
+              console.log("collectorName: " + collectorName )
 
+              // to just label by collector name
+              var label = collectorName;
+
+    //          // to label by collector name and number
+    //          var label =  matchValue.replace(/\_/g, ' ') // remove the underscores from the series name  (g for global to replace all) 
+    //          label = label.replace(/\PEER COUNT/g, '') // shorten the label (remove "PEER COUNT")
+    //          label = label.replace(/\COLLECTOR ALL/g, 'ALL COLLECTORS') // shorten the label (remove "PEER COUNT")
+    //          label = colName + " " + label; // prepend the name from the selector
+
+
+    //          console.log(label);
+              seriesOptionsPeerCount[i][colNumber] = {
+                name: label, 
+                data: data
+
+              }
+
+              // Track successfully returned data
+              seriesCounter += 1;
+    //          console.log(seriesCounter[i])
+
+              if (seriesCounter/2 >= names.length-1  && chartCreated === false) {
+                  createChart(); // draw chart if everything has now returned
+                  chartCreated = true;
+              }
+
+              break; // if we found a match, stop looping
           }
-
-          // As we're loading the data asynchronously, we don't know what order it
-          // will arrive. So we keep a counter and create the chart when all the data is loaded.
-          seriesCounter[i] += 1;
-//          console.log(seriesCounter[i])
-
-          if (seriesCounter[0] === names[i].length && chartCreated === false) {
-              createChart();
-              chartCreated = true;
-          }
-
-          if (name) break; // if we found a match, stop looking
         }
 }
 
-function success1(data) {
-//  console.log("loaded")
-  var name = this.url.match(/(collector_1_ipv6_peer_count|collector_1_ipv4_peer_count)/)[0].toUpperCase();
-  var label = name.replace(/\_/g, ' ') // remove the underscores from the series name  (g for global to replace all)
-  var i = names1.indexOf(name);
-  seriesOptions1[i] = {
-    name: label,
-    data: data
-  };
-    
-//  console.log("i:"+i)
-//  console.log(seriesOptions1[i]["name"])
-
-  // As we're loading the data asynchronously, we don't know what order it
-  // will arrive. So we keep a counter and create the chart when all the data is loaded.
-  seriesCounter1 += 1;
-//  console.log(seriesCounter1)
-
-//  if (seriesCounter === namesAll.length) {
-//    createChart();
-//  }
-}
+//function success1(data) {
+////  console.log("loaded")
+//  var name = this.url.match(/(collector_1_ipv6_peer_count|collector_1_ipv4_peer_count)/)[0].toUpperCase();
+//  var label = name.replace(/\_/g, ' ') // remove the underscores from the series name  (g for global to replace all)
+//  var i = names1.indexOf(name);
+//  seriesOptions1[i] = {
+//    name: label,
+//    data: data
+//  };
+//    
+////  console.log("i:"+i)
+////  console.log(seriesOptions1[i]["name"])
+//
+//  // As we're loading the data asynchronously, we don't know what order it
+//  // will arrive. So we keep a counter and create the chart when all the data is loaded.
+//  seriesCounter1 += 1;
+////  console.log(seriesCounter1)
+//
+////  if (seriesCounter === namesAll.length) {
+////    createChart();
+////  }
+//}
 
 
 // the list action
 $("#collectorList").on('change', function(){
     console.log("redraw");
-    var selVal = $("#collectorList").val(); // selector value
-    if (seriesOptions[selVal]!=undefined){
-        collcterChart.series[0].update({name:seriesOptions[selVal][0]["name"]});
-        collcterChart.series[0].setData(seriesOptions[selVal][0]["data"]);
-        collcterChart.series[1].update({name:seriesOptions[selVal][1]["name"]});
-        collcterChart.series[1].setData(seriesOptions[selVal][1]["data"]);
-        collcterChart.redraw();
-    } else {
-        alert("Data for selected collector not available.")
-    }
-    collcterChart.redraw();
+    var selText = this.options[this.selectedIndex].text;
+    var selVal = this.options[this.selectedIndex].value;
+//    var selVal = $("#collectorList").val(); // selector value
+    console.log("drawing " + selText +" "+ selVal);
     
-   parent.runLayerQuery(selLabel) // trigger search on map
-    parent.document.getElementById("keyword").value = selLabel; // set parent search value in search box
+    if (seriesOptionsPeerCount[selVal]!=undefined){
+        collectorChart.series[0].update({name:seriesOptionsPeerCount[selVal][0]["name"]});
+        collectorChart.series[0].setData(seriesOptionsPeerCount[selVal][0]["data"]);
+        collectorChart.series[1].update({name:seriesOptionsPeerCount[selVal][1]["name"]});
+        collectorChart.series[1].setData(seriesOptionsPeerCount[selVal][1]["data"]);
+        collectorChart.redraw();
+    } else {
+        alert.log("Data for selected collector not available.")
+    }
+    
+    collectorChart.redraw();
+    console.log(parent)
+    
+    // note "parent" sets off a CORS error on localhost, but works just fine hosted
+    parent.runLayerQuery(selText) // trigger search on map
+    parent.document.getElementById("keyword").value = selText; // set parent search value in search box
 });
 
 // ** Load data ** //
     for (var i = 0; i < inputList.length; i++) {
-        var ipv4Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv4_peer_count-c.json';
-        var ipv6Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv6_peer_count-c.json';
         
-    
-        Highcharts.getJSON(ipv6Str,success);
-        Highcharts.getJSON(ipv4Str,success);
+        // keep loading summary data (aka 'ALL')
+        if (inputList[i] == "ALL"){
+            var ipv4Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv4_peer_count-c.json';
+            var ipv6Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv6_peer_count-c.json';
+        } else {     
+            var ipv4Str = 'https://archive.routeviews.org/mapdata/collector_'+inputList[i].toLowerCase()+'_ipv4_peer_count-c.json';
+            var ipv6Str = 'https://archive.routeviews.org/mapdata/collector_'+inputList[i].toLowerCase()+'_ipv6_peer_count-c.json';
+        }
+
+            //  Highcharts.getJSON(ipv6Str,success); // note" replace getJSON with ajax to allow error handling
+            $.ajax({
+                url: ipv6Str,
+                type: "GET",
+//                'Content-Type': 'text/plain',
+                dataType: "json",
+                //data : {username : "demo"},
+                success: success,
+                error:function(error){
+                    console.log("Data for collector not available.")
+                    seriesCounter += 1; // keep track of how many didn't return successfully
+                    if (seriesCounter/2 >= names.length-1  && chartCreated === false) {
+                      createChart(); // draw chart if everything has now returned
+                      chartCreated = true;
+                    }
+                    console.error(error);
+                },
+                cache: false
+            });
+            
+            //             Highcharts.getJSON(ipv4Str,success); // note" replace getJSON with ajax to allow error handling
+             $.ajax({
+                url: ipv4Str,
+                type: "GET",
+//                'Content-Type': 'text/plain',
+                dataType: "json",
+                //data : {username : "demo"},
+                success: success,
+                error:function(error){
+                    console.log("Data for collector not available.")
+                    seriesCounter += 1; // keep track of how many didn't return successfully
+                    if (seriesCounter/2 >= names.length-1  && chartCreated === false) {
+                      createChart(); // draw chart if everything has now returned
+                      chartCreated = true;
+                    }
+                    console.error(error);
+                },
+                cache: false
+            });
         
     }
 //Script info select button
 function selectInfo(){
-    var min = collcterChart.xAxis[0].getExtremes().min;
-    var max = collcterChart.xAxis[0].getExtremes().max;
+    var min = collectorChart.xAxis[0].getExtremes().min;
+    var max = collectorChart.xAxis[0].getExtremes().max;
     
     var listItem = document.getElementById("collectorList");
     var textListItem = listItem.options[listItem.selectedIndex].text;

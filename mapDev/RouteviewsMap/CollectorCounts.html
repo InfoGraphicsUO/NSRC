@@ -28,7 +28,6 @@
             <option VALUE="3">route-views2 </option>
             <option VALUE="4">route-views3 </option>
             <option VALUE="5">route-views4 </option>
-            <option VALUE="38">route-views5 </option>
             <option VALUE="6">route-views6 </option>
             <option VALUE="7">saopaulo </option>
             <option VALUE="8">saopaulo2 </option>
@@ -59,6 +58,12 @@
             <option VALUE="34">bknix </option>
             <option VALUE="35">peru </option>
             <option VALUE="36">siex </option>
+            <option VALUE="37">views5 </option>
+            <option VALUE="37">uaeix </option>
+            <option VALUE="38">route-views5 </option>
+            <option VALUE="39"> decix.jhb </option>
+            <option VALUE="40">lax </option>
+            <option VALUE="41">ny </option>
     </select>
     
 <!--    <button id="BGPInfoButton" type="button" class="btn btn-default btn-sm" title="Get query string for BGPstream.com" onclick="selectInfo()">Get BGP Stream Query</button> -->
@@ -67,6 +72,23 @@
 	<div id="container" style="height: 100vh; min-width: 310px"></div>
     <!--  jquery  for button to change data --> 
     <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script> 
+    
+    <script>
+        // sort the select options
+        var my_options = $("#collectorList option");
+        var selected = $("collectorList").text();
+
+        my_options.sort(function(a,b) {
+            if (a.text > b.text) return 1;
+            if (a.text < b.text) return -1;
+            return 0
+        })
+
+        $("#collectorList").empty().append( my_options );
+        $("#collectorList").val(selected);
+    
+    </script>
+    
 	<!-- <script src="HighStockEx.js"></script> -->
 	<script src="CollectorCounts.js"></script>
 </body>
