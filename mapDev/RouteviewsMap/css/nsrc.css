@@ -581,6 +581,10 @@ form{
     
 }
 
+select option[value=""]{
+  display: none!important;
+}
+
 #Pikaday{
     text-align: left;
 }

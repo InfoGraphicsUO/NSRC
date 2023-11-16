@@ -28,8 +28,8 @@ var collectorChart;
 for (var i = 0; i < inputList.length; i++) {
 //    console.log(inputList[i]);
     var str = ""; // start with an empty string
-    names[i][0] = str.concat('COLLECTOR_',inputList[i],'_IPV6_PEER_COUNT');
-    names[i][1] = str.concat('COLLECTOR_',inputList[i],'_IPV4_PEER_COUNT');
+    names[i][0] = str.concat('COLLECTOR_',inputList[i],'_IPV6_PEER_COUNT');  // 0 is IPV6
+    names[i][1] = str.concat('COLLECTOR_',inputList[i],'_IPV4_PEER_COUNT'); // 1 is  IPV4
 }
 
 // make url lists regex
@@ -141,7 +141,7 @@ function createChart() {
 }
 
 function success(data) {
-//  console.log("loaded")
+    console.log("loaded")
     
     // check each series to find which we just returned
     for (var i = 0; i < fileNames.length; i++) {
@@ -165,7 +165,7 @@ function success(data) {
               console.log("collectorNumber: " + i )
 
               var colNumber = names[i].indexOf(matchValue); // col 0 for ipv6 and col 1 for ipv4
-    //          console.log(colNumber);        
+    //          console.log(colNumber);
               var collectorName = $("#collectorList")[0].options[i].text  // get names from the selector
               console.log("collectorName: " + collectorName )
 
@@ -227,15 +227,15 @@ function success(data) {
 // the list action
 $("#collectorList").on('change', function(){
     console.log("redraw");
-    var selText = this.options[this.selectedIndex].text;
-    var selVal = this.options[this.selectedIndex].value;
+    var selText = this.options[this.selectedIndex].text;  // collector name
+    var selVal = this.options[this.selectedIndex].value; // collector ID
 //    var selVal = $("#collectorList").val(); // selector value
     console.log("drawing " + selText +" "+ selVal);
     
     if (seriesOptionsPeerCount[selVal]!=undefined){
-        collectorChart.series[0].update({name:seriesOptionsPeerCount[selVal][0]["name"]});
+        collectorChart.series[0].update({name:seriesOptionsPeerCount[selVal][0]["name"]+' IPV6'});
         collectorChart.series[0].setData(seriesOptionsPeerCount[selVal][0]["data"]);
-        collectorChart.series[1].update({name:seriesOptionsPeerCount[selVal][1]["name"]});
+        collectorChart.series[1].update({name:seriesOptionsPeerCount[selVal][1]["name"] + ' IPV4'});
         collectorChart.series[1].setData(seriesOptionsPeerCount[selVal][1]["data"]);
         collectorChart.redraw();
     } else {
