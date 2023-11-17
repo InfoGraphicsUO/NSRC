@@ -230,7 +230,7 @@
 }
 /* align text with title using padding shorthand property */
 .second-div > .modal_steps {
-  padding: 0px 0px 0px 12px;
+  padding: 0px 0px 5px 12px;
   display: block;
 }
 

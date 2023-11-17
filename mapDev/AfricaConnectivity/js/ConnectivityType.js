@@ -224,6 +224,14 @@ const text_color = '#333'
         
         var dns_sec_str = (featureEvent.data.dnssec);
         var country_ISO = featureEvent.data.iso_a2.toUpperCase();
+
+        // update correct dns_sec_str
+        if(dns_sec_str === "TRUE"){
+            dns_sec_str = "Enabled"
+        }
+        else if(dns_sec_str === "FALSE"){
+            dns_sec_str = "Not enabled"
+        }
         
 
         
@@ -381,7 +389,7 @@ function clearEmailPanel(){
     document.getElementById("ModalfirstEmailText").innerHTML = "";
 
     // clear email data header
-    document.getElementById("emailDataHeader").innerHTML = "Email transcript:";
+    document.getElementById("emailDataHeader").innerHTML = "First connection transcripts:";
 
     // clear email icons
     document.getElementById("firstEmailButton").style.display = "none"
@@ -581,12 +589,12 @@ function populateinfoPanel(featureEvent){
         // email button functionality
         document.getElementById('tcpEmailButton').addEventListener('click', function() {
             setEmailPanel(country_ISO);
-            updateEmailHeaderText("Email: First TCP/IP ping");
+            updateEmailHeaderText("First known TCP/IP ping");
         });
 
         document.getElementById('firstEmailButton').addEventListener('click', function() {
             setFirstEmailPanel(country_ISO);
-            updateEmailHeaderText("Email: First known message");
+            updateEmailHeaderText("First known message");
         });
 
         // Hidden html element of country code
@@ -662,7 +670,7 @@ function setEmailPanel(country_ISO){
     if (pingData[country_ISO] != undefined){
         $('#emailInner').css('display', "block");
         $('#noEmail').css('display', "none");
-        updateEmailHeaderText("Email: First TCP/IP ping");
+        updateEmailHeaderText("First known TCP/IP ping");
 
         // console.log('setEmailPanal off')
         // buttonToggle(country_ISO);
