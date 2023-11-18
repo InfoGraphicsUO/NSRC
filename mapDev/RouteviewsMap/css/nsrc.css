@@ -42,6 +42,12 @@ h5 {
   font-size: 1.1em;
 }
 
+.leaflet-popup-content{
+    width: max-content !important; /* Allow for wider multi-string IPs */
+    max-width: 425px;
+}
+
+
 /* h6 used in info controls*/
 h6 {
   font-size: 0.9em;
@@ -308,6 +314,9 @@ roatate pointer
   font-size: 1em;
 }
 
+.leaflet-container a.leaflet-popup-close-button{
+    padding: 3px 3px 0 0; /* move it a bit out of the way */
+}
 
 /* welcome popup  */
 .welcomePopup .leaflet-popup-content-wrapper {
