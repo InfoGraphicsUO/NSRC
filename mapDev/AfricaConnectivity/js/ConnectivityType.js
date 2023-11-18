@@ -704,8 +704,8 @@ function setEmailPanel(country_ISO){
         // set email related spans 
         document.getElementById('firstEmailLink').href = 'https://nsrc.org/db/lookup/report.php?' + pingData[country_ISO].URL
        
-        $('#expandEmailButton').css('display', "block");
-        $('#firstEmailLinkButton').css('display', "block");
+        $('#expandEmailButton').css('display', "inline");
+        $('#firstEmailLinkButton').css('display', "inline");
         
         
         document.getElementById("firstEmailFrom").innerHTML = emailFrom;
@@ -777,8 +777,8 @@ function setFirstEmailPanel(country_ISO){
         // set email related spans 
         document.getElementById('firstEmailLink').href = 'https://nsrc.org/db/lookup/report.php?' + firstEmailData[country_ISO].URL
        
-        $('#expandEmailButton').css('display', "block");
-        $('#firstEmailLinkButton').css('display', "block");
+        $('#expandEmailButton').css('display', "inline");
+        $('#firstEmailLinkButton').css('display', "inline");
         
         
         document.getElementById("firstEmailFrom").innerHTML = emailFrom;

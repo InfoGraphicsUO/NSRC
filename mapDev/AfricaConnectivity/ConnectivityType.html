@@ -114,7 +114,13 @@
                     <!-- First emails to each country -->
 
                     <section id="firstEmails" style="clear: both; padding-top: 5px;" class="hiddenOnMobile">
-                      <span id="emailDataHeader"><b>First connection transcripts:</b></span>
+                      <span id="emailDataHeader"><b>First connection transcripts:</b></span> 
+                        <span id="expandEmailButton"    onclick="document.getElementById('EmailModal').style.display='block'" style= "display:none" title="View transcript in full screen">
+                              <img  src="img/icons8-expand-12.png" class="expandButton"> 
+                        </span>
+                           <span id='firstEmailLinkButton'  style= "display:none">
+                               <a href="#" id='firstEmailLink' target="_blank" title="Open NSRC transcript in a new tab"><img  src="img/NewWindowIcon.png" class="expandButton"></a>
+                          </span>
                       <div id="emailBody">
                             <span id="noEmail">
                                 Click country for email and connectivity timeline
@@ -131,16 +137,20 @@
                             </span>
                         </div>
                         <table id="showOnCountrySelect" style="width:100%">
+<!--
                           <tr id="expandEmailButton" onclick="document.getElementById('EmailModal').style.display='block'" style= "display:none">
                             <td>
                               <img  src="img/NewWindowIcon.png" class="expandButton"> Expand email
                             </td>
                           </tr>
+-->
+<!--
                           <tr id='firstEmailLinkButton'  style= "display:none">
                             <td>
                                <a href="#" id='firstEmailLink' target="_blank" title="Open NSRC first ping page in a new tab"><img  src="img/NewWindowIcon.png" class="expandButton"> Open NSRC first ping page in a new tab</a>
                             </td>
                           </tr>
+-->
                     </table>
                     </section>
                     <section>
