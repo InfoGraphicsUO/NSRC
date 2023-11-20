@@ -607,6 +607,9 @@ function populateinfoPanel(featureEvent){
     sortTableByDate()
 }
 
+// Set help window to open on load
+document.getElementById('helpWindow-HowTo').style.display = "block"
+
 
 // Function to toggle email icon display
 function buttonToggle(country_ISO){
