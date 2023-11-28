@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <link rel="shortcut icon" href="https://nsrc.org/sites/default/files/favicon_2.ico" type="image/vnd.microsoft.icon"/>
+  <title>NSRC Worldwide Activities</title>
+
+  <!--   Include Leaflet 1.3.4 Library --> 
+   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
+   integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
+   crossorigin=""/>
+   <script src="https://unpkg.com/leaflet@1.3.4/dist/leaflet.js"
+   integrity="sha512-nMMmRyTVoLYqjP9hrbed9S+FzjZHW5gY1TWCHA5ckwXZBadntCNs8kEqAWdrb9O7rxbCaA4lKTIWjDXZxflOcA=="
+   crossorigin=""></script>
+
+  <!-- Include cartodb.js Library -->
+<!--   <script src="src/carto.js"></script>   preivously using  4.0.0-alpha.28 works  -->
+    <script src="https://libs.cartocdn.com/carto.js/v4.1.1/carto.js"></script>
+
+  <!-- Include mapbox libraries -->
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet">
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
+
+
+  <!-- Fonts -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href="https://fonts.googleapis.com/css?family=Lato:400,700,900" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css?family=Oswald:400,500,600,700" rel="stylesheet">
+
+
+  <!--  jquery   --> 
+   <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script> 
+   <!-- <script src="https://code.jquery.com/ui/1.10.2/jquery-ui.min.js"></script> for slider --> 
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <!-- boostrap css + js -->
+  <script src="https://npmcdn.com/tether@1.2.4/dist/js/tether.min.js"></script> <!-- added teather to remove teather error. see https://stackoverflow.com/questions/34567939/how-to-fix-the-error-error-bootstrap-tooltips-require-tether-http-github-h -->
+ 
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+ 
+  <!-- High Charts for graphs -->
+  <script src="src/highcharts/highcharts.js"></script>
+  <script src="src/highcharts/modules/exporting.js"></script>
+<!--
+  <script src="https://code.highcharts.com/10.3/highcharts.js"></script>
+  <script src="https://code.highcharts.com/10.3/modules/exporting.js"></script>
+-->
+
+  
+ <!-- slider src -->
+  <link href="src/noUiSlider-12.0.0/distribute/nouislider.css" rel="stylesheet">
+  <script src="src/noUiSlider-12.0.0/distribute/nouislider.js"></script>
+    
+<!--
+   Leaflet.TouchHover 
+  <script src="src/Control.TouchHover.js"></script>
+-->
+
+  <!-- screen capture -->
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.5.0-beta4/html2canvas.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.3/jspdf.min.js"></script>
+
+  <!-- NSRC custom CSS -->
+  <link rel="stylesheet" href="css/nsrc.css">
+  
+</head>
+
+<body>
+    <div class="container-fluid" >
+        <div class="col-sm-8"> 
+            <h1>NSRC Internet Development and Deployment</h1> 
+        </div>
+        <div class="col-sm-12 mobileShow">
+            <h6><i class="fa fa-exclamation-circle" style="color:#7F1919; font-size:110%;"></i> Hint:<br> 
+                On mobile, use <u>two</u> fingers to pan/zoom map.<br>
+                Open the menu &nbsp;<small><i class="fas fa-bars"></i></small>&nbsp; for interactive graphs.<br>
+                Filter the map by clicking on the graphs.<br>
+            </h6>
+            
+        </div>
+        <div class="col-4"> 
+         <div id="search" class="right col-4" >
+                <input id="keyword" class="js-keyword" type="keyword" placeholder="Search by activity, or location">&nbsp;
+
+                <button id="searchButton" type="button" class="btn btn-default btn-sm" onclick="setKeyword()"><i class="fas fa-search"></i></button>
+
+                <a href="javascript:resetLayerQueryS();">
+                  <button type="button" class="btn btn-default btn-sm" style="color: 'white';">Reset</button>
+                </a>
+               <div class="dropdown" style="float:right; margin-left:2px;">
+                <button class="btn btn-default btn-sm">Save Map</button>
+                <div class="dropdown-content">
+                <a onclick="takeScreenShot('png')">PNG</a>
+                <a onclick="takeScreenShot('pdf')">PDF</a>
+                </div>
+              </div>
+               <div class="checkboxes">
+                   <input type="checkbox" id="resetWidgets"><span> Maintain filters</span>
+              </div>
+              <a href="" id='download'></a>
+           </div>
+        </div>
+    </div>
+    
+	<div class="container-fluid">
+		<span class="btn btn-default btn-sm toggle-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-right fa-sm"></i></span>
+		<div id="map"></div><!-- sidebar -->
+		<nav id="sidebar">
+			<div id="innerSidebar">
+				<!--        <button class="btn btn-default btn-sm close-side" ><strong>&#x25AF;&nbsp;</strong><i class="fas fa-arrow-left" ></i></button>--><button class="btn btn-default btn-sm close-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-left"></i></button>
+				<div id="widgets">
+					<div class="widget widget-formula" id="numActivityWidget">
+                        <h1><span class="js-activity-count" id="activity-count-result">xxx</span> visible activities</h1>
+                        <span class="mobileHide">
+                            <h6><button class="infoButton" onclick="openInfo();" tabindex="0"><span class="mobileHide"><i class="fa fa-info-circle"></i></span></button><span id="infotext">Map info and instructions</span>
+                            </h6>
+                        </span>
+					</div>
+					<div class="widget" id="TimeSeriesWidget">
+						<h1>Activities by year</h1>
+						<div id="timeSliderWidget">
+							<div id="slider">
+								<!--Slider goes here -->
+							</div>
+						</div>
+					</div><!-- End Time Series Widget -->
+					<div class="widget" id="ActivityTypeWidget">
+						<h1>Activities by type</h1>
+						<div id="activityTypesChart">
+							<!-- chart goes here -->
+						</div>
+						<div class="buttonDiv">
+							<a href="javascript:resetLayerQueryA();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
+						</div><!-- end button div -->
+					</div><!-- end ActivityTypeWidget -->
+					<div class="widget" id="RegionsWidget">
+						<h1>Activities by region</h1>
+						<div id="regionsChart">
+							<!-- chart goes here -->
+						</div>
+						<div class="buttonDiv">
+							<a href="javascript:resetLayerQueryR();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
+						</div>
+						<div class="bottomleft" id="regions_c">
+							<input checked="true" id="showRegions" name="showRegions" onclick="showRegionsF();" type="checkbox"> Toggle regions <!--<br>
+                      <input type="checkbox" id="showCities" name="showCities" onclick="showCities();"/> Toggle cities
+        -->
+						</div>
+					</div><!-- End RegionsWidget -->
+				</div><!-- End Widgets -->
+			</div><!-- end inner sidebar -->
+		</nav><!-- End sidebar -->
+	</div><!-- End container-fluid-->
+
+  <script type="sql/html" id="sql_template1">
+    WITH 
+     data as (
+       SELECT 
+        cartodb_id, 
+        ST_SnapToGrid(the_geom,.5) as the_geom
+       FROM nsrc_activities
+  </script>
+  <script type="sql/html" id="sql_template2">
+      ),
+      m AS (
+        SELECT array_agg(cartodb_id) id_list, the_geom, ST_Y(the_geom) y
+        FROM data 
+        GROUP BY the_geom
+        ORDER BY y DESC
+      ),
+      f AS (
+        SELECT generate_series(1, array_length(id_list,1)) p, unnest(id_list) cartodb_id, the_geom 
+        FROM m
+      )
+    SELECT    
+      ST_Transform(ST_Translate(
+          f.the_geom,
+          0,
+          f.p*.3
+        ),54030) the_geom_webmercator, 
+        f.cartodb_id,
+      n.activity,
+      n.region,
+      n.country,
+      n.city,
+      n.activity_group,
+      n.start_date,
+      n.end_date,
+      n.start_date_string,
+      n.end_date_string
+    FROM f, nsrc_activities n
+    WHERE f.cartodb_id = n.cartodb_id 
+  </script>
+  <script>
+    
+var takeScreenShot = function(fileType) {
+      // of dates are untouched they are null
+      if (calStartDate == null || calEndDate == null) {
+        calStartDate = 1990;
+        calEndDate = sliderMaxYear;
+      }
+      //region string
+      var regions = '';
+      for (i = 0; i < regionSelectionList.length; i++) {
+        regions += regionSelectionList[i].replace(/ +(?= )/g,'').trim() + "<br>";
+      }
+      if (regions.length == 0) {
+        regions = 'All regions'
+      }
+      // Lengend for save/print map functionality
+      var legend = L.control({position: 'bottomleft'});
+    
+      legend.onAdd = function (map) {
+      var div = L.DomUtil.create('div', 'info legend');
+      // loop through our density intervals and generate a label with a colored square for each interval
+      div.innerHTML = "<center><h4>NSRC Internet Development and Deployment</h4></center><br>" + calStartDate + " to " + calEndDate +"<br><h6><b>Region Filters:</b></h6>" +  regions +"<h6><b>Activity Filters:</b></h6>" 
+      for (a in getActivityColor) {
+        if (typeSelectionList.includes(a) || typeSelectionList.length == 0) {
+//          div.innerHTML +=
+//              '<i style="background-color:' + getActivityColor[a] + ';"></i> ' + a+'<br>';
+//          }
+          
+            div.innerHTML +=
+              '<i style="color:' + getActivityColor[a] + ';" class="fas fa-circle fa-sm"></i> ' + a+'<br>';
+          }
+      }
+      return div;
+      };
+
+      legend.addTo(map);
+      map.removeControl(zoomHome);
+      html2canvas(document.getElementById("map"), {
+          useCORS: true,
+          onrendered: function (canvas) { 
+              var tempcanvas=document.createElement('canvas');
+              var m = document.getElementById("map");
+              tempcanvas.width=m.clientWidth;
+              tempcanvas.height=m.clientHeight;
+              var context=tempcanvas.getContext('2d');
+              context.drawImage(canvas, 0,0);
+              var link = $('#download').get(0);
+	            link.href=tempcanvas.toDataURL('image/png');   //function blocks CORS
+              if (fileType == 'png') {
+	              link.download = 'NSRCmap.png';
+	              link.click();
+          	  }
+          	  else {
+    				    var pdf = new jsPDF({
+                orientation: 'landscape',
+                unit: 'px',
+                format: [tempcanvas.width/1.7, tempcanvas.height/1.7]
+                })
+      				  pdf.addImage(link.href, 'PNG',15,8);
+      				  pdf.save("NSRCmap.pdf");
+          	  }
+          }
+      });
+      map.removeControl(legend);
+      zoomHome.addTo(map);
+  }
+    $(function(){
+      if ($(window).width() <= 769) { $('.toggle-side').show(); $('#sidebar').hide();}
+    
+    $('.toggle-side').on('click',function(){    
+          $('#sidebar').show();
+          $('.toggle-side').hide();
+    })
+    $('.close-side').on('click',function(){   
+          $('#sidebar').hide();
+          $('.toggle-side').show();
+    })
+  })
+
+  $(window).on('resize', function(){
+      var win = $(this); //this = window
+      if (win.width() >= 769) { $('.toggle-side').hide(); $('#sidebar').show(); }
+      if (win.width() <= 768) { $('.toggle-side').show(); $('#sidebar').hide(); }
+  });
+
+    // activity colors lookup function used for the popups
+    const  getActivityColor = {
+      "Workshop": '#194B91',
+      "Assist with infrastructure" : '#3A9F1D',
+      "Technical conference" : '#F1A400',
+      "Presentation or Tutorial" : '#7F1919' 
+    }; //#3e393b grey
+    //activity colors array. used by both the chart and the map.
+    var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Presentation or Tutorial"], getActivityColor["Technical conference"] ];
+    
+    //region colors used for map labels (darker shades) 
+    var regionLabelColors = ['#C3ACBA', '#f8c398', '#f0a491', '#edce83', '#edce83', '#a09c57', '#8AC9C1', '#a09c57', 'transparent']
+    
+    
+    // Regions colors for HighChart
+    var regionsColors = ['#C3ACBA', '#b3ae81', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
+
+    const  getRegionColor = {
+      "Africa": '#C3ACBA',
+      "Asia/Australia/Pacific" : '#bbb794',
+      "North America" : '#8AC9C1' ,
+      "Latin America/Caribbean islands": '#EFD492' ,
+      "Europe" : '#F9CCA8',
+      "Middle East" : '#f2b1a0'
+    };
+
+
+    
+    // Highcharts code
+    var typeSelectionList = [];
+    var regionSelectionList = [];
+    //var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,start_date,end_date,region,activity_type,country,city,type,activity_group,start_date_string,end_date_string,year FROM nsrc_activities_12_04_2018';
+
+    var sqlActivities1 = $('#sql_template1').html();
+    var sqlActivities2 = $('#sql_template2').html();
+    var sqlActivities = sqlActivities1 + sqlActivities2;
+
+
+    var activityDataset = new carto.source.SQL(sqlActivities);
+    var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
+    //var activitiesHighlight = new carto.source.SQL(sqlActivities);
+      
+     //** BOUNDS **// 
+     // bounds example: https://bl.ocks.org/ivanmalagon/4c6607df493cca652624e094568593ec  from https://gis.stackexchange.com/questions/274352/fitting-bounds-with-carto-js
+     var apiKey= 'Uz1nqPBWCQVSAD_NrX23Lw';
+     var username= 'infographics';
+      
+
+    var previousPoint = null;
+    
+    var activityTypesChart = new Highcharts.chart({
+      chart: {
+        reflow:false,
+        renderTo:'activityTypesChart',
+        type: 'bar',
+        height: 170,
+        width: 280,
+        spacingBottom: 0,
+        // spacingTop: 0,
+        fontFamily: 'Lato',
+        backgroundColor: 'rgba(255, 250, 240, 0)',
+      },
+      title: {
+        text: null
+      },
+      xAxis: {
+        type: 'category',
+        title: {
+          text: null
+        }
+      },
+      yAxis: {
+        //max: 600,
+        min: 0,
+        title: {
+          text: 'Number of Activities'
+        }
+      },
+      tooltip: {
+        enabled: false,
+        valueSuffix: ' millions'
+      },
+      plotOptions: {
+        bar: {
+          colorByPoint: true, // allows bars to be unique colors
+          allowPointSelect: true,
+          pointPadding: 0 //wider bars
+          //groupPadding: 0 //widest bard touch
+        },
+        series: {
+          point: {
+           events: {
+            click: function(e) {
+              $('#keyword').val(''); //replace string in search box
+
+              if (e.shiftKey || e.ctrlKey) {//Shift-Click       
+                  // check if it was already selected.
+                  var index = typeSelectionList.indexOf(this.name);
+                  if (index !== -1){
+                    // if it was already selected, remove it from the selection
+                    typeSelectionList.splice(index, 1);
+                  } else {// otherwise add to list
+                          typeSelectionList.push(this.name);
+                    }
+              } else {//  regular click
+                  //check if any are already selected
+                  if (typeSelectionList.length > 1) {
+                      //if more than one was selected, high charts treats this click as a clear/reset
+                      typeSelectionList=[];
+                      
+                      //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+//                      if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+
+                      var series = this.series;
+                      for (var i=0; i < series.data.length; i++) {
+                        var point = series.data[i];
+                        point.update({color: getActivityColor[point.name]}); // else get color                        
+                      }
+//                    }
+                  } else {
+                      // one or none were selected, add the new one to the list
+                      var index = typeSelectionList.indexOf(this.name);
+                      if (index !== -1){
+                        // if it was already selected, remove it from the selection
+                        typeSelectionList = [];
+                        
+                        //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+//                        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+                        var series = this.series;
+                        for (var i=0; i < series.data.length; i++) {
+                          var point = series.data[i];
+                          point.update({color: getActivityColor[point.name]}); // else get color                        
+                        }
+//                      } 
+                      } else {
+                        // if it wasn't, it is the new selection
+                        typeSelectionList=[this.name];
+                      }
+                  }
+              }
+              //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+//              if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+              if (typeSelectionList.length > 0) {
+              //GREY OUT COLORS OF NON SELECTED BARS
+              var series = this.series;
+              for (var i=0; i < series.data.length; i++) {
+                var point = series.data[i];
+                if (!typeSelectionList.includes(point.name)) { // if not selected
+                  point.update({color: '#CCCCCC'}); // make grey
+                }else{
+                  point.update({color: getActivityColor[point.name]}); // else get color
+//                  console.log("clicked on" + point.name)
+                }
+              }
+          }
+//          }
+            //console.log(typeSelectionList); // print the full list
+            runLayerQuery();
+ 
+          }
+        }
+      }
+        }
+      },
+      credits: {
+        enabled: false
+      },
+      legend: {
+        enabled: false
+      },
+      series: [{
+        name: 's1',
+        data: null,
+        cursor: 'pointer',
+        allowPointSelect:false, 
+        colors: activityColors, //colors for bar chart
+        dataLabels: {
+            enabled: true,
+            color: '#666666',
+//            backgroundColor:'red',
+            style: {
+                    "textOutline": "1.25px floralwhite",
+                }
+        }
+      }],
+      exporting: {
+        enabled: false
+      }
+    });
+      
+    // home extent  
+    var lat = 0;
+    var lng = -40;
+    var zoom = 2;
+    if (L.Browser.mobile){
+        var lng = 0;
+        zoom = 0;
+    }
+      
+
+  // initialize map  
+  // var map = L.map('map', {
+  //     zoomControl: false, 
+  //     attributionControl: false, 
+  //     dragging: !L.Browser.mobile,
+  //     zoomSnap: 0.5,
+  // }).setView([lat, lng], zoom); // uses a custom zoom control
+
+  // Initializing Mapbox map
+
+  mapboxgl.accessToken = 'pk.eyJ1IjoiZGxlZ2c0OCIsImEiOiJjbHBpcjhucDkwMXp5MmxvdXZ4OTA3ajIzIn0.VrClHW1R9SYZLfcmTzvrLA';
+
+  // Style trying to implement: mapbox://styles/dlegg48/clpirxpev007601q1crlyb3xj 
+  // Style that works: mapbox://styles/mapbox/streets-v12
+
+  var map = new mapboxgl.Map({
+    container: 'map', // container ID
+    // Choose from Mapbox's core styles, or make your own style with Mapbox Studio
+    style: 'mapbox://styles/dlegg48/clpirxpev007601q1crlyb3xj', // style URL
+    projection: "naturalEarth",
+    zoom: 1 // starting zoom
+});
+
+    // map initialization, set limits if NOT on mobile
+    if (!L.Browser.mobile){
+        map.setMaxBounds([
+             [-225, -90],
+            [225, 70]
+            ]);
+        map.setMinZoom(1);
+        map.setMaxZoom(8);
+    }
+      
+    var circle = L.circle([-20, 0], {
+                color: 'transparent',
+                fillColor: 'transparent',
+                fillOpacity: 0,
+                radius: 1
+            }).addTo(map);
+      
+     var customOptions =
+         {
+             autoClose: false,
+             className : 'welcomePopup'
+         }
+     
+     // new pane so welcome popups tays over other popups
+     map.createPane('welcome');
+     map.getPane('welcome').style.zIndex = 999999; // standard popup pane in Z-index 700
+      
+    // get firefox version to check for 
+    var thisBRowser = navigator.userAgent.indexOf("Firefox");
+    var match = navigator.userAgent.match(/Firefox\/([0-9]+)\./);
+    var ver = match ? parseInt(match[1]) : 0;
+    if ( thisBRowser > 0 && ver == 64) {    
+        circle.bindPopup("<h4>It looks like your Firefox is out of date. The map filter tools may not work correctly.<br>Please restart Firefox to update to the latest version.</h4>").openPopup(); 
+    } else{
+        circle.bindPopup('<h3>Map info and instructions</h3><h4><p><b>Hover</b> over points for individual activity details.</p><p><b>Click</b> on a country to view the connectivity providers by country or a list of countries in the region.</p><p><b>Filter</b> activities shown on the map by dragging the <b>year</b> slider and by clicking on the <b>type</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
+        if (!L.Browser.mobile){ // open the welcome window on desktop only
+            circle.openPopup();
+        } 
+    }  
+      
+    function openInfo(){
+        map.setView([lat, lng], zoom); // recenter
+        circle.openPopup();
+    }  
+
+
+    // custom zoom bar control that includes a Zoom Home function
+L.Control.zoomHome = L.Control.extend({
+    options: {
+        position: 'topright',
+        zoomInText: '<i class="fa fa-plus" style="line-height:1.65;"></i>',
+        zoomInTitle: 'Zoom in',
+        zoomOutText: '<i class="fa fa-minus" style="line-height:1.65;"></i>',
+        zoomOutTitle: 'Zoom out',
+        zoomHomeText: '<i class="fa fa-home" style="line-height:1.65;"></i>',
+        zoomHomeTitle: 'Zoom home'
+    },
+
+    onAdd: function (map) {
+        var controlName = 'gin-control-zoom',
+            container = L.DomUtil.create('div', controlName + ' leaflet-bar'),
+            options = this.options;
+
+        this._zoomInButton = this._createButton(options.zoomInText, options.zoomInTitle,
+        controlName + '-in', container, this._zoomIn);
+        this._zoomHomeButton = this._createButton(options.zoomHomeText, options.zoomHomeTitle,
+        controlName + '-home', container, this._zoomHome);
+        this._zoomOutButton = this._createButton(options.zoomOutText, options.zoomOutTitle,
+        controlName + '-out', container, this._zoomOut);
+
+        this._updateDisabled();
+        map.on('zoomend zoomlevelschange', this._updateDisabled, this);
+
+        return container;
+    },
+
+    onRemove: function (map) {
+        map.off('zoomend zoomlevelschange', this._updateDisabled, this);
+    },
+
+    _zoomIn: function (e) {
+        this._map.zoomIn(e.shiftKey ? 3 : 1);
+    },
+
+    _zoomOut: function (e) {
+        this._map.zoomOut(e.shiftKey ? 3 : 1);
+    },
+
+    _zoomHome: function (e) {
+        map.setView([lat, lng], zoom);
+    },
+
+    _createButton: function (html, title, className, container, fn) {
+        var link = L.DomUtil.create('a', 'className', container);
+        link.innerHTML = html;
+        link.href = '#';
+        link.title = title;
+
+        L.DomEvent.on(link, 'mousedown dblclick', L.DomEvent.stopPropagation)
+            .on(link, 'click', L.DomEvent.stop)
+            .on(link, 'click', fn, this)
+            .on(link, 'click', this._refocusOnMap, this);
+
+        return link;
+    },
+
+    _updateDisabled: function () {
+        var map = this._map,
+            className = 'leaflet-disabled';
+
+        L.DomUtil.removeClass(this._zoomInButton, className);
+        L.DomUtil.removeClass(this._zoomOutButton, className);
+
+        if (map._zoom === map.getMinZoom()) {
+            L.DomUtil.addClass(this._zoomOutButton, className);
+        }
+        if (map._zoom === map.getMaxZoom()) {
+            L.DomUtil.addClass(this._zoomInButton, className);
+        }
+    }
+});
+      
+      
+// add the new control to the map
+var zoomHome = new L.Control.zoomHome();
+zoomHome.addTo(map);
+
+
+    var client = new carto.Client({
+      apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
+      username: 'infographics'
+    });
+
+    var client2 = new carto.Client({
+      apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
+      username: 'infographics'
+    });
+      
+    var client3 = new carto.Client({
+      apiKey: '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9',
+      username: 'infographics'
+    });
+
+    var attr = L.control({position: 'bottomright'});
+        attr.onAdd = function (map) {
+        var div = L.DomUtil.create('attr', 'attr');
+
+        div.innerHTML = 'Interactive map created by <a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab, Department of Geography</a> | <a href="https://carto.com/developers/carto-js/v3/">CARTO.js</a> | <a href="https://www.highcharts.com/">HighCharts</a> | <a href="https://leafletjs.com/">Leaflet</a>'
+
+        return div;
+    };
+
+    attr.addTo(map);
+
+    var regionsChart = new Highcharts.chart({
+      chart: {
+        reflow: false,
+        renderTo:'regionsChart',
+        type: 'bar',
+        height: 210,
+        spacingBottom: 0,
+        fontFamily: 'Lato',
+        spacingLeft: 0,
+        backgroundColor: 'rgba(255, 255, 255, 0)',
+      },
+      title: {
+        text: null
+      },
+      xAxis: {
+        type: 'category',
+        title: {
+          text: null
+        }
+      },
+      yAxis: {
+        min: 0,
+        title: {
+          text: 'Number of Activities'
+        }
+      },
+      tooltip: {
+        enabled: false,
+        valueSuffix: ' millions'
+      },
+      plotOptions: { 
+        bar: {
+          colorByPoint: true, // allows bars to be unique colors
+          allowPointSelect: true,
+          dataLabels: {
+            enabled: true
+          },
+          pointPadding: 0 //wider bars
+        },
+
+        series: {
+            point: {
+              events: {
+              click: function(e) {
+                $('#keyword').val(''); //replace string in search box
+                  if (e.shiftKey || e.ctrlKey) {//Shift-Click       
+                    // check if it was already selected.
+              var index = regionSelectionList.indexOf(this.name);
+              if (index !== -1){
+                // if it was already selected, remove it from the selection
+                regionSelectionList.splice(index, 1);
+              } else {// otherwise add to list
+                      regionSelectionList.push(this.name);
+                    }
+            } else {//  regular click
+              //check if any are already selected
+              if (regionSelectionList.length > 1){
+                //if more than one, high charts treats this as a clear/reset
+                regionSelectionList=[];
+                
+                //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+//                if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+                var series = this.series;
+                for (var i=0; i < series.data.length; i++) {
+                  var point = series.data[i];
+                  point.update({color: getRegionColor[point.name]}); // other get color
+                }
+//              }
+              } else {
+                // one or none are selected
+                var index = regionSelectionList.indexOf(this.name);
+                if (index !== -1){
+                  // if it was already selected, remove it from the selection
+                  regionSelectionList.splice(index, 1);
+                  
+                  //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+//                  if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+                  var series = this.series;
+                  for (var i=0; i < series.data.length; i++) {
+                    var point = series.data[i];
+                    point.update({color: getRegionColor[point.name]}); // other get color
+                  }
+//                }
+                } else {
+                  // if it wasn't, it is the new selection
+                  regionSelectionList=[this.name];
+                }
+          }
+        }
+        //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+//        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+        // FOR GREYING OUT NON SELECTED BARs
+        if (regionSelectionList.length > 0) {
+          var series = this.series;
+          for (var i=0; i < series.data.length; i++) {
+            var point = series.data[i];
+            if (!regionSelectionList.includes(point.name)) { // if not selected
+              point.update({color: '#CCCCCC'}); // make grey
+            }else{
+              point.update({color: getRegionColor[point.name]}); // other get color
+            }
+          }
+        }
+//        }
+        //console.log(typeSelectionList);
+        runLayerQuery();
+        }
+        }
+      },
+      dataLabels: {
+          enabled: true,
+          color: '#666666'
+      }
+        }
+      },
+      
+      credits: {
+        enabled: false
+      },
+      
+      legend: {
+        enabled: false
+      },
+      
+      series: [{
+        name: 's2',
+        data: null,
+        cursor: 'pointer',
+        allowPointSelect:false, 
+        colors: regionsColors //colors for bar chart
+      }],
+      exporting: {
+        enabled: false
+      }
+    });  
+
+          
+    var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, region, url FROM regions_dissolved`
+//    var sqlCountries =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM nsrcregions`  // PRETTY SURE THIS IS NEVER USED? DELTE?
+    var sqlCountryBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, region, country, url FROM country_bound`
+    var sqlStateBound =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_admin_1_states`
+//    var sqlCity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, name, rank_max, scalerank, adm0cap, labelrank FROM ne_50m_populated_places_simple`
+    var sqlOcean =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_ocean`
+    
+
+    // background ocean layer 
+    var oceansData = new carto.source.SQL(sqlOcean);
+    var oceanStyle = new  carto.style.CartoCSS(`
+       #layer {
+            polygon-fill: #d8dde2;
+            polygon-opacity:0.5;
+        }
+    `);
+      
+    var oceanLayer = new carto.layer.Layer(oceansData, oceanStyle);
+    // end ocean layer
+      
+      
+    //  state layer 
+    var stateData = new carto.source.SQL(sqlStateBound);
+    //state - white lines  
+    var stateStyle = new  carto.style.CartoCSS(`
+       #layer {
+            polygon-fill: transparent;
+            [zoom>=4]{
+                line-width: 1.5;
+                line-color: white;
+                line-opacity: 0.4;
+            }
+        }
+    `);
+    // state - grey lines  
+    var stateBorderStyle = new  carto.style.CartoCSS(`
+       #layer {
+            polygon-fill: transparent;
+            [zoom>=4]{
+                line-width: 1.5;
+                line-color: grey;
+                line-opacity: 0.4;
+            }
+        }
+    `);
+      
+    var stateLayer = new carto.layer.Layer(stateData, stateStyle);
+    var stateBorderLayer = new carto.layer.Layer(stateData, stateBorderStyle);
+    // end state layer
+
+
+    // country layer
+    var countryBoundDataset = new carto.source.SQL(sqlCountryBound);
+    var countryStyle = new  carto.style.CartoCSS(`
+        #layer::polygon {
+            polygon-fill: transparent;
+            line-color: white;
+            line-opacity: 0.7;
+            [zoom>=4]{
+                line-width: 3;
+            }
+        }
+        #layer::labels[zoom>=4]{
+            text-name: [name];
+            text-face-name: "Lato Bold";
+            text-fill: ramp([region], (`+regionLabelColors+`), ("Africa", "Europe", "Middle East", "Central America and Caribbean", "South America","Oceania","North America","Asia","Antarctica"), "=");
+            text-opacity: 1;
+            text-allow-overlap: false;
+            text-wrap-width: 30;
+            text-wrap-before: true;
+            text-placement: point;
+            point-placement: interior;
+            text-placement-type: simple;
+            text-avoid-edges: false;
+            text-label-position-tolerance: 10;
+            text-size:10;
+            text-placements: "NE,SE,NW,SW,S,N,E,W";
+            text-line-spacing:-1;
+            [zoom>=5]{
+                      text-size:12;
+                      text-line-spacing:-1;
+                        
+                    }
+            [zoom>=6]{
+                      text-line-spacing:-3;
+                      text-size:13;
+                    }
+
+           [name="Canada"],[name="Mexico"],[name="United States of America"],[name="Russia"],[name="China"],[name="Australia"]{
+                [zoom>=4]{
+                         text-character-spacing: 4;
+                         text-line-spacing:2;
+                    }
+                [zoom>=6]{
+                      text-character-spacing: 8;
+                      text-line-spacing:3;
+                    }
+            }
+            [name="Brazil"]{
+               text-placement-type: dummy;
+               text-dy: -20;
+            }
+            [name="Nigeria"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: 1;
+                    text-dy: 12;
+                }
+                [zoom>=5]{
+                    text-dy: 35;
+                }
+            }
+            [name="Sri Lanka"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: 1;
+                    text-dy: 12;
+                }
+                [zoom>=5]{
+                    text-dy: 35;
+                }
+            }
+            [name="New Caledonia"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dy: -2;
+                    text-dy: 14;
+                }
+                [zoom>=5]{
+                    text-dy: 14;
+                }
+            }
+            [name="Burkina Faso"]{
+                text-placement-type: dummy;
+                [zoom>=5]{
+                    text-dx: -2;
+                    text-dy: 1;
+                }
+            }
+            [name="Zimbabwe"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dy: -3;
+                }
+            }
+            [name="South Africa"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: -3;
+                    text-dy: 2;
+                }
+
+            }
+            [name="Uganda"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: -3;
+                    text-dy: 2;
+                }
+                [zoom>=5]{
+                    text-dy: 16;
+                }
+            }
+            [name="Thailand"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: 9;
+                }
+                [zoom>=5]{
+                    text-dx: 18;
+                }
+            }
+            [name="Philippines"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dy: 30;
+                }
+                [zoom>=5]{
+                    text-dy: 55;
+                }
+            }
+            [name="United Kingdom"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: 2;
+                    text-dy: 2;
+                }
+                [zoom>=5]{
+                    text-dy: 16;
+                }
+            }
+            [name="Kenya"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: 3;
+                }
+            }
+            [name="Myanmar"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dy: 5;
+                }
+            }
+            [name="Norway"]{
+                text-placement-type: dummy;
+                [zoom>=4]{
+                    text-dx: -5;
+                    text-dy: 18;
+                }
+                [zoom>=5]{
+                    text-dx: -20;
+                    text-dy: 22;
+                }
+            }
+        }
+     `);
+    var countryBorder = new  carto.style.CartoCSS(`
+        #layer::polygon {
+            line-width: 1;
+            polygon-fill: transparent;
+            polygon-gamma: 1;
+            line-color: dimgrey;
+            line-opacity: 0.2;
+            [zoom>=4]{
+                line-width: 2;
+
+            }
+        }
+     `);
+    
+    var countryBoundLayer = new carto.layer.Layer(countryBoundDataset, countryStyle, {
+      featureClickColumns: ['iso_a2','country','url','region']
+    });
+    var countryBorderLayer = new carto.layer.Layer(countryBoundDataset, countryBorder);
+    
+
+//    // can be used to color or report # of activities per countries. not currently being used.
+//      var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
+//      operation: carto.operation.COUNT
+//    });
+//    //console.log(typeof activityBycountry);
+
+    // pop up for country values 
+      
+    if (! L.Browser.mobile){ // show providers on desktop only
+        var popupCountry = L.popup(countryBoundLayer);
+        //open popup - note featureover is a carto.js function, not a leaflet function.
+        countryBoundLayer.on('featureClicked', function(featureEvent) {
+          popupCountry.setLatLng(featureEvent.latLng);
+
+          if(!popupCountry.isOpen()) {
+
+           popupCountry.setContent("<h5>View <a href='https://nsrc.org/db/lookup/country.php?ISO=" + featureEvent.data.iso_a2 + "' target='_blank'> NSRC Connectivity Providers Database for <b>" + featureEvent.data.country + "</b></a>.<br><br>View <a href='https://nsrc.org//" + featureEvent.data.url + "' target='_blank'> list of countries in the <b>" + featureEvent.data.region + "</b> region</a>.</h5>");
+
+            popupCountry.openOn(map);
+          }
+        });
+    }
+      
+    // End country layer   
+      
+    // Regions lablels
+
+    
+    //background regions
+    var regionsDatasetForBoundaries = new carto.source.SQL(sqlRegions);
+    var regionsLabelStyle;
+//    if (!L.Browser.mobile){ // desktop style    
+       regionsLabelStyle = new  carto.style.CartoCSS(`
+        #layer[region!="Central America and Caribbean"]{
+            text-name: [region];
+            text-face-name: "Lato Bold";
+            text-transform: uppercase;
+            text-character-spacing: 3;
+            text-fill: ramp([region], (`+regionLabelColors+`), ("Africa", "Europe", "Middle East", "Central America and Caribbean", "South America","Oceania","North America","Asia","Antarctica"), "=");
+            text-label-position-tolerance: 100;
+            text-allow-overlap: false;
+            text-wrap-width: 30;
+            text-placement: point;
+            text-placement-type: simple;
+            text-dy: -10;
+            text-line-spacing:3;
+            text-size: 13;
+           
+          [zoom >= 4] {
+            text-character-spacing: 6;
+            text-size: 17;
+            text-placements: "NE,SE,NW,SW,S,N,E,W";
+          }
+        [zoom >= 5] {
+            text-character-spacing: 10;
+
+          }
+    }
+        #layer[region="Middle East"]{
+             text-placement-type: dummy;
+             text-dy: 0;
+             [zoom >= 3]{
+                 text-dy: 5;
+                 text-dx: -5;
+              }
+              [zoom >= 4]{
+                 text-size: 15;
+                 text-dy: 0;
+                 text-dx: -35;
+              }
+             [zoom >= 5]{
+                 text-size: 17;
+                 text-dy: 0;
+                 text-dx: -25;
+              }
+        }
+        #layer[region="Africa"]{
+             text-placement-type: dummy;
+             [zoom >= 4]{
+                 text-dy: -35;
+              }
+        }
+        #layer[region="Oceania"] {
+          text-placement-type: dummy;
+          text-dy: -30;
+          text-dx: -20;
+          [zoom > 2] {
+            text-dy: -60;
+            text-dx: -60;
+          }
+          [zoom > 3] {
+            text-dy: -120;
+            text-dx: -120;
+          }
+          [zoom > 4] {
+            text-dy: -240;
+            text-dx: -240;
+          }
+          [zoom > 5] {
+            text-dy: -500;
+            text-dx: -500;
+          }
+          [zoom > 6] {
+            text-dy: -1000;
+            text-dx: -1000;
+          }
+          [zoom > 7] {
+            text-dy: -2000;
+            text-dx: -2000;
+          }
+        }
+     #layer[region="Europe"] {
+          text-placement-type: dummy;
+          [zoom > 2] {
+            text-dx: -40;
+          }
+          [zoom > 3] {
+            text-dx: -100;
+          }
+          [zoom > 4] {
+            text-dx: -240;
+          }
+        }
+`);
+//     } else{ // mobile style
+//      regionsLabelStyle = new  carto.style.CartoCSS(`
+//        #layer[region!="Central America and Caribbean"][zoom > 3]{
+//            text-name: [region];
+//            text-face-name: "Lato Bold";
+//            text-transform: uppercase;
+//            text-character-spacing: 3;
+//            text-fill: ramp([region], (`+regionLabelColors+`), ("Africa", "Europe", "Middle East", "Central America and Caribbean", "South America","Oceania","North America","Asia","Antarctica"), "=");
+//            text-label-position-tolerance: 100;
+//            text-allow-overlap: false;
+//            text-wrap-width: 30;
+//            text-placement: point;
+//            text-placement-type: simple;
+//            text-dy: -10;
+//            text-line-spacing:3;
+//            text-size: 13;
+//           
+//          [zoom >= 4] {
+//            text-character-spacing: 6;
+//            text-size: 17;
+//            text-placements: "NE,SE,NW,SW,S,N,E,W";
+//          }
+//        [zoom >= 5] {
+//            text-character-spacing: 10;
+//
+//          }
+//    }
+//        #layer[region="Middle East"]{
+//             text-placement-type: dummy;
+//             text-dy: 0;
+//             [zoom >= 3]{
+//                 text-dy: 5;
+//                 text-dx: -5;
+//              }
+//              [zoom >= 4]{
+//                 text-size: 15;
+//                 text-dy: 0;
+//                 text-dx: -35;
+//              }
+//             [zoom >= 5]{
+//                 text-size: 17;
+//                 text-dy: 0;
+//                 text-dx: -25;
+//              }
+//        }
+//        #layer[region="Africa"]{
+//             text-placement-type: dummy;
+//             [zoom >= 4]{
+//                 text-dy: -35;
+//              }
+//        }
+//        #layer[region="Oceania"] {
+//          text-placement-type: dummy;
+//          text-dy: -30;
+//          text-dx: -20;
+//          [zoom > 2] {
+//            text-dy: -60;
+//            text-dx: -60;
+//          }
+//          [zoom > 3] {
+//            text-dy: -120;
+//            text-dx: -120;
+//          }
+//          [zoom > 4] {
+//            text-dy: -240;
+//            text-dx: -240;
+//          }
+//          [zoom > 5] {
+//            text-dy: -500;
+//            text-dx: -500;
+//          }
+//          [zoom > 6] {
+//            text-dy: -1000;
+//            text-dx: -1000;
+//          }
+//          [zoom > 7] {
+//            text-dy: -2000;
+//            text-dx: -2000;
+//          }
+//        }
+//     #layer[region="Europe"] {
+//          text-placement-type: dummy;
+//          [zoom > 2] {
+//            text-dx: -40;
+//          }
+//          [zoom > 3] {
+//            text-dx: -100;
+//          }
+//          [zoom > 4] {
+//            text-dx: -240;
+//          }
+//        }
+//      `);
+//     }
+
+
+    var regionsStyle = new  carto.style.CartoCSS(`
+        #layer::glow{ 
+          line-join: round;
+          line-cap: round;
+        }
+
+        #layer::glow[region="Africa"] {
+         ::crop{
+            line-opacity: 1;
+            polygon-opacity:0.3;
+            line-width: 10;
+            image-filters: agg-stack-blur(10,10);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; 
+          }
+            line-color: `+getRegionColor["Africa"]+`;
+            polygon-fill: `+getRegionColor["Africa"]+`;
+        }
+        #layer::glow[region="Middle East"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width: 10;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; 
+          }
+            line-color: `+getRegionColor["Middle East"]+`;
+            polygon-fill: `+getRegionColor["Middle East"]+`;
+        }
+        #layer::glow[region="Central America and Caribbean"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width: 10;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; 
+          }         
+            line-color: `+getRegionColor["Latin America/Caribbean islands"]+`;
+            polygon-fill: `+getRegionColor["Latin America/Caribbean islands"]+`;
+        }
+        #layer::glow[region="South America"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width: 10;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; 
+          }         
+            line-color: `+getRegionColor["Latin America/Caribbean islands"]+`;
+            polygon-fill: `+getRegionColor["Latin America/Caribbean islands"]+`;
+        }
+        #layer::glow[region="Oceania"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width: 10;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; 
+          }         
+            line-color: `+getRegionColor["Asia/Australia/Pacific"]+`;
+            polygon-fill: `+getRegionColor["Asia/Australia/Pacific"]+`;
+        }
+        #layer::glow[region="North America"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width:5;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; 
+          }         
+            line-color: `+getRegionColor["North America"]+`;
+            polygon-fill: `+getRegionColor["North America"]+`;
+        }
+        #layer::glow[region="Asia"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width: 10;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in; 
+          }
+            line-color: `+getRegionColor["Asia/Australia/Pacific"]+`;
+            polygon-fill: `+getRegionColor["Asia/Australia/Pacific"]+`;
+        }
+        #layer::glow[region="Europe"] {
+        ::crop{
+            polygon-opacity:0.3;
+            line-width: 10;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+              comp-op: dst-in;
+          }
+            line-color: `+getRegionColor["Europe"]+`;
+            polygon-fill: `+getRegionColor["Europe"]+`;
+        }
+        #layer::glow[region="Antarctica"] {
+          ::crop{
+            polygon-opacity:0.3;
+            line-width: 10;
+            line-opacity: 0.8;
+            image-filters: agg-stack-blur(3,3);
+            line-join: round;
+            line-cap: round;
+            comp-op: dst-in;
+          }         
+            line-color:   #FFF;
+            polygon-fill: #FFF;
+        }
+
+        
+      `);
+      
+    var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
+    var regionsLabelLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsLabelStyle);
+    // end region background layer  
+    
+    regionsLabelLayer.bind('featureOver', function(layer) {
+            $('#map').css('cursor', 'default');
+        });
+    
+    // regions chart dataview
+    var regionsDatasetForWidget = new carto.source.SQL(sqlActivities);
+    var regionsDataview = new carto.dataview.Category(regionsDatasetForWidget, 'region', {
+      limit: 100
+    });
+
+    var numberOfRegions = new carto.dataview.Formula(activityDataset, 'region', {
+      operation: carto.operation.COUNT
+    });
+
+    regionsDataview.on('dataChanged', function(newData) {
+      //console.log("here 7");
+      var regionsVar = newData.categories.map(function(category) {
+        return [category.name, category.value];
+      }).sort(function(a, b) {
+        return b[1] - a[1]
+      });
+      refreshRegionsWidget(regionsVar);
+      //console.log("here 6");
+    });
+
+
+    function refreshRegionsWidget(regionsVar) {
+      regionsChart.series[0].setData(regionsVar, true);
+     // console.log("here 3");
+    };
+      
+    function resetLayerQueryR() {
+      $('#keyword').val(''); //replace string in search box
+      //console.log("resetting");
+      regionSelectionList = []; //clear selected list 
+      runLayerQuery(); // rerun the query with this list cleared
+
+       var selectedPoints = regionsChart.getSelectedPoints(); // find what currently selected in the chart 
+       $.each(selectedPoints, function(i, p) {
+//          console.log("selected point" + p.name);
+          p.select(false); //Set the selection state of the unidentified points to "false"
+       });
+
+      // RESET COLORS 
+      var series = regionsChart.series[0];
+      for (var i=0; i < series.data.length; i++){
+        var point = series.data[i];
+          point.update({color: getRegionColor[point.name]});
+      }
+       regionsChart.redraw(); // redraw the chart now that is has no selection
+    }; 
+
+
+
+    function resetLayerQueryT() {
+      //console.log("resetting");
+      //$('#keyword').val(''); //replace string in search box
+      slider.noUiSlider.set([1990, sliderMaxYear]); // reset the slider values
+      calStartDate = null;
+      calEndDate = null;
+      runLayerQuery(); // run the layer query (no time involved)
+    }; 
+
+    function resetLayerQueryA() {
+      $('#keyword').val(''); //replace string in search box
+      //console.log("resetting");
+      typeSelectionList = [];//clear selected list 
+      runLayerQuery(); // rerun the query with this list cleared
+
+
+       var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
+      //console.log(selectedPoints)
+       $.each(selectedPoints, function(i, p) {
+         p.select(false); //Set the selection state of the unidentified points to "false"
+       });
+
+      //RESET COLORS
+      var series = activityTypesChart.series[0];
+      for (var i=0; i < series.data.length; i++){
+        var point = series.data[i];
+          point.update({color: getActivityColor[point.name]});
+      }
+
+      activityTypesChart.redraw();
+    };
+
+
+     function resetLayerQueryS() { // use the top reset button to reset everything
+      //console.log("resetting");
+      $('#keyword').val(''); //replace string in search box
+      
+      // reset everything else
+      resetLayerQueryT();
+      resetLayerQueryR();
+      resetLayerQueryA();
+      runLayerQuery(); // run the layer query
+
+    }; 
+
+
+    function showRegionsF() {
+            if (document.getElementById('showRegions').checked == true) 
+            {
+              regionsLayer.show();
+              countryBorderLayer.hide();
+            } else {
+              regionsLayer.hide();
+              countryBorderLayer.show();
+            }
+          }
+      
+//    function showCities() {
+//            if (document.getElementById('showCities').checked == true) 
+//            {
+//              cityLayer.show();
+//            } else {
+//              cityLayer.hide();
+//            }
+//          }
+
+    var activityStyle;
+      
+    if (L.Browser.mobile){ // circle sizes on mobile
+        activityStyle = new  carto.style.CartoCSS(`
+        #layer {
+          marker-width: 5;
+          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Presentation or Tutorial","Technical conference"), "=");
+          marker-fill-opacity: 1;
+          marker-allow-overlap: true;
+          marker-line-width: 0.5;
+          marker-line-color: #FFFFFF;
+          marker-line-opacity: 0.5;
+          [zoom > 2] {
+            marker-width: 8;
+          }
+          [zoom > 3] {
+            marker-width: 12;
+          }
+          [zoom > 5] {
+            marker-width: 20;
+          }
+        }
+      `);
+        
+    } else { // circle sizes on desktop
+      activityStyle = new  carto.style.CartoCSS(`
+        #layer {
+          marker-width: 9;
+          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Presentation or Tutorial","Technical conference"), "=");
+          marker-fill-opacity: 1;
+          marker-allow-overlap: true;
+          marker-line-width: 0.5;
+          marker-line-color: #FFFFFF;
+          marker-line-opacity: 0.5;
+          [zoom > 3] {
+            marker-width: 15;
+          }
+          [zoom > 6] {
+            marker-width: 20;
+          }
+        }
+      `);
+    }
+      
+//    var activityHighlightStyle = new  carto.style.CartoCSS(`
+//        #layer {
+//          marker-width: 9;
+//          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Technical conference", "Presentation or Tutorial"), "=");
+//          marker-fill: transparent;
+//          marker-fill-opacity: 1;
+//          marker-allow-overlap: true;
+//          marker-line-width: 4;
+//          marker-line-color: #ffff00;
+//          [zoom > 3] {
+//            marker-width: 15;
+//          }
+//          [zoom > 6] {
+//            marker-width: 20;
+//          }
+//        }
+//      `);
+
+     
+
+    var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
+          featureClickColumns: ['activity','activity_group', 'start_date', 'end_date','start_date_string','end_date_string', 'city', 'country'],
+          featureOverColumns: ['activity','activity_group','start_date', 'end_date','start_date_string','end_date_string', 'city', 'country']
+    });
+      
+//    var highlightLayer = new carto.layer.Layer(activitiesHighlight, activityHighlightStyle);
+//    var leafletHighlightLayer;
+//    var highlightID =  '-99'
+//    activitiesHighlight.setQuery(sqlActivities + ' AND n.cartodb_id =' + highlightID); // initally none should match
+//    
+
+    var popup = L.popup({closeButon: false});
+    //open popup - note featureover is a carto.js function, not a leaflet function.
+    
+    function activityDetails(featureEvent) {
+//       //check if the feature has changed, if so, update
+//       if (highlightID != featureEvent.data.cartodb_id ){
+//               highlightID = featureEvent.data.cartodb_id;
+//               console.log("new highlight query for ID " + highlightID )
+//               newHighlightSQL =  sqlActivities + ' AND n.cartodb_id = ' + highlightID;
+//               activitiesHighlight.setQuery(newHighlightSQL);
+//       }
+        
+      // popup 
+      popup.setLatLng(featureEvent.latLng);
+      var thisColor= getActivityColor[featureEvent.data.activity_group];
+//      var this_start_date= featureEvent.data.start_date;
+      
+//      console.log(this_start_date.toLocaleDateString("en-US"))
+      
+
+      //date formatting conditional on if start and end dates are the same
+      if (featureEvent.data.start_date_string == featureEvent.data.end_date_string){
+        popup.setContent("<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<h5>"+ featureEvent.data.start_date_string + " <br>"+ featureEvent.data.city+", " + featureEvent.data.country+"</h5>");
+        popup.openOn(map);
+      } else {
+        popup.setContent("<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<h5>"+ featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string + "<br>" + featureEvent.data.city+", " + featureEvent.data.country+"</h5>");
+        popup.openOn(map);
+      }        
+        
+    } 
+      
+    activityLayer.on('featureOver', function(featureEvent) {
+        activityDetails(featureEvent);
+    });
+
+    // close popup. Note, using this method, you can't roll over the popup because it closes
+    activityLayer.on('featureOut', function(featureEvent) {
+      //$("#sidebar").css( "opacity", 1);
+      if (popup && map) {
+        map.closePopup(popup);
+      }
+//       highlightID =  '-99'
+//       activitiesHighlight.setQuery(sqlActivities + ' AND n.cartodb_id =' + highlightID); // set so none match
+    });
+      
+    activityLayer.on('featureClicked', function(featureEvent) {
+        activityDetails(featureEvent);
+    });
+
+
+    var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'activity_group', {
+       limit: 100
+    });
+
+    var numberOfActivities = new carto.dataview.Formula(activityDataset, 'activity_group', {
+      operation: carto.operation.COUNT
+    });
+
+    var maxYearOfActivities = new carto.dataview.Formula(activityDataset, 'end_date_string', {
+      operation: carto.operation.COUNT
+    });
+
+
+      
+    // Activity listeners  // 
+    activityTypesDataview.on('dataChanged', function(newData) {
+      
+      var activityTypes = newData.categories.map(function(category) {
+        return [category.name, category.value];
+      }).sort(function(a, b) {
+        return b[1] - a[1]
+      });
+      //console.log(activityTypes);
+      refreshActivityTypesWidget(activityTypes);
+    });
+
+    numberOfActivities.on('dataChanged', function(newData) {
+      refreshNumberOfActivitiesWidget(newData.result);
+    });
+      
+
+    maxYearOfActivities.on('dataChanged', function(newData) {
+      refreshMaxYearActivitiesWidget(newData.result);
+    });
+  
+    // End Activity listeners //  
+      
+      
+    // Widget functions   
+
+    var refreshNumberOfActivitiesWidget = function(numActivities) {
+      //var widget = document.querySelector('#numActivityWidget');
+      $("#activity-count-result").text(Math.floor(numActivities));
+    };
+
+	var refreshMaxYearActivitiesWidget = function(maxActivities) {
+	      //var widget = document.querySelector('#numActivityWidget');
+	      var x = Math.floor(maxActivities);
+	      console.log(x);
+	    };
+
+
+    function refreshActivityTypesWidget(activityTypes) {
+      //console.log(activityTypes);
+      activityTypesChart.series[0].setData(activityTypes, true);
+     
+    };
+
+ // not used?      
+//  function appendLayerQuery(sqlBase, attribute, newItem) {
+//    
+//    //add new item to the selection lists
+//      if (attribute == "region"){ regionSelectionList.push(newItem);}
+//      else if (attribute == "type"){ typeSelectionList.push(newItem);}
+//  };
+
+  function runLayerQuery(search=null) {
+
+      $('#keyword').val(''); //replace string in search box
+      
+      // build the various SQL statements joined by "AND"s
+      if (regionSelectionList.length == 0 && typeSelectionList.length == 0){
+        var sql =  sqlActivities1;
+      } else { 
+      var sql =  sqlActivities1 + ' WHERE ';
+        if (regionSelectionList.length > 0 && typeSelectionList.length == 0){
+            sql = sql + buildRegionQuery();
+            sql = sql; 
+        } else if (regionSelectionList.length == 0 && typeSelectionList.length > 0){
+            sql = sql + buildTypeQuery();
+            sql = sql; 
+        } else if (regionSelectionList.length > 0 && typeSelectionList.length > 0){
+            sql = sql + buildRegionQuery()+  " AND " + buildTypeQuery();
+        }
+      }
+
+      // if there are start and end dates to date into account:
+      if (calStartDate != null || calEndDate != null){
+          if (regionSelectionList.length == 0 && typeSelectionList.length == 0){
+            sql = sql + " WHERE " + buildTimeQuery();// If there are only date filters add a WHERE
+          } else {
+            sql = sql + " AND " + buildTimeQuery(); // if there region or type filters, add an AND
+          }
+      }
+
+      if (search != null) {
+        keyword = search;
+        if ((calStartDate == null || calEndDate == null) && (regionSelectionList.length == 0 && typeSelectionList.length == 0)){
+            var sql_tmpl = sql + " WHERE to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city)";
+        } else {
+            var sql_tmpl = sql + " AND to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city)";
+        }
+        // THIS IS POSTGRESQL THE @@ PART 
+        sql_tmpl  += " @@ plainto_tsquery('english', '{{keyword}}')"; 
+        sql_tmpl  += " ORDER BY Random() LIMIT 10000";
+
+        var keyword_clean = keyword.replace(/[;:\"!@#$%^&\*\(\)\[\]\{\}\?\+\/\\=]/g, "");
+        var keyword_clean_sql = keyword_clean.replace(/\'/g, "''")
+        var keyword_sql = sql_tmpl.replace("{{keyword}}", keyword_clean_sql); //replaces in search string
+        document.getElementById('keyword').value = keyword_clean; //replace string in search box
+        sql = keyword_sql
+        //console.log(sql)
+        //var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_12_04_2018 ";
+         var queryStart = "SELECT ST_Extent(the_geom) FROM nsrc_activities ";
+
+         var queryEnd = sql.substring(sql.indexOf("WHERE"));  // cut everything up to where from the query
+         
+         var queryExtent = ") SELECT ST_Extent(the_geom) FROM x"
+         var query = queryStart + queryEnd //+ queryExtent;
+       
+//          var boundsUrl = "https://"+username+".carto.com/api/v2/sql?q="+query+"&api_key="+apiKey;  
+//          var boundsUrl = boundsUrl.replace(/(\r\n\t|\n|\r\t|\t|\s\s\s)/gm,"");
+//          // DO THE zoom!  
+//         fetch(boundsUrl)
+//             .then(response => {
+//               return response.json()
+//             })
+//             .then(json => {
+//               const extent = json.rows[0].st_extent;
+//               if (extent != null) {
+//               const bounds = parseExtent(extent);
+
+//               map.fitBounds(
+//                 [
+//                   [bounds.south, bounds.west],
+//                   [bounds.north, bounds.east]
+//                 ]
+//               );
+// //             console.log([
+// //                  [bounds.south, bounds.west],
+// //                  [bounds.north, bounds.east]
+// //                ])
+//             if (map.getZoom() > 5) {
+//               map.setZoom(4)
+//             }
+
+//             }
+//             });
+      }
+
+      console.log(sql);
+      activityDataset.setQuery(sql+sqlActivities2);
+      
+    };
+
+    function buildRegionQuery(){
+      // build the region SQL statements joined by "OR"s
+      var sql = "(region = '" + regionSelectionList[0] + "'";
+          if (regionSelectionList.length > 1){
+             for (i=1; i < regionSelectionList.length; i++){
+              sql = sql + " OR region = '" + regionSelectionList[i] + "'";
+            }
+          }
+        return sql+")";
+    }
+
+    function buildTypeQuery(){
+      // build the activity_group aka type SQL statements joined by "OR"s
+        var sql = "(activity_group = '" + typeSelectionList[0] + "'" ;
+          if (typeSelectionList.length > 1){
+             for (i=1; i < typeSelectionList.length; i++){
+              sql = sql + " OR activity_group = '" + typeSelectionList[i] + "'";
+            }
+          }
+      return sql+")";
+    }
+
+
+    
+
+    var calStartDate = null;
+    var calEndDate = null;
+
+    // TIME handlers //
+
+    function buildTimeQuery(){
+        var sql="";
+        if (calStartDate != null && calEndDate != null){
+          var thisStartDate = "DATE'"+calStartDate+"-01-01'";
+          var thisEndDate = "DATE'"+calEndDate+"-12-31'";
+          var sql = " start_date >" + thisStartDate + "AND start_date < " + thisEndDate;
+          activityDataset.setQuery(sqlActivities);
+        } else if (calStartDate != null){
+          var thisStartDate = "DATE'"+calStartDate+"-01-01'";
+          var sql = " start_date >" + thisStartDate;
+        } else if (calEndDate != null){
+          var thisEndDate = "DATE'"+calEndDate+"-01-01'";
+          var sql = " start_date <" + thisEndDate;
+        }
+        // run the query
+        return sql;
+
+    };
+
+    var slider = document.getElementById('slider');
+    today = new Date();
+    sliderMaxYear = today.getYear()+1900 // get current year for slider max
+    noUiSlider.create(slider, {
+        start: [1990, sliderMaxYear],
+        connect: true,
+        tooltips: [true, true],
+        range: {
+            'min': 1990,
+            'max': sliderMaxYear
+        },
+        format: { //integer values only
+          from: function(value) {
+            return parseInt(value);
+        },
+          to: function(value) {
+            return parseInt(value);
+        }
+    }
+    });
+
+    //on the "end" of a slider move (mouseup), set the date values
+    slider.noUiSlider.on('end', function(values, handle){ 
+      calStartDate = values[0];
+      calEndDate = values[1];
+      runLayerQuery();
+    });
+
+    // End time handlers //
+    
+    // TEXT SEARCH HANDLER
+    function setKeyword() {
+	    var keyword = $('#keyword').val();
+	    if ( keyword == "" ) {
+	        return;
+	    }
+
+        //"maintain filters" not ckecked, reset the selection graphs
+        if (! document.getElementById("resetWidgets").checked) {
+          resetLayerQueryR();
+          resetLayerQueryA();
+          resetLayerQueryT();
+        } 
+        // run search
+        runLayerQuery(keyword);
+    };
+
+      
+    //  Second client that doesn't refresh, just for base layers
+    // Add all the layers to the client in the desired order
+    client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer]);
+  
+      
+//    showCities(); // check if cities should be visible or not
+    showRegionsF(); // check if regions should be visible or not
+    
+    // Group all the layers on the client as tiles and add them to the map object. 
+//    var baseLayers = client2.getLeafletLayer(); // get it as a leaflet layer
+//       note:  noWrap requires Carto.js 4.0.9 (?)
+    var baseLayers = client2.getLeafletLayer({
+      noWrap: true, // be sure to match client bounds
+      bounds: [
+        [-90, -160],
+        [90, 160]
+      ]
+    }); // get it as a leaflet layer without wrap 
+    baseLayers.addTo(map); // add it to the map
+    //console.log(actLayer); //look at the content.  
+      
+    // add the activity layer to the client and add to map
+    client.addLayer(activityLayer); 
+    client.getLeafletLayer({
+      noWrap: true, // be sure to match client2 bounds
+      bounds: [
+        [-90, -160],
+        [90, 160]
+      ]
+    }).addTo(map);  
+      
+    // for highlights. is empty at first.
+//    client3.addLayer(highlightLayer); 
+//    client3.getLeafletLayer().addTo(map);  
+   
+    // Add dataviews for highcharts queries to client
+    client.addDataview(activityTypesDataview);
+    client.addDataview(numberOfActivities);
+//    client.addDataview(activityBycountry);
+    client.addDataview(regionsDataview);
+    client.addDataview(numberOfRegions);
+
+    var input= document.getElementById("keyword");
+         input.addEventListener("keyup", function(event){
+          if (event.keyCode === 13){
+            event.preventDefault();
+            document.getElementById("searchButton").onclick();
+          }
+         });
+      
+    
+      // From BOX(-179.5 -89.9,179.3 82.3) to bounds object
+     function parseExtent (extent) {
+        const floatRegex = /-?[0-9]\d*(\.\d+)?/g;
+        const matches = extent.match(floatRegex);
+        var w, s, e, n;
+        w = (Number.parseFloat(matches[0]) > 140) ? 140 : Number.parseFloat(matches[0])
+        w = (w < -140) ? -140 : w
+        e = (Number.parseFloat(matches[2]) > 140) ? 140 : Number.parseFloat(matches[2])
+        e = (e < -140) ? -140 : e
+        s = (Number.parseFloat(matches[1]) > 60) ? 60 : Number.parseFloat(matches[1])
+        s = (s < -60) ? -60 : s
+        n = (Number.parseFloat(matches[3]) > 60) ? 60 : Number.parseFloat(matches[3])
+        n = (n < -60) ? -60 : n
+        
+
+        // return {
+        //   west: Number.parseFloat(matches[0]),
+        //   south: Number.parseFloat(matches[1]),
+        //   east: Number.parseFloat(matches[2]),
+        //   north: Number.parseFloat(matches[3])
+        // };
+
+        return {
+          west: w,
+          south: s,
+          east: e,
+          north: n
+        };
+      }  
+ 
+//     report zoom changes for debugging
+//     map.on("zoomend", function(){
+//        zoomLev = map.getZoom();
+//        console.log(zoomLev);
+//    });
+      
+  </script>
+</body>
+
+</html>
