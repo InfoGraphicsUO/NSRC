@@ -330,145 +330,202 @@ var takeScreenShot = function(fileType) {
 
     var previousPoint = null;
     
-    var activityTypesChart = new Highcharts.chart({
+//     var activityTypesChart = new Highcharts.chart({
+//       chart: {
+//         reflow:false,
+//         renderTo:'activityTypesChart',
+//         type: 'bar',
+//         height: 170,
+//         width: 280,
+//         spacingBottom: 0,
+//         // spacingTop: 0,
+//         fontFamily: 'Lato',
+//         backgroundColor: 'rgba(255, 250, 240, 0)',
+//       },
+//       title: {
+//         text: null
+//       },
+      
+//       xAxis: {
+//         type: 'category',
+//         title: {
+//           text: null,
+//         categories: ["Workshop", "Assist with infrastructure", "Presentation or Tutorial", "Technical conference"]
+//         }
+//       },
+//       yAxis: {
+//         //max: 600,
+//         min: 0,
+//         title: {
+//           text: 'Number of Activities'
+//         }
+//       },
+//       tooltip: {
+//         enabled: false,
+//         valueSuffix: ' millions'
+//       },
+//       plotOptions: {
+//         bar: {
+//           colorByPoint: true, // allows bars to be unique colors
+//           allowPointSelect: true,
+//           pointPadding: 0 //wider bars
+//           //groupPadding: 0 //widest bard touch
+//         },
+//         series: {
+//           point: {
+//            events: {
+//             click: function(e) {
+//               $('#keyword').val(''); //replace string in search box
+
+//               if (e.shiftKey || e.ctrlKey) {//Shift-Click       
+//                   // check if it was already selected.
+//                   var index = typeSelectionList.indexOf(this.name);
+//                   if (index !== -1){
+//                     // if it was already selected, remove it from the selection
+//                     typeSelectionList.splice(index, 1);
+//                   } else {// otherwise add to list
+//                           typeSelectionList.push(this.name);
+//                     }
+//               } else {//  regular click
+//                   //check if any are already selected
+//                   if (typeSelectionList.length > 1) {
+//                       //if more than one was selected, high charts treats this click as a clear/reset
+//                       typeSelectionList=[];
+                      
+//                       //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+// //                      if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+
+//                       var series = this.series;
+//                       for (var i=0; i < series.data.length; i++) {
+//                         var point = series.data[i];
+//                         point.update({color: getActivityColor[point.name]}); // else get color                        
+//                       }
+// //                    }
+//                   } else {
+//                       // one or none were selected, add the new one to the list
+//                       var index = typeSelectionList.indexOf(this.name);
+//                       if (index !== -1){
+//                         // if it was already selected, remove it from the selection
+//                         typeSelectionList = [];
+                        
+//                         //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+// //                        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+//                         var series = this.series;
+//                         for (var i=0; i < series.data.length; i++) {
+//                           var point = series.data[i];
+//                           point.update({color: getActivityColor[point.name]}); // else get color                        
+//                         }
+// //                      } 
+//                       } else {
+//                         // if it wasn't, it is the new selection
+//                         typeSelectionList=[this.name];
+//                       }
+//                   }
+//               }
+//               //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+// //              if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+//               if (typeSelectionList.length > 0) {
+//               //GREY OUT COLORS OF NON SELECTED BARS
+//               var series = this.series;
+//               for (var i=0; i < series.data.length; i++) {
+//                 var point = series.data[i];
+//                 if (!typeSelectionList.includes(point.name)) { // if not selected
+//                   point.update({color: '#CCCCCC'}); // make grey
+//                 }else{
+//                   point.update({color: getActivityColor[point.name]}); // else get color
+// //                  console.log("clicked on" + point.name)
+//                 }
+//               }
+//           }
+// //          }
+//             //console.log(typeSelectionList); // print the full list
+//             runLayerQuery();
+ 
+//           }
+//         }
+//       }
+//       }
+//       },
+//       credits: {
+//         enabled: false
+//       },
+//       legend: {
+//         enabled: false
+//       },
+//       series: [{
+//         name: 's1',
+//         data: null,
+//         cursor: 'pointer',
+//         allowPointSelect:false, 
+//         colors: activityColors, //colors for bar chart
+//         dataLabels: {
+//             enabled: true,
+//             color: '#666666',
+// //            backgroundColor:'red',
+//             style: {
+//                     "textOutline": "1.25px floralwhite",
+//                 }
+//         }
+//       }],
+//       exporting: {
+//         enabled: false
+//       }
+//     });
+
+    var activityTypesChart =  Highcharts.chart('activityTypesChart', {
+            chart: {
+                reflow:false,
+                renderTo:'activityTypesChart',
+                type: 'bar',
+                height: 170,
+                width: 280,
+                spacingBottom: 0,
+                // spacingTop: 0,
+                fontFamily: 'Lato',
+                backgroundColor: 'rgba(255, 250, 240, 0)',
+
+            },
+            title: {
+                text: null
+            },
+            xAxis: {
+                categories: ['Apples', 'Bananas']
+            },
+            yAxis: {
+                title: {
+                    text: 'Fruit eaten'
+                }
+            },
+            series: [{
+                name: 'North America',
+                data: [1, 4]
+            }, {
+                name: 'South America',
+                data: [5, 3]
+            }]
+        });
+
+  var regionsChart =  Highcharts.chart( 'regionsChart', {
       chart: {
-        reflow:false,
-        renderTo:'activityTypesChart',
+        height: 210,
+        backgroundColor: 'rgba(255, 255, 255, 0)',
         type: 'bar',
-        height: 170,
-        width: 280,
-        spacingBottom: 0,
-        // spacingTop: 0,
-        fontFamily: 'Lato',
-        backgroundColor: 'rgba(255, 250, 240, 0)',
       },
       title: {
         text: null
       },
       xAxis: {
-        type: 'category',
+        categories: ["Europe", "Africa"],
         title: {
           text: null
         }
       },
-      yAxis: {
-        //max: 600,
-        min: 0,
-        title: {
-          text: 'Number of Activities'
-        }
-      },
-      tooltip: {
-        enabled: false,
-        valueSuffix: ' millions'
-      },
-      plotOptions: {
-        bar: {
-          colorByPoint: true, // allows bars to be unique colors
-          allowPointSelect: true,
-          pointPadding: 0 //wider bars
-          //groupPadding: 0 //widest bard touch
-        },
-        series: {
-          point: {
-           events: {
-            click: function(e) {
-              $('#keyword').val(''); //replace string in search box
-
-              if (e.shiftKey || e.ctrlKey) {//Shift-Click       
-                  // check if it was already selected.
-                  var index = typeSelectionList.indexOf(this.name);
-                  if (index !== -1){
-                    // if it was already selected, remove it from the selection
-                    typeSelectionList.splice(index, 1);
-                  } else {// otherwise add to list
-                          typeSelectionList.push(this.name);
-                    }
-              } else {//  regular click
-                  //check if any are already selected
-                  if (typeSelectionList.length > 1) {
-                      //if more than one was selected, high charts treats this click as a clear/reset
-                      typeSelectionList=[];
-                      
-                      //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-//                      if(navigator.userAgent.indexOf("Firefox") == -1 ) {
-
-                      var series = this.series;
-                      for (var i=0; i < series.data.length; i++) {
-                        var point = series.data[i];
-                        point.update({color: getActivityColor[point.name]}); // else get color                        
-                      }
-//                    }
-                  } else {
-                      // one or none were selected, add the new one to the list
-                      var index = typeSelectionList.indexOf(this.name);
-                      if (index !== -1){
-                        // if it was already selected, remove it from the selection
-                        typeSelectionList = [];
-                        
-                        //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-//                        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
-                        var series = this.series;
-                        for (var i=0; i < series.data.length; i++) {
-                          var point = series.data[i];
-                          point.update({color: getActivityColor[point.name]}); // else get color                        
-                        }
-//                      } 
-                      } else {
-                        // if it wasn't, it is the new selection
-                        typeSelectionList=[this.name];
-                      }
-                  }
-              }
-              //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-//              if(navigator.userAgent.indexOf("Firefox") == -1 ) {
-              if (typeSelectionList.length > 0) {
-              //GREY OUT COLORS OF NON SELECTED BARS
-              var series = this.series;
-              for (var i=0; i < series.data.length; i++) {
-                var point = series.data[i];
-                if (!typeSelectionList.includes(point.name)) { // if not selected
-                  point.update({color: '#CCCCCC'}); // make grey
-                }else{
-                  point.update({color: getActivityColor[point.name]}); // else get color
-//                  console.log("clicked on" + point.name)
-                }
-              }
-          }
-//          }
-            //console.log(typeSelectionList); // print the full list
-            runLayerQuery();
- 
-          }
-        }
-      }
-        }
-      },
-      credits: {
-        enabled: false
-      },
-      legend: {
-        enabled: false
-      },
       series: [{
-        name: 's1',
-        data: null,
-        cursor: 'pointer',
-        allowPointSelect:false, 
-        colors: activityColors, //colors for bar chart
-        dataLabels: {
-            enabled: true,
-            color: '#666666',
-//            backgroundColor:'red',
-            style: {
-                    "textOutline": "1.25px floralwhite",
-                }
-        }
-      }],
-      exporting: {
-        enabled: false
-      }
+        name: 'test',
+        data: [10, 15]
+      }]
     });
+
       
     // home extent  
     var lat = 0;
@@ -497,22 +554,23 @@ var takeScreenShot = function(fileType) {
 
   var map = new mapboxgl.Map({
     container: 'map', // container ID
-    // Choose from Mapbox's core styles, or make your own style with Mapbox Studio
     style: 'mapbox://styles/dlegg48/clpirxpev007601q1crlyb3xj', // style URL
     projection: "naturalEarth",
     zoom: 1 // starting zoom
 });
 
+
     // map initialization, set limits if NOT on mobile
     if (!L.Browser.mobile){
-        map.setMaxBounds([
-             [-225, -90],
-            [225, 70]
-            ]);
+        // map.setMaxBounds([
+        //      [-225, -90],
+        //     [225, 70]
+        //     ]);
+        
         map.setMinZoom(1);
         map.setMaxZoom(8);
     }
-      
+    
     var circle = L.circle([-20, 0], {
                 color: 'transparent',
                 fillColor: 'transparent',
@@ -657,141 +715,166 @@ zoomHome.addTo(map);
 
     attr.addTo(map);
 
-    var regionsChart = new Highcharts.chart({
-      chart: {
-        reflow: false,
-        renderTo:'regionsChart',
-        type: 'bar',
-        height: 210,
-        spacingBottom: 0,
-        fontFamily: 'Lato',
-        spacingLeft: 0,
-        backgroundColor: 'rgba(255, 255, 255, 0)',
-      },
-      title: {
-        text: null
-      },
-      xAxis: {
-        type: 'category',
-        title: {
-          text: null
-        }
-      },
-      yAxis: {
-        min: 0,
-        title: {
-          text: 'Number of Activities'
-        }
-      },
-      tooltip: {
-        enabled: false,
-        valueSuffix: ' millions'
-      },
-      plotOptions: { 
-        bar: {
-          colorByPoint: true, // allows bars to be unique colors
-          allowPointSelect: true,
-          dataLabels: {
-            enabled: true
-          },
-          pointPadding: 0 //wider bars
-        },
+  
+    // var regionsChart =  Highcharts.chart( 'regionsChart', {
+    //   chart: {
+    //     height: 210,
+    //     backgroundColor: 'rgba(255, 255, 255, 0)',
+    //     type: 'bar',
+    //   },
+    //   title: {
+    //     text: null
+    //   },
+    //   xAxis: {
+    //     type: ["Fruits"],
+    //     title: {
+    //       text: null
+    //     }
+    //   },
+    //   series: [{
+    //     name: 'Europe',
+    //     data: [10]
+    //   }, {
+    //     name: 'Africa',
+    //     data: [8]
+    // }]
+    // });
 
-        series: {
-            point: {
-              events: {
-              click: function(e) {
-                $('#keyword').val(''); //replace string in search box
-                  if (e.shiftKey || e.ctrlKey) {//Shift-Click       
-                    // check if it was already selected.
-              var index = regionSelectionList.indexOf(this.name);
-              if (index !== -1){
-                // if it was already selected, remove it from the selection
-                regionSelectionList.splice(index, 1);
-              } else {// otherwise add to list
-                      regionSelectionList.push(this.name);
-                    }
-            } else {//  regular click
-              //check if any are already selected
-              if (regionSelectionList.length > 1){
-                //if more than one, high charts treats this as a clear/reset
-                regionSelectionList=[];
+//     var regionsChart = new Highcharts.chart({
+//       chart: {
+//         reflow: false,
+//         renderTo:'regionsChart',
+//         type: 'bar',
+//         height: 210,
+//         spacingBottom: 0,
+//         fontFamily: 'Lato',
+//         spacingLeft: 0,
+//         backgroundColor: 'rgba(255, 255, 255, 0)',
+//       },
+//       title: {
+//         text: null
+//       },
+//       xAxis: {
+//         type: 'category',
+//         title: {
+//           text: null
+//         }
+//       },
+//       yAxis: {
+//         min: 0,
+//         title: {
+//           text: 'Number of Activities'
+//         }
+//       },
+//       tooltip: {
+//         enabled: false,
+//         valueSuffix: ' millions'
+//       },
+//       plotOptions: { 
+//         bar: {
+//           colorByPoint: true, // allows bars to be unique colors
+//           allowPointSelect: true,
+//           dataLabels: {
+//             enabled: true
+//           },
+//           pointPadding: 0 //wider bars
+//         },
+
+//         series: {
+//             point: {
+//               events: {
+//               click: function(e) {
+//                 $('#keyword').val(''); //replace string in search box
+//                   if (e.shiftKey || e.ctrlKey) {//Shift-Click       
+//                     // check if it was already selected.
+//               var index = regionSelectionList.indexOf(this.name);
+//               if (index !== -1){
+//                 // if it was already selected, remove it from the selection
+//                 regionSelectionList.splice(index, 1);
+//               } else {// otherwise add to list
+//                       regionSelectionList.push(this.name);
+//                     }
+//             } else {//  regular click
+//               //check if any are already selected
+//               if (regionSelectionList.length > 1){
+//                 //if more than one, high charts treats this as a clear/reset
+//                 regionSelectionList=[];
                 
-                //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-//                if(navigator.userAgent.indexOf("Firefox") == -1 ) {
-                var series = this.series;
-                for (var i=0; i < series.data.length; i++) {
-                  var point = series.data[i];
-                  point.update({color: getRegionColor[point.name]}); // other get color
-                }
-//              }
-              } else {
-                // one or none are selected
-                var index = regionSelectionList.indexOf(this.name);
-                if (index !== -1){
-                  // if it was already selected, remove it from the selection
-                  regionSelectionList.splice(index, 1);
+//                 //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+// //                if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+//                 var series = this.series;
+//                 for (var i=0; i < series.data.length; i++) {
+//                   var point = series.data[i];
+//                   point.update({color: getRegionColor[point.name]}); // other get color
+//                 }
+// //              }
+//               } else {
+//                 // one or none are selected
+//                 var index = regionSelectionList.indexOf(this.name);
+//                 if (index !== -1){
+//                   // if it was already selected, remove it from the selection
+//                   regionSelectionList.splice(index, 1);
                   
-                  //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-//                  if(navigator.userAgent.indexOf("Firefox") == -1 ) {
-                  var series = this.series;
-                  for (var i=0; i < series.data.length; i++) {
-                    var point = series.data[i];
-                    point.update({color: getRegionColor[point.name]}); // other get color
-                  }
-//                }
-                } else {
-                  // if it wasn't, it is the new selection
-                  regionSelectionList=[this.name];
-                }
-          }
-        }
-        //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-//        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
-        // FOR GREYING OUT NON SELECTED BARs
-        if (regionSelectionList.length > 0) {
-          var series = this.series;
-          for (var i=0; i < series.data.length; i++) {
-            var point = series.data[i];
-            if (!regionSelectionList.includes(point.name)) { // if not selected
-              point.update({color: '#CCCCCC'}); // make grey
-            }else{
-              point.update({color: getRegionColor[point.name]}); // other get color
-            }
-          }
-        }
-//        }
-        //console.log(typeSelectionList);
-        runLayerQuery();
-        }
-        }
-      },
-      dataLabels: {
-          enabled: true,
-          color: '#666666'
-      }
-        }
-      },
+//                   //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+// //                  if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+//                   var series = this.series;
+//                   for (var i=0; i < series.data.length; i++) {
+//                     var point = series.data[i];
+//                     point.update({color: getRegionColor[point.name]}); // other get color
+//                   }
+// //                }
+//                 } else {
+//                   // if it wasn't, it is the new selection
+//                   regionSelectionList=[this.name];
+//                 }
+//           }
+//         }
+//         //DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+// //        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+//         // FOR GREYING OUT NON SELECTED BARs
+//         if (regionSelectionList.length > 0) {
+//           var series = this.series;
+//           for (var i=0; i < series.data.length; i++) {
+//             var point = series.data[i];
+//             if (!regionSelectionList.includes(point.name)) { // if not selected
+//               point.update({color: '#CCCCCC'}); // make grey
+//             }else{
+//               point.update({color: getRegionColor[point.name]}); // other get color
+//             }
+//           }
+//         }
+// //        }
+//         //console.log(typeSelectionList);
+//         runLayerQuery();
+//         }
+//         }
+//       },
+//       dataLabels: {
+//           enabled: true,
+//           color: '#666666'
+//       }
+//         }
+//       },
       
-      credits: {
-        enabled: false
-      },
+//       credits: {
+//         enabled: false
+//       },
       
-      legend: {
-        enabled: false
-      },
+//       legend: {
+//         enabled: false
+//       },
       
-      series: [{
-        name: 's2',
-        data: null,
-        cursor: 'pointer',
-        allowPointSelect:false, 
-        colors: regionsColors //colors for bar chart
-      }],
-      exporting: {
-        enabled: false
-      }
-    });  
+//       series: [{
+//         name: 's2',
+//         data: null,
+//         cursor: 'pointer',
+//         allowPointSelect:false, 
+//         colors: regionsColors //colors for bar chart
+//       }],
+//       exporting: {
+//         enabled: false
+//       }
+//     });  
 
           
     var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, region, url FROM regions_dissolved`

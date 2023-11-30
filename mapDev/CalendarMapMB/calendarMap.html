@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <link rel="shortcut icon" href="https://nsrc.org/sites/default/files/favicon_2.ico" type="image/vnd.microsoft.icon"/>
+  <title>Events</title>
+
+  <!--   Include Leaflet 1.7.1 Library --> 
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
+  integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
+  crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"
+  integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
+  crossorigin=""></script>
+
+  <!-- Include cartodb.js Library -->
+<!--   <script src="src/carto.js"></script>   previously using  4.0.0-alpha.28 works  -->
+    <script src="https://libs.cartocdn.com/carto.js/v4.1.1/carto.min.js"></script>
+    
+
+
+  <!-- Fonts -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href="https://fonts.googleapis.com/css?family=Lato:400,700,900" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css?family=Oswald:400,500,600,700" rel="stylesheet">
+
+
+  <!--  jquery   --> 
+   <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script> 
+   
+   <!--  Pickaday   --> 
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/pikaday/css/pikaday.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.5.1/moment.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pikaday/pikaday.js"></script>
+
+   
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <!-- boostrap css + js -->
+  <script src="https://npmcdn.com/tether@1.2.4/dist/js/tether.min.js"></script> <!-- added teather to remove teather error. see https://stackoverflow.com/questions/34567939/how-to-fix-the-error-error-bootstrap-tooltips-require-tether-http-github-h -->
+ 
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+ 
+  <!-- High Charts for graphs -->
+  <script src="dist/highcharts/highcharts.js"></script>
+  <script src="dist/highcharts/modules/exporting.js"></script>
+
+  <!-- Include MapBox Libraries -->
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet">
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
+
+<!--
+  <script src="https://code.highcharts.com/10.3/highcharts.js"></script>
+  <script src="https://code.highcharts.com/10.3/modules/exporting.js"></script>
+-->
+
+
+  <!-- screen capture -->
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.5.0-beta4/html2canvas.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.3/jspdf.min.js"></script>
+
+  <!-- NSRC custom CSS -->
+  <link rel="stylesheet" href="css/nsrc.css">
+
+
+  
+</head>
+
+<body>
+    <div class="container-fluid" >
+        <div class="col-sm-8"> 
+          <div class="widget-formula" id="numActivityWidget" style="max-width: 200px">
+<!--                         <h1><span class="js-activity-count" id="activity-count-result">xxx</span> Visible Events</h1>
+ -->                        <span class="mobileHide">
+                            <h6><button class="infoButton" onclick="openInfo();" tabindex="0"><span class="mobileHide"><i class="fa fa-info-circle"></i></span></button> <span onclick="openInfo();" id="infotext">Map info and instructions</span>
+                            </h6>
+                        </span>
+          </div>
+        </div>
+        <div class="col-sm-12 mobileShow">
+            <h6><i class="fa fa-exclamation-circle" style="color:#7F1919; font-size:110%;"></i> Hint:<br> 
+                On mobile, use <u>two</u> fingers to pan/zoom map.<br>
+                Open the menu &nbsp;<small><i class="fas fa-bars"></i></small>&nbsp; for interactive graphs.<br>
+                Filter the map by clicking on the graphs.<br>
+            </h6>
+            
+        </div>
+    </div>
+
+    <div id="map">
+    </div>
+
+<div  id="tools"> <!-- Start TOOLS -->
+   <div class="widget" > 
+
+         <div class="widget col-4" id="TimeSeriesWidget">  
+           <form id="date_switch" title="Show events that are withing a specific date range">
+            <label><b>Dates</b></label>
+                      <label><input type="radio" name="date_switch" id="past" value="past" onclick="updateDateFilter()"> Past </label>
+                        <label><input type="radio" name="date_switch" id="future" value="future" onclick="updateDateFilter()" checked> Upcoming </label>
+                        <label><input type="radio" name="date_switch" id="allTime" value="all" onclick="updateDateFilter()"> All</label>
+                        <label><input type="radio" name="date_switch" id="specified" value="specified" onclick="updateDateFilter()"> Specified </label>
+                    </form> 
+<!--              Pikaday startDatepicker starts here -->
+            <div class="widget" id="Pikaday" style="border-style: none">
+                  <span style="padding-left: 0px">
+                  <label for="startdatetimepicker">From</label>
+                  <input type="text" id="startdatetimepicker"> </span>
+                   <span style="padding-left: 5px" fontWeight="bold"></span>
+                        <label for="enddatetimepicker">To</label>
+                        <input type="text" id="enddatetimepicker"> 
+                    
+                  <!-- Language -->
+
+             <!--       <form>
+                      <label  onchange="updateLanguageFilter(this.value)"><b>Language</b></label>
+                      <select name="language_switch" id="language_switch">
+                        <option value="All">All</option>
+                        <option value="English">English</option>
+                        <option value="Spanish">Spanish</option>
+                        <option value="French">French</option>
+                        <option value="Chinese">Chinese</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </form> -->
+                    <form id="virtual_switch" title="Show in person or remote meetings">
+                            <b>Event type</b>
+                            <label><input type="radio" name="virtual_switch" id="allCB" value="all" checked onclick="updateIPValue()" > All </label>
+                             <label><input type="radio" name="virtual_switch" value="location_tbd" onclick="updateIPValue()" > TBD </label>
+                             <label><input type="radio" name="virtual_switch" value="remote" id="remoteCB" onclick="updateIPValue()" > Virtual </label>
+                             <label><input type="radio" name="virtual_switch" value="inPerson" id="inPersonCB" onclick="updateIPValue()" > In person</label>
+                            
+                            <label title="In person meeting option"><input type="checkbox" name="virtual_switch" value="streaming" id="streamingCB" onclick="updateIPValue()" disabled> Streaming</label>
+                    </form> 
+                     
+                    <form id="aggregation_switch" title="Show events that are in specific cites, or aggregated to country or region">
+                      <b>Location specificity</b>
+                            <label><input type="radio" name="aggregation_switch" value="city" checked onclick="updateAgValue()"> City </label>
+                            <label><input type="radio" name="aggregation_switch" value="country" id="showCountryCB" onclick="updateAgValue() "> Country</label>
+                            <label><input type="radio" name="aggregation_switch" value="region"  id="showRegionCB" onclick="updateAgValue() ">Region </label>
+                     </form>
+                     
+                     <span id="aggregationlegend" style="display: none; text-align: center;"> Fewest <span style="color:#dbfca4">&#11044;</span> <span style="color:#bcde85">&#11044;</span> <span style="color:#98bf58">&#11044;</span> <span style="color:#77a133">&#11044;</span> <span style="color:#5d851c">&#11044;</span> Most</span>
+
+                     <b>Primary language</b><form id="language_switch" title="Show events with a specific primary language">
+                      <label class='English'><input type="checkbox" name="language_switch" id="English" value="English" onclick="updateLanguageFilter()" checked> English </label>
+                      <label class='Spanish'><input type="checkbox" name="language_switch" id="Spanish" value="Spanish" onclick="updateLanguageFilter()" checked> Spanish </label>
+                      <label class='French'><input id="French"type="checkbox" name="language_switch"  value="French" onclick="updateLanguageFilter()" checked> French </label>
+                        <label class='Chinese'><input type="checkbox" name="language_switch" id="Chinese" value="Chinese (Traditional)" onclick="updateLanguageFilter()" checked > Chinese </label>
+                        <label class='Other'><input type="checkbox" name="language_switch" id="Other" value="" onclick="updateLanguageFilter()" checked class='English'> Other</label>
+                      </form>
+                      
+                      
+            </div> 
+
+
+
+          <div class="widget col-md-12" id="RegionsWidget">
+            <span class="d-inline"> <b>Primary region</b></span>
+            <div id="regionsChart">
+
+            </div>
+            <div class="buttonDiv">
+              <a href="javascript:resetLayerQueryR();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
+            </div>
+            <div class="bottomleft" id="regions_c">
+              <input checked="true" id="showRegions" name="showRegions" type="checkbox"> Toggle regions <!--<br>
+                      <input type="checkbox" id="showCities" name="showCities" onclick="showCities();"/> Toggle cities
+        -->
+            </div>
+            </div> <!-- End RegionsWidget --> 
+
+
+          </div>     <!--    End Time Series Widget -->
+         <div id="search" class="col-6">
+               <input id="keyword" class="js-keyword" type="keyword" placeholder="Search event, location, language...">&nbsp;
+
+                <button id= "searchButton" type="button" class="btn btn-default btn-sm" onclick="setKeyword()"><i class="fas fa-search"></i></button>
+                <!--  <div class="checkboxes"> -->
+                <a onclick="resetLayerQueryS();">
+                  <button type="button" class="btn btn-default btn-sm" style="color: 'white';">Reset</button>
+                </a>
+               <div class="dropdown" style="float:right; margin-left:2px;">
+                <button class="btn btn-default btn-sm" style="float: right;">Save Map</button>
+                <div class="dropdown-content">
+                <a onclick="takeScreenShot('png')">PNG</a>
+                <a onclick="takeScreenShot('pdf')">PDF</a>
+                </div>
+              </div>
+              <a href="" id='download'></a>
+              <br><input type="checkbox" id="resetWidgets"><span> Maintain filters during search</span><hr>
+              <h1 align="center"><span class="js-activity-count" id="activity-count-result">x</span>  Events
+              <span id="hoverInstruction">Hover over events for details</span></h1>
+              <div id="country_regionPane" style="display:none"></div>
+            <div id="eventPane" style="display:none">
+            
+              <h4 id="eventTitle"></h4>
+              
+              <h5><span id=eventLocationLabel></span> &nbsp;<img id="eventFlag" src="#"  height="20" onerror="this.style.display='none'" onload="this.style.display='inline'" /><br> 
+              <span id="eventDates"></span></h5>
+              <h5>Language(s):  <span id="eventLang"> </span></h5>
+              <h5>Region(s):  <span id="eventRegion"> </span></h5>
+              <a href="#" id='eventLink' target="_blank" title="Open event page in a new tab"><h5>External link <i class="fas fa-sm fa-external-link-alt"></i>
+</h5></a>
+              <h5>Contact: <a id="eventEmail" target="_blank" title="Email event contact"><span id="eventContact"></span></a>  </h5>
+
+
+               <span id="eventEmail"></span><br>
+              Comment:<div id="eventCommentBox"><span id="eventComment"></span></div>
+           </div>
+          </div> 
+
+    </div>
+        <div class="widget" id="this" >
+          <div  class="container-fluid " >   
+          <div  id="widgets"  class="col-sm-12" >
+
+
+
+          <!-- <div class="col-sm-6" > -->
+
+          <!-- </div> -->
+<!-- 
+          <div class="col-sm-6" >
+
+         </div> -->
+
+        </div><!-- End Widgets -->
+      </div>
+    </div> <!-- End this -->
+    </div> <!-- End tools -->
+
+  <script type="sql/html" id="sql_template1">
+    WITH 
+     data as (
+       SELECT 
+        cartodb_id, 
+        ST_SnapToGrid(the_geom,.5) as the_geom
+       FROM workshops
+       WHERE (NOT lat = 0)
+       
+  </script> <!-- WHERE (NOT city is null) -->
+  <script type="sql/html" id="sql_template2">
+      ),
+      m AS (
+        SELECT array_agg(cartodb_id) id_list, the_geom, ST_Y(the_geom) y
+        FROM data 
+        GROUP BY the_geom
+        ORDER BY y DESC
+      ),
+      f AS (
+        SELECT generate_series(1, array_length(id_list,1)) p, unnest(id_list) cartodb_id, the_geom 
+        FROM m
+      )
+    SELECT    
+      ST_Transform(ST_Translate(
+          f.the_geom,
+          0,
+          f.p*.3
+        ),54030) the_geom_webmercator, 
+        f.cartodb_id,
+      n.title,
+      n.language1,
+      n.language2,
+      n.language3,
+      n.other_language,
+      n.region,
+      n.region_secondary,
+      n.country,
+      n.location_label,
+      n.city,
+      n.url,
+      n.comment,
+      n.contact_name,
+      n.contact_email,
+      n.remote,
+      n.date_begin,
+      n.date_end,
+      n.date_label,
+      n.streaming
+    FROM f, workshops n
+    WHERE f.cartodb_id = n.cartodb_id 
+  </script>
+<!--       ,
+   n.date_begin,   n.date_end,     n.country ,
+n.start_date_string,
+      n.end_date_string
+   -->
+  <script src="calendarMap.js"></script>  
+
+</body>
+
+</html>
