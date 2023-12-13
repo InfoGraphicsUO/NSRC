@@ -37,7 +37,7 @@ function successCollectorList(data){
     });
     
     $("#collectorListSelect").append(listitems);    
-    // sort the select options (for efficiency, could/should sort during  the initial loop)
+    // sort the select options (for efficiency, could/should sort during the initial loop)
     var my_options = $("#collectorListSelect option");
     var selected = $("collectorListSelect").text();
 
@@ -209,7 +209,7 @@ function success(thisCall, key, ipv, data) {
 //    console.log("thisCall.url: " + thisCall.url)
 //    console.log("data " + data);
  
-    colNumber = ipv ==6 ? 0 : 1; // load data for ipv6 into col 0, and  ipv4 into col 1
+ //   colNumber = ipv ==6 ? 0 : 1; // load data for ipv6 into col 0, otherwise ipv4 into col 1
 //    console.log(colNumber);
     
 //    seriesOptionsPeerCount[key][colNumber] = {
@@ -278,8 +278,7 @@ function loadData(){
     //    listitems += '<option value=' + key + '>' + value.label + '</option>';
     //    console.log(value.name )
     //});
-
-            // keep loading summary data (aka 'ALL')
+            // build URL strings
             if (key == "0"){
                 // note: "ALL" is not currently written to NSRC server, so we are using an old file that IGL is hosting
                 var ipv4Str = datapathIGL + '/collectors/collector_all_ipv4_peer_count-c.json';
@@ -289,6 +288,7 @@ function loadData(){
                 var ipv6Str = datapathNSRC + '/collector_'+key+'_ipv6_peer_count-c.json';
             }
 
+            // gets data from URL strings:
                 //  Highcharts.getJSON(ipv6Str,success); // note" replace getJSON with ajax to allow error handling
                 $.ajax({
                     url: ipv6Str,

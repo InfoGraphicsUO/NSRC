@@ -179,6 +179,15 @@ else { devPath = "https://pages.uoregon.edu/infographics/NSRC/RouteviewsMap/"} /
 console.log (window.location.href)
 
 // load graph data onto chart.
+for i=0 < 11 {
+      Highcharts.getJSON(
+        // e.g. datapathIGL+'data/afrinicv4-c.json'
+        // e.g. 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/afrinicv4-c.json'
+        datapathIGL+'/' + names[i] + '-c.json',
+        success
+      );
+ }
+
 Highcharts.getJSON(
   //devPath+'data/afrinicv4-c.json',
   'https://drive.google.com/uc?export=download&id=1TG_qZPZkAEPWnH2ICK3D0DIbsh08Ef0h',

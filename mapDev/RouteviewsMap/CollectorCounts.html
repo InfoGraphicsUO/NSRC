@@ -47,21 +47,6 @@
     <!--  jquery  for button to change data --> 
     <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script> 
     
-    <script>
-        // sort the select options
-        var my_options = $("#collectorList option");
-        var selected = $("collectorList").text();
-
-        my_options.sort(function(a,b) {
-            if (a.text > b.text) return 1;
-            if (a.text < b.text) return -1;
-            return 0
-        })
-
-        $("#collectorList").empty().append( my_options );
-        $("#collectorList").val(selected);
-    
-    </script>
     
 	<!-- <script src="HighStockEx.js"></script> -->
 	<script src="CollectorCounts.js"></script>
