@@ -21,6 +21,10 @@
   <link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet">
   <script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
 
+  <!--     for reading CSV  - Papa.parse    -->  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" integrity="sha512-dfX5uYVXzyU8+KHqj8bjo7UkOdg18PaOtpa48djpNbZHwExddghZ+ZmzWT06R5v6NSk3ZUfsH6FNEDepLx9hPQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+
 
   <!-- Fonts -->
   <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
@@ -471,8 +475,8 @@ var takeScreenShot = function(fileType) {
 //         enabled: false
 //       }
 //     });
-
-    var activityTypesChart =  Highcharts.chart('activityTypesChart', {
+    
+      var activityTypesChart =  Highcharts.chart('activityTypesChart', {
             chart: {
                 reflow:false,
                 renderTo:'activityTypesChart',
@@ -489,19 +493,16 @@ var takeScreenShot = function(fileType) {
                 text: null
             },
             xAxis: {
-                categories: ['Apples', 'Bananas']
+                categories: ['Workshop', 'Assist with infrastructure', 'Presentation or Tutuorial', 'Technical conference']
             },
             yAxis: {
                 title: {
-                    text: 'Fruit eaten'
+                    text: 'Number of activities'
                 }
             },
             series: [{
-                name: 'North America',
-                data: [1, 4]
-            }, {
-                name: 'South America',
-                data: [5, 3]
+                name: "test",
+                data: [300, 413, 130, 193]
             }]
         });
 
@@ -515,26 +516,43 @@ var takeScreenShot = function(fileType) {
         text: null
       },
       xAxis: {
-        categories: ["Europe", "Africa"],
+        categories: ["Africa", "Asia/Austrailia/Pacific", "North America", "Latin America/Caribbean islands", "Europe", "Middle East"],
         title: {
           text: null
         }
       },
       series: [{
         name: 'test',
-        data: [10, 15]
+        data: [420, 391, 155, 109, 51, 20]
       }]
     });
 
+  // // load data from papa parse
+  // Papa.parse('https://pages.uoregon.edu/infographics/dev/NSRC/data/nsrc_activities.csv', {
+  //   download: true,
+  //     header: true,
+  //     dynamicTyping: true,
+  //   complete: function(results) {
+  //     console.log(results)
+  //     // let pointLat = parseFloat(results.data[0].latitude)
+  //     // console.log(pointLat)
+  //     for(var dataPoint in results.data){
+  //       let pointLat = parseFloat(results.data[dataPoint].latitude)
+  //       let pointLong = parseFloat(results.data[dataPoint].longitude)
+  //       console.log(testLat)
+  //     }
+  //   }
+  // });
+
       
-    // home extent  
-    var lat = 0;
-    var lng = -40;
-    var zoom = 2;
-    if (L.Browser.mobile){
-        var lng = 0;
-        zoom = 0;
-    }
+  // home extent  
+  var lat = 0;
+  var lng = -40;
+  var zoom = 2;
+  if (L.Browser.mobile){
+      var lng = 0;
+      zoom = 0;
+  }
       
 
   // initialize map  
@@ -558,6 +576,55 @@ var takeScreenShot = function(fileType) {
     projection: "naturalEarth",
     zoom: 1 // starting zoom
 });
+
+  // load data from papa parse
+  Papa.parse('https://pages.uoregon.edu/infographics/dev/NSRC/data/nsrc_activities.csv', {
+    download: true,
+      header: true,
+      dynamicTyping: true,
+    complete: function(results) {
+      console.log(results)
+      // let pointLat = parseFloat(results.data[0].latitude)
+      // console.log(pointLat)
+      for(var dataPoint in results.data){
+        var markerColor = getActivityColor[results.data[dataPoint].activity_group]
+        let pointLat = parseFloat(results.data[dataPoint].latitude)
+        let pointLong = parseFloat(results.data[dataPoint].longitude)
+        let marker = new mapboxgl.Marker({
+                color: markerColor
+
+            })
+            .setLngLat([pointLong, pointLat])
+            .setPopup(new mapboxgl.Popup().setHTML(`<h1 style="font-size:20px; color:${markerColor}">${results.data[dataPoint].activity_group}</h1> <p>${results.data[dataPoint].activity}</p> <p>${results.data[dataPoint].start_date_string} to ${results.data[dataPoint].end_date_string}<br> ${results.data[dataPoint].city}, ${results.data[dataPoint].country}</p>`))
+            .addTo(map)
+                  
+      }
+    }
+  });
+
+  // if we load the data points using its geoJSON...
+//   map.on('load', () => {
+
+//   map.addSource('nsrcInfo', {
+//       type: 'geojson',
+//       // Use a URL for the value for the `data` property.
+//       data: 'https://pages.uoregon.edu/infographics/dev/NSRC/data/nsrc_activities.geojson',
+//     });
+
+
+//   map.addLayer({
+//       'id': 'nsrc-info',
+//       'type': 'circle',
+//       'source': 'nsrcInfo',
+//       'paint': {
+//       'circle-radius': 4,
+//       'circle-stroke-width': 2,
+//       'circle-color': 'orchid',
+//       'circle-stroke-color': 'white'
+//     }
+//   })
+// });
+    
 
 
     // map initialization, set limits if NOT on mobile
