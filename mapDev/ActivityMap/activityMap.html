@@ -1389,6 +1389,7 @@ zoomHome.addTo(map);
 
 
     function refreshRegionsWidget(regionsVar) {
+      console.log(regionsVar)
       regionsChart.series[0].setData(regionsVar, true);
      // console.log("here 3");
     };
@@ -1629,7 +1630,7 @@ zoomHome.addTo(map);
       }).sort(function(a, b) {
         return b[1] - a[1]
       });
-      //console.log(activityTypes);
+      console.log(activityTypes);
       refreshActivityTypesWidget(activityTypes);
     });
 
@@ -1660,7 +1661,7 @@ zoomHome.addTo(map);
 
 
     function refreshActivityTypesWidget(activityTypes) {
-      //console.log(activityTypes);
+      // console.log(activityTypes);
       activityTypesChart.series[0].setData(activityTypes, true);
      
     };
