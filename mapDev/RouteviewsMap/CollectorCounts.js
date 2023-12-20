@@ -287,6 +287,8 @@ function loadData(){
             } else {     
                 var ipv4Str = datapathNSRC + '/collector_'+key+'_ipv4_peer_count-c.json';
                 var ipv6Str = datapathNSRC + '/collector_'+key+'_ipv6_peer_count-c.json';
+//                var ipv4Str = datapathIGL + '/collectors/collector_'+key+'_ipv4_peer_count-c.json';
+//                var ipv6Str = datapathIGL + '/collectors/collector_'+key+'_ipv6_peer_count-c.json';
             }
 
                 //  Highcharts.getJSON(ipv6Str,success); // note" replace getJSON with ajax to allow error handling
