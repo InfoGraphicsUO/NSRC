@@ -49,6 +49,23 @@ h6 {
   position: relative;
 }
 
+#helpPanel{
+  height: 350px;
+  width: 375px;
+  background-color: whitesmoke;
+  margin: auto;
+  position: absolute;
+  left: 45%;
+  top: 20%;
+  padding: 10px 10px 15px;
+  opacity: 90%;
+}
+
+#helpExit{
+  position: absolute;
+  right: 0;
+}
+
 .col-sm-8{
   margin: 0px;
   padding: 0px;

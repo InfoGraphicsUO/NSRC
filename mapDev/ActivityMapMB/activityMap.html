@@ -112,6 +112,10 @@
 	<div class="container-fluid">
 		<span class="btn btn-default btn-sm toggle-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-right fa-sm"></i></span>
 		<div id="map"></div><!-- sidebar -->
+    <div id="helpPanel">
+      <img id="helpExit" src="img/exitIcon.png" onclick="hideHelpPanel()">
+      <h3>Map info and instructions</h3><h4 style="font-weight: 1;"><p><b>Hover</b> over points for individual activity details.</p><p><b>Click</b> on a country to view the connectivity providers by country or a list of countries in the region.</p><p><b>Filter</b> activities shown on the map by dragging the <b>year</b> slider and by clicking on the <b>type</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>
+    </div>
 		<nav id="sidebar">
 			<div id="innerSidebar">
 				<!--        <button class="btn btn-default btn-sm close-side" ><strong>&#x25AF;&nbsp;</strong><i class="fas fa-arrow-left" ></i></button>--><button class="btn btn-default btn-sm close-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-left"></i></button>
@@ -626,15 +630,31 @@ var takeScreenShot = function(fileType) {
     container: 'map', // container ID
     style: 'mapbox://styles/dlegg48/clpirxpev007601q1crlyb3xj', // style URL
     projection: "naturalEarth",
+    attributionControl: false,
     zoom: 1 // starting zoom
+    
 });
 
-    // initiate the help panel
-    const circle = new mapboxgl.Popup({closeOnClick: false})
-      .setLngLat([0, 55])
-      .setHTML('<h3>Map info and instructions</h3><h4><p><b>Hover</b> over points for individual activity details.</p><p><b>Click</b> on a country to view the connectivity providers by country or a list of countries in the region.</p><p><b>Filter</b> activities shown on the map by dragging the <b>year</b> slider and by clicking on the <b>type</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
-      .addTo(map);
 
+  // initiate the help panel
+  // const circle = new mapboxgl.Popup({closeOnClick: false})
+  //   .setLngLat([0, 55])
+  //   .setHTML('<h3>Map info and instructions</h3><h4 style="font-weight: 1;"><p><b>Hover</b> over points for individual activity details.</p><p><b>Click</b> on a country to view the connectivity providers by country or a list of countries in the region.</p><p><b>Filter</b> activities shown on the map by dragging the <b>year</b> slider and by clicking on the <b>type</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
+  //   .addTo(map);
+  
+  // reworked info panel button function
+    // function openInfo(){
+    //     map.setView([lat, lng], zoom); // recenter
+    //     circle.openPopup();
+    // }
+  
+  function openInfo(){
+    document.getElementById("helpPanel").style.display = "block"
+  }
+
+  function hideHelpPanel(){
+    document.getElementById("helpPanel").style.display = "none"
+  }
 
   var activityArray = []
   var regionArray = []
@@ -647,6 +667,11 @@ var takeScreenShot = function(fileType) {
     //   .setLngLat([-20, 0])
     //   .setHTML('<h3>Map info and instructions</h3><h4><p><b>Hover</b> over points for individual activity details.</p><p><b>Click</b> on a country to view the connectivity providers by country or a list of countries in the region.</p><p><b>Filter</b> activities shown on the map by dragging the <b>year</b> slider and by clicking on the <b>type</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
     //   .addTo(map);
+
+    map.addControl(new mapboxgl.AttributionControl({
+            customAttribution: '<a href="NSRC.org">NSRC</a> | <a href="infographics.uoregon.edu">UO InfoGraphics Lab</a> '            
+        }));
+
 
     map.addSource('nsrcInfo', {
         type: 'geojson',
