@@ -1152,87 +1152,98 @@ L.Control.zoomHome = L.Control.extend({
 
   function runLayerQuery(search=null) {
 
+    // NOTE: concatenations below produce arrays that are structured something like this: 
+    // activityFilter=[
+    //   "all",
+    //   ["in", 'activity_group'].concat(typeSelectionList),
+    //   ["in", 'region'].concat(regionSelectionList),
+    // ]
+    // produces:
+    // ["all",
+    // ['in', 'activity_group', 'Workshop'],
+    // ['in', 'region', 'Africa']
+    // ]
+
+    activityFilter=["all"]
+    typeFilter = []
+    regionFilter = []
+
+    if (typeSelectionList.length > 0) {
+      typeFilter = ["in", 'activity_group'].concat(typeSelectionList),
+      activityFilter.push(typeFilter)
+      // console.log(typeFilter)
+    }
+
+
+
+    if (regionSelectionList.length > 0) {
+      regionFilter = ["in", 'region'].concat(regionSelectionList),
+      activityFilter.push(regionFilter)
+      // console.log(regionFilter)
+    }
+
+    // console.log(activityFilter)
+    map.setFilter('nsrc-info',activityFilter)
+    
+
       $('#keyword').val(''); //replace string in search box
       
-      // build the various SQL statements joined by "AND"s
-      if (regionSelectionList.length == 0 && typeSelectionList.length == 0){
-        var sql =  sqlActivities1;
-      } else { 
-      var sql =  sqlActivities1 + ' WHERE ';
-        if (regionSelectionList.length > 0 && typeSelectionList.length == 0){
-            sql = sql + buildRegionQuery();
-            sql = sql; 
-        } else if (regionSelectionList.length == 0 && typeSelectionList.length > 0){
-            sql = sql + buildTypeQuery();
-            sql = sql; 
-        } else if (regionSelectionList.length > 0 && typeSelectionList.length > 0){
-            sql = sql + buildRegionQuery()+  " AND " + buildTypeQuery();
-        }
-      }
+      // // build the various SQL statements joined by "AND"s
+      // if (regionSelectionList.length == 0 && typeSelectionList.length == 0){
+      //   var sql =  sqlActivities1;
+      // } else { 
+      // var sql =  sqlActivities1 + ' WHERE ';
+      //   if (regionSelectionList.length > 0 && typeSelectionList.length == 0){
+      //       sql = sql + buildRegionQuery();
+      //       sql = sql; 
+      //   } else if (regionSelectionList.length == 0 && typeSelectionList.length > 0){
+      //       sql = sql + buildTypeQuery();
+      //       sql = sql; 
+      //   } else if (regionSelectionList.length > 0 && typeSelectionList.length > 0){
+      //       sql = sql + buildRegionQuery()+  " AND " + buildTypeQuery();
+      //   }
+      // }
 
-      // if there are start and end dates to date into account:
-      if (calStartDate != null || calEndDate != null){
-          if (regionSelectionList.length == 0 && typeSelectionList.length == 0){
-            sql = sql + " WHERE " + buildTimeQuery();// If there are only date filters add a WHERE
-          } else {
-            sql = sql + " AND " + buildTimeQuery(); // if there region or type filters, add an AND
-          }
-      }
+      // // if there are start and end dates to date into account:
+      // if (calStartDate != null || calEndDate != null){
+      //     if (regionSelectionList.length == 0 && typeSelectionList.length == 0){
+      //       sql = sql + " WHERE " + buildTimeQuery();// If there are only date filters add a WHERE
+      //     } else {
+      //       sql = sql + " AND " + buildTimeQuery(); // if there region or type filters, add an AND
+      //     }
+      // }
 
-      if (search != null) {
-        keyword = search;
-        if ((calStartDate == null || calEndDate == null) && (regionSelectionList.length == 0 && typeSelectionList.length == 0)){
-            var sql_tmpl = sql + " WHERE to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city)";
-        } else {
-            var sql_tmpl = sql + " AND to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city)";
-        }
+      // if (search != null) {
+      //   keyword = search;
+      //   if ((calStartDate == null || calEndDate == null) && (regionSelectionList.length == 0 && typeSelectionList.length == 0)){
+      //       var sql_tmpl = sql + " WHERE to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city)";
+      //   } else {
+      //       var sql_tmpl = sql + " AND to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city)";
+      //   }
         // THIS IS POSTGRESQL THE @@ PART 
-        sql_tmpl  += " @@ plainto_tsquery('english', '{{keyword}}')"; 
-        sql_tmpl  += " ORDER BY Random() LIMIT 10000";
+        // sql_tmpl  += " @@ plainto_tsquery('english', '{{keyword}}')"; 
+        // sql_tmpl  += " ORDER BY Random() LIMIT 10000";
 
-        var keyword_clean = keyword.replace(/[;:\"!@#$%^&\*\(\)\[\]\{\}\?\+\/\\=]/g, "");
-        var keyword_clean_sql = keyword_clean.replace(/\'/g, "''")
-        var keyword_sql = sql_tmpl.replace("{{keyword}}", keyword_clean_sql); //replaces in search string
-        document.getElementById('keyword').value = keyword_clean; //replace string in search box
-        sql = keyword_sql
+        // var keyword_clean = keyword.replace(/[;:\"!@#$%^&\*\(\)\[\]\{\}\?\+\/\\=]/g, "");
+        // var keyword_clean_sql = keyword_clean.replace(/\'/g, "''")
+        // var keyword_sql = sql_tmpl.replace("{{keyword}}", keyword_clean_sql); //replaces in search string
+        // document.getElementById('keyword').value = keyword_clean; //replace string in search box
+        // sql = keyword_sql
         //console.log(sql)
         //var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_12_04_2018 ";
-         var queryStart = "SELECT ST_Extent(the_geom) FROM nsrc_activities ";
+      //    var queryStart = "SELECT ST_Extent(the_geom) FROM nsrc_activities ";
 
-         var queryEnd = sql.substring(sql.indexOf("WHERE"));  // cut everything up to where from the query
+      //    var queryEnd = sql.substring(sql.indexOf("WHERE"));  // cut everything up to where from the query
          
-         var queryExtent = ") SELECT ST_Extent(the_geom) FROM x"
-         var query = queryStart + queryEnd //+ queryExtent;
+      //    var queryExtent = ") SELECT ST_Extent(the_geom) FROM x"
+      //    var query = queryStart + queryEnd //+ queryExtent;
 
-      }
+      // }
 
-      console.log(sql);
-      activityDataset.setQuery(sql+sqlActivities2);
+      // console.log(sql);
+      // activityDataset.setQuery(sql+sqlActivities2);
       
     };
-
-    function buildRegionQuery(){
-      // build the region SQL statements joined by "OR"s
-      var sql = "(region = '" + regionSelectionList[0] + "'";
-          if (regionSelectionList.length > 1){
-             for (i=1; i < regionSelectionList.length; i++){
-              sql = sql + " OR region = '" + regionSelectionList[i] + "'";
-            }
-          }
-        return sql+")";
-    }
-
-    function buildTypeQuery(){
-      // build the activity_group aka type SQL statements joined by "OR"s
-        var sql = "(activity_group = '" + typeSelectionList[0] + "'" ;
-          if (typeSelectionList.length > 1){
-             for (i=1; i < typeSelectionList.length; i++){
-              sql = sql + " OR activity_group = '" + typeSelectionList[i] + "'";
-            }
-          }
-      return sql+")";
-    }
-
 
     
 
