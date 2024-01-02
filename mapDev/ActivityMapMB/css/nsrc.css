@@ -50,7 +50,7 @@ h6 {
 }
 
 #helpPanel{
-  height: 350px;
+  height: 335px;
   width: 375px;
   background-color: whitesmoke;
   margin: auto;
@@ -64,6 +64,7 @@ h6 {
 #helpExit{
   position: absolute;
   right: 0;
+  top: 0;
 }
 
 .col-sm-8{
