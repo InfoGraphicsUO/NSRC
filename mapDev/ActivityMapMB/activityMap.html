@@ -729,7 +729,7 @@ var takeScreenShot = function(fileType) {
 
     // load data onto highcharts graphs
     $.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/data/nsrc_activities.geojson', function(data){
-      console.log(data.features)
+      // console.log(data.features)
 
       // counter initialization for graphs
       var workshopCount = 0, infrastructureCount = 0, technicalCount = 0, presentationCount = 0
@@ -1118,11 +1118,14 @@ L.Control.zoomHome = L.Control.extend({
     });
 
     numberOfActivities.on('dataChanged', function(newData) {
+      console.log("newdata")
+      
       refreshNumberOfActivitiesWidget(newData.result);
     });
       
 
     maxYearOfActivities.on('dataChanged', function(newData) {
+      console.log("here")
       refreshMaxYearActivitiesWidget(newData.result);
     });
   
@@ -1133,6 +1136,8 @@ L.Control.zoomHome = L.Control.extend({
 
     var refreshNumberOfActivitiesWidget = function(numActivities) {
       //var widget = document.querySelector('#numActivityWidget');
+      // console.log(Math.floor(numActivities))
+      console.log("refresh")
       $("#activity-count-result").text(Math.floor(numActivities));
     };
 
@@ -1164,26 +1169,50 @@ L.Control.zoomHome = L.Control.extend({
     // ['in', 'region', 'Africa']
     // ]
 
+    // an example with multiple activities selected looks like:
+    //['in', 'activity_group', 'Workshop', 'Assist with infrastructure']
+
     activityFilter=["all"]
     typeFilter = []
     regionFilter = []
+    timeFilter=[]
+    endFilter=[]
 
+    // add activity type to filter condition
     if (typeSelectionList.length > 0) {
       typeFilter = ["in", 'activity_group'].concat(typeSelectionList),
       activityFilter.push(typeFilter)
       // console.log(typeFilter)
     }
 
-
-
+    // add activity region to filter condition
     if (regionSelectionList.length > 0) {
       regionFilter = ["in", 'region'].concat(regionSelectionList),
       activityFilter.push(regionFilter)
       // console.log(regionFilter)
     }
 
-    // console.log(activityFilter)
+    // add activity start date to filter condition
+    if (calStartDate != null){
+      // console.log(calStartDate)
+      timeFilter = [">", "start_date"].concat(calStartDate + "-01-01")
+      // console.log(timeFilter)
+      activityFilter.push(timeFilter)
+    }
+
+    // activity end date to filer condition
+    if (calEndDate != null){
+      endFilter = ["<", "end_date"].concat(calEndDate +"-12-31")
+      // console.log(endFilter)
+      activityFilter.push(endFilter)
+    }
+
+    console.log("activity filter",activityFilter)
     map.setFilter('nsrc-info',activityFilter)
+
+    console.log(map.queryRenderedFeatures({layers: ['nsrc-info']}).length)
+    var viewableActivities = map.queryRenderedFeatures({layers: ['nsrc-info']}).length
+    refreshNumberOfActivitiesWidget(viewableActivities)
     
 
       $('#keyword').val(''); //replace string in search box

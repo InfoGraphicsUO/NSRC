@@ -1635,6 +1635,7 @@ zoomHome.addTo(map);
     });
 
     numberOfActivities.on('dataChanged', function(newData) {
+      console.log("data =",newData)
       refreshNumberOfActivitiesWidget(newData.result);
     });
       
