@@ -647,6 +647,7 @@ var takeScreenShot = function(fileType) {
     //     map.setView([lat, lng], zoom); // recenter
     //     circle.openPopup();
     // }
+
   
   function openInfo(){
     document.getElementById("helpPanel").style.display = "block"
@@ -667,6 +668,7 @@ var takeScreenShot = function(fileType) {
     //   .setLngLat([-20, 0])
     //   .setHTML('<h3>Map info and instructions</h3><h4><p><b>Hover</b> over points for individual activity details.</p><p><b>Click</b> on a country to view the connectivity providers by country or a list of countries in the region.</p><p><b>Filter</b> activities shown on the map by dragging the <b>year</b> slider and by clicking on the <b>type</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
     //   .addTo(map);
+    
 
     map.addControl(new mapboxgl.AttributionControl({
             customAttribution: '<a href="NSRC.org">NSRC</a> | <a href="infographics.uoregon.edu">UO InfoGraphics Lab</a> '            
@@ -720,12 +722,13 @@ var takeScreenShot = function(fileType) {
         var popupLocation = e.features[0].properties.city + ", " + e.features[0].properties.country
 
         popup.setLngLat(coordinates).setHTML(`<p style="font-size:20px; color:${markerColor}">${popupTitle}</p> <p>${popupActivity}</p> <p>${popupDates}<br> ${popupLocation}</p>`).addTo(map);
-
     });
+
     map.on('mouseleave', 'nsrc-info', () => {
         map.getCanvas().style.cursor = '';
         popup.remove();
     });
+
 
     // load data onto highcharts graphs
     $.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/data/nsrc_activities.geojson', function(data){
@@ -785,6 +788,7 @@ var takeScreenShot = function(fileType) {
     })
 
 });
+
     
     // map initialization, set limits if NOT on mobile
     if (!L.Browser.mobile){
@@ -972,15 +976,31 @@ L.Control.zoomHome = L.Control.extend({
 
     }; 
 
+    // map.addSource('blankRegions',{
+    //   'url': 'mapbox://styles/dlegg48/clr6q5cv900kc01r815zl7kqa'
+    // })
+
 
     function showRegionsF() {
             if (document.getElementById('showRegions').checked == true) 
             {
               console.log("show regions")
+
+              map.setLayoutProperty('Continent outlines', 'visibility', 'visible')
+              map.setLayoutProperty('Continent fills', 'visibility', 'visible')
+
               // regionsLayer.show();
               // countryBorderLayer.hide();
             } else {
               console.log("hide")
+              
+              // to view map style layers
+              // var layers = map.getStyle().layers;
+              // console.log('layers =', layers)
+              
+              map.setLayoutProperty('Continent outlines', 'visibility', 'none')
+              map.setLayoutProperty('Continent fills', 'visibility', 'none')
+
               // regionsLayer.hide();
               // countryBorderLayer.show();
             }
