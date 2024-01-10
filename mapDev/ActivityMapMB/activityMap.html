@@ -129,7 +129,7 @@
 					</div>
 					<div class="widget" id="TimeSeriesWidget">
 						<h1>Activities by year</h1>
-						<div id="timeSliderWidget">
+						<div id="timeSliderWidget" onclick="updateCount()">
 							<div id="slider">
 								<!--Slider goes here -->
 							</div>
@@ -902,6 +902,23 @@ L.Control.zoomHome = L.Control.extend({
       //console.log("here 6");
     });
 
+    function updateCount(){
+      // console.log("current visible =", map.queryRenderedFeatures({layers: ['nsrc-info']}).length)
+
+      map.flyTo({
+        center: [0, 0],
+        zoom: 0
+      })
+
+      var viewableActivities = map.queryRenderedFeatures({layers: ['nsrc-info']}).length
+      console.log("current visible =", viewableActivities)
+
+
+      refreshNumberOfActivitiesWidget(viewableActivities)
+
+    }
+
+
 
     function refreshRegionsWidget(regionsVar) {
       regionsChart.series[0].setData(regionsVar, true);
@@ -1156,7 +1173,7 @@ L.Control.zoomHome = L.Control.extend({
 
     var refreshNumberOfActivitiesWidget = function(numActivities) {
       //var widget = document.querySelector('#numActivityWidget');
-      // console.log(Math.floor(numActivities))
+      console.log("rfAct math.floor =", Math.floor(numActivities))
       console.log("refresh")
       $("#activity-count-result").text(Math.floor(numActivities));
     };
@@ -1230,10 +1247,11 @@ L.Control.zoomHome = L.Control.extend({
     console.log("activity filter",activityFilter)
     map.setFilter('nsrc-info',activityFilter)
 
-    console.log(map.queryRenderedFeatures({layers: ['nsrc-info']}).length)
-    var viewableActivities = map.queryRenderedFeatures({layers: ['nsrc-info']}).length
-    refreshNumberOfActivitiesWidget(viewableActivities)
-    
+    // console.log('changing timeline! before refresh')
+    // console.log(map.queryRenderedFeatures({layers: ['nsrc-info']}).length)
+    // var viewableActivities = map.queryRenderedFeatures({layers: ['nsrc-info']}).length
+    // refreshNumberOfActivitiesWidget(viewableActivities)
+    // console.log('after refresh')
 
       $('#keyword').val(''); //replace string in search box
       
