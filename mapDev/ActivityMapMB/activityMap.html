@@ -129,7 +129,8 @@
 					</div>
 					<div class="widget" id="TimeSeriesWidget">
 						<h1>Activities by year</h1>
-						<div id="timeSliderWidget" onclick="updateCount()">
+						<div id="timeSliderWidget">
+              <!-- <div id="timeSliderWidget" onclick="updateCount()"> -->
 							<div id="slider">
 								<!--Slider goes here -->
 							</div>
@@ -782,9 +783,11 @@ var takeScreenShot = function(fileType) {
         return b[1] - a[1]
       })
 
-      refreshActivityTypesWidget(activityArray)
-      refreshRegionsWidget(regionArray)
-      refreshNumberOfActivitiesWidget(workshopCount+infrastructureCount+technicalCount+presentationCount)
+      refreshActivityTypesWidget(activityArray) // populate activity type graph with loaded data
+      refreshRegionsWidget(regionArray) // populate region graph with loaded data
+      $("#activity-count-result").text(Math.floor(workshopCount+infrastructureCount+technicalCount+presentationCount)); // set count of data loaded in
+      
+      // refreshNumberOfActivitiesWidget(workshopCount+infrastructureCount+technicalCount+presentationCount)
     })
 
 });
@@ -904,6 +907,7 @@ L.Control.zoomHome = L.Control.extend({
 
     function updateCount(){
       // console.log("current visible =", map.queryRenderedFeatures({layers: ['nsrc-info']}).length)
+      console.log("updating count")
 
       map.flyTo({
         center: [0, 0],
@@ -913,8 +917,8 @@ L.Control.zoomHome = L.Control.extend({
       var viewableActivities = map.queryRenderedFeatures({layers: ['nsrc-info']}).length
       console.log("current visible =", viewableActivities)
 
-
-      refreshNumberOfActivitiesWidget(viewableActivities)
+      $("#activity-count-result").text(Math.floor(viewableActivities));
+      // refreshNumberOfActivitiesWidget(viewableActivities)
 
     }
 
@@ -1132,9 +1136,9 @@ L.Control.zoomHome = L.Control.extend({
        limit: 100
     });
 
-    var numberOfActivities = new carto.dataview.Formula(activityDataset, 'activity_group', {
-      operation: carto.operation.COUNT
-    });
+    // var numberOfActivities = new carto.dataview.Formula(activityDataset, 'activity_group', {
+    //   operation: carto.operation.COUNT
+    // });
 
     var maxYearOfActivities = new carto.dataview.Formula(activityDataset, 'end_date_string', {
       operation: carto.operation.COUNT
@@ -1154,11 +1158,11 @@ L.Control.zoomHome = L.Control.extend({
       refreshActivityTypesWidget(activityTypes);
     });
 
-    numberOfActivities.on('dataChanged', function(newData) {
-      console.log("newdata")
+    // numberOfActivities.on('dataChanged', function(newData) {
+    //   console.log("newdata")
       
-      refreshNumberOfActivitiesWidget(newData.result);
-    });
+    //   refreshNumberOfActivitiesWidget(newData.result);
+    // });
       
 
     maxYearOfActivities.on('dataChanged', function(newData) {
@@ -1171,12 +1175,12 @@ L.Control.zoomHome = L.Control.extend({
       
     // Widget functions   
 
-    var refreshNumberOfActivitiesWidget = function(numActivities) {
-      //var widget = document.querySelector('#numActivityWidget');
-      console.log("rfAct math.floor =", Math.floor(numActivities))
-      console.log("refresh")
-      $("#activity-count-result").text(Math.floor(numActivities));
-    };
+  //  function refreshNumberOfActivitiesWidget(numActivities) {
+  //     //var widget = document.querySelector('#numActivityWidget');
+  //     console.log("rfAct math.floor =", Math.floor(numActivities))
+  //     console.log("refresh")
+  //     $("#activity-count-result").text(Math.floor(numActivities));
+  //   };
 
 	var refreshMaxYearActivitiesWidget = function(maxActivities) {
 	      //var widget = document.querySelector('#numActivityWidget');
@@ -1190,6 +1194,10 @@ L.Control.zoomHome = L.Control.extend({
       activityTypesChart.series[0].setData(activityTypes, true);
      
     };
+
+    map.on('styledata', () => {
+      updateCount();
+    });
 
 
   function runLayerQuery(search=null) {
@@ -1246,6 +1254,7 @@ L.Control.zoomHome = L.Control.extend({
 
     console.log("activity filter",activityFilter)
     map.setFilter('nsrc-info',activityFilter)
+  
 
     // console.log('changing timeline! before refresh')
     // console.log(map.queryRenderedFeatures({layers: ['nsrc-info']}).length)
@@ -1309,7 +1318,7 @@ L.Control.zoomHome = L.Control.extend({
 
       // console.log(sql);
       // activityDataset.setQuery(sql+sqlActivities2);
-      
+       //updateCount()
     };
 
     
