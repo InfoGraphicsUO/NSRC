@@ -113,8 +113,8 @@
 		<span class="btn btn-default btn-sm toggle-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-right fa-sm"></i></span>
 		<div id="map"></div><!-- sidebar -->
     <div id="helpPanel">
-      <img id="helpExit" src="img/exitIcon.png" onclick="hideHelpPanel()">
-      <h3>Map info and instructions</h3><h4 style="font-weight: 1;"><p><b>Hover</b> over points for individual activity details.</p><p><b>Click</b> on a country to view the connectivity providers by country or a list of countries in the region.</p><p><b>Filter</b> activities shown on the map by dragging the <b>year</b> slider and by clicking on the <b>type</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>
+      <img id="helpExit" src="img/exitIcon.png" onclick="hideInfo()">
+      <h3>Map info and instructions</h3><h4 id="helpPanelBody" style="font-weight: 1;"><p><b>Hover</b> over points for individual activity details.</p><p><b>Click</b> on a country to view the connectivity providers by country or a list of countries in the region.</p><p><b>Filter</b> activities shown on the map by dragging the <b>year</b> slider and by clicking on the <b>type</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>
     </div>
 		<nav id="sidebar">
 			<div id="innerSidebar">
@@ -130,7 +130,7 @@
 					<div class="widget" id="TimeSeriesWidget">
 						<h1>Activities by year</h1>
 						<div id="timeSliderWidget">
-              <!-- <div id="timeSliderWidget" onclick="updateCount()"> -->
+              <!-- <div id="timeSliderWidget"> -->
 							<div id="slider">
 								<!--Slider goes here -->
 							</div>
@@ -172,7 +172,7 @@
         ST_SnapToGrid(the_geom,.5) as the_geom
        FROM nsrc_activities
   </script>
-  <script type="sql/html" id="sql_template2">
+  <!-- <script type="sql/html" id="sql_template2">
       ),
       m AS (
         SELECT array_agg(cartodb_id) id_list, the_geom, ST_Y(the_geom) y
@@ -202,8 +202,10 @@
       n.end_date_string
     FROM f, nsrc_activities n
     WHERE f.cartodb_id = n.cartodb_id 
-  </script>
+  </script> -->
   <script>
+
+    var activityDataJSON;
     
 var takeScreenShot = function(fileType) {
       // of dates are untouched they are null
@@ -651,10 +653,16 @@ var takeScreenShot = function(fileType) {
 
   
   function openInfo(){
-    document.getElementById("helpPanel").style.display = "block"
+    var infoPanel = document.getElementById("helpPanel")
+    if (infoPanel.style.display == "block"){
+      infoPanel.style.display = "none"
+    }
+    else{
+      infoPanel.style.display = "block"
+    }
   }
 
-  function hideHelpPanel(){
+  function hideInfo(){
     document.getElementById("helpPanel").style.display = "none"
   }
 
@@ -730,10 +738,12 @@ var takeScreenShot = function(fileType) {
         popup.remove();
     });
 
-
+  
     // load data onto highcharts graphs
     $.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/data/nsrc_activities.geojson', function(data){
-      // console.log(data.features)
+       console.log(data.features)
+      // store data
+      activityDataJSON = data
 
       // counter initialization for graphs
       var workshopCount = 0, infrastructureCount = 0, technicalCount = 0, presentationCount = 0
@@ -804,87 +814,6 @@ var takeScreenShot = function(fileType) {
         map.setMaxZoom(8);
     }
 
-
-
-    // custom zoom bar control that includes a Zoom Home function
-L.Control.zoomHome = L.Control.extend({
-    options: {
-        position: 'topright',
-        zoomInText: '<i class="fa fa-plus" style="line-height:1.65;"></i>',
-        zoomInTitle: 'Zoom in',
-        zoomOutText: '<i class="fa fa-minus" style="line-height:1.65;"></i>',
-        zoomOutTitle: 'Zoom out',
-        zoomHomeText: '<i class="fa fa-home" style="line-height:1.65;"></i>',
-        zoomHomeTitle: 'Zoom home'
-    },
-
-    onAdd: function (map) {
-        var controlName = 'gin-control-zoom',
-            container = L.DomUtil.create('div', controlName + ' leaflet-bar'),
-            options = this.options;
-
-        this._zoomInButton = this._createButton(options.zoomInText, options.zoomInTitle,
-        controlName + '-in', container, this._zoomIn);
-        this._zoomHomeButton = this._createButton(options.zoomHomeText, options.zoomHomeTitle,
-        controlName + '-home', container, this._zoomHome);
-        this._zoomOutButton = this._createButton(options.zoomOutText, options.zoomOutTitle,
-        controlName + '-out', container, this._zoomOut);
-
-        this._updateDisabled();
-        map.on('zoomend zoomlevelschange', this._updateDisabled, this);
-
-        return container;
-    },
-
-    onRemove: function (map) {
-        map.off('zoomend zoomlevelschange', this._updateDisabled, this);
-    },
-
-    _zoomIn: function (e) {
-        this._map.zoomIn(e.shiftKey ? 3 : 1);
-    },
-
-    _zoomOut: function (e) {
-        this._map.zoomOut(e.shiftKey ? 3 : 1);
-    },
-
-    _zoomHome: function (e) {
-        map.setView([lat, lng], zoom);
-    },
-
-    _createButton: function (html, title, className, container, fn) {
-        var link = L.DomUtil.create('a', 'className', container);
-        link.innerHTML = html;
-        link.href = '#';
-        link.title = title;
-
-        L.DomEvent.on(link, 'mousedown dblclick', L.DomEvent.stopPropagation)
-            .on(link, 'click', L.DomEvent.stop)
-            .on(link, 'click', fn, this)
-            .on(link, 'click', this._refocusOnMap, this);
-
-        return link;
-    },
-
-    _updateDisabled: function () {
-        var map = this._map,
-            className = 'leaflet-disabled';
-
-        L.DomUtil.removeClass(this._zoomInButton, className);
-        L.DomUtil.removeClass(this._zoomOutButton, className);
-
-        if (map._zoom === map.getMinZoom()) {
-            L.DomUtil.addClass(this._zoomOutButton, className);
-        }
-        if (map._zoom === map.getMaxZoom()) {
-            L.DomUtil.addClass(this._zoomInButton, className);
-        }
-    }
-});
-      
-
-     
-    // regions chart dataview
     var regionsDatasetForWidget = new carto.source.SQL(sqlActivities);
     var regionsDataview = new carto.dataview.Category(regionsDatasetForWidget, 'region', {
       limit: 100
@@ -893,34 +822,17 @@ L.Control.zoomHome = L.Control.extend({
     var numberOfRegions = new carto.dataview.Formula(activityDataset, 'region', {
       operation: carto.operation.COUNT
     });
-
-    regionsDataview.on('dataChanged', function(newData) {
-      //console.log("here 7");
-      var regionsVar = newData.categories.map(function(category) {
-        return [category.name, category.value];
-      }).sort(function(a, b) {
-        return b[1] - a[1]
-      });
-      refreshRegionsWidget(regionsVar);
-      //console.log("here 6");
-    });
-
-    function updateCount(){
-      // console.log("current visible =", map.queryRenderedFeatures({layers: ['nsrc-info']}).length)
-      console.log("updating count")
-
-      map.flyTo({
-        center: [0, 0],
-        zoom: 0
-      })
-
-      var viewableActivities = map.queryRenderedFeatures({layers: ['nsrc-info']}).length
-      console.log("current visible =", viewableActivities)
-
-      $("#activity-count-result").text(Math.floor(viewableActivities));
-      // refreshNumberOfActivitiesWidget(viewableActivities)
-
-    }
+ // carto
+    // regionsDataview.on('dataChanged', function(newData) {
+    //   //console.log("here 7");
+    //   var regionsVar = newData.categories.map(function(category) {
+    //     return [category.name, category.value];
+    //   }).sort(function(a, b) {
+    //     return b[1] - a[1]
+    //   });
+    //   refreshRegionsWidget(regionsVar);
+    //   //console.log("here 6");
+    // });
 
 
 
@@ -1006,24 +918,13 @@ L.Control.zoomHome = L.Control.extend({
             if (document.getElementById('showRegions').checked == true) 
             {
               console.log("show regions")
-
-              map.setLayoutProperty('Continent outlines', 'visibility', 'visible')
-              map.setLayoutProperty('Continent fills', 'visibility', 'visible')
-
-              // regionsLayer.show();
-              // countryBorderLayer.hide();
+              map.setLayoutProperty('Region fills', 'visibility', 'visible')
             } else {
               console.log("hide")
-              
               // to view map style layers
               // var layers = map.getStyle().layers;
               // console.log('layers =', layers)
-              
-              map.setLayoutProperty('Continent outlines', 'visibility', 'none')
-              map.setLayoutProperty('Continent fills', 'visibility', 'none')
-
-              // regionsLayer.hide();
-              // countryBorderLayer.show();
+              map.setLayoutProperty('Region fills', 'visibility', 'none')
             }
      }
       
@@ -1195,10 +1096,6 @@ L.Control.zoomHome = L.Control.extend({
      
     };
 
-    map.on('styledata', () => {
-      updateCount();
-    });
-
 
   function runLayerQuery(search=null) {
 
@@ -1216,7 +1113,8 @@ L.Control.zoomHome = L.Control.extend({
 
     // an example with multiple activities selected looks like:
     //['in', 'activity_group', 'Workshop', 'Assist with infrastructure']
-
+ 
+    // BUILD MAPBOX FILTER //
     activityFilter=["all"]
     typeFilter = []
     regionFilter = []
@@ -1252,9 +1150,32 @@ L.Control.zoomHome = L.Control.extend({
       activityFilter.push(endFilter)
     }
 
+    // END BUILD MAPBOX FILTER //
+
     console.log("activity filter",activityFilter)
     map.setFilter('nsrc-info',activityFilter)
   
+    // BUILD geoJSON filter to get count
+
+    let filteredFeatures = activityDataJSON.features.filter(function (feature) {
+        // return feature.properties.activity_group == "Technical conference"; // example of single value format
+
+      // console.log(typeSelectionList)
+
+      // return feature.properties.activity_group == typeSelectionList[0]; // example of single value by variable  format
+      // return typeSelectionList.includes(feature.properties.activity_group) ; // example of single value by variable format
+
+      return typeSelectionList.includes(feature.properties.activity_group) + regionSelectionList.includes(feature.properties.region); // example of single value by variable format
+
+
+      
+    });
+
+    $("#activity-count-result").text(Math.floor(filteredFeatures.length));
+
+    // console.log (filteredFeatures.length)
+
+
 
     // console.log('changing timeline! before refresh')
     // console.log(map.queryRenderedFeatures({layers: ['nsrc-info']}).length)
@@ -1318,7 +1239,6 @@ L.Control.zoomHome = L.Control.extend({
 
       // console.log(sql);
       // activityDataset.setQuery(sql+sqlActivities2);
-       //updateCount()
     };
 
     

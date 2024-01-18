@@ -50,21 +50,29 @@ h6 {
 }
 
 #helpPanel{
-  height: 335px;
+  height: 245px;
   width: 375px;
-  background-color: whitesmoke;
+  background-color: rgba(255, 250, 250, .85);
   margin: auto;
   position: absolute;
   left: 45%;
   top: 20%;
-  padding: 10px 10px 15px;
-  opacity: 90%;
+  padding: 0px 10px 15px;
+  border-radius: 15px;
+}
+
+#helpPanel h3{
+  margin-top: 5px !important;
+}
+
+#helpPanelBody{
+  font-size: 1.1em !important;
 }
 
 #helpExit{
   position: absolute;
   right: 0;
-  top: 0;
+  padding: 5px;
 }
 
 .col-sm-8{
