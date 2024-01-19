@@ -1158,17 +1158,30 @@ var takeScreenShot = function(fileType) {
     // BUILD geoJSON filter to get count
 
     let filteredFeatures = activityDataJSON.features.filter(function (feature) {
-        // return feature.properties.activity_group == "Technical conference"; // example of single value format
-
+      // return feature.properties.activity_group == "Technical conference"; // example of single value format
       // console.log(typeSelectionList)
-
       // return feature.properties.activity_group == typeSelectionList[0]; // example of single value by variable  format
       // return typeSelectionList.includes(feature.properties.activity_group) ; // example of single value by variable format
-
-      return typeSelectionList.includes(feature.properties.activity_group) + regionSelectionList.includes(feature.properties.region); // example of single value by variable format
-
-
       
+      // CONCEPT: if there are no activity types selected, return region number. If no regions selected, return activity number. Else return both the activity and region filter. Works on selection(s) within activites or regions, but not both like the below return statement after these conditions
+      // activity NOT selected, region SELECTED
+      // if( !(typeSelectionList.includes(feature.properties.activity_group)) ){
+      //   console.log("No activity selected")
+      //   return regionSelectionList.includes(feature.properties.region)
+      // }
+      // // region NOT selected, activity SELECTED
+      // else if (!(regionSelectionList.includes(feature.properties.region))){
+      //   return typeSelectionList.includes(feature.properties.activity_group)
+      // }
+      // // BOTH activity and region are selected
+      // else{
+      //   console.log("both selected")
+      //   return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region); // example of single value by variable format
+      // }
+
+      // original return that gives the correct visible activity number when an activity AND region are selected
+      return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region); // example of single value by variable format
+
     });
 
     $("#activity-count-result").text(Math.floor(filteredFeatures.length));
