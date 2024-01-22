@@ -158,22 +158,14 @@ if (L.Browser.mobile) {
 	zoom = 0;
 }
 
-// initialize map  
-// var map = L.map('map', {
-// 	zoomControl: false,
-// 	attributionControl: false,
-// 	dragging: !L.Browser.mobile,
-// 	zoomSnap: 0.5
-// }).setView([lat, lng], zoom); // uses a custom zoom control
-
 var regionsChart = Highcharts.chart('regionsChart', {
 	chart: {
 		reflow: false,
+		renderTo: 'regionsChart',
 		type: 'bar',
 		height: 170,
         width: 325,
 		spacingBottom: 0,
-        // spacingTop: 0,
 		fontFamily: 'Lato',
 		spacingLeft: 0,
 		backgroundColor: 'rgba(255, 255, 255, 0)',
@@ -182,34 +174,62 @@ var regionsChart = Highcharts.chart('regionsChart', {
 		text: null
 	},
 	xAxis: {
-		categories: ["Europe", "Africa",],
-	},
+		type: "category",
+		title: {
+			text: null
+		}
+      },
 	yAxis: {
+		min: 0,
 		title: {
 			text: 'Number of Events'
 		}
 	},
-	// tooltip: {
-	// 	enabled: false,
-	// 	valueSuffix: ' millions'
-	// },
+	plotOptions: { 
+        bar: {
+          colorByPoint: true, // allows bars to be unique colors
+          allowPointSelect: true,
+          dataLabels: {
+            enabled: true
+          },
+          pointPadding: 0 //wider bars
+        }
+		// ADD SERIES FOR SHIFT-CLICKING FUNCTIONALITY HERE
+	},
+	tooltip: {
+		enabled: false,
+		valueSuffix: ' millions'
+	},
+	credits: {
+        enabled: false
+      },
+	legend: {
+        enabled: false
+      },
 	series: [{
-		name: 'test1',
-		data: [6, 10]
-	}]
+        data: null,
+        cursor: 'pointer',
+        allowPointSelect:false, 
+        colors: regionsColors //colors for bar chart
+      }],
+	exporting: {
+        enabled: false
+      }
 });
 
-
+// Initiating Map
 mapboxgl.accessToken = 'pk.eyJ1IjoiZGxlZ2c0OCIsImEiOiJjbHBpcjhucDkwMXp5MmxvdXZ4OTA3ajIzIn0.VrClHW1R9SYZLfcmTzvrLA';
-
 var map = new mapboxgl.Map({
     container: 'map', // container ID
     style: 'mapbox://styles/dlegg48/clpirxpev007601q1crlyb3xj', // style URL
     projection: "naturalEarth",
-    zoom: 0.75 // starting zoom
+	attributionControl: false,
+    zoom: 1, // starting zoom
 });
-
-
+map.setMinZoom(1);
+map.addControl(new mapboxgl.AttributionControl({
+	customAttribution: '<a href="NSRC.org">NSRC</a> | <a href="infographics.uoregon.edu">UO InfoGraphics Lab</a> '            
+}));
 
 // map initialization, set limits if NOT on mobile
 if (!L.Browser.mobile) {
@@ -217,40 +237,106 @@ if (!L.Browser.mobile) {
 		[-225, -90],
 		[225, 75]
 	]);
-	map.setMinZoom(0.75);
+	map.setMinZoom(1);
 	map.setMaxZoom(8);
 }
 
-var circle = L.circle([-20, 0], {
-	color: 'transparent',
-	fillColor: 'transparent',
-	fillOpacity: 0,
-	radius: 1
-}).addTo(map);
-var customOptions = {
-	autoClose: false,
-	className: 'welcomePopup'
-}
+
+map.on('load', () => {
+	map.addSource('nsrcInfo', {
+		type: 'geojson',
+		data: ''
+	})
+	
+	map.addLayer({
+		'id': 'nsrc-info',
+		'type': 'circle',
+		'source': 'nsrcInfo',
+		'paint': {
+		  'circle-radius': 4,
+		  'circle-stroke-width': 1,
+		  'circle-stroke-color': 'white',
+		//   'circle-color': [
+		// 	'match',
+		// 	['get', 'activity_group'],
+		// 	"Workshop", '#194B91',
+		// 	"Assist with infrastructure", '#3A9F1D',
+		// 	"Technical conference", '#F1A400',
+		// 	"Presentation or Tutorial", '#7F1919',
+		// 	'#3e393b'
+		//   ]
+		}
+	})
+	
+})
+
+// Add GeoJSON data to map (snapshot from 01/22/2024)
+// map.addSource('nsrcInfo', {
+// 	type: 'geojson',
+// 	data: 'data/workshops.geojson'
+// })
+
+// map.addLayer({
+// 	'id': 'nsrc-info',
+// 	'type': 'circle',
+// 	'source': 'nsrcInfo',
+// 	'paint': {
+// 	  'circle-radius': 4,
+// 	  'circle-stroke-width': 1,
+// 	  'circle-stroke-color': 'white',
+// 	  'circle-color': [
+// 		'match',
+// 		['get', 'activity_group'],
+// 		"Workshop", '#194B91',
+// 		"Assist with infrastructure", '#3A9F1D',
+// 		"Technical conference", '#F1A400',
+// 		"Presentation or Tutorial", '#7F1919',
+// 		'#3e393b'
+// 	  ]
+// 	}
+// })
+
+// var circle = L.circle([-20, 0], {
+// 	color: 'transparent',
+// 	fillColor: 'transparent',
+// 	fillOpacity: 0,
+// 	radius: 1
+// }).addTo(map);
+// var customOptions = {
+// 	autoClose: false,
+// 	className: 'welcomePopup'
+// }
 // new pane so welcome popups tays over other popups
-map.createPane('welcome');
-map.getPane('welcome').style.zIndex = 999999; // standard popup pane in Z-index 700
+// map.createPane('welcome');
+// map.getPane('welcome').style.zIndex = 999999; // standard popup pane in Z-index 700
+
 // get firefox version to check for 
-var thisBRowser = navigator.userAgent.indexOf("Firefox");
-var match = navigator.userAgent.match(/Firefox\/([0-9]+)\./);
-var ver = match ? parseInt(match[1]) : 0;
-if (thisBRowser > 0 && ver == 64) {
-	circle.bindPopup("<h4>It looks like your Firefox is out of date. The map filter tools may not work correctly.<br>Please restart Firefox to update to the latest version.</h4>").openPopup();
-} else {
-	circle.bindPopup('<h3>Map info and instructions</h3><h4><p><b>Hover</b> over points for individual event details.</p><p><b>Filter</b> events shown on the map by selecting a start and end <b>date</b> or by clicking on the <b>language</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
-	if (!L.Browser.mobile) { // open the welcome window on desktop only
-		//circle.openPopup();
-	}
+// var thisBRowser = navigator.userAgent.indexOf("Firefox");
+// var match = navigator.userAgent.match(/Firefox\/([0-9]+)\./);
+// var ver = match ? parseInt(match[1]) : 0;
+// if (thisBRowser > 0 && ver == 64) {
+// 	circle.bindPopup("<h4>It looks like your Firefox is out of date. The map filter tools may not work correctly.<br>Please restart Firefox to update to the latest version.</h4>").openPopup();
+// } else {
+// 	circle.bindPopup('<h3>Map info and instructions</h3><h4><p><b>Hover</b> over points for individual event details.</p><p><b>Filter</b> events shown on the map by selecting a start and end <b>date</b> or by clicking on the <b>language</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
+// 	if (!L.Browser.mobile) { // open the welcome window on desktop only
+// 		//circle.openPopup();
+// 	}
+// }
+
+function openInfo(){
+    var infoPanel = document.getElementById("helpPanel")
+    if (infoPanel.style.display == "block"){
+      infoPanel.style.display = "none"
+    }
+    else{
+      infoPanel.style.display = "block"
+    }
+  }
+
+function hideInfo(){
+	document.getElementById("helpPanel").style.display = "none"
 }
 
-function openInfo() {
-	map.setView([lat, lng], zoom); // recenter
-	circle.openPopup();
-}
 // custom zoom bar control that includes a Zoom Home function
 L.Control.zoomHome = L.Control.extend({
 	options: {
@@ -306,30 +392,23 @@ L.Control.zoomHome = L.Control.extend({
 		}
 	}
 });
+
 // add the new control to the map
-var zoomHome = new L.Control.zoomHome();
-zoomHome.addTo(map);
-var client = new carto.Client({
-	apiKey: apiKey,
-	username: username
-});
-var client2 = new carto.Client({
-	apiKey: apiKey2,
-	username: username
-});
+// var zoomHome = new L.Control.zoomHome();
+// zoomHome.addTo(map);
+// var client = new carto.Client({
+// 	apiKey: apiKey,
+// 	username: username
+// });
+// var client2 = new carto.Client({
+// 	apiKey: apiKey2,
+// 	username: username
+// });
 // var client3 = new carto.Client({
 // 	apiKey: apiKey,
 // 	username: 'infographics'
 // });
-var attr = L.control({
-	position: 'bottomright'
-});
-attr.onAdd = function(map) {
-	var div = L.DomUtil.create('attr', 'attr');
-	div.innerHTML = 'Interactive map created by <a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab, Department of Geography</a> | <a href="https://carto.com/developers/carto-js/v3/">CARTO.js</a> | <a href="https://www.highcharts.com/">HighCharts</a> | <a href="https://leafletjs.com/">Leaflet</a>'
-	return div;
-};
-attr.addTo(map);
+
 // var regionsChart = Highcharts.chart('regionsChart', {
 // 	chart: {
 // 		reflow: false,
@@ -2165,7 +2244,7 @@ function setKeyword() {
 };
 //  Second client that doesn't refresh, just for base layers
 // Add all the layers to the client in the desired order
-client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer]);//
+// client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer]);//
 
 
 
@@ -2176,14 +2255,14 @@ showCountry(); // check if activities by county should be visible or not
 // Group all the layers on the client as tiles and add them to the map object. 
 //    var baseLayers = client2.getLeafletLayer(); // get it as a leaflet layer
 //       note:  noWrap requires Carto.js 4.0.9 (?)
-var baseLayers = client2.getLeafletLayer({
-	noWrap: true, // no effect(?)
-	bounds: [
-		[-90, -160],
-		[90, 160]
-	]
-}); // get it as a leaflet layer without wrap 
-baseLayers.addTo(map); // add it to the map
+// var baseLayers = client2.getLeafletLayer({
+// 	noWrap: true, // no effect(?)
+// 	bounds: [
+// 		[-90, -160],
+// 		[90, 160]
+// 	]
+// }); // get it as a leaflet layer without wrap 
+// baseLayers.addTo(map); // add it to the map
 //console.log(actLayer); //look at the content.  
 // add the activity layer to the client and add to map
 client.addLayers([activityLayer,countryFillLayer,regionFillLayer]);

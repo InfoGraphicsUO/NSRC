@@ -233,6 +233,9 @@ h6 {
     border:none !important;
 }
 
+#infotext{
+  cursor: pointer;
+}
 
 
 #timeSliderWidget{
