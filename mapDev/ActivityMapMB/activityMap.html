@@ -1159,7 +1159,9 @@ var takeScreenShot = function(fileType) {
 
     let filteredFeatures = activityDataJSON.features.filter(function (feature) {
       // return feature.properties.activity_group == "Technical conference"; // example of single value format
-      // console.log(typeSelectionList)
+      console.log(typeSelectionList.length)
+      console.log(regionSelectionList.length)
+      console.log("actJSON =", activityDataJSON.features.length)
       // return feature.properties.activity_group == typeSelectionList[0]; // example of single value by variable  format
       // return typeSelectionList.includes(feature.properties.activity_group) ; // example of single value by variable format
       
@@ -1179,8 +1181,30 @@ var takeScreenShot = function(fileType) {
       //   return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region); // example of single value by variable format
       // }
 
+      // for resetting charts
+      if (typeSelectionList.length == 0 && regionSelectionList.length == 0){
+        console.log('reset')
+        return activityDataJSON.features.length
+      }
+
+      // NEW CONCEPT
+      if (typeSelectionList.length == 0){
+        console.log("no types")
+        return regionSelectionList.includes(feature.properties.region)
+      }
+
+      else if (regionSelectionList.length == 0){
+        console.log('no regions')
+        return typeSelectionList.includes(feature.properties.activity_group)
+      }
+
+      else{
+        console.log("BOTH")
+        return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region); // example of single value by variable format
+      }
+
       // original return that gives the correct visible activity number when an activity AND region are selected
-      return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region); // example of single value by variable format
+      // return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region); // example of single value by variable format
 
     });
 
