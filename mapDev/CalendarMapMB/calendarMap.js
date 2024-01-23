@@ -193,8 +193,93 @@ var regionsChart = Highcharts.chart('regionsChart', {
             enabled: true
           },
           pointPadding: 0 //wider bars
-        }
-		// ADD SERIES FOR SHIFT-CLICKING FUNCTIONALITY HERE
+        },
+		series: {
+			point: {
+				events: {
+					click: function(e) {
+						$('#keyword').val(''); //replace string in search box
+						if (e.shiftKey || e.ctrlKey) { //Shift-Click       
+							// check if it was already selected.
+							var index = regionSelectionList.indexOf(this.name);
+							if (index !== -1) {
+								// if it was already selected, remove it from the selection
+								regionSelectionList.splice(index, 1);
+							} else { // otherwise add to list
+								regionSelectionList.push(this.name);
+							}
+						} else { //  regular click
+							//check if any are already selected
+							if (regionSelectionList.length > 1) {
+								//if more than one, high charts treats this as a clear/reset
+								regionSelectionList = [];
+								//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+								//                if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+								var series = this.series;
+								for (var i = 0; i < series.data.length; i++) {
+									var point = series.data[i];
+									point.update({
+										color: getRegionColor[point.name]
+									}); // other get color
+								}
+								//              }
+							} else {
+								// one or none are selected
+								var index = regionSelectionList.indexOf(this.name);
+								if (index !== -1) {
+									// if it was already selected, remove it from the selection
+									regionSelectionList.splice(index, 1);
+									//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+									//                  if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+									var series = this.series;
+									for (var i = 0; i < series.data.length; i++) {
+										var point = series.data[i];
+										point.update({
+											color: getRegionColor[point.name]
+										}); // other get color
+									}
+									//                }
+								} else {
+									// if it wasn't, it is the new selection
+									regionSelectionList = [this.name];
+								}
+							}
+						}
+						//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+						//        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+						// FOR GREYING OUT NON SELECTED BARs
+						if (regionSelectionList.length > 0) {
+							var series = this.series;
+							for (var i = 0; i < series.data.length; i++) {
+								var point = series.data[i];
+								if (!regionSelectionList.includes(point.name)) { // if not selected
+									point.update({
+										color: '#CCCCCC'
+									}); // make grey
+								} else {
+									point.update({
+										color: getRegionColor[point.name]
+									}); // other get color
+								}
+							}
+						}
+						//        }
+						//console.log(languageSelectionList);
+						if(agType == "city" ){
+							runLayerQuery(); // run the activity layer query 
+						} else if(agType == "country" ){
+							runCountryQuery(); // run the country query
+						} else if(agType == "region"){
+							runRegionQuery() // run the region query
+						}
+					}
+				}
+			},
+			dataLabels: {
+				enabled: true,
+				color: '#666666'
+			}
+		}
 	},
 	tooltip: {
 		enabled: false,
@@ -231,6 +316,9 @@ map.addControl(new mapboxgl.AttributionControl({
 	customAttribution: '<a href="NSRC.org">NSRC</a> | <a href="infographics.uoregon.edu">UO InfoGraphics Lab</a> '            
 }));
 
+// initilizer for JSON data
+var eventDataJSON;
+
 // map initialization, set limits if NOT on mobile
 if (!L.Browser.mobile) {
 	map.setMaxBounds([
@@ -243,11 +331,11 @@ if (!L.Browser.mobile) {
 
 
 map.on('load', () => {
+	// add geojson data for events
 	map.addSource('nsrcInfo', {
 		type: 'geojson',
-		data: ''
+		data: 'https://pages.uoregon.edu/infographics/dev/NSRC/data/workshops.geojson'
 	})
-	
 	map.addLayer({
 		'id': 'nsrc-info',
 		'type': 'circle',
@@ -256,45 +344,121 @@ map.on('load', () => {
 		  'circle-radius': 4,
 		  'circle-stroke-width': 1,
 		  'circle-stroke-color': 'white',
-		//   'circle-color': [
-		// 	'match',
-		// 	['get', 'activity_group'],
-		// 	"Workshop", '#194B91',
-		// 	"Assist with infrastructure", '#3A9F1D',
-		// 	"Technical conference", '#F1A400',
-		// 	"Presentation or Tutorial", '#7F1919',
-		// 	'#3e393b'
-		//   ]
+		  'circle-color': [
+			'match',
+			['get', 'language1'],
+			"English", '#3A9F1D', // green
+			"Spanish", 'orange', // orange
+			"French", '#7F1919', // maroon
+			"Chinese (Traditional)", '#194B91', //blue
+			'#000000'
+		  ]
 		}
 	})
+
+	// load region data onto highcharts
+	$.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/data/workshops.geojson', function(data){
+		console.log(data)
+		// storing data in this global variable
+		eventDataJSON = data
+
+		// counters for region graph
+		var africaCount = 0, asiaCount = 0, naCount = 0, latinCount = 0, europeCount = 0, mideastCount = 0, globalCount = 0;
+
+		// loop for counters
+		for(var eventData in data.features){
+			var regionValue = data.features[eventData].properties.region
+			// counters for region graph
+			if(regionValue === "Africa"){
+				africaCount+=1
+			} else if(regionValue === "Asia/Australia/Pacific"){
+				asiaCount+=1
+			} else if(regionValue === "North America"){
+				naCount+=1
+			} else if(regionValue === "Latin America/Caribbean islands"){
+				latinCount+=1
+			} else if(regionValue === "Europe"){
+				europeCount+=1
+			} else if(regionValue === "Middle East"){
+				mideastCount+=1
+			} else if(regionValue === "Global"){
+				globalCount += 1
+			}
+		}
+
+		// Create regions array and data for regions graph
+		regionArray = [["Africa", africaCount], ["Asia/Australia/Pacific", asiaCount], ["North America", naCount], ["Latin America/Caribbean islands", latinCount], ["Europe", europeCount], ["Middle East", mideastCount], ["Global", globalCount]]
+		regionArray.sort(function(a, b) {
+		  return b[1] - a[1]
+		})
+		refreshRegionsWidget(regionArray)
+	}) // End getJSON function
+
+	// on hover of event circle, display the event's info in the eventPane
+	map.on('mouseover', 'nsrc-info', (dataPoint) => {
+		console.log('dataPoint on hover', dataPoint.features[0])
+		activityDetails(dataPoint.features[0])
+	})
+
+})  // End map.on load
+
+//change the details in the panel
+function activityDetails(featureEvent) {
+	document.getElementById("eventPane").style.display="block";
+	document.getElementById("hoverInstruction").style.display="none";
+	console.log('featureEvent in aD', featureEvent)
 	
-})
+	var data = featureEvent.properties
+	//popup.setLatLng(featureEvent.latLng);
+	//console.log(featureEvent.data)
+	var eventFlag = "https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif"
+	$("#eventFlag").attr('src', eventFlag);
+	$("#eventTitle").text(data.title);
+	//$("#eventLang").attr('color', getLanguageColor[featureEvent.data.language1]);	
+    $("#eventLocationLabel").text(data.location_label)
+	$("#eventComment").text(data.comment)
+	var contactInfo = ''
+	// if(data.contact_name){
+	// 	contactInfo = data.contact_name
+	// 	if(data.contact_email)  contactInfo += ", " + "<a href='mailto:"+data.contact_email+"'>"+data.contact_email+"</a>"  
+			
+	// } 
+	$("#eventContact").text(data.contact_name)
+	$("#eventEmail").attr('href','mailto:'+data.contact_email)
 
-// Add GeoJSON data to map (snapshot from 01/22/2024)
-// map.addSource('nsrcInfo', {
-// 	type: 'geojson',
-// 	data: 'data/workshops.geojson'
-// })
+	
+	
+	$("#eventCountry").text(data.country.toUpperCase())
+	// $("#eventLink").text(data.url)
+	$("#eventLink").attr('href',data.url)
 
-// map.addLayer({
-// 	'id': 'nsrc-info',
-// 	'type': 'circle',
-// 	'source': 'nsrcInfo',
-// 	'paint': {
-// 	  'circle-radius': 4,
-// 	  'circle-stroke-width': 1,
-// 	  'circle-stroke-color': 'white',
-// 	  'circle-color': [
-// 		'match',
-// 		['get', 'activity_group'],
-// 		"Workshop", '#194B91',
-// 		"Assist with infrastructure", '#3A9F1D',
-// 		"Technical conference", '#F1A400',
-// 		"Presentation or Tutorial", '#7F1919',
-// 		'#3e393b'
-// 	  ]
-// 	}
-// })
+	if (data.region_secondary == "") {
+			$("#eventRegion").text(data.region);
+	} else {
+		$("#eventRegion").text(data.region + ",  " + data.region_secondary);
+	}
+
+
+	if (data.language2 == "") {
+			$("#eventLang").text(data.language1);
+	} else if(data.language3=="") {
+		$("#eventLang").text(data.language1 + ",  " + data.language2);
+	} else {
+		$("#eventLang").text(data.language1 + ",  " + data.language2+ ",  " + data.language3);
+	} 
+	if (data.other_language != ""){
+		var langText = $("#eventLang").text()
+		$("#eventLang").text(langText + ",  " + other_language); 	
+	}
+	// if (data.date_begin == data.date_end) {
+	// 		$("#eventDates").text(data.date_begin.toString())
+	// } else {
+		$("#eventDates").text(data.date_label)
+			//data.month.toString()+ " " .toString() + " to " + data.date_end.toString());
+		//popup.openOn(map);
+	// }
+}
+
 
 // var circle = L.circle([-20, 0], {
 // 	color: 'transparent',
@@ -407,156 +571,6 @@ L.Control.zoomHome = L.Control.extend({
 // var client3 = new carto.Client({
 // 	apiKey: apiKey,
 // 	username: 'infographics'
-// });
-
-// var regionsChart = Highcharts.chart('regionsChart', {
-// 	chart: {
-// 		reflow: false,
-// 		type: 'bar',
-// 		height: 170,
-//         width: 325,
-// 		spacingBottom: 0,
-//         // spacingTop: 0,
-// 		fontFamily: 'Lato',
-// 		spacingLeft: 0,
-// 		backgroundColor: 'rgba(255, 255, 255, 0)',
-// 	},
-// 	title: {
-// 		text: null
-// 	},
-// 	xAxis: {
-// 		categories: ["Europe", "Africa",],
-// 	},
-// 	yAxis: {
-// 		title: {
-// 			text: 'Number of Events'
-// 		}
-// 	},
-// 	// tooltip: {
-// 	// 	enabled: false,
-// 	// 	valueSuffix: ' millions'
-// 	// },
-// 	series: [{
-// 		name: 'test1',
-// 		data: [1, 4]
-// 	}, {
-// 		name: 'test2',
-// 		data: [5, 3]
-// 	}]
-// });
-// 	plotOptions: {
-// 		bar: {
-// 			colorByPoint: true, // allows bars to be unique colors
-// 			allowPointSelect: true,
-// 			dataLabels: {
-// 				enabled: true
-// 			},
-// 			pointPadding: 0, //wider bars
-//             groupPadding: 0.1 //wider bars
-// 		},
-// 		series: {
-// 			point: {
-// 				events: {
-// 					click: function(e) {
-// 						$('#keyword').val(''); //replace string in search box
-// 						if (e.shiftKey || e.ctrlKey) { //Shift-Click       
-// 							// check if it was already selected.
-// 							var index = regionSelectionList.indexOf(this.name);
-// 							if (index !== -1) {
-// 								// if it was already selected, remove it from the selection
-// 								regionSelectionList.splice(index, 1);
-// 							} else { // otherwise add to list
-// 								regionSelectionList.push(this.name);
-// 							}
-// 						} else { //  regular click
-// 							//check if any are already selected
-// 							if (regionSelectionList.length > 1) {
-// 								//if more than one, high charts treats this as a clear/reset
-// 								regionSelectionList = [];
-// 								//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-// 								//                if(navigator.userAgent.indexOf("Firefox") == -1 ) {
-// 								var series = this.series;
-// 								for (var i = 0; i < series.data.length; i++) {
-// 									var point = series.data[i];
-// 									point.update({
-// 										color: getRegionColor[point.name]
-// 									}); // other get color
-// 								}
-// 								//              }
-// 							} else {
-// 								// one or none are selected
-// 								var index = regionSelectionList.indexOf(this.name);
-// 								if (index !== -1) {
-// 									// if it was already selected, remove it from the selection
-// 									regionSelectionList.splice(index, 1);
-// 									//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-// 									//                  if(navigator.userAgent.indexOf("Firefox") == -1 ) {
-// 									var series = this.series;
-// 									for (var i = 0; i < series.data.length; i++) {
-// 										var point = series.data[i];
-// 										point.update({
-// 											color: getRegionColor[point.name]
-// 										}); // other get color
-// 									}
-// 									//                }
-// 								} else {
-// 									// if it wasn't, it is the new selection
-// 									regionSelectionList = [this.name];
-// 								}
-// 							}
-// 						}
-// 						//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
-// 						//        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
-// 						// FOR GREYING OUT NON SELECTED BARs
-// 						if (regionSelectionList.length > 0) {
-// 							var series = this.series;
-// 							for (var i = 0; i < series.data.length; i++) {
-// 								var point = series.data[i];
-// 								if (!regionSelectionList.includes(point.name)) { // if not selected
-// 									point.update({
-// 										color: '#CCCCCC'
-// 									}); // make grey
-// 								} else {
-// 									point.update({
-// 										color: getRegionColor[point.name]
-// 									}); // other get color
-// 								}
-// 							}
-// 						}
-// 						//        }
-// 						//console.log(languageSelectionList);
-// 						if(agType == "city" ){
-// 							runLayerQuery(); // run the activity layer query 
-// 						} else if(agType == "country" ){
-// 							runCountryQuery(); // run the country query
-// 						} else if(agType == "region"){
-// 							runRegionQuery() // run the region query
-// 						}
-// 					}
-// 				}
-// 			},
-// 			dataLabels: {
-// 				enabled: true,
-// 				color: '#666666'
-// 			}
-// 		}
-// 	},
-// 	credits: {
-// 		enabled: false
-// 	},
-// 	legend: {
-// 		enabled: false
-// 	},
-// 	series: [{
-// 		name: 's2',
-// 		data: null,
-// 		cursor: 'pointer',
-// 		allowPointSelect: false,
-// 		colors: regionsColors //colors for bar chart
-// 	}],
-// 	exporting: {
-// 		enabled: false
-// 	}
 // });
 
 
@@ -1505,7 +1519,7 @@ function resetLayerQueryA() {
 };
 
 function resetLayerQueryS() { // use the top reset button to reset everything
-	// console.log("resetting S"); // debugging
+	console.log("resetting S"); // debugging
 	//$('#keyword').val(''); //replace string in search box
 	// reset everything else
 	
@@ -1744,61 +1758,63 @@ var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
 var popup = L.popup({
 	closeButon: false
 });
+
 //change the details in the panel
-function activityDetails(featureEvent) {
-	document.getElementById("eventPane").style.display="block";
-	document.getElementById("hoverInstruction").style.display="none";
+// function activityDetails(featureEvent) {
+// 	document.getElementById("eventPane").style.display="block";
+// 	document.getElementById("hoverInstruction").style.display="none";
 	
-	var data = featureEvent.data
-	//popup.setLatLng(featureEvent.latLng);
-	//console.log(featureEvent.data)
-	var eventFlag = "https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif"
-	$("#eventFlag").attr('src', eventFlag);
-	$("#eventTitle").text(data.title);
-	//$("#eventLang").attr('color', getLanguageColor[featureEvent.data.language1]);	
-    $("#eventLocationLabel").text(data.location_label)
-	$("#eventComment").text(data.comment)
-	var contactInfo = ''
-	// if(data.contact_name){
-	// 	contactInfo = data.contact_name
-	// 	if(data.contact_email)  contactInfo += ", " + "<a href='mailto:"+data.contact_email+"'>"+data.contact_email+"</a>"  
+// 	var data = featureEvent.data
+// 	//popup.setLatLng(featureEvent.latLng);
+// 	//console.log(featureEvent.data)
+// 	var eventFlag = "https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif"
+// 	$("#eventFlag").attr('src', eventFlag);
+// 	$("#eventTitle").text(data.title);
+// 	//$("#eventLang").attr('color', getLanguageColor[featureEvent.data.language1]);	
+//     $("#eventLocationLabel").text(data.location_label)
+// 	$("#eventComment").text(data.comment)
+// 	var contactInfo = ''
+// 	// if(data.contact_name){
+// 	// 	contactInfo = data.contact_name
+// 	// 	if(data.contact_email)  contactInfo += ", " + "<a href='mailto:"+data.contact_email+"'>"+data.contact_email+"</a>"  
 			
-	// } 
-	$("#eventContact").text(data.contact_name)
-	$("#eventEmail").attr('href','mailto:'+data.contact_email)
+// 	// } 
+// 	$("#eventContact").text(data.contact_name)
+// 	$("#eventEmail").attr('href','mailto:'+data.contact_email)
 
 	
 	
-	$("#eventCountry").text(data.country.toUpperCase())
-	// $("#eventLink").text(data.url)
-	$("#eventLink").attr('href',data.url)
+// 	$("#eventCountry").text(data.country.toUpperCase())
+// 	// $("#eventLink").text(data.url)
+// 	$("#eventLink").attr('href',data.url)
 
-	if (data.region_secondary == "") {
-			$("#eventRegion").text(data.region);
-	} else {
-		$("#eventRegion").text(data.region + ",  " + data.region_secondary);
-	}
+// 	if (data.region_secondary == "") {
+// 			$("#eventRegion").text(data.region);
+// 	} else {
+// 		$("#eventRegion").text(data.region + ",  " + data.region_secondary);
+// 	}
 
 
-	if (data.language2 == "") {
-			$("#eventLang").text(data.language1);
-	} else if(data.language3=="") {
-		$("#eventLang").text(data.language1 + ",  " + data.language2);
-	} else {
-		$("#eventLang").text(data.language1 + ",  " + data.language2+ ",  " + data.language3);
-	} 
-	if (data.other_language != ""){
-		var langText = $("#eventLang").text()
-		$("#eventLang").text(langText + ",  " + other_language); 	
-	}
-	// if (data.date_begin == data.date_end) {
-	// 		$("#eventDates").text(data.date_begin.toString())
-	// } else {
-		$("#eventDates").text(data.date_label)
-			//data.month.toString()+ " " .toString() + " to " + data.date_end.toString());
-		//popup.openOn(map);
-	// }
-}
+// 	if (data.language2 == "") {
+// 			$("#eventLang").text(data.language1);
+// 	} else if(data.language3=="") {
+// 		$("#eventLang").text(data.language1 + ",  " + data.language2);
+// 	} else {
+// 		$("#eventLang").text(data.language1 + ",  " + data.language2+ ",  " + data.language3);
+// 	} 
+// 	if (data.other_language != ""){
+// 		var langText = $("#eventLang").text()
+// 		$("#eventLang").text(langText + ",  " + other_language); 	
+// 	}
+// 	// if (data.date_begin == data.date_end) {
+// 	// 		$("#eventDates").text(data.date_begin.toString())
+// 	// } else {
+// 		$("#eventDates").text(data.date_label)
+// 			//data.month.toString()+ " " .toString() + " to " + data.date_end.toString());
+// 		//popup.openOn(map);
+// 	// }
+// }
+
 var currentFeatureID = '';
 activityLayer.on('featureOver', function(featureEvent) {
 	thisFeatureID = featureEvent.data.cartodb_id;
@@ -2075,66 +2091,35 @@ function runLayerQuery(search = null) {
 	$('#keyword').val(''); //replace string in search box
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
 	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
-	// build the various SQL statements joined by "AND"s
-	if (regionSelectionList.length == 0 && (languageSelectionList.length == 0 || languageSelectionList.length == 5)) {
-		// no region AND no or all langs are checked
-		var sql = sqlActivities1;
-	} else {
-		var sql = sqlActivities1 + ' AND ';
-		if (regionSelectionList.length > 0 && (languageSelectionList.length == 0 || languageSelectionList.length == 5)) {
-			//  region AND no or all langs are checked
-			sql = sql + buildRegionQuery();
-		} else if (regionSelectionList.length == 0 && languageSelectionList.length > 0) {
-			sql = sql + "(" + buildLanguageQuery() + ")";
-		} else if (regionSelectionList.length > 0 && languageSelectionList.length > 0) {
-			sql = sql + buildRegionQuery() + " AND (" + buildLanguageQuery()+")";
-		}
-	}
-	// if there are start and end dates to date into account:
-	if (calStartDate != null || calEndDate != null) {
-		//if (regionSelectionList.length == 0 && languageSelectionList.length == 0) {
-		// 	sql = sql + " WHERE " + buildTimeQuery(); // If there are only date filters add a WHERE
-		// } else {
-			sql = sql + " AND " + buildTimeQuery(); // if there region or type filters, add an AND
-		// }
-		// console.log(sql);
+	console.log("ran layer query")
+	
+	// Building Mapbox Filter
+	activityFilter=["all"] // entire filter constructor
+	timeFilter=[] // the top dates with button filters (past, upcoming, etc)
+	regionFilter=[]
+	startDateFilter=[]
+	endDateFilter=[]
+	eventTypeFilter=[]
+	locationSpecFilter=[] // is this needed?
+	languageFilter=[]
+
+	// Add activity region to filter condition
+	if (regionSelectionList.length > 0){
+		regionFilter = ["in", 'region'].concat(regionSelectionList)
+		activityFilter.push(regionFilter)
 	}
 
-	if (eventType != "all"){
-		// console.log("eventtype "+ eventType) // for remote // debugging
-		if (eventType == "remote") {
-			sql = sql + " AND remote = 1";
-		} else if (eventType == "location_tbd") {
-			sql = sql + " AND location_tbd = 1";
-		
-		} else if (eventType == "inPerson") {
-			sql = sql + " AND remote = 0";
-			if (document.getElementById('streamingCB').checked){
-				sql = sql + " AND streaming = 1";
-			}
-		}
+	// add language to filter cond
+	if(languageSelectionList.length > 0){
+		// console.log("langselectList", languageSelectionList)
+		languageFilter = ['in', 'language1'].concat(languageSelectionList)
+		activityFilter.push(languageFilter)
 	}
 
-	if (search != null) {
-        
-        //replace string in search box
-		sql = buildTextSearch(sql, search)
-		// console.log(sql) // debugging
-		var queryStart = "SELECT ST_Extent(the_geom) FROM  workshops";
-		var queryEnd = sql.substring(sql.indexOf("WHERE")); // cut everything up to where from the query
-		var queryExtent = ") SELECT ST_Extent(the_geom) FROM x"
-		var query = queryStart + queryEnd //+ queryExtent;
-		var input = document.getElementById("keyword");
-		input.addEventListener("keyup", function(event) {
-			if (event.keyCode === 13) {
-				event.preventDefault();
-				document.getElementById("searchButton").onclick();
-			}
-		});
-	}
-	console.log(sql+ sqlActivities2); // debugging
-	activityDataset.setQuery(sql + sqlActivities2);
-};
+	console.log(activityFilter)
+	map.setFilter('nsrc-info', activityFilter)
+
+}; // end runLayerQuery()
 
 function buildTextSearch(sql, search){
     keyword = search;
@@ -2265,34 +2250,34 @@ showCountry(); // check if activities by county should be visible or not
 // baseLayers.addTo(map); // add it to the map
 //console.log(actLayer); //look at the content.  
 // add the activity layer to the client and add to map
-client.addLayers([activityLayer,countryFillLayer,regionFillLayer]);
-//client.addLayer(activityLayer);
-client.getLeafletLayer({
-	noWrap: true, // no effect(?)
-	bounds: [
-		[-90, -160],
-		[90, 160]
-	]
-}).addTo(map);
+// client.addLayers([activityLayer,countryFillLayer,regionFillLayer]);
+// //client.addLayer(activityLayer);
+// client.getLeafletLayer({
+// 	noWrap: true, // no effect(?)
+// 	bounds: [
+// 		[-90, -160],
+// 		[90, 160]
+// 	]
+// }).addTo(map);
 // for highlights. is empty at first.
 //    client3.addLayer(highlightLayer); 
 //    client3.getLeafletLayer().addTo(map);  
 
 // Add dataviews for highcharts queries to client
-client.addDataview(activityTypesDataview); // for highcharts
-client.addDataview(numberOfActivities); // for count label
-//client.addDataview(activityBycountry);
-client.addDataview(regionsDataview);  // for highcharts
-client.addDataview(numberOfCountryActivities ); // for count label
-client.addDataview(numberOfRegionActivities ); // for count label
+// client.addDataview(activityTypesDataview); // for highcharts
+// client.addDataview(numberOfActivities); // for count label
+// //client.addDataview(activityBycountry);
+// client.addDataview(regionsDataview);  // for highcharts
+// client.addDataview(numberOfCountryActivities ); // for count label
+// client.addDataview(numberOfRegionActivities ); // for count label
 
-var input = document.getElementById("keyword");
-input.addEventListener("keyup", function(event) {
-	if (event.keyCode === 13) {
-		event.preventDefault();
-		document.getElementById("searchButton").onclick();
-	}
-});
+// var input = document.getElementById("keyword");
+// input.addEventListener("keyup", function(event) {
+// 	if (event.keyCode === 13) {
+// 		event.preventDefault();
+// 		document.getElementById("searchButton").onclick();
+// 	}
+// });
 // From BOX(-179.5 -89.9,179.3 82.3) to bounds object
 function parseExtent(extent) {
 	const floatRegex = /-?[0-9]\d*(\.\d+)?/g;

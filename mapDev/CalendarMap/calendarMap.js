@@ -1616,8 +1616,10 @@ var popup = L.popup({
 function activityDetails(featureEvent) {
 	document.getElementById("eventPane").style.display="block";
 	document.getElementById("hoverInstruction").style.display="none";
+	console.log('featureEvent =', featureEvent)
 	
 	var data = featureEvent.data
+	console.log('data =', data)
 	//popup.setLatLng(featureEvent.latLng);
 	//console.log(featureEvent.data)
 	var eventFlag = "https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif"
