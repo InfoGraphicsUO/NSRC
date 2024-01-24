@@ -315,9 +315,13 @@ map.setMinZoom(1);
 map.addControl(new mapboxgl.AttributionControl({
 	customAttribution: '<a href="NSRC.org">NSRC</a> | <a href="infographics.uoregon.edu">UO InfoGraphics Lab</a> '            
 }));
+map.getCanvas().style.cursor = 'default'
+map.dragRotate.disable();
 
 // initilizer for JSON data
 var eventDataJSON;
+// // list of OTHER languages (not part of main 4)
+var otherLanguages = []
 
 // map initialization, set limits if NOT on mobile
 if (!L.Browser.mobile) {
@@ -355,6 +359,7 @@ map.on('load', () => {
 		  ]
 		}
 	})
+	
 
 	// load region data onto highcharts
 	$.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/data/workshops.geojson', function(data){
@@ -365,9 +370,10 @@ map.on('load', () => {
 		// counters for region graph
 		var africaCount = 0, asiaCount = 0, naCount = 0, latinCount = 0, europeCount = 0, mideastCount = 0, globalCount = 0;
 
-		// loop for counters
+		// loop for counters and other languages list
 		for(var eventData in data.features){
 			var regionValue = data.features[eventData].properties.region
+			var lang1 = data.features[eventData].properties.language1
 			// counters for region graph
 			if(regionValue === "Africa"){
 				africaCount+=1
@@ -384,7 +390,16 @@ map.on('load', () => {
 			} else if(regionValue === "Global"){
 				globalCount += 1
 			}
-		}
+
+			// if language1 is an 'Other', add to otherLanguages list 
+			if(lang1 != "English" && lang1 != "Spanish" && lang1 != "French" && lang1 != "Chinese (Traditional)"){
+				if( !(otherLanguages.includes(lang1)) ){
+					// console.log("concating", lang1)
+					otherLanguages.push(lang1)
+				}
+			}
+
+		} // end for loop
 
 		// Create regions array and data for regions graph
 		regionArray = [["Africa", africaCount], ["Asia/Australia/Pacific", asiaCount], ["North America", naCount], ["Latin America/Caribbean islands", latinCount], ["Europe", europeCount], ["Middle East", mideastCount], ["Global", globalCount]]
@@ -396,17 +411,23 @@ map.on('load', () => {
 
 	// on hover of event circle, display the event's info in the eventPane
 	map.on('mouseover', 'nsrc-info', (dataPoint) => {
-		console.log('dataPoint on hover', dataPoint.features[0])
-		activityDetails(dataPoint.features[0])
+		console.log('dataPoint', dataPoint.features[0])
+		activityDetails(dataPoint.features[0])        
+		map.getCanvas().style.cursor = 'pointer';
+	})
+
+	map.on('mouseleave', 'nsrc-info', () => {
+		map.getCanvas().style.cursor = 'default'
 	})
 
 })  // End map.on load
+
+
 
 //change the details in the panel
 function activityDetails(featureEvent) {
 	document.getElementById("eventPane").style.display="block";
 	document.getElementById("hoverInstruction").style.display="none";
-	console.log('featureEvent in aD', featureEvent)
 	
 	var data = featureEvent.properties
 	//popup.setLatLng(featureEvent.latLng);
@@ -557,878 +578,6 @@ L.Control.zoomHome = L.Control.extend({
 	}
 });
 
-// add the new control to the map
-// var zoomHome = new L.Control.zoomHome();
-// zoomHome.addTo(map);
-// var client = new carto.Client({
-// 	apiKey: apiKey,
-// 	username: username
-// });
-// var client2 = new carto.Client({
-// 	apiKey: apiKey2,
-// 	username: username
-// });
-// var client3 = new carto.Client({
-// 	apiKey: apiKey,
-// 	username: 'infographics'
-// });
-
-
-// var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, region, url FROM regions_dissolved`
-var sqlCalRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, region FROM  regions_calendar_dissolved`
-//    var sqlCountries =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, map_color, iso_a2, iso_a3, region, country, url FROM nsrcregions`  // PRETTY SURE THIS IS NEVER USED? DELTE?
-var sqlCountryBound = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, region, country, url, regionb FROM country_bound_1`
-// var sqlCountryFill = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, sovereignt, name, name_lng, iso_a2, iso_a3, region, name, count_vals FROM CountriesWithWorkshopCount1_29_2021`
-var sqlStateBound = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_admin_1_states`
-
-var sqlCountryEventCount_SQL1 = 
-`SELECT CB.cartodb_id, CB.the_geom, ST_Transform(CB.the_geom_webmercator, 54030) as the_geom_webmercator, name_lng, iso_a2, CB.url, CB.regionb` 
-var sqlCountryEventCount_SQLFields = ``
-var sqlCountryEventCount_SQL3 = `, COUNT(*) AS "count"
-FROM country_bound_1 AS CB 
-INNER JOIN workshops AS W 
-ON LOWER(CB.iso_a2) = LOWER(W.country) `
-var sqlCountryEventCount_DATE = "" 
-var sqlCountryEventCount_WHERE = ""
-var sqlCountryEventCount_SQL4 = ` GROUP BY CB.cartodb_id, name_lng, iso_a2`
-
-sqlCountryEventCount = sqlCountryEventCount_SQL1 + sqlCountryEventCount_SQL3 + sqlCountryEventCount_SQL4
-// console.log("country event count: " + sqlCountryEventCount) // debugging
-
-var sqlRegionEventCount_SQL1 = 
-`SELECT RB.cartodb_id, RB.the_geom, ST_Transform(RB.the_geom_webmercator, 54030) as the_geom_webmercator, W.region` 
-var sqlRegionEventCount_SQLFields = ``
-var sqlRegionEventCount_SQL3 = `, COUNT(*) AS "count"
-FROM regions_calendar_dissolved AS RB
-INNER JOIN workshops AS W
-ON LOWER(RB.region) = LOWER(W.region)`
-var sqlRegionEventCount_DATE = "" 
-var sqlRegionEventCount_WHERE = ""
-var sqlRegionEventCount_SQL4 = ` GROUP BY RB.cartodb_id, W.region`
-
-sqlRegionEventCount = sqlRegionEventCount_SQL1 + sqlRegionEventCount_SQL3 + sqlRegionEventCount_SQL4
-// console.log("region event count: " + sqlRegionEventCount) // debugging
-
-//    var sqlCity =  `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, name, rank_max, scalerank, adm0cap, labelrank FROM ne_50m_populated_places_simple`
-var sqlOcean = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator FROM ne_50m_ocean`
-// background ocean layer 
-var oceansData = new carto.source.SQL(sqlOcean);
-var oceanStyle = new carto.style.CartoCSS(`
-       #layer {
-            polygon-fill: #d8dde2;
-            polygon-opacity:0.5;
-        }
-    `);
-var oceanLayer = new carto.layer.Layer(oceansData, oceanStyle);
-// end ocean layer
-//  state layer 
-var stateData = new carto.source.SQL(sqlStateBound);
-
-//state - white lines  
-var stateStyle = new carto.style.CartoCSS(`
-       #layer {
-            polygon-fill: transparent;
-            [zoom>=4]{
-                line-width: 1.5;
-                line-color: white;
-                line-opacity: 0.4;
-            }
-        }
-    `);
-
-//state - white lines  
-var stateStyle = new carto.style.CartoCSS(`
-       #layer {
-            polygon-fill: transparent;
-            [zoom>=4]{
-                line-width: 1.5;
-                line-color: white;
-                line-opacity: 0.4;
-            }
-        }
-    `);
-// state - grey lines  
-var stateBorderStyle = new carto.style.CartoCSS(`
-       #layer {
-            polygon-fill: transparent;
-            [zoom>=4]{
-                line-width: 1.5;
-                line-color: grey;
-                line-opacity: 0.4;
-            }
-        }
-    `);
-var stateLayer = new carto.layer.Layer(stateData, stateStyle);
-var stateBorderLayer = new carto.layer.Layer(stateData, stateBorderStyle);
-// end state layer
-// country base layer
-var countryBoundDataset = new carto.source.SQL(sqlCountryBound);
-var countryStyle = new carto.style.CartoCSS(`
-        #layer::polygon {
-            polygon-fill: transparent;
-            line-color: white;
-            line-opacity: 0.7;
-            [zoom>=4]{
-                line-width: 3;
-            }
-        }
-        #layer::labels[zoom>=4]{
-            text-name: [name];
-            text-face-name: "Lato Bold";
-            text-fill: ramp([regionb], (` + regionLabelColors + `), ("Africa","Asia/Australia/Pacific","Europe","Global","Latin America/Caribbean islands", "Middle East", "North America","Antarctica"), "=");
-            text-opacity: 1;
-            text-allow-overlap: false;
-            text-wrap-width: 30;
-            text-wrap-before: true;
-            text-placement: point;
-            point-placement: interior;
-            text-placement-type: simple;
-            text-avoid-edges: true;
-            text-label-position-tolerance: 10;
-            text-size:10;
-            text-placements: "NE,SE,NW,SW,S,N,E,W";
-            text-line-spacing:-1;
-            [zoom>=5]{
-                      text-size:12;
-                      text-line-spacing:-1;
-                        
-                    }
-            [zoom>=6]{
-                      text-line-spacing:-3;
-                      text-size:13;
-                    }
-
-           [name="Canada"],[name="Mexico"],[name="United States of America"],[name="Russia"],[name="China"],[name="Australia"]{
-                [zoom>=4]{
-                         text-character-spacing: 4;
-                         text-line-spacing:2;
-                    }
-                [zoom>=6]{
-                      text-character-spacing: 8;
-                      text-line-spacing:3;
-                    }
-            }
-            [name="Brazil"]{
-               text-placement-type: dummy;
-               text-dy: -20;
-            }
-            [name="Nigeria"]{
-                text-placement-type: dummy;
-                [zoom>=4]{
-                    text-dx: 1;
-                    text-dy: 12;
-                }
-                [zoom>=5]{
-                    text-dy: 35;
-                }
-            }
-            [name="Sri Lanka"]{
-                text-placement-type: dummy;
-                [zoom>=4]{
-                    text-dx: 1;
-                    text-dy: 12;
-                }
-                [zoom>=5]{
-                    text-dy: 35;
-                }
-            }
-            [name="New Caledonia"]{
-                text-placement-type: dummy;
-                [zoom>=4]{
-                    text-dy: -2;
-                    text-dy: 14;
-                }
-                [zoom>=5]{
-                    text-dy: 14;
-                }
-            }
-            [name="Burkina Faso"]{
-                text-placement-type: dummy;
-                [zoom>=5]{
-                    text-dx: -2;
-                    text-dy: 1;
-                }
-            }
-            [name="Zimbabwe"]{
-                text-placement-type: dummy;
-                [zoom>=4]{
-                    text-dy: -3;
-                }
-            }
-            [name="South Africa"]{
-                text-placement-type: dummy;
-                [zoom>=4]{
-                    text-dx: -3;
-                    text-dy: 2;
-                }
-
-            }
-            [name="Uganda"]{
-                text-placement-type: dummy;
-                [zoom>=4]{
-                    text-dx: -3;
-                    text-dy: 2;
-                }
-                [zoom>=5]{
-                    text-dy: 16;
-                }
-            }
-            [name="Thailand"]{
-                text-placement-type: dummy;
-                [zoom>=4]{
-                    text-dx: 9;
-                }
-                [zoom>=5]{
-                    text-dx: 18;
-                } 
-            }
-            [name="Philippines"]{
-                text-placement-type: dummy;
-                [zoom>=4]{
-                    text-dy: 30;
-                }
-                [zoom>=5]{
-                    text-dy: 55;
-                }
-            }
-            [name="United Kingdom"]{
-                text-placement-type: dummy;
-                [zoom>=4]{
-                    text-dx: 2;
-                    text-dy: 2;
-                }
-                [zoom>=5]{
-                    text-dy: 16;
-                }
-            }
-            [name="Kenya"]{
-                text-placement-type: dummy;
-                [zoom>=4]{
-                    text-dx: 3;
-                }
-            }
-            [name="Myanmar"]{
-                text-placement-type: dummy;
-                [zoom>=4]{
-                    text-dy: 5;
-                }
-            }
-            [name="Norway"]{
-                text-placement-type: dummy;
-                [zoom>=4]{
-                    text-dx: -5;
-                    text-dy: 18;
-                }
-                [zoom>=5]{
-                    text-dx: -20;
-                    text-dy: 22;
-                }
-            }
-        }
-     `);
-var countryBorder = new carto.style.CartoCSS(`
-        #layer::polygon {
-            line-width: 1;
-            polygon-fill: transparent;
-            polygon-gamma: 1;
-            line-color: dimgrey;
-            line-opacity: 0.2;
-            [zoom>=4]{
-                line-width: 2;
-
-            }
-        }
-     `);
-var countryBoundLayer = new carto.layer.Layer(countryBoundDataset, countryStyle, {
-	featureClickColumns: ['iso_a2', 'country', 'url', 'regionb'],//,'region'
-	featureOverColumns: ['iso_a2', 'country', 'url', 'regionb']//,'region'
-});
-var countryBorderLayer = new carto.layer.Layer(countryBoundDataset, countryBorder);
-//    // can be used to color or report # of Events per countries. not currently being used.
-//      var activityBycountry = new carto.dataview.Formula(activityDataset, 'country', {
-//      operation: carto.operation.COUNT
-//    });
-//    //console.log(typeof activityBycountry);
-// pop up for country values 
-
-//  country count layer (from workshop counts)
-var countryEventCount = new carto.source.SQL(sqlCountryEventCount);
-//  region count layer (from selected regions counts)
-var regionEventCount = new carto.source.SQL(sqlRegionEventCount);
-
-
-// fill for filtered events by country
-var countryEventFill = new carto.style.CartoCSS(`
-
-	#layer {
-	  polygon-fill: ramp([count], (#dbfca4,#bcde85,#98bf58,#77a133,#5d851c,#5c8c0f), jenks());
-	}
-	#layer::outline {
-	  line-width: 1;
-	  line-color: #FFFFFF;
-	  line-opacity: 0.5;
-	}
-
-
-	#layer::labels {
-	  text-name: [count];
-	  text-face-name: 'DejaVu Sans Book';
-	  text-size: 10;
-	  text-fill: #000000;
-	  text-label-position-tolerance: 0;
-	  text-halo-radius: 0.8;
-	  text-halo-fill: #EFE0ED;
-	  text-allow-overlap: false;
-	  text-placement: interior;
-	   [zoom>=3]{
-           text-size:12;           
-       }
-       [zoom>=4]{
-           text-size:15;           
-       }
-       [zoom>=5]{
-			text-size:17;
-       }
-	}
-     `);
-
-var regionEventFill = new carto.style.CartoCSS(`
-    #layer::glow{ 
-          line-join: round;
-          line-cap: round;
-        }
-
-    #layer::glow{
-         ::crop{
-            line-opacity: 1;
-            polygon-opacity:0.5;
-            line-width: 5;
-            image-filters: agg-stack-blur(5,5);
-            line-join: round;
-            line-cap: round;
-            comp-op: dst-in; 
-          }
-            polygon-fill: ramp([count], (#dbfca4,#bcde85,#98bf58,#77a133,#5d851c,#5c8c0f), jenks());
-        }
-
-	#layer::outline {
-	  line-width: 1;
-	  line-color: #FFFFFF;
-	  line-opacity: 0.5;
-	}
-
-
-	#layer::labels {
-	  text-name: [region]+'\\n'+[count];
-	  text-wrap-character: '/';
-	  text-face-name: 'DejaVu Sans Book';
-	  text-fill: #000000;
-      text-transform: uppercase;
-	  text-wrap-width:1;
-	  text-size: 14;
-	  text-label-position-tolerance: 100;
-	  text-halo-radius: 0.3;
-	  text-halo-fill: #6F808D;
-	  text-allow-overlap: true;
-	  text-placement: point;
-	  text-placement-type: dummy;
-
-	   #layer[region="Europe"] {
-		  text-placement-type: dummy;
-		  [zoom >= 2]{
-		  text-dy: -1;
-		  text-dx: 0;
-		  }
-	    }
-
-		#layer[region="Asia/Australia/Pacific"] {
-			text-placement-type: dummy;
-			[zoom >= 2]{
-			text-dy: 5;
-			text-dx: 100;
-			}
-  
-			[zoom >= 3]{
-			  text-dy: 25;
-			  text-dx: 200;
-			}
-		   [zoom >= 4]{
-			  text-dy: 55;
-			  text-dx: 400;
-			}
-		   [zoom >= 5]{
-			  text-dy: 105;
-			  text-dx: 800;
-			}
- 
-	    }
-			
-
-    }
-     `);
-	  //  text-comp-op: grain-merge;
-	  //		 text-halo-fill: ramp([region], (` + regionHaloColors + `), ("Asia/Australia/Pacific", "Europe", "Africa","North America", "Global","Latin America/Caribbean islands" "Middle East",  ), "=");
-		// text-fill: ramp([region], (` + regionsColors + `), ("Asia/Australia/Pacific", "Europe", "Africa","North America", "Global","Latin America/Caribbean islands" "Middle East",  ), "=");
-		// text-halo-comp-op: grain-merge;
-
-	  // 
-
-var countryFillLayer = new carto.layer.Layer(countryEventCount, countryEventFill, {
-	//featureClickColumns: ['name_lng','count',"iso_a2"] 
-	featureClickColumns: ['iso_a2', 'name_lng', 'url', 'regionb', 'count'],
-	featureOverColumns: ['iso_a2', 'name_lng', 'url', 'regionb', 'count'],
-});
-
-
-var regionFillLayer = new carto.layer.Layer(regionEventCount, regionEventFill, {
-	//featureClickColumns: ['name_lng','count',"iso_a2"] 
-	featureOverColumns: ['region','count'] 
-});
-
-countryFillLayer.on('featureOver', function(featureEvent) {
-//		console.log(featureEvent)
-		// close previous if entering directly from another country
-		// if (currentHoverFeature != featureEvent.data.name_lng){
-		// 	map.closePopup(popupCountry); 
-		// 	currentHoverFeature = featureEvent.data.name_lng;
-		// } 
-		var eventCount = featureEvent.data.count;
-//		console.log(eventCount)
-			
-        // get the current date range:
-        var val = $('input[name="date_switch"]:checked').val();
-		var date_query_par= "";
-		var date_query_string= "";
-
-			switch(val) {
-				  case 'past':
-				    date_query_par = "&range=past"
-				    date_query_string= "past";
-				    break;
-				  case 'future':
-				    date_query_par = "&range=upcoming"
-				    date_query_string= "upcoming";
-				    break;
-				  case 'all':
-				    date_query_par = "&range=all"
-				    date_query_string= "all";
-				    break;
-				  case 'specified':
-				    date_query_par = "&range=all"
-				    date_query_string= "all";
-				    break;
-				  default:
-				    // code block
-				}
-
-		content2 = "<h4><img width='30' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.iso_a2.toUpperCase() 
-				+ ".gif' onerror='this.onerror=null;'> "
-				+ featureEvent.data.name_lng + "</h4><h5>"
-				+ eventCount + " events in "+ featureEvent.data.name_lng +" matching current filter<br>"
-				+ "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +date_query_par+"' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.name_lng + "</b></a><br>"
-				+ "View <a href='https://nsrc.org/calendar/?region=" + getRegionCode(featureEvent.data.regionb) + "' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.regionb + "</b></a></h5>";
-
-		document.getElementById("country_regionPane").innerHTML=content2;
-
-	});
-
-// end country fill
-
-regionFillLayer.on('featureOver', function(featureEvent) {
-    //NEED TO THROTTLE!
-// 		// close previous if entering directly from another country
-    
-// 		console.log(featureEvent.data.count) // debugging
-    
-// 		// if (currentHoverFeature != featureEvent.data.count){
-// 		// 	map.closePopup(popupCountry); 
-// 		// 	currentHoverFeature = featureEvent.data.count;
-// 		// } 
-		var eventCount = featureEvent.data.count;
-//		console.log(eventCount)
-			
-        // get the current date range:
-        var val = $('input[name="date_switch"]:checked').val();
-		var date_query_par= "";
-		var date_query_string= "";
-
-        switch(val) {
-              case 'past':
-                date_query_par = "&range=past"
-                date_query_string= "past";
-                break;
-              case 'future':
-                date_query_par = "&range=upcoming"
-                date_query_string= "upcoming";
-                break;
-              case 'all':
-                date_query_par = "&range=all"
-                date_query_string= "all";
-                break;
-              case 'specified':
-                date_query_par = "&range=all"
-                date_query_string= "all";
-                break;
-              default:
-                // code block
-        }
-
-		content2 = eventCount + " events in "+ featureEvent.data.region +" matching current filter<br>"
-				+ "View <a href='https://nsrc.org/calendar/?region=" + getRegionCode(featureEvent.data.region) + "' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.region + "</b></a></h5>";
-
-		document.getElementById("country_regionPane").innerHTML=content2;
- 	});
-
-// regionFillLayer.on('featureOut', function(featureEvent) {
-// 		map.closePopup(popupRegion);
-// });
-
-
-
-var popupCountry = L.popup(countryBoundLayer);
-if (!L.Browser.mobile) { // show providers on desktop only
-	
-	//var popupRegion = L.popup(regionFillLayer);
-
-	//open popup - note featureover is a carto.js function, not a leaflet function.
-	// countryBoundLayer.on('featureClicked', function(featureEvent) {
-	// 	console.log("interact")
-	// 	// var eventCount = "100"// eventByCountryCount(featureEvent.data.country )
-	// 	// console.log(eventCount)
-	// 	console.log(featureEvent)
-	// 	popupCountry.setLatLng(featureEvent.latLng);
-	// 	if (!popupCountry.isOpen()) {
-
-	// 		// get the current date range:
-	// 		var val = $('input[name="date_switch"]:checked').val();
-	// 		var date_query_par= "";
-	// 		var date_query_string= "";
-
-	// 		switch(val) {
-	// 			  case 'past':
-	// 			    date_query_par = "&range=past"
-	// 			    date_query_string= "past";
-	// 			    break;
-	// 			  case 'future':
-	// 			    date_query_par = "&range=upcoming"
-	// 			    date_query_string= "upcoming";
-	// 			    break;
-	// 			  case 'all':
-	// 			    date_query_par = "&range=all"
-	// 			    date_query_string= "all";
-	// 			    break;
-	// 			  case 'specified':
-	// 			    date_query_par = "&range=all"
-	// 			    date_query_string= "all";
-	// 			    break;
-	// 			  default:
-	// 			    // code block
-	// 			}
-
-	// 		popupCountry.setContent("<div style='text-align: center'>" + "<img width='30' src='https://nsrc.org/nsrc_images/flags/" + featureEvent.data.iso_a2.toUpperCase() 
-	// 			+ ".gif'><br>"+ "</div>"
-	// 			+ "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +date_query_par+"' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.country + "</b></a><br>"
-	// 			+ "View <a href='https://nsrc.org/calendar/?region=" + getRegionCode(featureEvent.data.regionb) + "' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.regionb + "</b></a><br>"
-	// 			);
-	// 		popupCountry.openOn(map);
-	// 	}
-	// });
-}
-// End country layer   
-// Regions lablels
-//background regions
-var regionsDatasetForBoundaries = new carto.source.SQL(sqlCalRegions);
-var regionsLabelStyle;
-//    if (!L.Browser.mobile){ // desktop style    
-regionsLabelStyle = new carto.style.CartoCSS(`
-        #layer[region!="Central America and Caribbean"]{
-            text-name: [region];
-            text-face-name: "Lato Bold";
-            text-transform: uppercase;
-            text-character-spacing: 3;
-            text-fill: ramp([region], (` + regionLabelColors + `), ("Africa", "Asia/Australia/Pacific", "Europe","Global", "Latin America/Caribbean islands", "Middle East", "North America"), "=");
-            text-label-position-tolerance: 100;
-            text-allow-overlap: true;
-            text-wrap-width: 30;
-            text-placement: point;
-            text-placement-type: simple;
-            text-dy: -10;
-            text-line-spacing:3;
-            text-size: 12;
-           
-          [zoom >= 4] {
-            text-character-spacing: 6;
-            text-size: 17;
-            text-placements: "NE,SE,NW,SW,S,N,E,W";
-          }
-        [zoom >= 5] {
-            text-character-spacing: 10;
-
-          }
-    }
-        #layer[region="North America"]{
-             text-placement-type: dummy;
-             text-dy: 0;
-             [zoom >= 2]{
-                 text-dy: 15;
-                 text-dx: -75;
-              }
-              [zoom >= 3]{
-                 text-size: 14;
-                 text-dy: 15;
-                 text-dx: -125;
-              }
-             [zoom >= 4]{
-                 text-size: 17;
-                 text-dy: 15;
-                 text-dx: -225;
-              }
-             [zoom >= 5]{
-                 text-dy: 15;
-                 text-dx: -425;
-             }
-        }
-		#layer[region="Latin America/Caribbean islands"]{
-			text-placement-type: dummy;
-             text-dy: 0;
-             [zoom >= 2]{
-                 text-dy: 0;
-                 text-dx: -55;
-              }
-			  [zoom >= 3]{
-				text-size: 14;
-				text-dy: 0;
-				text-dx: -95;
-			 }
-			 [zoom >= 4]{
-				text-size: 17;
-				text-dy: 0;
-				text-dx: -185;
-			 }
-			 [zoom >= 5]{
-				text-size: 17;
-				text-dy: 0;
-				text-dx: -300;
-			 }
-
-		}
-		#layer[region="Middle East"]{
-            text-placement-type: dummy;
-             text-dy: 0;
-             [zoom >= 2]{
-				 text-dy: 45;
-                 text-dx: 10;
-              }
-              [zoom >= 3]{
-				 text-size: 14;
-				 text-dy: 60;
-                 text-dx: 50;
-              }
-              [zoom >= 4]{
-                 text-size: 17;
-                 text-dy: 120;
-                 text-dx: 100;
-              }
-             [zoom >= 5]{
-                 text-size: 17;
-                 text-dy: 230;
-                 text-dx: 190;
-              }
-        }
-        #layer[region="Africa"]{
-			text-placement-type: dummy;
-			text-dy: 0;
-			[zoom >= 2]{
-				text-dy: 15;
-				text-dx: -35;
-			}
-			[zoom >= 3]{
-				text-size: 14;
-				text-dy: 45;
-				text-dx: -65;
-			}
-			[zoom >= 4]{
-				text-size: 17;
-				text-dy: 105;
-				text-dx: -125;
-			}
-			[zoom >= 5]{
-				text-size: 17;
-				text-dy: 225;
-				text-dx: -200;
-			}
-        }
-        #layer[region="Asia/Australia/Pacific"] {
-             text-dy: 10;
-		     text-placement-type: dummy;
-             text-dy: 0;
-             [zoom >= 2]{
-                 text-dy: 15;
-                 text-dx: 100;
-              }
-			  [zoom >= 3]{
-				text-size: 14;
-				text-dy: 35;
-				text-dx: 230;
-			 }
-			 [zoom >= 4]{
-				text-size: 17;
-				text-dy: 75;
-				text-dx: 450;
-			 }
-			 [zoom >= 5]{
-				text-size: 17;
-				text-dy: 140;
-				text-dx: 850;
-			 }
-
-        }
-        #layer[region="Europe"] {
-          text-placement-type: dummy;
-          [zoom >= 2]{
-			text-dy: 25;
-			text-dx: -170;
-		  }
-          [zoom >= 3] {
-			text-size: 14;
-			text-dy: 50;
-            text-dx: -340;
-          }
-          [zoom >= 4]{
-			text-size: 17;
-			text-dy: 100;
-			text-dx: -675;
-		 }
-		 [zoom >= 5]{
-			text-size: 17;
-			text-dy: 205;
-			text-dx: -1350;
-		 }
-        }
-`);
-
-var regionsStyle = new carto.style.CartoCSS(`
-        #layer::glow{ 
-          line-join: round;
-          line-cap: round;
-        }
-
-        #layer::glow[region="Africa"] {
-         ::crop{
-            line-opacity: 1;
-            polygon-opacity:0.3;
-            line-width: 10;
-            image-filters: agg-stack-blur(10,10);
-            line-join: round;
-            line-cap: round;
-            comp-op: dst-in; 
-          }
-            line-color: ` + getRegionColor["Africa"] + `;
-            polygon-fill: ` + getRegionColor["Africa"] + `;
-        }
-        #layer::glow[region="Middle East"] {
-          ::crop{
-            polygon-opacity:0.3;
-            line-width: 10;
-            line-opacity: 0.8;
-            image-filters: agg-stack-blur(3,3);
-            line-join: round;
-            line-cap: round;
-            comp-op: dst-in; 
-          }
-            line-color: ` + getRegionColor["Middle East"] + `;
-            polygon-fill: ` + getRegionColor["Middle East"] + `;
-        }
-        #layer::glow[region="Latin America/Caribbean islands"] {
-          ::crop{
-            polygon-opacity:0.3;
-            line-width: 10;
-            line-opacity: 0.8;
-            image-filters: agg-stack-blur(3,3);
-            line-join: round;
-            line-cap: round;
-            comp-op: dst-in; 
-          }         
-            line-color: ` + getRegionColor["Latin America/Caribbean islands"] + `;
-            polygon-fill: ` + getRegionColor["Latin America/Caribbean islands"] + `;
-        }
-        #layer::glow[region="Asia/Australia/Pacific"] {
-          ::crop{
-            polygon-opacity:0.3;
-            line-width: 10;
-            line-opacity: 0.8;
-            image-filters: agg-stack-blur(3,3);
-            line-join: round;
-            line-cap: round;
-            comp-op: dst-in; 
-          }         
-            line-color: ` + getRegionColor["Asia/Australia/Pacific"] + `;
-            polygon-fill: ` + getRegionColor["Asia/Australia/Pacific"] + `;
-        }
-        #layer::glow[region="North America"] {
-          ::crop{
-            polygon-opacity:0.3;
-            line-width:5;
-            line-opacity: 0.8;
-            image-filters: agg-stack-blur(3,3);
-            line-join: round;
-            line-cap: round;
-            comp-op: dst-in; 
-          }         
-            line-color: ` + getRegionColor["North America"] + `;
-            polygon-fill: ` + getRegionColor["North America"] + `;
-        }
-        #layer::glow[region="Europe"] {
-        ::crop{
-            polygon-opacity:0.3;
-            line-width: 10;
-            line-opacity: 0.8;
-            image-filters: agg-stack-blur(3,3);
-            line-join: round;
-            line-cap: round;
-              comp-op: dst-in;
-          }
-            line-color: ` + getRegionColor["Europe"] + `;
-            polygon-fill: ` + getRegionColor["Europe"] + `;
-        }
-        #layer::glow[region="Antarctica"] {
-          ::crop{
-            polygon-opacity:0.3;
-            line-width: 10;
-            line-opacity: 0.8;
-            image-filters: agg-stack-blur(3,3);
-            line-join: round;
-            line-cap: round;
-            comp-op: dst-in;
-          }         
-            line-color:   #FFF;
-            polygon-fill: #FFF;
-        }
-      `);
-var regionsLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsStyle);
-var regionsLabelLayer = new carto.layer.Layer(regionsDatasetForBoundaries, regionsLabelStyle);
-// end region background layer  
-regionsLabelLayer.bind('featureOver', function(layer) {
-	$('#map').css('cursor', 'default');
-	// console.log("region featureOver") // debugging
-});
-// regions chart dataview
-var regionsDatasetForWidget = new carto.source.SQL(sqlActivities);
-var regionsDataview = new carto.dataview.Category(regionsDatasetForWidget, 'region', {
-	limit: 100
-});
-
-
-regionsDataview.on('dataChanged', function(newData) {
-	//console.log("here 7");
-	var regionsVar = newData.categories.map(function(category) {
-		return [category.name, category.value];
-	}).sort(function(a, b) {
-		return b[1] - a[1]
-	});
-	refreshRegionsWidget(regionsVar);
-	//console.log("here 6");
-});
 
 function refreshRegionsWidget(regionsVar) {
 	regionsChart.series[0].setData(regionsVar, true);
@@ -1478,6 +627,7 @@ function resetLayerQueryT() {
 };
 
 function resetLayerQueryL(){
+	console.log('reset langs list')
 	languageSelectionList = []; //clear selected list 
 	document.getElementById("English").checked = true;
 	document.getElementById("Spanish").checked = true;
@@ -1536,199 +686,38 @@ $('#showRegions').change(function(){
 });
 
 function showRegionsF() {
-	if (document.getElementById('showRegions').checked == true) {
-		//regionsLayer.show();
-		countryBorderLayer.hide();
-        regionsStyle.setContent(`
-        #layer::glow{ 
-          line-join: round;
-          line-cap: round;
-        }
-
-        #layer::glow[region="Africa"] {
-         ::crop{
-            line-opacity: 1;
-            polygon-opacity:0.3;
-            line-width: 10;
-            image-filters: agg-stack-blur(10,10);
-            line-join: round;
-            line-cap: round;
-            comp-op: dst-in; 
-          }
-            line-color: ` + getRegionColor["Africa"] + `;
-            polygon-fill: ` + getRegionColor["Africa"] + `;
-        }
-        #layer::glow[region="Middle East"] {
-          ::crop{
-            polygon-opacity:0.3;
-            line-width: 10;
-            line-opacity: 0.8;
-            image-filters: agg-stack-blur(3,3);
-            line-join: round;
-            line-cap: round;
-            comp-op: dst-in; 
-          }
-            line-color: ` + getRegionColor["Middle East"] + `;
-            polygon-fill: ` + getRegionColor["Middle East"] + `;
-        }
-        #layer::glow[region="Latin America/Caribbean islands"] {
-          ::crop{
-            polygon-opacity:0.3;
-            line-width: 10;
-            line-opacity: 0.8;
-            image-filters: agg-stack-blur(3,3);
-            line-join: round;
-            line-cap: round;
-            comp-op: dst-in; 
-          }         
-            line-color: ` + getRegionColor["Latin America/Caribbean islands"] + `;
-            polygon-fill: ` + getRegionColor["Latin America/Caribbean islands"] + `;
-        }
-        #layer::glow[region="Asia/Australia/Pacific"] {
-          ::crop{
-            polygon-opacity:0.3;
-            line-width: 10;
-            line-opacity: 0.8;
-            image-filters: agg-stack-blur(3,3);
-            line-join: round;
-            line-cap: round;
-            comp-op: dst-in; 
-          }         
-            line-color: ` + getRegionColor["Asia/Australia/Pacific"] + `;
-            polygon-fill: ` + getRegionColor["Asia/Australia/Pacific"] + `;
-        }
-        #layer::glow[region="North America"] {
-          ::crop{
-            polygon-opacity:0.3;
-            line-width:5;
-            line-opacity: 0.8;
-            image-filters: agg-stack-blur(3,3);
-            line-join: round;
-            line-cap: round;
-            comp-op: dst-in; 
-          }         
-            line-color: ` + getRegionColor["North America"] + `;
-            polygon-fill: ` + getRegionColor["North America"] + `;
-        }
-        #layer::glow[region="Europe"] {
-        ::crop{
-            polygon-opacity:0.3;
-            line-width: 10;
-            line-opacity: 0.8;
-            image-filters: agg-stack-blur(3,3);
-            line-join: round;
-            line-cap: round;
-              comp-op: dst-in;
-          }
-            line-color: ` + getRegionColor["Europe"] + `;
-            polygon-fill: ` + getRegionColor["Europe"] + `;
-        }
-        #layer::glow[region="Antarctica"] {
-          ::crop{
-            polygon-opacity:0.3;
-            line-width: 10;
-            line-opacity: 0.8;
-            image-filters: agg-stack-blur(3,3);
-            line-join: round;
-            line-cap: round;
-            comp-op: dst-in;
-          }         
-            line-color:   #FFF;
-            polygon-fill: #FFF;
-        }
-
-        
-      `
-        )
-
-	} else {
-		//regionsLayer.hide();
-		countryBorderLayer.show();
-        regionsStyle.setContent(`
-        #layer::glow{ 
-          line-join: round;
-          line-cap: round;
-        }
-
-        #layer::glow{
-         ::crop{
-            line-opacity: 1;
-            polygon-opacity:0.3;
-            line-width: 5;
-            image-filters: agg-stack-blur(10,10);
-            line-join: round;
-            line-cap: round;
-            comp-op: dst-in; 
-          }
-            line-color: #BBB;
-            polygon-fill: #BBB;
-        }
-      `
-         )
-	}
+	// if (document.getElementById('showRegions').checked == true) 
+	// {
+	//   console.log("show regions")
+	//   map.setLayoutProperty('Region fills', 'visibility', 'visible')
+	// } 
+	// else {
+	//   console.log("hide")
+	//   map.setLayoutProperty('Region fills', 'visibility', 'none')
+	// }
 }
 
-function showCountry() {
-	if (document.getElementById('showCountryCB').checked == true) {
-		$('#showRegions').prop("checked",false).trigger("change");
-		activityLayer.hide();
-		countryFillLayer.show();
-		regionFillLayer.hide();
-	} else if (document.getElementById('showRegionCB').checked == true) {
-		$('#showRegions').prop("checked",false).trigger("change");
-		activityLayer.hide();
-		countryFillLayer.hide();
-		regionFillLayer.show();
-	} else {
-		$('#showRegions').prop("checked",true).trigger("change");
-		activityLayer.show();
-		countryFillLayer.hide();
-		regionFillLayer.hide();
-	}
-}
+// function showCountry() {
+// 	if (document.getElementById('showCountryCB').checked == true) {
+// 		$('#showRegions').prop("checked",false).trigger("change");
+// 		activityLayer.hide();
+// 		countryFillLayer.show();
+// 		regionFillLayer.hide();
+// 	} else if (document.getElementById('showRegionCB').checked == true) {
+// 		$('#showRegions').prop("checked",false).trigger("change");
+// 		activityLayer.hide();
+// 		countryFillLayer.hide();
+// 		regionFillLayer.show();
+// 	} else {
+// 		$('#showRegions').prop("checked",true).trigger("change");
+// 		activityLayer.show();
+// 		countryFillLayer.hide();
+// 		regionFillLayer.hide();
+// 	}
+// }
 
 
 var activityStyle;
-if (L.Browser.mobile) { // circle sizes on mobile
-	activityStyle = new carto.style.CartoCSS(`
-        #layer {
-          marker-width: 5;
-          marker-fill: ramp([language1], (` + "English","Spanish","French","Chinese (Traditional)" + `), ("English","Spanish","French","Chinese (Traditional)" "=");
-          marker-fill-opacity: 1;
-          marker-allow-overlap: true;
-          marker-line-width: 0.5;
-          marker-line-color: #FFFFFF;
-          marker-line-opacity: 0.5;
-          [zoom > 2] {
-            marker-width: 8;
-          }
-          [zoom > 3] {
-            marker-width: 12;
-          }
-          [zoom > 5] {
-            marker-width: 20;
-          }
-        }
-      `);
-} else { // circle sizes on desktop
-	activityStyle = new carto.style.CartoCSS(`
-        #layer {
-          marker-width: 9;
-          marker-fill: ramp([language1], (`+getLanguageColor["French"]+`,`+getLanguageColor["English"]+`, `+ getLanguageColor["Chinese (Traditional)"]+`,`+ getLanguageColor["Spanish"]+`, black), ("French", "English", "Chinese (Traditional)","Spanish"), "=");
-          marker-fill-opacity: 1;
-          marker-allow-overlap: true;
-          marker-line-width: 0.5;
-          marker-line-color: #FFFFFF;
-          marker-line-opacity: 0.5;
-          [zoom > 3] {
-            marker-width: 15;
-          }
-          [zoom > 6] {
-            marker-width: 20;
-          }
-        }
-      `);
-}
 //    var activityHighlightStyle = new  carto.style.CartoCSS(`
 //        #layer {
 //          marker-width: 9;
@@ -1840,42 +829,30 @@ activityLayer.on('featureClicked', function(featureEvent) {
 	activityDetails(featureEvent.data);
 	// console.log("event featureClicked")// debugging
 });
-var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'language1', {
-	limit: 100
-});
-var numberOfActivities = new carto.dataview.Formula(activityDataset, 'cartodb_id', {
-	operation: carto.operation.COUNT
-});
-// Activity listeners  // 
 
-numberOfActivities.on('dataChanged', function(newData) {
-	// console.log("new event data") // debugging
-	refreshNumberOfActivitiesWidget(newData.result);
-});
-// End Activity listeners // 
+// numberOfActivities.on('dataChanged', function(newData) {
+// 	// console.log("new event data") // debugging
+// 	refreshNumberOfActivitiesWidget(newData.result);
+// });
+// // End Activity listeners // 
 
-// Country listener
-var numberOfCountryActivities = new carto.dataview.Formula(countryEventCount, 'count', {
-	operation: carto.operation.SUM
-});
-
-numberOfCountryActivities.on('dataChanged', function(newData) {
-//	console.log("new country data") // debugging
-	refreshNumberOfActivitiesWidget(newData.result);
-});
+// numberOfCountryActivities.on('dataChanged', function(newData) {
+// //	console.log("new country data") // debugging
+// 	refreshNumberOfActivitiesWidget(newData.result);
+// });
 //
 
 
 
 // Region listener
-var numberOfRegionActivities = new carto.dataview.Formula(regionEventCount, 'count', {
-	operation: carto.operation.SUM
-});
+// var numberOfRegionActivities = new carto.dataview.Formula(regionEventCount, 'count', {
+// 	operation: carto.operation.SUM
+// });
 
-numberOfRegionActivities.on('dataChanged', function(newData) {
-	// console.log("new region data") // debugging
-	refreshNumberOfActivitiesWidget(newData.result);
-});
+// numberOfRegionActivities.on('dataChanged', function(newData) {
+// 	// console.log("new region data") // debugging
+// 	refreshNumberOfActivitiesWidget(newData.result);
+// });
 //
 
 
@@ -2091,7 +1068,8 @@ function runLayerQuery(search = null) {
 	$('#keyword').val(''); //replace string in search box
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
 	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
-	console.log("ran layer query")
+	console.log("run layer query")
+	// console.log("other langs in rLQ", otherLanguages)
 	
 	// Building Mapbox Filter
 	activityFilter=["all"] // entire filter constructor
@@ -2111,9 +1089,33 @@ function runLayerQuery(search = null) {
 
 	// add language to filter cond
 	if(languageSelectionList.length > 0){
-		// console.log("langselectList", languageSelectionList)
+		console.log("initial langselectList", languageSelectionList)
+
+		// if Other box is checked, include those in filter
+		otherBox = document.getElementById('Other')
+		if(otherBox.checked){
+			console.log('other box checked')
+		// 	console.log(eventDataJSON.features)
+		// 	otherLanguageFilter = ["in", "language1"].concat(otherLanguages)
+		// 	activityFilter.push(otherLanguageFilter)
+			// console.log(otherLanguages)
+			languageSelectionList = languageSelectionList.concat(otherLanguages)
+			// console.log("NEW LIST", languageSelectionList)
+
+		}
+
+		console.log("list getting concatted", languageSelectionList)
+
 		languageFilter = ['in', 'language1'].concat(languageSelectionList)
 		activityFilter.push(languageFilter)
+
+		// if(otherBox.checked){
+		// 	console.log('other box checked')
+		// 	console.log(eventDataJSON.features)
+		// 	otherLanguageFilter = ["in", "language1"].concat(otherLanguages)
+		// 	activityFilter.push(otherLanguageFilter)
+		// }
+
 	}
 
 	console.log(activityFilter)
@@ -2394,6 +1396,7 @@ function updateLanguageFilter(){
 	languageSelectionList = [];
 	$("input:checkbox[name=language_switch]:checked").each(function() { 
 		if ($(this).val() != "Other") {
+			console.log($(this).val())
 			languageSelectionList.push($(this).val()); 
 		}
      }); 
