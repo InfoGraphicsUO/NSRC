@@ -322,6 +322,8 @@ map.dragRotate.disable();
 var eventDataJSON;
 // // list of OTHER languages (not part of main 4)
 var otherLanguages = []
+// array of country codes and count of events
+var countryCountList = []
 
 // map initialization, set limits if NOT on mobile
 if (!L.Browser.mobile) {
@@ -370,8 +372,16 @@ map.on('load', () => {
 		// counters for region graph
 		var africaCount = 0, asiaCount = 0, naCount = 0, latinCount = 0, europeCount = 0, mideastCount = 0, globalCount = 0;
 
+
 		// loop for counters and other languages list
 		for(var eventData in data.features){
+			// placeholder dictionary value for appending to countryCountList
+			var dict = {}
+			var splitLocationString = data.features[eventData].properties.location_label.split(', ')
+			// var countryCode = data.features[eventData].properties.location_label.split(', ')
+			var countryCode = splitLocationString[splitLocationString.length - 1]
+			console.log(countryCode)
+
 			var regionValue = data.features[eventData].properties.region
 			var lang1 = data.features[eventData].properties.language1
 			// counters for region graph
@@ -398,6 +408,25 @@ map.on('load', () => {
 					otherLanguages.push(lang1)
 				}
 			}
+
+			// get country val
+				// [[US:2],[CA:30]
+
+				// get counts by unique county
+				// if data.features[eventData].properties.ISO2 in countryCountList
+				//  countryCountList[data.features[eventData].properties.ISO2][1] += 1
+			
+			// if(data.features[eventData].properties.location_label){
+			// 	console.log('here')
+			// }
+
+			dict = {
+				[countryCode]: 1
+			}
+
+
+			countryCountList.push(dict)
+
 
 		} // end for loop
 
@@ -735,10 +764,10 @@ var activityStyle;
 //          }
 //        }
 //      `);
-var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
-	/*featureClickColumns: ['title','language1','language2', 'language3', 'other_language', 'city', 'country','url','date_begin'], , 'date_end',*/
-	featureOverColumns: ['title','language1','language2', 'language3', 'other_language', 'location_label', 'country','url','date_begin','date_end','comment', 'date_label', 'contact_name','contact_email','region','region_secondary'] /*'city','date_begin', 'date_end',*/
-});
+// var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
+// 	/*featureClickColumns: ['title','language1','language2', 'language3', 'other_language', 'city', 'country','url','date_begin'], , 'date_end',*/
+// 	featureOverColumns: ['title','language1','language2', 'language3', 'other_language', 'location_label', 'country','url','date_begin','date_end','comment', 'date_label', 'contact_name','contact_email','region','region_secondary'] /*'city','date_begin', 'date_end',*/
+// });
 //    var highlightLayer = new carto.layer.Layer(activitiesHighlight, activityHighlightStyle);
 //    var leafletHighlightLayer;
 //    var highlightID =  '-99'
@@ -805,30 +834,30 @@ var popup = L.popup({
 // }
 
 var currentFeatureID = '';
-activityLayer.on('featureOver', function(featureEvent) {
-	thisFeatureID = featureEvent.data.cartodb_id;
-	// use IF to throttle featureOver calls
-	if (currentFeatureID != thisFeatureID){
-		activityDetails(featureEvent);
-		currentFeatureID = thisFeatureID;
-		// console.log("event featureOver"); // debugging
-	}
+// activityLayer.on('featureOver', function(featureEvent) {
+// 	thisFeatureID = featureEvent.data.cartodb_id;
+// 	// use IF to throttle featureOver calls
+// 	if (currentFeatureID != thisFeatureID){
+// 		activityDetails(featureEvent);
+// 		currentFeatureID = thisFeatureID;
+// 		// console.log("event featureOver"); // debugging
+// 	}
 
-});
+// });
 // close popup. Note, using this method, you can't roll over the popup because it closes
-activityLayer.on('featureOut', function(featureEvent) {
-	//$("#eventFlag").attr('src', "#");
-	//$("#sidebar").css( "opacity", 1);
-	// if (popup && map) {
-	// 	map.closePopup(popup);
-	// }
-	//       highlightID =  '-99'
-	//       activitiesHighlight.setQuery(sqlActivities + ' AND n.cartodb_id =' + highlightID); // set so none match
-});
-activityLayer.on('featureClicked', function(featureEvent) {
-	activityDetails(featureEvent.data);
-	// console.log("event featureClicked")// debugging
-});
+// activityLayer.on('featureOut', function(featureEvent) {
+// 	//$("#eventFlag").attr('src', "#");
+// 	//$("#sidebar").css( "opacity", 1);
+// 	// if (popup && map) {
+// 	// 	map.closePopup(popup);
+// 	// }
+// 	//       highlightID =  '-99'
+// 	//       activitiesHighlight.setQuery(sqlActivities + ' AND n.cartodb_id =' + highlightID); // set so none match
+// });
+// activityLayer.on('featureClicked', function(featureEvent) {
+// 	activityDetails(featureEvent.data);
+// 	// console.log("event featureClicked")// debugging
+// });
 
 // numberOfActivities.on('dataChanged', function(newData) {
 // 	// console.log("new event data") // debugging
@@ -1236,8 +1265,8 @@ function setKeyword() {
 
 
 //    showCities(); // check if cities should be visible or not
-showRegionsF(); // check if regions should be visible or not
-showCountry(); // check if activities by county should be visible or not
+// showRegionsF(); // check if regions should be visible or not
+// showCountry(); // check if activities by county should be visible or not
 
 // Group all the layers on the client as tiles and add them to the map object. 
 //    var baseLayers = client2.getLeafletLayer(); // get it as a leaflet layer
