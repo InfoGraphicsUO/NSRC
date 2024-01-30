@@ -380,7 +380,7 @@ map.on('load', () => {
 			var splitLocationString = data.features[eventData].properties.location_label.split(', ')
 			// var countryCode = data.features[eventData].properties.location_label.split(', ')
 			var countryCode = splitLocationString[splitLocationString.length - 1]
-			console.log(countryCode)
+			// console.log(countryCode)
 
 			var regionValue = data.features[eventData].properties.region
 			var lang1 = data.features[eventData].properties.language1
@@ -420,15 +420,44 @@ map.on('load', () => {
 			// 	console.log('here')
 			// }
 
-			dict = {
-				[countryCode]: 1
+			// iterate the existing countryCode key value
+			if(countryCountList.some(obj => countryCode in obj)){
+				// console.log("here")
+				var countryDict = countryCountList.find(obj => obj.hasOwnProperty(countryCode))
+				countryDict[countryCode]++
+			}
+			// else if country code doesn't exist, set key and val
+			else{
+				// console.log('here')
+				dict = {
+					[countryCode]: 1
+				}
+				countryCountList.push(dict)
 			}
 
+			// this creates [{US:1}, {CA:1}]
+			// dict = {
+			// 	[countryCode]: 1
+			// }
 
-			countryCountList.push(dict)
+			// dict[countryCode] = (dict[countryCode] || 1) + 1;
+
+			// dict[countryCode] = (dict[countryCode]+1 || 1)
+
+			// console.log(dict)
+			// console.log(countryCountList.some(obj => 'skjdf' in obj))
+
+			// if (!(countryCountList.includes(dict))){
+			// 	console.log('NOT IN dict', dict)
+			// }
+
+			// console.log("adding", dict, "to cCL")
+			// countryCountList.push(dict)
 
 
 		} // end for loop
+
+		console.log("country list after loop",countryCountList)
 
 		// Create regions array and data for regions graph
 		regionArray = [["Africa", africaCount], ["Asia/Australia/Pacific", asiaCount], ["North America", naCount], ["Latin America/Caribbean islands", latinCount], ["Europe", europeCount], ["Middle East", mideastCount], ["Global", globalCount]]
@@ -1099,6 +1128,7 @@ function runLayerQuery(search = null) {
 	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
 	console.log("run layer query")
 	// console.log("other langs in rLQ", otherLanguages)
+	console.log(document.getElementById("startdatetimepicker").value)
 	
 	// Building Mapbox Filter
 	activityFilter=["all"] // entire filter constructor
@@ -1118,12 +1148,12 @@ function runLayerQuery(search = null) {
 
 	// add language to filter cond
 	if(languageSelectionList.length > 0){
-		console.log("initial langselectList", languageSelectionList)
+		// console.log("initial langselectList", languageSelectionList)
 
 		// if Other box is checked, include those in filter
 		otherBox = document.getElementById('Other')
 		if(otherBox.checked){
-			console.log('other box checked')
+			// console.log('other box checked')
 		// 	console.log(eventDataJSON.features)
 		// 	otherLanguageFilter = ["in", "language1"].concat(otherLanguages)
 		// 	activityFilter.push(otherLanguageFilter)
@@ -1133,7 +1163,7 @@ function runLayerQuery(search = null) {
 
 		}
 
-		console.log("list getting concatted", languageSelectionList)
+		console.log("lang list getting concatted", languageSelectionList)
 
 		languageFilter = ['in', 'language1'].concat(languageSelectionList)
 		activityFilter.push(languageFilter)
