@@ -1139,7 +1139,7 @@ var takeScreenShot = function(fileType) {
     if (calStartDate != null){
       // console.log(calStartDate)
       timeFilter = [">", "start_date"].concat(calStartDate + "-01-01")
-      // console.log(timeFilter)
+      console.log(timeFilter)
       activityFilter.push(timeFilter)
     }
 
@@ -1159,9 +1159,9 @@ var takeScreenShot = function(fileType) {
 
     let filteredFeatures = activityDataJSON.features.filter(function (feature) {
       // return feature.properties.activity_group == "Technical conference"; // example of single value format
-      console.log(typeSelectionList.length)
-      console.log(regionSelectionList.length)
-      console.log("actJSON =", activityDataJSON.features.length)
+      // console.log(typeSelectionList.length)
+      // console.log(regionSelectionList.length)
+      // console.log("actJSON =", activityDataJSON.features.length)
       // return feature.properties.activity_group == typeSelectionList[0]; // example of single value by variable  format
       // return typeSelectionList.includes(feature.properties.activity_group) ; // example of single value by variable format
       

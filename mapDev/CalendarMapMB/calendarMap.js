@@ -382,6 +382,15 @@ map.on('load', () => {
 			var countryCode = splitLocationString[splitLocationString.length - 1]
 			// console.log(countryCode)
 
+			// some of the data has no location data at all, loaded into the array as just {(virtual): 73}
+			if(countryCode.length > 7){
+				console.log(data.features[eventData].properties)
+				newCode = countryCode.split(' ')
+				countryCode = newCode[0]
+				// console.log("BAD CODE =", newCode)
+				// console.log("Reformated =", newCode[0])
+			}
+
 			var regionValue = data.features[eventData].properties.region
 			var lang1 = data.features[eventData].properties.language1
 			// counters for region graph
@@ -428,7 +437,7 @@ map.on('load', () => {
 			}
 			// else if country code doesn't exist, set key and val
 			else{
-				// console.log('here')
+				// console.log(countryCode)
 				dict = {
 					[countryCode]: 1
 				}
@@ -1122,22 +1131,49 @@ function runRegionQuery(search = null) {
 	regionEventCount.setQuery(sqlRegionEventCount);
 }
 
+var endDateInput = document.getElementById("enddatetimepicker")
+var specifiedInput = document.getElementById('specified')
+var allInput = document.getElementById("allTime")
+var pastInput = document.getElementById("past")
+var futureInput = document.getElementById("future")
+
+
+var today = new Date()
+
+// endDateInput.addEventListener("keypress", function(event) {
+// 	if(event.key === "Enter"){
+// 		console.log("enter pressed")
+// 		runLayerQuery()
+// 	}
+// })
+
+endDateInput.addEventListener("keypress", function(event) {
+	if(event.key === "Enter"){
+		console.log("enter pressed")
+		if(endDateInput.value.length > 10){
+			// to make sure there's input
+			runLayerQuery()
+		}
+		// runLayerQuery()
+	}
+})
+
+
 function runLayerQuery(search = null) {
 	$('#keyword').val(''); //replace string in search box
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
 	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
 	console.log("run layer query")
 	// console.log("other langs in rLQ", otherLanguages)
-	console.log(document.getElementById("startdatetimepicker").value)
+	// console.log(document.getElementById("startdatetimepicker").value.length)
+	// var endDate = document.getElementById("enddatetimepicker").value.length
+	console.log("end data len", endDateInput)
 	
 	// Building Mapbox Filter
 	activityFilter=["all"] // entire filter constructor
-	timeFilter=[] // the top dates with button filters (past, upcoming, etc)
 	regionFilter=[]
 	startDateFilter=[]
 	endDateFilter=[]
-	eventTypeFilter=[]
-	locationSpecFilter=[] // is this needed?
 	languageFilter=[]
 
 	// Add activity region to filter condition
@@ -1149,7 +1185,6 @@ function runLayerQuery(search = null) {
 	// add language to filter cond
 	if(languageSelectionList.length > 0){
 		// console.log("initial langselectList", languageSelectionList)
-
 		// if Other box is checked, include those in filter
 		otherBox = document.getElementById('Other')
 		if(otherBox.checked){
@@ -1162,12 +1197,9 @@ function runLayerQuery(search = null) {
 			// console.log("NEW LIST", languageSelectionList)
 
 		}
-
 		console.log("lang list getting concatted", languageSelectionList)
-
 		languageFilter = ['in', 'language1'].concat(languageSelectionList)
 		activityFilter.push(languageFilter)
-
 		// if(otherBox.checked){
 		// 	console.log('other box checked')
 		// 	console.log(eventDataJSON.features)
@@ -1177,10 +1209,90 @@ function runLayerQuery(search = null) {
 
 	}
 
-	console.log(activityFilter)
+	// adding From start date to filter
+	if(calStartDate != null){
+		startDateFilter = [">", "date_begin"].concat(calStartDate)
+		// console.log(startDateFilter)
+		activityFilter.push(startDateFilter)  
+	}
+
+	// adding To end date to filter
+	// endDateInput.addEventListener("keypress", function(event) {
+	// 	if(event.key === "Enter"){
+	// 		console.log("enter pressed")
+	// 		runLayerQuery()
+	// 	}
+	// })
+
+	// if(specifiedInput.checked){
+	// 	console.log('specified checked')
+	// 	// need to build YYYY-MM-DD format
+	// 	endDateFilter = ["<", "date_end"].concat()
+	// }
+
+	// console.log("str value",endDateInput.value.toString())
+	// var test = endDateInput.value.toString().split(' ')
+	// console.log(test)
+	// // var test2 = test.split(' ')
+	// var year = test[2]
+	// var month = test[0]
+	// var day = test[1].slice(0, -3)
+	// console.log(year, month, day)
+
+	// var test3 = year+month+day.toString()
+	// var woah = new Date(test3)
+	// console.log("woah =", woah)
+
+	// yearF = woah.getFullYear().toString()
+	// console.log(yearF)
+	// monthF = (woah.getMonth()+1).toString() // will need to add conditional to make 3 into 03, 2 -> 02
+	// console.log(monthF)
+	// dayF = woah.getDate().toString() // will need to add conditional to make 3 into 03, 2 -> 02
+	// console.log(dayF)
+	
+	// endDate = yearF+'-'+monthF+'-'+dayF
+	// console.log(endDate)
+
+	if(specifiedInput.checked){
+		var test = endDateInput.value.toString().split(' ')
+		console.log(test)
+		// var test2 = test.split(' ')
+		var year = test[2]
+		var month = test[0]
+		var day = test[1].slice(0, -3)
+		console.log(year, month, day)
+	
+		var test3 = year+month+day.toString()
+		var woah = new Date(test3)
+		// console.log("woah =", woah)
+	
+		yearF = woah.getFullYear().toString()
+		console.log(yearF)
+		monthF = (woah.getMonth()+1).toString() // will need to add conditional to make 3 into 03, 2 -> 02
+		console.log(monthF)
+		dayF = woah.getDate().toString() // will need to add conditional to make 3 into 03, 2 -> 02
+		console.log(dayF)
+		
+		endDate = yearF+'-'+monthF+'-'+dayF
+		console.log(endDate)
+	
+		// console.log('specified checked')
+		// need to build YYYY-MM-DD format
+		endDateFilter = ["<", "date_end"].concat(endDate)
+		activityFilter.push(endDateFilter)		
+	}
+
+	if(pastInput.checked){
+		dayP = today.getDate()
+		month = today.getMonth() + 1
+		year = today.getFullYear()
+	}
+
+	console.log("activity Filter", activityFilter)
 	map.setFilter('nsrc-info', activityFilter)
 
 }; // end runLayerQuery()
+
 
 function buildTextSearch(sql, search){
     keyword = search;
@@ -1433,6 +1545,7 @@ var end_timepicker = new Pikaday({
 		aEndDate = this.getMoment();
 		// document.getElementById('selected').innerHTML = aDate.format('Do MMMM YYYY');
 		calEndDate = aEndDate.format('YYYY-MM-DD');
+		console.log('cal end', calEndDate)
 		if(agType == "city" ){
 			runLayerQuery(); // run the activity layer query 
 		} else if(agType == "country" ){
@@ -1455,7 +1568,7 @@ function updateLanguageFilter(){
 	languageSelectionList = [];
 	$("input:checkbox[name=language_switch]:checked").each(function() { 
 		if ($(this).val() != "Other") {
-			console.log($(this).val())
+			// console.log($(this).val())
 			languageSelectionList.push($(this).val()); 
 		}
      }); 
@@ -1547,7 +1660,6 @@ function updateDateFilter(){
 
 	//check with type of date range is selected
 	val = $('input[name="date_switch"]:checked').val();
-
 	switch(val) {
 		  case 'past':
 		    start_timepicker.setDate('1815-01-01') // dates will be capped by calpicker's "datemin"
@@ -1568,7 +1680,6 @@ function updateDateFilter(){
 		  default:
 		    // code block
 		}
-
 }
 
 function getRegionCode(val){
