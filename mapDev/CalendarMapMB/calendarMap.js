@@ -325,6 +325,10 @@ var otherLanguages = []
 // array of country codes and count of events
 var countryCountList = []
 
+$.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/data/workshops.geojson', function(data){
+	eventDataJSON = data
+})
+
 // map initialization, set limits if NOT on mobile
 if (!L.Browser.mobile) {
 	map.setMaxBounds([
@@ -362,12 +366,15 @@ map.on('load', () => {
 		}
 	})
 	
+	// set the intial date on load to today
+	start_timepicker.setDate(moment().toDate())
+
 
 	// load region data onto highcharts
 	$.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/data/workshops.geojson', function(data){
 		console.log(data)
 		// storing data in this global variable
-		eventDataJSON = data
+		// eventDataJSON = data
 
 		// counters for region graph
 		var africaCount = 0, asiaCount = 0, naCount = 0, latinCount = 0, europeCount = 0, mideastCount = 0, globalCount = 0;
@@ -384,7 +391,7 @@ map.on('load', () => {
 
 			// some of the data has no location data at all, loaded into the array as just {(virtual): 73}
 			if(countryCode.length > 7){
-				console.log(data.features[eventData].properties)
+				// console.log(data.features[eventData].properties)
 				newCode = countryCode.split(' ')
 				countryCode = newCode[0]
 				// console.log("BAD CODE =", newCode)
@@ -466,7 +473,7 @@ map.on('load', () => {
 
 		} // end for loop
 
-		console.log("country list after loop",countryCountList)
+		// console.log("country list after loop",countryCountList)
 
 		// Create regions array and data for regions graph
 		regionArray = [["Africa", africaCount], ["Asia/Australia/Pacific", asiaCount], ["North America", naCount], ["Latin America/Caribbean islands", latinCount], ["Europe", europeCount], ["Middle East", mideastCount], ["Global", globalCount]]
@@ -474,11 +481,16 @@ map.on('load', () => {
 		  return b[1] - a[1]
 		})
 		refreshRegionsWidget(regionArray)
+
+		// load number of events
+		$("#activity-count-result").text(Math.floor(eventDataJSON.features.length)); // set count of data loaded in
+
+
 	}) // End getJSON function
 
 	// on hover of event circle, display the event's info in the eventPane
 	map.on('mouseover', 'nsrc-info', (dataPoint) => {
-		console.log('dataPoint', dataPoint.features[0])
+		// console.log('dataPoint', dataPoint.features[0])
 		activityDetails(dataPoint.features[0])        
 		map.getCanvas().style.cursor = 'pointer';
 	})
@@ -1167,7 +1179,7 @@ function runLayerQuery(search = null) {
 	// console.log("other langs in rLQ", otherLanguages)
 	// console.log(document.getElementById("startdatetimepicker").value.length)
 	// var endDate = document.getElementById("enddatetimepicker").value.length
-	console.log("end data len", endDateInput)
+	// console.log("end data len", endDateInput)
 	
 	// Building Mapbox Filter
 	activityFilter=["all"] // entire filter constructor
@@ -1200,96 +1212,84 @@ function runLayerQuery(search = null) {
 		console.log("lang list getting concatted", languageSelectionList)
 		languageFilter = ['in', 'language1'].concat(languageSelectionList)
 		activityFilter.push(languageFilter)
-		// if(otherBox.checked){
-		// 	console.log('other box checked')
-		// 	console.log(eventDataJSON.features)
-		// 	otherLanguageFilter = ["in", "language1"].concat(otherLanguages)
-		// 	activityFilter.push(otherLanguageFilter)
-		// }
-
 	}
 
 	// adding From start date to filter
 	if(calStartDate != null){
-		startDateFilter = [">", "date_begin"].concat(calStartDate)
+		startDateFilter = [">=", "date_begin"].concat(calStartDate)
 		// console.log(startDateFilter)
 		activityFilter.push(startDateFilter)  
 	}
 
 	// adding To end date to filter
-	// endDateInput.addEventListener("keypress", function(event) {
-	// 	if(event.key === "Enter"){
-	// 		console.log("enter pressed")
-	// 		runLayerQuery()
-	// 	}
-	// })
-
-	// if(specifiedInput.checked){
-	// 	console.log('specified checked')
-	// 	// need to build YYYY-MM-DD format
-	// 	endDateFilter = ["<", "date_end"].concat()
-	// }
-
-	// console.log("str value",endDateInput.value.toString())
-	// var test = endDateInput.value.toString().split(' ')
-	// console.log(test)
-	// // var test2 = test.split(' ')
-	// var year = test[2]
-	// var month = test[0]
-	// var day = test[1].slice(0, -3)
-	// console.log(year, month, day)
-
-	// var test3 = year+month+day.toString()
-	// var woah = new Date(test3)
-	// console.log("woah =", woah)
-
-	// yearF = woah.getFullYear().toString()
-	// console.log(yearF)
-	// monthF = (woah.getMonth()+1).toString() // will need to add conditional to make 3 into 03, 2 -> 02
-	// console.log(monthF)
-	// dayF = woah.getDate().toString() // will need to add conditional to make 3 into 03, 2 -> 02
-	// console.log(dayF)
-	
-	// endDate = yearF+'-'+monthF+'-'+dayF
-	// console.log(endDate)
-
-	if(specifiedInput.checked){
-		var test = endDateInput.value.toString().split(' ')
-		console.log(test)
-		// var test2 = test.split(' ')
-		var year = test[2]
-		var month = test[0]
-		var day = test[1].slice(0, -3)
-		console.log(year, month, day)
-	
-		var test3 = year+month+day.toString()
-		var woah = new Date(test3)
-		// console.log("woah =", woah)
-	
-		yearF = woah.getFullYear().toString()
-		console.log(yearF)
-		monthF = (woah.getMonth()+1).toString() // will need to add conditional to make 3 into 03, 2 -> 02
-		console.log(monthF)
-		dayF = woah.getDate().toString() // will need to add conditional to make 3 into 03, 2 -> 02
-		console.log(dayF)
-		
-		endDate = yearF+'-'+monthF+'-'+dayF
-		console.log(endDate)
-	
-		// console.log('specified checked')
-		// need to build YYYY-MM-DD format
-		endDateFilter = ["<", "date_end"].concat(endDate)
-		activityFilter.push(endDateFilter)		
-	}
-
-	if(pastInput.checked){
-		dayP = today.getDate()
-		month = today.getMonth() + 1
-		year = today.getFullYear()
+	if(calEndDate != null){
+		endDateFilter = ["<=", "date_end"].concat(calEndDate)
+		activityFilter.push(endDateFilter)
 	}
 
 	console.log("activity Filter", activityFilter)
 	map.setFilter('nsrc-info', activityFilter)
+
+	var testCount
+
+	// for getting activity count number
+	let filteredFeatures = eventDataJSON.features.filter(function (feature) {
+
+		mystartDate = feature.properties.date_begin
+		startDate = new Date(mystartDate).getTime()
+		fromDate = new Date(calStartDate).getTime()
+		toDate = new Date(calEndDate).getTime()
+
+		// console.log(startDate)
+
+		// if(!(fromDate <= startDate <= toDate)){
+		// 	// console.log("not in filter", fromDate, startDate, toDate)
+		// 	testCount++
+		// }
+
+
+
+
+		if (languageSelectionList.length == 0){
+			console.log("no langs")
+			return regionSelectionList.includes(feature.properties.region)
+		}
+  
+		if (regionSelectionList.length == 0){
+			console.log('no regions')
+			return languageSelectionList.includes(feature.properties.language1)
+		}
+
+		// else if(regionSelectionList.length != 0){
+		// 	return regionSelectionList.includes(feature.properties.region)
+		// }
+
+		// for the dates
+		// else if(calStartDate != null){
+		// 	console.log('start date filter', startDateFilter)
+		// 	return startDateFilter.includes(feature.properties.date_begin)
+		// }
+
+		else{
+			console.log("ELSE DO ALL")
+			// console.log(regionSelectionList.includes(feature.properties.region))
+
+			return regionSelectionList.includes(feature.properties.region) && languageSelectionList.includes(feature.properties.language1)
+		}
+  
+
+		// return eventDataJSON.features.length
+  
+		// original return that gives the correct visible activity number when an activity AND region are selected
+		// return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region); // example of single value by variable format
+  
+	  });
+  
+	  console.log("set count to",Math.floor(filteredFeatures.length))
+	  $("#activity-count-result").text(Math.floor(filteredFeatures.length));
+	  
+	  console.log(testCount)
+  
 
 }; // end runLayerQuery()
 
@@ -1452,6 +1452,8 @@ function setKeyword() {
 // 	}
 // });
 // From BOX(-179.5 -89.9,179.3 82.3) to bounds object
+
+
 function parseExtent(extent) {
 	const floatRegex = /-?[0-9]\d*(\.\d+)?/g;
 	const matches = extent.match(floatRegex);
@@ -1487,6 +1489,8 @@ function parseExtent(extent) {
 // initial aggregation value
 var agType = "city"    
 
+console.log('before start day picker')
+
 /// working with Pikaday date picker    https://github.com/Pikaday/Pikaday
 var aStartDate;
 var start_timepicker = new Pikaday({
@@ -1496,7 +1500,12 @@ var start_timepicker = new Pikaday({
 	firstDay: 0,
 	setDefaultDate: true,
 	//minDate: moment().toDate(),  // uses today
-	minDate: new Date('1980, 01, 01'),
+	// below is the old data
+	// minDate: new Date('1980, 01, 01'),
+
+	// earliest date in data
+	minDate: new Date('1985, 06, 18'),
+
 	maxDate: moment().add(10,'years').toDate(),
 	yearRange: [1980, 2100],
 	showTime: true,
@@ -1510,6 +1519,7 @@ var start_timepicker = new Pikaday({
 		//document.getElementById('selected').innerHTML = aStartDate.format('YYYY-MM-DD');
 		calStartDate = aStartDate.format('YYYY-MM-DD');
 		if(agType == "city" ){
+			console.log("city RLQ")
 			runLayerQuery(); // run the activity layer query 
 		} else if(agType == "country" ){
 			runCountryQuery(); // run the country query
@@ -1523,8 +1533,12 @@ var start_timepicker = new Pikaday({
 		document.forms["date_switch"]["specified"].checked=true;
 	}
 });
-start_timepicker.setDate(moment().toDate()) // force it to today set as page loads
+console.log('immediate after')
+
+// start_timepicker.setDate(moment().toDate()) // force it to today set as page loads
 //start_timepicker.setDate(Date('2000, 01, 01')) // force it to Jan 1 2000 as page loads
+
+console.log("end of start_picker initialization")
 
 var aEndDate;
 var end_timepicker = new Pikaday({
@@ -1560,6 +1574,8 @@ var end_timepicker = new Pikaday({
 		document.forms["date_switch"]["specified"].checked=true;
 	}
 });
+
+console.log("past end_timepicker initilized", end_timepicker)
 
 //reset time when the page loads
 //resetLayerQueryT()
@@ -1664,9 +1680,11 @@ function updateDateFilter(){
 		  case 'past':
 		    start_timepicker.setDate('1815-01-01') // dates will be capped by calpicker's "datemin"
 		    end_timepicker.setDate(moment().toDate())
+			console.log("End picker", end_timepicker)
 		    break;
 		  case 'future':
 		    start_timepicker.setDate(moment().toDate())
+			// console.log(start_timepicker)
 		    end_timepicker.setDate('2215-01-01') // dates will be capped by calpicker's "datemax"
 		    break;
 		  case 'all':

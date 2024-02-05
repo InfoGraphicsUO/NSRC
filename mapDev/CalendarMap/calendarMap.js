@@ -2272,6 +2272,8 @@ var end_timepicker = new Pikaday({
 	}
 });
 
+console.log('end picker initiailzed', end_timepicker)
+
 //reset time when the page loads
 //resetLayerQueryT()
 
@@ -2375,6 +2377,7 @@ function updateDateFilter(){
 		  case 'past':
 		    start_timepicker.setDate('1815-01-01') // dates will be capped by calpicker's "datemin"
 		    end_timepicker.setDate(moment().toDate())
+			console.log("END PICK", end_timepicker)
 		    break;
 		  case 'future':
 		    start_timepicker.setDate(moment().toDate())
