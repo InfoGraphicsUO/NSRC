@@ -482,8 +482,8 @@ map.on('load', () => {
 		})
 		refreshRegionsWidget(regionArray)
 
-		// load number of events
-		$("#activity-count-result").text(Math.floor(eventDataJSON.features.length)); // set count of data loaded in
+		// load number of events (upcoming on load)
+		// $("#activity-count-result").text(Math.floor(eventDataJSON.features.length)); // set count of data loaded in
 
 
 	}) // End getJSON function
@@ -1159,16 +1159,30 @@ var today = new Date()
 // 	}
 // })
 
-endDateInput.addEventListener("keypress", function(event) {
-	if(event.key === "Enter"){
-		console.log("enter pressed")
-		if(endDateInput.value.length > 10){
-			// to make sure there's input
-			runLayerQuery()
-		}
-		// runLayerQuery()
-	}
-})
+// endDateInput.addEventListener("keypress", function(event) {
+// 	if(event.key === "Enter"){
+// 		console.log("enter pressed")
+// 		if(endDateInput.value.length > 10){
+// 			// to make sure there's input
+// 			runLayerQuery()
+// 		}
+// 		// runLayerQuery()
+// 	}
+// })
+
+// eventStartDate = feature.properties.date_begin
+// startDate = new Date(eventStartDate).getTime()
+// fromDate = new Date(calStartDate).getTime()
+// toDate = new Date(calEndDate).getTime()
+
+// function to check if feature property is within the timeline bounds
+function checkDate(fromDate, currentDate, toDate){
+	fromDate = new Date(fromDate).getTime()
+	toDate = new Date(toDate).getTime()
+	currentDate = new Date(currentDate).getTime()
+	// console.log("vars =", fromDate, '<=', currentDate, '<=', toDate)
+	return (fromDate <= currentDate && currentDate <= toDate)
+}
 
 
 function runLayerQuery(search = null) {
@@ -1197,9 +1211,10 @@ function runLayerQuery(search = null) {
 	// add language to filter cond
 	if(languageSelectionList.length > 0){
 		// console.log("initial langselectList", languageSelectionList)
+
 		// if Other box is checked, include those in filter
 		otherBox = document.getElementById('Other')
-		if(otherBox.checked){
+		if(otherBox.checked && languageSelectionList.length < 10){
 			// console.log('other box checked')
 		// 	console.log(eventDataJSON.features)
 		// 	otherLanguageFilter = ["in", "language1"].concat(otherLanguages)
@@ -1209,6 +1224,7 @@ function runLayerQuery(search = null) {
 			// console.log("NEW LIST", languageSelectionList)
 
 		}
+
 		console.log("lang list getting concatted", languageSelectionList)
 		languageFilter = ['in', 'language1'].concat(languageSelectionList)
 		activityFilter.push(languageFilter)
@@ -1230,56 +1246,52 @@ function runLayerQuery(search = null) {
 	console.log("activity Filter", activityFilter)
 	map.setFilter('nsrc-info', activityFilter)
 
-	var testCount
-
 	// for getting activity count number
 	let filteredFeatures = eventDataJSON.features.filter(function (feature) {
+		
+		eventStartDate = feature.properties.date_begin
 
-		mystartDate = feature.properties.date_begin
-		startDate = new Date(mystartDate).getTime()
-		fromDate = new Date(calStartDate).getTime()
-		toDate = new Date(calEndDate).getTime()
-
-		// console.log(startDate)
-
-		// if(!(fromDate <= startDate <= toDate)){
-		// 	// console.log("not in filter", fromDate, startDate, toDate)
-		// 	testCount++
-		// }
-
-
-
+		// should only trigger on load
+		if(regionSelectionList.length == 0 && languageSelectionList.length == 0){
+			if(calEndDate == null){
+				return checkDate(calStartDate, eventStartDate, '2100-12-31')
+			}
+			else{
+				return checkDate(calStartDate, eventStartDate, calEndDate)
+			}
+		}
+	
+		if (regionSelectionList.length == 0){
+			console.log('no regions')
+			if(calEndDate == null){
+				return languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+			}
+			return languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, calEndDate)
+		}
 
 		if (languageSelectionList.length == 0){
 			console.log("no langs")
-			return regionSelectionList.includes(feature.properties.region)
+			if(calEndDate == null){
+				return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+			}
+			else{
+				return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, calEndDate)
+			}
 		}
-  
-		if (regionSelectionList.length == 0){
-			console.log('no regions')
-			return languageSelectionList.includes(feature.properties.language1)
-		}
-
-		// else if(regionSelectionList.length != 0){
-		// 	return regionSelectionList.includes(feature.properties.region)
-		// }
-
-		// for the dates
-		// else if(calStartDate != null){
-		// 	console.log('start date filter', startDateFilter)
-		// 	return startDateFilter.includes(feature.properties.date_begin)
-		// }
-
+	
 		else{
-			console.log("ELSE DO ALL")
+			// console.log("ELSE DO ALL")
 			// console.log(regionSelectionList.includes(feature.properties.region))
-
-			return regionSelectionList.includes(feature.properties.region) && languageSelectionList.includes(feature.properties.language1)
+			if(calEndDate == null){
+				console.log('null calEndDate')
+				return regionSelectionList.includes(feature.properties.region) && languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+			}
+			else{
+				console.log("ELSE with calEndDate")
+				return regionSelectionList.includes(feature.properties.region) && languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, calEndDate)
+			}
 		}
-  
-
-		// return eventDataJSON.features.length
-  
+    
 		// original return that gives the correct visible activity number when an activity AND region are selected
 		// return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region); // example of single value by variable format
   
@@ -1287,9 +1299,7 @@ function runLayerQuery(search = null) {
   
 	  console.log("set count to",Math.floor(filteredFeatures.length))
 	  $("#activity-count-result").text(Math.floor(filteredFeatures.length));
-	  
-	  console.log(testCount)
-  
+	    
 
 }; // end runLayerQuery()
 
