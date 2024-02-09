@@ -325,6 +325,517 @@ var otherLanguages = []
 // array of country codes and count of events
 var countryCountList = []
 
+// test array for country coloring (copied from countryCountList)
+var countryTest = [
+    {
+        "US": 239
+    },
+    {
+        "CA": 36
+    },
+    {
+        "MY": 40
+    },
+    {
+        "CH": 32
+    },
+    {
+        "ZA": 42
+    },
+    {
+        "JP": 63
+    },
+    {
+        "GH": 14
+    },
+    {
+        "TG": 2
+    },
+    {
+        "BR": 18
+    },
+    {
+        "NP": 24
+    },
+    {
+        "TH": 90
+    },
+    {
+        "UG": 12
+    },
+    {
+        "LK": 16
+    },
+    {
+        "IN": 40
+    },
+    {
+        "EC": 6
+    },
+    {
+        "KR": 14
+    },
+    {
+        "SN": 13
+    },
+    {
+        "NL": 52
+    },
+    {
+        "FJ": 20
+    },
+    {
+        "GB": 125
+    },
+    {
+        "PE": 4
+    },
+    {
+        "CR": 3
+    },
+    {
+        "CM": 5
+    },
+    {
+        "BT": 18
+    },
+    {
+        "BD": 31
+    },
+    {
+        "MZ": 3
+    },
+    {
+        "VE": 4
+    },
+    {
+        "FR": 15
+    },
+    {
+        "TW": 24
+    },
+    {
+        "KI": 2
+    },
+    {
+        "VN": 17
+    },
+    {
+        "KE": 17
+    },
+    {
+        "AU": 53
+    },
+    {
+        "TN": 7
+    },
+    {
+        "HR": 7
+    },
+    {
+        "EG": 12
+    },
+    {
+        "QA": 4
+    },
+    {
+        "MX": 13
+    },
+    {
+        "NZ": 37
+    },
+    {
+        "CN": 26
+    },
+    {
+        "TR": 6
+    },
+    {
+        "IE": 18
+    },
+    {
+        "SE": 22
+    },
+    {
+        "IT": 37
+    },
+    {
+        "GT": 2
+    },
+    {
+        "WS": 6
+    },
+    {
+        "MA": 13
+    },
+    {
+        "SG": 36
+    },
+    {
+        "NG": 30
+    },
+    {
+        "PK": 19
+    },
+    {
+        "TO": 9
+    },
+    {
+        "BE": 6
+    },
+    {
+        "RU": 14
+    },
+    {
+        "DE": 43
+    },
+    {
+        "GR": 11
+    },
+    {
+        "BH": 7
+    },
+    {
+        "MU": 5
+    },
+    {
+        "PH": 44
+    },
+    {
+        "GY": 1
+    },
+    {
+        "ID": 39
+    },
+    {
+        "CZ": 20
+    },
+    {
+        "PT": 7
+    },
+    {
+        "PR": 6
+    },
+    {
+        "EE": 3
+    },
+    {
+        "CK": 3
+    },
+    {
+        "FI": 16
+    },
+    {
+        "SV": 1
+    },
+    {
+        "SB": 5
+    },
+    {
+        "AR": 9
+    },
+    {
+        "AT": 7
+    },
+    {
+        "ES": 13
+    },
+    {
+        "JO": 7
+    },
+    {
+        "BW": 4
+    },
+    {
+        "NA": 1
+    },
+    {
+        "KW": 2
+    },
+    {
+        "VU": 12
+    },
+    {
+        "PL": 16
+    },
+    {
+        "MR": 1
+    },
+    {
+        "AE": 21
+    },
+    {
+        "LS": 3
+    },
+    {
+        "BI": 1
+    },
+    {
+        "ET": 4
+    },
+    {
+        "MG": 1
+    },
+    {
+        "DO": 3
+    },
+    {
+        "TZ": 13
+    },
+    {
+        "JE": 1
+    },
+    {
+        "PA": 6
+    },
+    {
+        "GA": 2
+    },
+    {
+        "PF": 1
+    },
+    {
+        "CL": 3
+    },
+    {
+        "PG": 8
+    },
+    {
+        "DK": 14
+    },
+    {
+        "CO": 8
+    },
+    {
+        "LB": 7
+    },
+    {
+        "BJ": 3
+    },
+    {
+        "SA": 6
+    },
+    {
+        "AN": 2
+    },
+    {
+        "RW": 12
+    },
+    {
+        "AS": 2
+    },
+    {
+        "NO": 7
+    },
+    {
+        "BO": 2
+    },
+    {
+        "LC": 2
+    },
+    {
+        "FM": 1
+    },
+    {
+        "HK": 19
+    },
+    {
+        "TBD": 53
+    },
+    {
+        "OM": 3
+    },
+    {
+        "NC": 6
+    },
+    {
+        "SI": 7
+    },
+    {
+        "GM": 2
+    },
+    {
+        "UA": 5
+    },
+    {
+        "TT": 3
+    },
+    {
+        "BF": 1
+    },
+    {
+        "TD": 4
+    },
+    {
+        "CI": 5
+    },
+    {
+        "KH": 17
+    },
+    {
+        "MN": 12
+    },
+    {
+        "CD": 3
+    },
+    {
+        "UY": 3
+    },
+    {
+        "SD": 9
+    },
+    {
+        "BB": 4
+    },
+    {
+        "MK": 1
+    },
+    {
+        "LA": 10
+    },
+    {
+        "MM": 17
+    },
+    {
+        "ZM": 6
+    },
+    {
+        "BZ": 2
+    },
+    {
+        "NI": 1
+    },
+    {
+        "MW": 1
+    },
+    {
+        "CF": 1
+    },
+    {
+        "CW": 4
+    },
+    {
+        "DZ": 2
+    },
+    {
+        "BN": 3
+    },
+    {
+        "BG": 3
+    },
+    {
+        "TV": 2
+    },
+    {
+        "DM": 1
+    },
+    {
+        "DJ": 1
+    },
+    {
+        "KZ": 2
+    },
+    {
+        "SZ": 2
+    },
+    {
+        "AZ": 1
+    },
+    {
+        "RO": 10
+    },
+    {
+        "IR": 5
+    },
+    {
+        "RS": 5
+    },
+    {
+        "BS": 1
+    },
+    {
+        "AM": 6
+    },
+    {
+        "CG": 3
+    },
+    {
+        "GU": 3
+    },
+    {
+        "HU": 3
+    },
+    {
+        "JM": 2
+    },
+    {
+        "AL": 5
+    },
+    {
+        "LU": 8
+    },
+    {
+        "HN": 1
+    },
+    {
+        "MV": 2
+    },
+    {
+        "MO": 2
+    },
+    {
+        "ME": 1
+    },
+    {
+        "BY": 1
+    },
+    {
+        "SK": 1
+    },
+    {
+        "TK": 2
+    },
+    {
+        "TJ": 1
+    },
+    {
+        "MH": 1
+    },
+    {
+        "BA": 1
+    },
+    {
+        "IS": 1
+    },
+    {
+        "GE": 2
+    },
+    {
+        "NR": 1
+    },
+    {
+        "AO": 5
+    },
+    {
+        "(Virtual)": 73
+    },
+    {
+        "ZZ": 3
+    },
+    {
+        "SO": 1
+    },
+    {
+        "UZ": 2
+    },
+    {
+        "AF": 1
+    },
+    {
+        "KG": 1
+    }
+]
+
 $.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/data/workshops.geojson', function(data){
 	eventDataJSON = data
 })
@@ -341,6 +852,8 @@ if (!L.Browser.mobile) {
 
 
 map.on('load', () => {
+
+
 	// add geojson data for events
 	map.addSource('nsrcInfo', {
 		type: 'geojson',
@@ -450,26 +963,10 @@ map.on('load', () => {
 				}
 				countryCountList.push(dict)
 			}
-
 			// this creates [{US:1}, {CA:1}]
 			// dict = {
 			// 	[countryCode]: 1
 			// }
-
-			// dict[countryCode] = (dict[countryCode] || 1) + 1;
-
-			// dict[countryCode] = (dict[countryCode]+1 || 1)
-
-			// console.log(dict)
-			// console.log(countryCountList.some(obj => 'skjdf' in obj))
-
-			// if (!(countryCountList.includes(dict))){
-			// 	console.log('NOT IN dict', dict)
-			// }
-
-			// console.log("adding", dict, "to cCL")
-			// countryCountList.push(dict)
-
 
 		} // end for loop
 
@@ -488,17 +985,109 @@ map.on('load', () => {
 
 	}) // End getJSON function
 
-	// on hover of event circle, display the event's info in the eventPane
+	// on hover of event circle, display the event's info in the eventPane and set mouse pointer
 	map.on('mouseover', 'nsrc-info', (dataPoint) => {
 		// console.log('dataPoint', dataPoint.features[0])
 		activityDetails(dataPoint.features[0])        
 		map.getCanvas().style.cursor = 'pointer';
 	})
-
 	map.on('mouseleave', 'nsrc-info', () => {
 		map.getCanvas().style.cursor = 'default'
 	})
 
+	// trials of country filter cholorapleth
+	map.addSource('countries', {
+		type: 'vector',
+		url: 'mapbox://mapbox.country-boundaries-v1'
+	})
+
+	// notes: 
+	// iso_3166_1 is a field in country-boundaries-v1 that represents the 2 character ISO code for a country (US, CA, ZA, etc)
+	// countryCountList is set up as [{US:239}, {CA:120}, {ZA:74}, etc]
+
+
+	// trying seperate fill color expression
+	// this makes the US purple, everything else white.
+	// const fillExpression = ['match', ['get', 'iso_3166_1'], "US", "rgb(122, 34, 200)", "rgb(255,255, 255)"]
+
+	// const fillExpression = ['interpolate', ["linear"], ["get", "iso_3166_1", countryTest],  1, "lightgreen", 239, "darkgreen", "black"]
+
+
+	map.addLayer({
+		id: 'conutry-view',
+		type: 'fill',
+		source: 'countries',
+		'source-layer': 'country_boundaries',
+		'paint': {
+			'fill-color':  //'red' makes all countries red
+			// trial 1
+			// [
+			// 	'interpolate',
+			// 	['linear'],
+			// 	["get", "iso_3166_1"],
+			// 	// // ['get', ['number', countryTest]], 
+			// 	// // ['literal', countryTest.flatMap(obj => Object.values(obj))], 
+			// 	// 1, 'white',
+			// 	// 239, 'green',
+			// 	1, 'lightgreen',
+			// 	239, 'darkgreen',
+			// ]
+
+			// trial 2
+			[
+				'interpolate',
+				['linear'],
+				['get', 'iso_3166_1', countryTest.keys()],
+				1, "lightgreen", 
+				239, "darkgreen", 
+				// "black"
+			]
+
+		}
+	})
+
+	// loop throughts values
+	// for(var t in countryTest){
+	// 	var object = countryTest[t]
+	// 	for(var key in object){
+	// 		console.log(object[key])
+	// 	}
+	// }
+
+
+	// BELOW CODE: will map out countries and thier event value to green rgb layer.
+	// const matchExpression = ['match', ['get', 'iso_3166_1']];
+
+	// for (const row of countryTest){
+	// 	// console.log(row)
+	// 	for(const key in row){
+	// 		// console.log(row[key])
+	// 		// console.log(key)
+	// 		const testColor = row[key];
+	// 		const rgbColor = `rgb(${testColor}, 0,${testColor})` 
+	// 		matchExpression.push(key, rgbColor)
+	// 	}
+	// }
+	// matchExpression.push('rgb(255, 255, 255)')
+	// const WORLDVIEW = 'US'
+	// const worldview_filter = [ "all", [ "==", ["get", "disputed"], "false" ], [ "any", [ "==", "all", ["get", "worldview"] ], [ "in", WORLDVIEW, ["get", "worldview"] ] ] ];
+
+	// map.addLayer(
+	// 	{
+	// 	'id': 'countries-join',
+	// 	'type': 'fill',
+	// 	'source': 'countries',
+	// 	'source-layer': 'country_boundaries',
+	// 	'paint': {
+	// 		'fill-color': matchExpression
+	// 	},
+	// 	'filter': worldview_filter
+	// 	},
+	// 	'admin-1-boundary-bg'
+	// );
+
+
+	// console.log('end map.load, matchExpression =', matchExpression)
 })  // End map.on load
 
 
@@ -765,15 +1354,15 @@ $('#showRegions').change(function(){
 });
 
 function showRegionsF() {
-	// if (document.getElementById('showRegions').checked == true) 
-	// {
-	//   console.log("show regions")
-	//   map.setLayoutProperty('Region fills', 'visibility', 'visible')
-	// } 
-	// else {
-	//   console.log("hide")
-	//   map.setLayoutProperty('Region fills', 'visibility', 'none')
-	// }
+	if (document.getElementById('showRegions').checked == true) 
+	{
+	  console.log("show regions")
+	  map.setLayoutProperty('Region fills', 'visibility', 'visible')
+	} 
+	else {
+	  console.log("hide")
+	  map.setLayoutProperty('Region fills', 'visibility', 'none')
+	}
 }
 
 // function showCountry() {
@@ -1143,37 +1732,15 @@ function runRegionQuery(search = null) {
 	regionEventCount.setQuery(sqlRegionEventCount);
 }
 
-var endDateInput = document.getElementById("enddatetimepicker")
-var specifiedInput = document.getElementById('specified')
-var allInput = document.getElementById("allTime")
-var pastInput = document.getElementById("past")
-var futureInput = document.getElementById("future")
 
+// language selection boxes
+var englishBox = document.getElementById("English")
+var spanishBox = document.getElementById("Spanish")
+var frenchBox = document.getElementById("French")
+var chineseBox = document.getElementById("Chinese")
+var otherBox = document.getElementById("Other")
 
 var today = new Date()
-
-// endDateInput.addEventListener("keypress", function(event) {
-// 	if(event.key === "Enter"){
-// 		console.log("enter pressed")
-// 		runLayerQuery()
-// 	}
-// })
-
-// endDateInput.addEventListener("keypress", function(event) {
-// 	if(event.key === "Enter"){
-// 		console.log("enter pressed")
-// 		if(endDateInput.value.length > 10){
-// 			// to make sure there's input
-// 			runLayerQuery()
-// 		}
-// 		// runLayerQuery()
-// 	}
-// })
-
-// eventStartDate = feature.properties.date_begin
-// startDate = new Date(eventStartDate).getTime()
-// fromDate = new Date(calStartDate).getTime()
-// toDate = new Date(calEndDate).getTime()
 
 // function to check if feature property is within the timeline bounds
 function checkDate(fromDate, currentDate, toDate){
@@ -1183,7 +1750,6 @@ function checkDate(fromDate, currentDate, toDate){
 	// console.log("vars =", fromDate, '<=', currentDate, '<=', toDate)
 	return (fromDate <= currentDate && currentDate <= toDate)
 }
-
 
 function runLayerQuery(search = null) {
 	$('#keyword').val(''); //replace string in search box
@@ -1215,7 +1781,7 @@ function runLayerQuery(search = null) {
 		// if Other box is checked, include those in filter
 		otherBox = document.getElementById('Other')
 		if(otherBox.checked && languageSelectionList.length < 10){
-			// console.log('other box checked')
+		// console.log('other box checked')
 		// 	console.log(eventDataJSON.features)
 		// 	otherLanguageFilter = ["in", "language1"].concat(otherLanguages)
 		// 	activityFilter.push(otherLanguageFilter)
@@ -1248,9 +1814,12 @@ function runLayerQuery(search = null) {
 
 	// for getting activity count number
 	let filteredFeatures = eventDataJSON.features.filter(function (feature) {
-		
 		eventStartDate = feature.properties.date_begin
 
+		// if NO language box is checked
+		if(englishBox.checked == false && spanishBox.checked == false && frenchBox.checked == false && chineseBox.checked == false && otherBox.checked == false){
+			return 0
+		}
 		// should only trigger on load
 		if(regionSelectionList.length == 0 && languageSelectionList.length == 0){
 			if(calEndDate == null){
@@ -1260,7 +1829,7 @@ function runLayerQuery(search = null) {
 				return checkDate(calStartDate, eventStartDate, calEndDate)
 			}
 		}
-	
+		// if no regions are selected (filter on langs and date)
 		if (regionSelectionList.length == 0){
 			console.log('no regions')
 			if(calEndDate == null){
@@ -1268,7 +1837,7 @@ function runLayerQuery(search = null) {
 			}
 			return languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, calEndDate)
 		}
-
+		// if no languages are selected (only triggers with region interactivity while the page is loaded and lang list len = 0)
 		if (languageSelectionList.length == 0){
 			console.log("no langs")
 			if(calEndDate == null){
@@ -1278,7 +1847,7 @@ function runLayerQuery(search = null) {
 				return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, calEndDate)
 			}
 		}
-	
+		// main conditional where both the lang list and regions are interacted with.
 		else{
 			// console.log("ELSE DO ALL")
 			// console.log(regionSelectionList.includes(feature.properties.region))
@@ -1290,17 +1859,12 @@ function runLayerQuery(search = null) {
 				console.log("ELSE with calEndDate")
 				return regionSelectionList.includes(feature.properties.region) && languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, calEndDate)
 			}
-		}
-    
-		// original return that gives the correct visible activity number when an activity AND region are selected
-		// return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region); // example of single value by variable format
-  
-	  });
+		}  
+	  }); // End of filtered features call
   
 	  console.log("set count to",Math.floor(filteredFeatures.length))
 	  $("#activity-count-result").text(Math.floor(filteredFeatures.length));
 	    
-
 }; // end runLayerQuery()
 
 
@@ -1499,8 +2063,6 @@ function parseExtent(extent) {
 // initial aggregation value
 var agType = "city"    
 
-console.log('before start day picker')
-
 /// working with Pikaday date picker    https://github.com/Pikaday/Pikaday
 var aStartDate;
 var start_timepicker = new Pikaday({
@@ -1514,7 +2076,7 @@ var start_timepicker = new Pikaday({
 	// minDate: new Date('1980, 01, 01'),
 
 	// earliest date in data
-	minDate: new Date('1985, 06, 18'),
+	minDate: new Date('1995, 06, 18'),
 
 	maxDate: moment().add(10,'years').toDate(),
 	yearRange: [1980, 2100],
@@ -1543,12 +2105,9 @@ var start_timepicker = new Pikaday({
 		document.forms["date_switch"]["specified"].checked=true;
 	}
 });
-console.log('immediate after')
 
 // start_timepicker.setDate(moment().toDate()) // force it to today set as page loads
 //start_timepicker.setDate(Date('2000, 01, 01')) // force it to Jan 1 2000 as page loads
-
-console.log("end of start_picker initialization")
 
 var aEndDate;
 var end_timepicker = new Pikaday({
