@@ -13,10 +13,6 @@
    integrity="sha512-nMMmRyTVoLYqjP9hrbed9S+FzjZHW5gY1TWCHA5ckwXZBadntCNs8kEqAWdrb9O7rxbCaA4lKTIWjDXZxflOcA=="
    crossorigin=""></script>
 
-  <!-- Include cartodb.js Library -->
-<!--   <script src="src/carto.js"></script>   preivously using  4.0.0-alpha.28 works  -->
-    <script src="https://libs.cartocdn.com/carto.js/v4.1.1/carto.js"></script>
-
   <!-- Include mapbox libraries -->
   <link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet">
   <script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
@@ -164,45 +160,6 @@
 		</nav><!-- End sidebar -->
 	</div><!-- End container-fluid-->
 
-  <script type="sql/html" id="sql_template1">
-    WITH 
-     data as (
-       SELECT 
-        cartodb_id, 
-        ST_SnapToGrid(the_geom,.5) as the_geom
-       FROM nsrc_activities
-  </script>
-  <!-- <script type="sql/html" id="sql_template2">
-      ),
-      m AS (
-        SELECT array_agg(cartodb_id) id_list, the_geom, ST_Y(the_geom) y
-        FROM data 
-        GROUP BY the_geom
-        ORDER BY y DESC
-      ),
-      f AS (
-        SELECT generate_series(1, array_length(id_list,1)) p, unnest(id_list) cartodb_id, the_geom 
-        FROM m
-      )
-    SELECT    
-      ST_Transform(ST_Translate(
-          f.the_geom,
-          0,
-          f.p*.3
-        ),54030) the_geom_webmercator, 
-        f.cartodb_id,
-      n.activity,
-      n.region,
-      n.country,
-      n.city,
-      n.activity_group,
-      n.start_date,
-      n.end_date,
-      n.start_date_string,
-      n.end_date_string
-    FROM f, nsrc_activities n
-    WHERE f.cartodb_id = n.cartodb_id 
-  </script> -->
   <script>
 
     var activityDataJSON;
@@ -304,7 +261,6 @@ var takeScreenShot = function(fileType) {
     //region colors used for map labels (darker shades) 
     var regionLabelColors = ['#C3ACBA', '#f8c398', '#f0a491', '#edce83', '#edce83', '#a09c57', '#8AC9C1', '#a09c57', 'transparent']
     
-    
     // Regions colors for HighChart
     var regionsColors = ['#C3ACBA', '#b3ae81', '#8AC9C1', '#EFD492', '#F9CCA8', '#F4BDAF', '#68855C', '#B5CB9E', '#A06177']
 
@@ -320,16 +276,10 @@ var takeScreenShot = function(fileType) {
     // Highcharts code
     var typeSelectionList = [];
     var regionSelectionList = [];
-    //var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,start_date,end_date,region,activity_type,country,city,type,activity_group,start_date_string,end_date_string,year FROM nsrc_activities_12_04_2018';
 
     var sqlActivities1 = $('#sql_template1').html();
     var sqlActivities2 = $('#sql_template2').html();
     var sqlActivities = sqlActivities1 + sqlActivities2;
-
-
-    var activityDataset = new carto.source.SQL(sqlActivities);
-    var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
-    //var activitiesHighlight = new carto.source.SQL(sqlActivities);
       
      //** BOUNDS **// 
      // bounds example: https://bl.ocks.org/ivanmalagon/4c6607df493cca652624e094568593ec  from https://gis.stackexchange.com/questions/274352/fitting-bounds-with-carto-js
@@ -800,7 +750,7 @@ var takeScreenShot = function(fileType) {
       // refreshNumberOfActivitiesWidget(workshopCount+infrastructureCount+technicalCount+presentationCount)
     })
 
-});
+}); // END map.load()
 
     
     // map initialization, set limits if NOT on mobile
@@ -813,28 +763,6 @@ var takeScreenShot = function(fileType) {
         map.setMinZoom(1);
         map.setMaxZoom(8);
     }
-
-    var regionsDatasetForWidget = new carto.source.SQL(sqlActivities);
-    var regionsDataview = new carto.dataview.Category(regionsDatasetForWidget, 'region', {
-      limit: 100
-    });
-
-    var numberOfRegions = new carto.dataview.Formula(activityDataset, 'region', {
-      operation: carto.operation.COUNT
-    });
- // carto
-    // regionsDataview.on('dataChanged', function(newData) {
-    //   //console.log("here 7");
-    //   var regionsVar = newData.categories.map(function(category) {
-    //     return [category.name, category.value];
-    //   }).sort(function(a, b) {
-    //     return b[1] - a[1]
-    //   });
-    //   refreshRegionsWidget(regionsVar);
-    //   //console.log("here 6");
-    // });
-
-
 
     function refreshRegionsWidget(regionsVar) {
       regionsChart.series[0].setData(regionsVar, true);
@@ -868,7 +796,7 @@ var takeScreenShot = function(fileType) {
       //console.log("resetting");
       //$('#keyword').val(''); //replace string in search box
       slider.noUiSlider.set([1990, sliderMaxYear]); // reset the slider values
-      calStartDate = null;
+      calStartDate = 1990; // Changed from null to 1990 for the reset button --> check in for issues
       calEndDate = null;
       runLayerQuery(); // run the layer query (no time involved)
     }; 
@@ -906,176 +834,12 @@ var takeScreenShot = function(fileType) {
       resetLayerQueryR();
       resetLayerQueryA();
       runLayerQuery(); // run the layer query
-
     }; 
-
-    // map.addSource('blankRegions',{
-    //   'url': 'mapbox://styles/dlegg48/clr6q5cv900kc01r815zl7kqa'
-    // })
-
-
-    function showRegionsF() {
-            if (document.getElementById('showRegions').checked == true) 
-            {
-              console.log("show regions")
-              map.setLayoutProperty('Region fills', 'visibility', 'visible')
-            } else {
-              console.log("hide")
-              // to view map style layers
-              // var layers = map.getStyle().layers;
-              // console.log('layers =', layers)
-              map.setLayoutProperty('Region fills', 'visibility', 'none')
-            }
-     }
-      
-
-    var activityStyle;
-      
-    if (L.Browser.mobile){ // circle sizes on mobile
-        activityStyle = new  carto.style.CartoCSS(`
-        #layer {
-          marker-width: 5;
-          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Presentation or Tutorial","Technical conference"), "=");
-          marker-fill-opacity: 1;
-          marker-allow-overlap: true;
-          marker-line-width: 0.5;
-          marker-line-color: #FFFFFF;
-          marker-line-opacity: 0.5;
-          [zoom > 2] {
-            marker-width: 8;
-          }
-          [zoom > 3] {
-            marker-width: 12;
-          }
-          [zoom > 5] {
-            marker-width: 20;
-          }
-        }
-      `);
-        
-    } else { // circle sizes on desktop
-      activityStyle = new  carto.style.CartoCSS(`
-        #layer {
-          marker-width: 9;
-          marker-fill: ramp([activity_group], (`+activityColors+`), ("Workshop", "Assist with infrastructure", "Presentation or Tutorial","Technical conference"), "=");
-          marker-fill-opacity: 1;
-          marker-allow-overlap: true;
-          marker-line-width: 0.5;
-          marker-line-color: #FFFFFF;
-          marker-line-opacity: 0.5;
-          [zoom > 3] {
-            marker-width: 15;
-          }
-          [zoom > 6] {
-            marker-width: 20;
-          }
-        }
-      `);
-    }
-      
-
-     
-
-    var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
-          featureClickColumns: ['activity','activity_group', 'start_date', 'end_date','start_date_string','end_date_string', 'city', 'country'],
-          featureOverColumns: ['activity','activity_group','start_date', 'end_date','start_date_string','end_date_string', 'city', 'country']
-    });
-      
-   
 
     var popup = L.popup({closeButon: false});
     //open popup - note featureover is a carto.js function, not a leaflet function.
+            
     
-    function activityDetails(featureEvent) {
-//       //check if the feature has changed, if so, update
-//       if (highlightID != featureEvent.data.cartodb_id ){
-//               highlightID = featureEvent.data.cartodb_id;
-//               console.log("new highlight query for ID " + highlightID )
-//               newHighlightSQL =  sqlActivities + ' AND n.cartodb_id = ' + highlightID;
-//               activitiesHighlight.setQuery(newHighlightSQL);
-//       }
-        
-      // popup 
-      popup.setLatLng(featureEvent.latLng);
-      var thisColor= getActivityColor[featureEvent.data.activity_group];
-//      var this_start_date= featureEvent.data.start_date;
-      
-//      console.log(this_start_date.toLocaleDateString("en-US"))
-      
-
-      //date formatting conditional on if start and end dates are the same
-      if (featureEvent.data.start_date_string == featureEvent.data.end_date_string){
-        popup.setContent("<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<h5>"+ featureEvent.data.start_date_string + " <br>"+ featureEvent.data.city+", " + featureEvent.data.country+"</h5>");
-        popup.openOn(map);
-      } else {
-        popup.setContent("<h4 style='color:"+thisColor+";'>" + featureEvent.data.activity_group + "</h4>" + "<h5>" + featureEvent.data.activity + "</h5>" + "<h5>"+ featureEvent.data.start_date_string + " to " + featureEvent.data.end_date_string + "<br>" + featureEvent.data.city+", " + featureEvent.data.country+"</h5>");
-        popup.openOn(map);
-      }        
-        
-    } 
-      
-    activityLayer.on('featureOver', function(featureEvent) {
-        activityDetails(featureEvent);
-    });
-
-    // close popup. Note, using this method, you can't roll over the popup because it closes
-    activityLayer.on('featureOut', function(featureEvent) {
-      //$("#sidebar").css( "opacity", 1);
-      if (popup && map) {
-        map.closePopup(popup);
-      }
-//       highlightID =  '-99'
-//       activitiesHighlight.setQuery(sqlActivities + ' AND n.cartodb_id =' + highlightID); // set so none match
-    });
-      
-    activityLayer.on('featureClicked', function(featureEvent) {
-        activityDetails(featureEvent);
-    });
-
-
-    var activityTypesDataview = new carto.dataview.Category(activitiesDatasetForWidget, 'activity_group', {
-       limit: 100
-    });
-
-    // var numberOfActivities = new carto.dataview.Formula(activityDataset, 'activity_group', {
-    //   operation: carto.operation.COUNT
-    // });
-
-    var maxYearOfActivities = new carto.dataview.Formula(activityDataset, 'end_date_string', {
-      operation: carto.operation.COUNT
-    });
-
-
-      
-    // Activity listeners  // 
-    activityTypesDataview.on('dataChanged', function(newData) {
-      
-      var activityTypes = newData.categories.map(function(category) {
-        return [category.name, category.value];
-      }).sort(function(a, b) {
-        return b[1] - a[1]
-      });
-      //console.log(activityTypes);
-      refreshActivityTypesWidget(activityTypes);
-    });
-
-    // numberOfActivities.on('dataChanged', function(newData) {
-    //   console.log("newdata")
-      
-    //   refreshNumberOfActivitiesWidget(newData.result);
-    // });
-      
-
-    maxYearOfActivities.on('dataChanged', function(newData) {
-      console.log("here")
-      refreshMaxYearActivitiesWidget(newData.result);
-    });
-  
-    // End Activity listeners //  
-      
-      
-    // Widget functions   
-
   //  function refreshNumberOfActivitiesWidget(numActivities) {
   //     //var widget = document.querySelector('#numActivityWidget');
   //     console.log("rfAct math.floor =", Math.floor(numActivities))
@@ -1089,16 +853,21 @@ var takeScreenShot = function(fileType) {
 	      console.log(x);
 	    };
 
-
     function refreshActivityTypesWidget(activityTypes) {
       //console.log(activityTypes);
       activityTypesChart.series[0].setData(activityTypes, true);
      
     };
 
+    function checkDate(fromDate, currentDate, toDate){
+      fromDate = new Date(fromDate).getTime()
+      toDate = new Date(toDate).getTime()
+      currentDate = new Date(currentDate).getTime()
+      // console.log("vars =", fromDate, '<=', currentDate, '<=', toDate)
+      return (fromDate <= currentDate && currentDate <= toDate)
+    }
 
   function runLayerQuery(search=null) {
-
     // NOTE: concatenations below produce arrays that are structured something like this: 
     // activityFilter=[
     //   "all",
@@ -1127,14 +896,12 @@ var takeScreenShot = function(fileType) {
       activityFilter.push(typeFilter)
       // console.log(typeFilter)
     }
-
     // add activity region to filter condition
     if (regionSelectionList.length > 0) {
       regionFilter = ["in", 'region'].concat(regionSelectionList),
       activityFilter.push(regionFilter)
       // console.log(regionFilter)
     }
-
     // add activity start date to filter condition
     if (calStartDate != null){
       // console.log(calStartDate)
@@ -1142,149 +909,69 @@ var takeScreenShot = function(fileType) {
       console.log(timeFilter)
       activityFilter.push(timeFilter)
     }
-
     // activity end date to filer condition
     if (calEndDate != null){
       endFilter = ["<", "end_date"].concat(calEndDate +"-12-31")
       // console.log(endFilter)
       activityFilter.push(endFilter)
     }
-
-    // END BUILD MAPBOX FILTER //
+    // END OF MAPBOX FILTER //
 
     console.log("activity filter",activityFilter)
     map.setFilter('nsrc-info',activityFilter)
   
     // BUILD geoJSON filter to get count
-
     let filteredFeatures = activityDataJSON.features.filter(function (feature) {
-      // return feature.properties.activity_group == "Technical conference"; // example of single value format
-      // console.log(typeSelectionList.length)
-      // console.log(regionSelectionList.length)
-      // console.log("actJSON =", activityDataJSON.features.length)
-      // return feature.properties.activity_group == typeSelectionList[0]; // example of single value by variable  format
-      // return typeSelectionList.includes(feature.properties.activity_group) ; // example of single value by variable format
-      
-      // CONCEPT: if there are no activity types selected, return region number. If no regions selected, return activity number. Else return both the activity and region filter. Works on selection(s) within activites or regions, but not both like the below return statement after these conditions
-      // activity NOT selected, region SELECTED
-      // if( !(typeSelectionList.includes(feature.properties.activity_group)) ){
-      //   console.log("No activity selected")
-      //   return regionSelectionList.includes(feature.properties.region)
-      // }
-      // // region NOT selected, activity SELECTED
-      // else if (!(regionSelectionList.includes(feature.properties.region))){
-      //   return typeSelectionList.includes(feature.properties.activity_group)
-      // }
-      // // BOTH activity and region are selected
-      // else{
-      //   console.log("both selected")
-      //   return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region); // example of single value by variable format
-      // }
-
-      // for resetting charts
+      // console.log(feature.properties.start_date)
+      eventStart = feature.properties.start_date
+      // for resetting charts -> should only be on load and reset button click
       if (typeSelectionList.length == 0 && regionSelectionList.length == 0){
-        console.log('reset')
-        return activityDataJSON.features.length
+        // console.log('reset')
+        // console.log('json len=', activityDataJSON.features.length, 'checkdate =', calStartDate.toString(), eventStart, calEndDate+'-12-31')
+        if(calEndDate == null){
+          return activityDataJSON.features.length && checkDate(calStartDate.toString(), eventStart, '2100-12-31')
+        }
+        return activityDataJSON.features.length && checkDate(calStartDate.toString(), eventStart, calEndDate+'-12-31')
       }
-
-      // NEW CONCEPT
+      // if only regions are selected
       if (typeSelectionList.length == 0){
-        console.log("no types")
-        return regionSelectionList.includes(feature.properties.region)
+        // console.log("no types")
+        if(calEndDate == null){
+          return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate.toString(), eventStart, '2100-12-31')
+        }
+        return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate.toString(), eventStart, calEndDate+'-12-31')
       }
-
+      // if only types are selected
       else if (regionSelectionList.length == 0){
-        console.log('no regions')
-        return typeSelectionList.includes(feature.properties.activity_group)
-      }
+        // console.log('no regions')
+        if(calEndDate == null){
+          return typeSelectionList.includes(feature.properties.activity_group) && checkDate(calStartDate.toString(), eventStart, '2100-12-31')
 
+        }
+        return typeSelectionList.includes(feature.properties.activity_group) && checkDate(calStartDate.toString(), eventStart, calEndDate+'-12-31')
+      }
+      // both type(s) and region(s) selected
       else{
         console.log("BOTH")
-        return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region); // example of single value by variable format
+        if(calEndDate == null){
+          return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate.toString(), eventStart, '2100-12-31');
+        }
+        return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate.toString(), eventStart, calEndDate+'-12-31'); // example of single value by variable format
       }
+    }); // END OF filteredFeatures.filter call
 
-      // original return that gives the correct visible activity number when an activity AND region are selected
-      // return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region); // example of single value by variable format
-
-    });
-
+    console.log("filtered features count=",filteredFeatures.length)
     $("#activity-count-result").text(Math.floor(filteredFeatures.length));
-
-    // console.log (filteredFeatures.length)
-
-
-
-    // console.log('changing timeline! before refresh')
-    // console.log(map.queryRenderedFeatures({layers: ['nsrc-info']}).length)
-    // var viewableActivities = map.queryRenderedFeatures({layers: ['nsrc-info']}).length
-    // refreshNumberOfActivitiesWidget(viewableActivities)
-    // console.log('after refresh')
-
-      $('#keyword').val(''); //replace string in search box
+    $('#keyword').val(''); //replace string in search box
       
-      // // build the various SQL statements joined by "AND"s
-      // if (regionSelectionList.length == 0 && typeSelectionList.length == 0){
-      //   var sql =  sqlActivities1;
-      // } else { 
-      // var sql =  sqlActivities1 + ' WHERE ';
-      //   if (regionSelectionList.length > 0 && typeSelectionList.length == 0){
-      //       sql = sql + buildRegionQuery();
-      //       sql = sql; 
-      //   } else if (regionSelectionList.length == 0 && typeSelectionList.length > 0){
-      //       sql = sql + buildTypeQuery();
-      //       sql = sql; 
-      //   } else if (regionSelectionList.length > 0 && typeSelectionList.length > 0){
-      //       sql = sql + buildRegionQuery()+  " AND " + buildTypeQuery();
-      //   }
-      // }
-
-      // // if there are start and end dates to date into account:
-      // if (calStartDate != null || calEndDate != null){
-      //     if (regionSelectionList.length == 0 && typeSelectionList.length == 0){
-      //       sql = sql + " WHERE " + buildTimeQuery();// If there are only date filters add a WHERE
-      //     } else {
-      //       sql = sql + " AND " + buildTimeQuery(); // if there region or type filters, add an AND
-      //     }
-      // }
-
-      // if (search != null) {
-      //   keyword = search;
-      //   if ((calStartDate == null || calEndDate == null) && (regionSelectionList.length == 0 && typeSelectionList.length == 0)){
-      //       var sql_tmpl = sql + " WHERE to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city)";
-      //   } else {
-      //       var sql_tmpl = sql + " AND to_tsvector('english', activity) || to_tsvector('english', country) || to_tsvector('english', city)";
-      //   }
-        // THIS IS POSTGRESQL THE @@ PART 
-        // sql_tmpl  += " @@ plainto_tsquery('english', '{{keyword}}')"; 
-        // sql_tmpl  += " ORDER BY Random() LIMIT 10000";
-
-        // var keyword_clean = keyword.replace(/[;:\"!@#$%^&\*\(\)\[\]\{\}\?\+\/\\=]/g, "");
-        // var keyword_clean_sql = keyword_clean.replace(/\'/g, "''")
-        // var keyword_sql = sql_tmpl.replace("{{keyword}}", keyword_clean_sql); //replaces in search string
-        // document.getElementById('keyword').value = keyword_clean; //replace string in search box
-        // sql = keyword_sql
-        //console.log(sql)
-        //var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_12_04_2018 ";
-      //    var queryStart = "SELECT ST_Extent(the_geom) FROM nsrc_activities ";
-
-      //    var queryEnd = sql.substring(sql.indexOf("WHERE"));  // cut everything up to where from the query
-         
-      //    var queryExtent = ") SELECT ST_Extent(the_geom) FROM x"
-      //    var query = queryStart + queryEnd //+ queryExtent;
-
-      // }
-
-      // console.log(sql);
-      // activityDataset.setQuery(sql+sqlActivities2);
-    };
+  }; // END OF RunLayerQuery()
 
     
-
-    var calStartDate = null;
+    // hard coded start date for checkDate function 
+    var calStartDate = 1990;
     var calEndDate = null;
 
     // TIME handlers //
-
     function buildTimeQuery(){
         var sql="";
         if (calStartDate != null && calEndDate != null){
@@ -1301,7 +988,6 @@ var takeScreenShot = function(fileType) {
         }
         // run the query
         return sql;
-
     };
 
     var slider = document.getElementById('slider');
@@ -1351,14 +1037,20 @@ var takeScreenShot = function(fileType) {
         runLayerQuery(keyword);
     };
 
-      
-    //  Second client that doesn't refresh, just for base layers
-    // Add all the layers to the client in the desired order
-   // client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer]); // CARTO RELATED
-  
-      
-//    showCities(); // check if cities should be visible or not
-    showRegionsF(); // check if regions should be visible or not
+        
+   function showRegionsF() {
+            if (document.getElementById('showRegions').checked == true) 
+            {
+              console.log("show regions")
+              map.setLayoutProperty('Region fills', 'visibility', 'visible')
+            } else {
+              console.log("hide")
+              // to view map style layers
+              // var layers = map.getStyle().layers;
+              // console.log('layers =', layers)
+              map.setLayoutProperty('Region fills', 'visibility', 'none')
+            }
+     }
 
 // text search box
     var input= document.getElementById("keyword");

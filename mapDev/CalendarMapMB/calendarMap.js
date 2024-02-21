@@ -134,13 +134,9 @@ var languageSelectionList = []; // empty list, so all events (no clause) by defa
 var regionSelectionList = []; // empty list, so all events (no clause) by default
 var calStartDate, calEndDate = null; // empty dates by default
 var eventType = "all"; // all events (no clause) by default
-//var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, nsrc_activ,activity,date_begin,date_end,region,activity_type,country,city,type,language,date_begin_string,date_end_string,year FROM nsrc_activities_12_04_2018';
 var sqlActivities1 = $('#sql_template1').html();
 var sqlActivities2 = $('#sql_template2').html();
 var sqlActivities = sqlActivities1 + sqlActivities2;
-var activityDataset = new carto.source.SQL(sqlActivities);
-var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
-//var activitiesHighlight = new carto.source.SQL(sqlActivities);
 //** BOUNDS **// 
 // bounds example: https://bl.ocks.org/ivanmalagon/4c6607df493cca652624e094568593ec  from https://gis.stackexchange.com/questions/274352/fitting-bounds-with-carto-js
 var apiKey = '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9'// MASTER //'qRRh6WDQk5Rz6gFvHNuckA'; // key for layers "nsrc_activities_calendar_events_1" and "workshops1600"
@@ -850,9 +846,6 @@ if (!L.Browser.mobile) {
 	map.setMaxZoom(8);
 }
 
-// var africaCount = 0, asiaCount = 0, naCount = 0, latinCount = 0, europeCount = 0, mideastCount = 0, globalCount = 0;
-// var emptyArray
-
 map.on('load', () => {
 	// add geojson data for events
 	map.addSource('nsrcInfo', {
@@ -1028,20 +1021,19 @@ map.on('load', () => {
 
 
 	// trying the region filter chloropleth
-	map.setPaintProperty('Region fills', 'fill-color', //'#5d3da8' // awesome purple shade
-		[ 
-			'interpolate',  ['linear'],
-			["get", "id"],
-			1, '#5d3da8',
-			2, "#F9CCA8",
-			3, "#efd492",
-			4, "#8ac9c1",
-			5, "#bbb794",
-			6, "#f2b1a0",
-			// '#FFFFFF'
-		]
-
-	)
+	// map.setPaintProperty('Region fills', 'fill-color', //'#5d3da8' // awesome purple shade
+	// 	[ 
+	// 		'interpolate',  ['linear'],
+	// 		["get", "id"],
+	// 		1, '#5d3da8',
+	// 		2, "#F9CCA8",
+	// 		3, "#efd492",
+	// 		4, "#8ac9c1",
+	// 		5, "#bbb794",
+	// 		6, "#f2b1a0",
+	// 		// '#FFFFFF'
+	// 	]
+	// )
 
 
 
@@ -1096,19 +1088,18 @@ map.on('load', () => {
 			// 	// "black"
 			// ]
 
-					// trial 3
-					[
-						'interpolate',
-						['linear'],
-						["get", "color_group"],
-						// // ['get', ['number', countryTest]], 
-						// // ['literal', countryTest.flatMap(obj => Object.values(obj))], 
-						1, 'white',
-						// 239, 'green',
-						//1, 'lightgreen',
-						6, 'darkgreen',
-					]
-
+			// trial 3
+			[
+				'interpolate',
+				['linear'],
+				["get", "color_group"],
+				// // ['get', ['number', countryTest]], 
+				// // ['literal', countryTest.flatMap(obj => Object.values(obj))], 
+				1, 'white',
+				// 239, 'green',
+				//1, 'lightgreen',
+				6, 'darkgreen',
+			]
 		}
 	})
 
