@@ -850,10 +850,10 @@ if (!L.Browser.mobile) {
 	map.setMaxZoom(8);
 }
 
+// var africaCount = 0, asiaCount = 0, naCount = 0, latinCount = 0, europeCount = 0, mideastCount = 0, globalCount = 0;
+// var emptyArray
 
 map.on('load', () => {
-
-
 	// add geojson data for events
 	map.addSource('nsrcInfo', {
 		type: 'geojson',
@@ -995,6 +995,61 @@ map.on('load', () => {
 		map.getCanvas().style.cursor = 'default'
 	})
 
+	// CODE FROM MB STUDIO FOR REGION FILLS
+	// [
+	// 	"match",
+	// 	["get", "Cal_Region"],
+	// 	["Africa"],
+	// 	"#c3acba",
+	// 	["Europe"],
+	// 	"#F9CCA8",
+	// 	[
+	// 	  "Latin America/Caribbean islands"
+	// 	],
+	// 	"#efd492",
+	// 	["North America"],
+	// 	"#8ac9c1",
+	// 	["Asia/Australia/Pacific"],
+	// 	"#bbb794",
+	// 	["Middle East"],
+	// 	"#f2b1a0",
+	// 	"rgba(224, 224, 224, 0)"
+	//   ]
+
+ regionTest= [
+    {
+        "Africa": 239
+    },{
+        "Europe": 36
+    },{
+        "North America": 80
+    },
+  ]
+
+
+	// trying the region filter chloropleth
+	map.setPaintProperty('Region fills', 'fill-color', //'#5d3da8' // awesome purple shade
+		[ 
+			'interpolate',  ['linear'],
+			["get", "id"],
+			1, '#5d3da8',
+			2, "#F9CCA8",
+			3, "#efd492",
+			4, "#8ac9c1",
+			5, "#bbb794",
+			6, "#f2b1a0",
+			// '#FFFFFF'
+		]
+
+	)
+
+
+
+  // **  Working on region joins **
+
+  	// const lookupData = buildLookupData(lookupTable);
+
+
 	// trials of country filter cholorapleth
 	map.addSource('countries', {
 		type: 'vector',
@@ -1005,22 +1060,20 @@ map.on('load', () => {
 	// iso_3166_1 is a field in country-boundaries-v1 that represents the 2 character ISO code for a country (US, CA, ZA, etc)
 	// countryCountList is set up as [{US:239}, {CA:120}, {ZA:74}, etc]
 
-
 	// trying seperate fill color expression
 	// this makes the US purple, everything else white.
 	// const fillExpression = ['match', ['get', 'iso_3166_1'], "US", "rgb(122, 34, 200)", "rgb(255,255, 255)"]
 
 	// const fillExpression = ['interpolate', ["linear"], ["get", "iso_3166_1", countryTest],  1, "lightgreen", 239, "darkgreen", "black"]
 
-
 	map.addLayer({
-		id: 'conutry-view',
+		id: 'country-view',
 		type: 'fill',
 		source: 'countries',
 		'source-layer': 'country_boundaries',
 		'paint': {
 			'fill-color':  //'red' makes all countries red
-			// trial 1
+			// // trial 1
 			// [
 			// 	'interpolate',
 			// 	['linear'],
@@ -1033,27 +1086,33 @@ map.on('load', () => {
 			// 	239, 'darkgreen',
 			// ]
 
-			// trial 2
-			[
-				'interpolate',
-				['linear'],
-				['get', 'iso_3166_1', countryTest.keys()],
-				1, "lightgreen", 
-				239, "darkgreen", 
-				// "black"
-			]
+			// // trial 2
+			// [
+			// 	'interpolate',
+			// 	['linear'],
+			// 	['feature-state', 'value'],
+			// 	1, "lightgreen", 
+			// 	239, "darkgreen", 
+			// 	// "black"
+			// ]
+
+					// trial 3
+					[
+						'interpolate',
+						['linear'],
+						["get", "color_group"],
+						// // ['get', ['number', countryTest]], 
+						// // ['literal', countryTest.flatMap(obj => Object.values(obj))], 
+						1, 'white',
+						// 239, 'green',
+						//1, 'lightgreen',
+						6, 'darkgreen',
+					]
 
 		}
 	})
 
-	// loop throughts values
-	// for(var t in countryTest){
-	// 	var object = countryTest[t]
-	// 	for(var key in object){
-	// 		console.log(object[key])
-	// 	}
-	// }
-
+	
 
 	// BELOW CODE: will map out countries and thier event value to green rgb layer.
 	// const matchExpression = ['match', ['get', 'iso_3166_1']];
@@ -1088,6 +1147,7 @@ map.on('load', () => {
 
 
 	// console.log('end map.load, matchExpression =', matchExpression)
+
 })  // End map.on load
 
 
@@ -1114,8 +1174,6 @@ function activityDetails(featureEvent) {
 	// } 
 	$("#eventContact").text(data.contact_name)
 	$("#eventEmail").attr('href','mailto:'+data.contact_email)
-
-	
 	
 	$("#eventCountry").text(data.country.toUpperCase())
 	// $("#eventLink").text(data.url)
@@ -1126,7 +1184,6 @@ function activityDetails(featureEvent) {
 	} else {
 		$("#eventRegion").text(data.region + ",  " + data.region_secondary);
 	}
-
 
 	if (data.language2 == "") {
 			$("#eventLang").text(data.language1);
@@ -1148,7 +1205,7 @@ function activityDetails(featureEvent) {
 	// }
 }
 
-
+// -------------------------------------- Saving this leaflet code for reference -> port to mapbox? ------------------------------------------
 // var circle = L.circle([-20, 0], {
 // 	color: 'transparent',
 // 	fillColor: 'transparent',
@@ -1189,63 +1246,6 @@ function openInfo(){
 function hideInfo(){
 	document.getElementById("helpPanel").style.display = "none"
 }
-
-// custom zoom bar control that includes a Zoom Home function
-L.Control.zoomHome = L.Control.extend({
-	options: {
-		position: 'topright',
-		zoomInText: '<i class="fa fa-plus" style="line-height:1.65;"></i>',
-		zoomInTitle: 'Zoom in',
-		zoomOutText: '<i class="fa fa-minus" style="line-height:1.65;"></i>',
-		zoomOutTitle: 'Zoom out',
-		zoomHomeText: '<i class="fa fa-home" style="line-height:1.65;"></i>',
-		zoomHomeTitle: 'Zoom home'
-	},
-	onAdd: function(map) {
-		var controlName = 'gin-control-zoom',
-			container = L.DomUtil.create('div', controlName + ' leaflet-bar'),
-			options = this.options;
-		this._zoomInButton = this._createButton(options.zoomInText, options.zoomInTitle, controlName + '-in', container, this._zoomIn);
-		this._zoomHomeButton = this._createButton(options.zoomHomeText, options.zoomHomeTitle, controlName + '-home', container, this._zoomHome);
-		this._zoomOutButton = this._createButton(options.zoomOutText, options.zoomOutTitle, controlName + '-out', container, this._zoomOut);
-		this._updateDisabled();
-		map.on('zoomend zoomlevelschange', this._updateDisabled, this);
-		return container;
-	},
-	onRemove: function(map) {
-		map.off('zoomend zoomlevelschange', this._updateDisabled, this);
-	},
-	_zoomIn: function(e) {
-		this._map.zoomIn(e.shiftKey ? 3 : 1);
-	},
-	_zoomOut: function(e) {
-		this._map.zoomOut(e.shiftKey ? 3 : 1);
-	},
-	_zoomHome: function(e) {
-		map.setView([lat, lng], zoom);
-	},
-	_createButton: function(html, title, className, container, fn) {
-		var link = L.DomUtil.create('a', 'className', container);
-		link.innerHTML = html;
-		link.href = '#';
-		link.title = title;
-		L.DomEvent.on(link, 'mousedown dblclick', L.DomEvent.stopPropagation).on(link, 'click', L.DomEvent.stop).on(link, 'click', fn, this).on(link, 'click', this._refocusOnMap, this);
-		return link;
-	},
-	_updateDisabled: function() {
-		var map = this._map,
-			className = 'leaflet-disabled';
-		L.DomUtil.removeClass(this._zoomInButton, className);
-		L.DomUtil.removeClass(this._zoomOutButton, className);
-		if (map._zoom === map.getMinZoom()) {
-			L.DomUtil.addClass(this._zoomOutButton, className);
-		}
-		if (map._zoom === map.getMaxZoom()) {
-			L.DomUtil.addClass(this._zoomInButton, className);
-		}
-	}
-});
-
 
 function refreshRegionsWidget(regionsVar) {
 	regionsChart.series[0].setData(regionsVar, true);
@@ -1384,145 +1384,9 @@ function showRegionsF() {
 // 	}
 // }
 
-
-var activityStyle;
-//    var activityHighlightStyle = new  carto.style.CartoCSS(`
-//        #layer {
-//          marker-width: 9;
-//          marker-fill: ramp([language], (`+languagesColors+`), ("Workshop", "Assist with infrastructure", "Technical conference", "Presentation or Tutorial"), "=");
-//          marker-fill: transparent;
-//          marker-fill-opacity: 1;
-//          marker-allow-overlap: true;
-//          marker-line-width: 4;
-//          marker-line-color: #ffff00;
-//          [zoom > 3] {
-//            marker-width: 15;
-//          }
-//          [zoom > 6] {
-//            marker-width: 20;
-//          }
-//        }
-//      `);
-// var activityLayer = new carto.layer.Layer(activityDataset, activityStyle, {
-// 	/*featureClickColumns: ['title','language1','language2', 'language3', 'other_language', 'city', 'country','url','date_begin'], , 'date_end',*/
-// 	featureOverColumns: ['title','language1','language2', 'language3', 'other_language', 'location_label', 'country','url','date_begin','date_end','comment', 'date_label', 'contact_name','contact_email','region','region_secondary'] /*'city','date_begin', 'date_end',*/
-// });
-//    var highlightLayer = new carto.layer.Layer(activitiesHighlight, activityHighlightStyle);
-//    var leafletHighlightLayer;
-//    var highlightID =  '-99'
-//    activitiesHighlight.setQuery(sqlActivities + ' AND n.cartodb_id =' + highlightID); // initially none should match
-//    
 var popup = L.popup({
 	closeButon: false
 });
-
-//change the details in the panel
-// function activityDetails(featureEvent) {
-// 	document.getElementById("eventPane").style.display="block";
-// 	document.getElementById("hoverInstruction").style.display="none";
-	
-// 	var data = featureEvent.data
-// 	//popup.setLatLng(featureEvent.latLng);
-// 	//console.log(featureEvent.data)
-// 	var eventFlag = "https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif"
-// 	$("#eventFlag").attr('src', eventFlag);
-// 	$("#eventTitle").text(data.title);
-// 	//$("#eventLang").attr('color', getLanguageColor[featureEvent.data.language1]);	
-//     $("#eventLocationLabel").text(data.location_label)
-// 	$("#eventComment").text(data.comment)
-// 	var contactInfo = ''
-// 	// if(data.contact_name){
-// 	// 	contactInfo = data.contact_name
-// 	// 	if(data.contact_email)  contactInfo += ", " + "<a href='mailto:"+data.contact_email+"'>"+data.contact_email+"</a>"  
-			
-// 	// } 
-// 	$("#eventContact").text(data.contact_name)
-// 	$("#eventEmail").attr('href','mailto:'+data.contact_email)
-
-	
-	
-// 	$("#eventCountry").text(data.country.toUpperCase())
-// 	// $("#eventLink").text(data.url)
-// 	$("#eventLink").attr('href',data.url)
-
-// 	if (data.region_secondary == "") {
-// 			$("#eventRegion").text(data.region);
-// 	} else {
-// 		$("#eventRegion").text(data.region + ",  " + data.region_secondary);
-// 	}
-
-
-// 	if (data.language2 == "") {
-// 			$("#eventLang").text(data.language1);
-// 	} else if(data.language3=="") {
-// 		$("#eventLang").text(data.language1 + ",  " + data.language2);
-// 	} else {
-// 		$("#eventLang").text(data.language1 + ",  " + data.language2+ ",  " + data.language3);
-// 	} 
-// 	if (data.other_language != ""){
-// 		var langText = $("#eventLang").text()
-// 		$("#eventLang").text(langText + ",  " + other_language); 	
-// 	}
-// 	// if (data.date_begin == data.date_end) {
-// 	// 		$("#eventDates").text(data.date_begin.toString())
-// 	// } else {
-// 		$("#eventDates").text(data.date_label)
-// 			//data.month.toString()+ " " .toString() + " to " + data.date_end.toString());
-// 		//popup.openOn(map);
-// 	// }
-// }
-
-var currentFeatureID = '';
-// activityLayer.on('featureOver', function(featureEvent) {
-// 	thisFeatureID = featureEvent.data.cartodb_id;
-// 	// use IF to throttle featureOver calls
-// 	if (currentFeatureID != thisFeatureID){
-// 		activityDetails(featureEvent);
-// 		currentFeatureID = thisFeatureID;
-// 		// console.log("event featureOver"); // debugging
-// 	}
-
-// });
-// close popup. Note, using this method, you can't roll over the popup because it closes
-// activityLayer.on('featureOut', function(featureEvent) {
-// 	//$("#eventFlag").attr('src', "#");
-// 	//$("#sidebar").css( "opacity", 1);
-// 	// if (popup && map) {
-// 	// 	map.closePopup(popup);
-// 	// }
-// 	//       highlightID =  '-99'
-// 	//       activitiesHighlight.setQuery(sqlActivities + ' AND n.cartodb_id =' + highlightID); // set so none match
-// });
-// activityLayer.on('featureClicked', function(featureEvent) {
-// 	activityDetails(featureEvent.data);
-// 	// console.log("event featureClicked")// debugging
-// });
-
-// numberOfActivities.on('dataChanged', function(newData) {
-// 	// console.log("new event data") // debugging
-// 	refreshNumberOfActivitiesWidget(newData.result);
-// });
-// // End Activity listeners // 
-
-// numberOfCountryActivities.on('dataChanged', function(newData) {
-// //	console.log("new country data") // debugging
-// 	refreshNumberOfActivitiesWidget(newData.result);
-// });
-//
-
-
-
-// Region listener
-// var numberOfRegionActivities = new carto.dataview.Formula(regionEventCount, 'count', {
-// 	operation: carto.operation.SUM
-// });
-
-// numberOfRegionActivities.on('dataChanged', function(newData) {
-// 	// console.log("new region data") // debugging
-// 	refreshNumberOfActivitiesWidget(newData.result);
-// });
-//
-
 
 // Widget functions   
 var refreshNumberOfActivitiesWidget = function(numActivities) {
@@ -1530,7 +1394,6 @@ var refreshNumberOfActivitiesWidget = function(numActivities) {
 	$("#activity-count-result").text(Math.floor(numActivities));
 	//console.log("Number = " + numActivities);
 };
-
 
 function runCountryQuery(search = null) {
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
@@ -1732,7 +1595,6 @@ function runRegionQuery(search = null) {
 	regionEventCount.setQuery(sqlRegionEventCount);
 }
 
-
 // language selection boxes
 var englishBox = document.getElementById("English")
 var spanishBox = document.getElementById("Spanish")
@@ -1777,20 +1639,14 @@ function runLayerQuery(search = null) {
 	// add language to filter cond
 	if(languageSelectionList.length > 0){
 		// console.log("initial langselectList", languageSelectionList)
-
 		// if Other box is checked, include those in filter
 		otherBox = document.getElementById('Other')
 		if(otherBox.checked && languageSelectionList.length < 10){
 		// console.log('other box checked')
 		// 	console.log(eventDataJSON.features)
-		// 	otherLanguageFilter = ["in", "language1"].concat(otherLanguages)
-		// 	activityFilter.push(otherLanguageFilter)
-			// console.log(otherLanguages)
 			languageSelectionList = languageSelectionList.concat(otherLanguages)
 			// console.log("NEW LIST", languageSelectionList)
-
 		}
-
 		console.log("lang list getting concatted", languageSelectionList)
 		languageFilter = ['in', 'language1'].concat(languageSelectionList)
 		activityFilter.push(languageFilter)
@@ -1799,7 +1655,6 @@ function runLayerQuery(search = null) {
 	// adding From start date to filter
 	if(calStartDate != null){
 		startDateFilter = [">=", "date_begin"].concat(calStartDate)
-		// console.log(startDateFilter)
 		activityFilter.push(startDateFilter)  
 	}
 
@@ -1815,7 +1670,6 @@ function runLayerQuery(search = null) {
 	// for getting activity count number
 	let filteredFeatures = eventDataJSON.features.filter(function (feature) {
 		eventStartDate = feature.properties.date_begin
-
 		// if NO language box is checked
 		if(englishBox.checked == false && spanishBox.checked == false && frenchBox.checked == false && chineseBox.checked == false && otherBox.checked == false){
 			return 0
@@ -1850,7 +1704,6 @@ function runLayerQuery(search = null) {
 		// main conditional where both the lang list and regions are interacted with.
 		else{
 			// console.log("ELSE DO ALL")
-			// console.log(regionSelectionList.includes(feature.properties.region))
 			if(calEndDate == null){
 				console.log('null calEndDate')
 				return regionSelectionList.includes(feature.properties.region) && languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, '2100-12-31')
@@ -1860,7 +1713,7 @@ function runLayerQuery(search = null) {
 				return regionSelectionList.includes(feature.properties.region) && languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, calEndDate)
 			}
 		}  
-	  }); // End of filtered features call
+	  }); // End of filtered features 
   
 	  console.log("set count to",Math.floor(filteredFeatures.length))
 	  $("#activity-count-result").text(Math.floor(filteredFeatures.length));
@@ -2184,7 +2037,6 @@ function updateIPValue(){
     else{
         $('input[id="streamingCB"]').prop('disabled', 'disabled');
     }
-
 	if(agType == "city" ){
 			runLayerQuery(); // run the activity layer query 
 		} else if(agType == "country" ){
@@ -2192,7 +2044,6 @@ function updateIPValue(){
 		} else if(agType == "region"){
 			runRegionQuery(); // run the region query
 		}
-
 }
 
 function updateAgValue(){
@@ -2225,7 +2076,7 @@ function updateAgValue(){
         document.getElementById("country_regionPane").innerHTML="";//get rid of last hover
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
 		document.getElementById("aggregationlegend").style.display="block";//show legend
-		regionsLabelLayer.hide();
+		// regionsLabelLayer.hide();
 	}
 	showCountry();
 	

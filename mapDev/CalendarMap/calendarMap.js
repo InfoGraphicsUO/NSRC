@@ -1852,6 +1852,7 @@ function runCountryQuery(search = null) {
 }
 
 function runRegionQuery(search = null) {
+	console.log("RUNNING REGION QUERY")
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
 	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
 	//$("#activity-count-result").text("x");
