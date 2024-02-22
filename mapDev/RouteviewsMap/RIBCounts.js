@@ -91,6 +91,7 @@ Highcharts.setOptions({
 
 
 function loadInitialData(){
+    console.log(GDriveIDs[1])
     var ipv4StrT = 'https://drive.google.com/uc?export=download&id='+GDriveIDs[1]["GDriveID_IPV4_RIBCount"];
     var ipv6StrT = 'https://drive.google.com/uc?export=download&id='+GDriveIDs[1]["GDriveID_IPV6_RIBCount"];
     //manually get initial data

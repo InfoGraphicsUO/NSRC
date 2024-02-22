@@ -897,7 +897,7 @@ map.on('load', () => {
 
 			// some of the data has no location data at all, loaded into the array as just {(virtual): 73}
 			if(countryCode.length > 7){
-				// console.log(data.features[eventData].properties)
+				console.log(data.features[eventData].properties)
 				newCode = countryCode.split(' ')
 				countryCode = newCode[0]
 				// console.log("BAD CODE =", newCode)
@@ -1058,50 +1058,50 @@ map.on('load', () => {
 
 	// const fillExpression = ['interpolate', ["linear"], ["get", "iso_3166_1", countryTest],  1, "lightgreen", 239, "darkgreen", "black"]
 
-	map.addLayer({
-		id: 'country-view',
-		type: 'fill',
-		source: 'countries',
-		'source-layer': 'country_boundaries',
-		'paint': {
-			'fill-color':  //'red' makes all countries red
-			// // trial 1
-			// [
-			// 	'interpolate',
-			// 	['linear'],
-			// 	["get", "iso_3166_1"],
-			// 	// // ['get', ['number', countryTest]], 
-			// 	// // ['literal', countryTest.flatMap(obj => Object.values(obj))], 
-			// 	// 1, 'white',
-			// 	// 239, 'green',
-			// 	1, 'lightgreen',
-			// 	239, 'darkgreen',
-			// ]
+	// map.addLayer({
+	// 	id: 'country-view',
+	// 	type: 'fill',
+	// 	source: 'countries',
+	// 	'source-layer': 'country_boundaries',
+	// 	'paint': {
+	// 		'fill-color':  //'red' makes all countries red
+	// 		// // trial 1
+	// 		// [
+	// 		// 	'interpolate',
+	// 		// 	['linear'],
+	// 		// 	["get", "iso_3166_1"],
+	// 		// 	// // ['get', ['number', countryTest]], 
+	// 		// 	// // ['literal', countryTest.flatMap(obj => Object.values(obj))], 
+	// 		// 	// 1, 'white',
+	// 		// 	// 239, 'green',
+	// 		// 	1, 'lightgreen',
+	// 		// 	239, 'darkgreen',
+	// 		// ]
 
-			// // trial 2
-			// [
-			// 	'interpolate',
-			// 	['linear'],
-			// 	['feature-state', 'value'],
-			// 	1, "lightgreen", 
-			// 	239, "darkgreen", 
-			// 	// "black"
-			// ]
+	// 		// // trial 2
+	// 		// [
+	// 		// 	'interpolate',
+	// 		// 	['linear'],
+	// 		// 	['feature-state', 'value'],
+	// 		// 	1, "lightgreen", 
+	// 		// 	239, "darkgreen", 
+	// 		// 	// "black"
+	// 		// ]
 
-			// trial 3
-			[
-				'interpolate',
-				['linear'],
-				["get", "color_group"],
-				// // ['get', ['number', countryTest]], 
-				// // ['literal', countryTest.flatMap(obj => Object.values(obj))], 
-				1, 'white',
-				// 239, 'green',
-				//1, 'lightgreen',
-				6, 'darkgreen',
-			]
-		}
-	})
+	// 		// trial 3
+	// 		[
+	// 			'interpolate',
+	// 			['linear'],
+	// 			["get", "color_group"],
+	// 			// // ['get', ['number', countryTest]], 
+	// 			// // ['literal', countryTest.flatMap(obj => Object.values(obj))], 
+	// 			1, 'white',
+	// 			// 239, 'green',
+	// 			//1, 'lightgreen',
+	// 			6, 'darkgreen',
+	// 		]
+	// 	}
+	// })
 
 	
 
@@ -1595,6 +1595,8 @@ var otherBox = document.getElementById("Other")
 
 var today = new Date()
 
+var virtualButton = document.getElementById('remoteCB')
+
 // function to check if feature property is within the timeline bounds
 function checkDate(fromDate, currentDate, toDate){
 	fromDate = new Date(fromDate).getTime()
@@ -1620,6 +1622,7 @@ function runLayerQuery(search = null) {
 	startDateFilter=[]
 	endDateFilter=[]
 	languageFilter=[]
+	virtualFilter = []
 
 	// Add activity region to filter condition
 	if (regionSelectionList.length > 0){
@@ -1648,11 +1651,16 @@ function runLayerQuery(search = null) {
 		startDateFilter = [">=", "date_begin"].concat(calStartDate)
 		activityFilter.push(startDateFilter)  
 	}
-
 	// adding To end date to filter
 	if(calEndDate != null){
 		endDateFilter = ["<=", "date_end"].concat(calEndDate)
 		activityFilter.push(endDateFilter)
+	}
+
+	// handler for virtual event
+	if (virtualButton.checked == true){
+		console.log('virtal events')
+		virtualFilter = ["==", '']
 	}
 
 	console.log("activity Filter", activityFilter)
