@@ -584,9 +584,11 @@ var takeScreenShot = function(fileType) {
     style: 'mapbox://styles/dlegg48/clpirxpev007601q1crlyb3xj', // style URL
     projection: "naturalEarth",
     attributionControl: false,
-    zoom: 1 // starting zoom
-    
+    zoom: 1, // starting zoom
+    dragRotate: false
 });
+
+
 
 
   // initiate the help panel
@@ -680,7 +682,7 @@ var takeScreenShot = function(fileType) {
         var popupDates = e.features[0].properties.start_date_string + " to " + e.features[0].properties.end_date_string
         var popupLocation = e.features[0].properties.city + ", " + e.features[0].properties.country
 
-        popup.setLngLat(coordinates).setHTML(`<p style="font-size:20px; color:${markerColor}">${popupTitle}</p> <p>${popupActivity}</p> <p>${popupDates}<br> ${popupLocation}</p>`).addTo(map);
+        popup.setLngLat(coordinates).setHTML(`<p style="font-size:20px; color:${markerColor}">${popupTitle}</p> <p style="margin: 0px">${popupActivity}</p> <p style="margin: 0px">${popupDates}<br> ${popupLocation}</p>`).addTo(map);
     });
 
     map.on('mouseleave', 'nsrc-info', () => {

@@ -320,6 +320,8 @@ var eventDataJSON;
 var otherLanguages = []
 // array of country codes and count of events
 var countryCountList = []
+// array of events that are virtual or streaming
+var virtualEvents = []
 
 // test array for country coloring (copied from countryCountList)
 var countryTest = [
@@ -894,12 +896,20 @@ map.on('load', () => {
 			// var countryCode = data.features[eventData].properties.location_label.split(', ')
 			var countryCode = splitLocationString[splitLocationString.length - 1]
 			// console.log(countryCode)
+			var locationLabel = data.features[eventData].properties.location_label
 
 			// some of the data has no location data at all, loaded into the array as just {(virtual): 73}
 			if(countryCode.length > 7){
-				console.log(data.features[eventData].properties)
+				console.log(data.features[eventData].properties.location_label)
+
 				newCode = countryCode.split(' ')
 				countryCode = newCode[0]
+				if( !(virtualEvents.includes(locationLabel)) ){
+					// console.log("concating", lang1)
+					virtualEvents.push(locationLabel)
+				}
+
+
 				// console.log("BAD CODE =", newCode)
 				// console.log("Reformated =", newCode[0])
 			}
@@ -980,7 +990,7 @@ map.on('load', () => {
 
 	// on hover of event circle, display the event's info in the eventPane and set mouse pointer
 	map.on('mouseover', 'nsrc-info', (dataPoint) => {
-		// console.log('dataPoint', dataPoint.features[0])
+		console.log('dataPoint', dataPoint.features[0])
 		activityDetails(dataPoint.features[0])        
 		map.getCanvas().style.cursor = 'pointer';
 	})
@@ -1660,7 +1670,8 @@ function runLayerQuery(search = null) {
 	// handler for virtual event
 	if (virtualButton.checked == true){
 		console.log('virtal events')
-		virtualFilter = ["==", '']
+		virtualFilter = ["in", 'location_label', virtualEvents]
+		activityFilter.push(virtualFilter)
 	}
 
 	console.log("activity Filter", activityFilter)

@@ -52,7 +52,7 @@ h6 {
 #helpPanel{
   height: 245px;
   width: 375px;
-  background-color: rgba(255, 250, 250, .85);
+  background-color: rgba(255, 250, 250, .95);
   margin: auto;
   position: absolute;
   left: 45%;
@@ -73,6 +73,7 @@ h6 {
   position: absolute;
   right: 0;
   padding: 5px;
+  cursor: pointer;
 }
 
 .col-sm-8{
@@ -101,7 +102,7 @@ h6 {
 }
     
 .widget {
-  background: rgba(255, 250, 250, .85);
+  background: rgba(255, 250, 250, .95);
   padding: 2px;
   margin-bottom: 5px;
   margin-left: 5px;
@@ -367,6 +368,13 @@ h6 {
 
 #map:hover {
   cursor: default;
+}
+
+.mapboxgl-popup-content{
+  background: rgba(255, 250, 250, .95) !important;
+  padding: 10px 10px 10px !important;
+  border-radius: 15px;
+  width: max-content;
 }
 
 
