@@ -898,20 +898,18 @@ map.on('load', () => {
 			// console.log(countryCode)
 			var locationLabel = data.features[eventData].properties.location_label
 
-			// some of the data has no location data at all, loaded into the array as just {(virtual): 73}
+			// some of the data has no location data, below conditional for virutal & streaming events. Nothing is done with streaming at the moment 02/26/24
 			if(countryCode.length > 7){
-				console.log(data.features[eventData].properties.location_label)
+				// logs all virtual and streaming location labels
+				// console.log(data.features[eventData].properties.location_label)
 
 				newCode = countryCode.split(' ')
 				countryCode = newCode[0]
-				if( !(virtualEvents.includes(locationLabel)) ){
-					// console.log("concating", lang1)
-					virtualEvents.push(locationLabel)
+				if (locationLabel.includes('Virtual')){
+					if( !(virtualEvents.includes(locationLabel)) ){
+						virtualEvents.push(locationLabel)
+					}
 				}
-
-
-				// console.log("BAD CODE =", newCode)
-				// console.log("Reformated =", newCode[0])
 			}
 
 			var regionValue = data.features[eventData].properties.region
@@ -1606,6 +1604,7 @@ var otherBox = document.getElementById("Other")
 var today = new Date()
 
 var virtualButton = document.getElementById('remoteCB')
+var inPersonButton = document.getElementById('inPersonCB')
 
 // function to check if feature property is within the timeline bounds
 function checkDate(fromDate, currentDate, toDate){
@@ -1621,10 +1620,10 @@ function runLayerQuery(search = null) {
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
 	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
 	console.log("run layer query")
-	// console.log("other langs in rLQ", otherLanguages)
-	// console.log(document.getElementById("startdatetimepicker").value.length)
-	// var endDate = document.getElementById("enddatetimepicker").value.length
-	// console.log("end data len", endDateInput)
+
+	if(search != null){
+		console.log(search)
+	}
 	
 	// Building Mapbox Filter
 	activityFilter=["all"] // entire filter constructor
@@ -1633,21 +1632,21 @@ function runLayerQuery(search = null) {
 	endDateFilter=[]
 	languageFilter=[]
 	virtualFilter = []
+	inPersonFilter =[]
+	locationFilter = []
 
 	// Add activity region to filter condition
 	if (regionSelectionList.length > 0){
 		regionFilter = ["in", 'region'].concat(regionSelectionList)
 		activityFilter.push(regionFilter)
 	}
-
 	// add language to filter cond
 	if(languageSelectionList.length > 0){
 		// console.log("initial langselectList", languageSelectionList)
-		// if Other box is checked, include those in filter
+		// if Other box is checked, include those languages in filter
 		otherBox = document.getElementById('Other')
 		if(otherBox.checked && languageSelectionList.length < 10){
 		// console.log('other box checked')
-		// 	console.log(eventDataJSON.features)
 			languageSelectionList = languageSelectionList.concat(otherLanguages)
 			// console.log("NEW LIST", languageSelectionList)
 		}
@@ -1655,7 +1654,6 @@ function runLayerQuery(search = null) {
 		languageFilter = ['in', 'language1'].concat(languageSelectionList)
 		activityFilter.push(languageFilter)
 	}
-
 	// adding From start date to filter
 	if(calStartDate != null){
 		startDateFilter = [">=", "date_begin"].concat(calStartDate)
@@ -1666,23 +1664,58 @@ function runLayerQuery(search = null) {
 		endDateFilter = ["<=", "date_end"].concat(calEndDate)
 		activityFilter.push(endDateFilter)
 	}
-
-	// handler for virtual event
+	// handler for virtual event type
 	if (virtualButton.checked == true){
-		console.log('virtal events')
-		virtualFilter = ["in", 'location_label', virtualEvents]
+		// console.log('virtal events')
+		virtualFilter = ["in", 'location_label'].concat(virtualEvents)
 		activityFilter.push(virtualFilter)
 	}
+	// handler for In person event type
+	if(inPersonButton.checked == true){
+		inPersonFilter = ['!=', ["in", 'location_label', virtualEvents]]
+		activityFilter.push(inPersonFilter)
+	}
 
-	console.log("activity Filter", activityFilter)
-	map.setFilter('nsrc-info', activityFilter)
+	// handler for location search
+	if(search != null){
+		// locationFilter = ["in", "location_label", search]
+
+		// code that follows the structure of above filters (should be used if maintain filters is on)
+		// locationFilter = ['in', "Seattle", ['string', ['get', 'location_label']]]
+		// activityFilter.push(locationFilter)
+
+		// code will ignore previous filters, only filter on substring
+		map.setFilter('nsrc-info', ['in', search, ['string', ['get', 'location_label']]])
+	}
+	else{
+		map.setFilter('nsrc-info', activityFilter)
+	}
+
+	// below experssion will show events with Seattle, Washington, US location
+	// activityFilter.push(['in', 'location_label', 'Seattle, Washington, US'])
+
+	// WORKING setFilter that works as intended
+	// console.log("activity Filter", activityFilter)
+	// map.setFilter('nsrc-info', activityFilter)
+
+	// below code gets Seattle events to show! and any substring ex: Sea (case sensitive)
+	// map.setFilter('nsrc-info', ['in', "Seattle", ['string', ['get', 'location_label']]])
 
 	// for getting activity count number
 	let filteredFeatures = eventDataJSON.features.filter(function (feature) {
 		eventStartDate = feature.properties.date_begin
+		
 		// if NO language box is checked
 		if(englishBox.checked == false && spanishBox.checked == false && frenchBox.checked == false && chineseBox.checked == false && otherBox.checked == false){
 			return 0
+		}
+		// if the virtual event type is selected
+		if(virtualButton.checked == true){
+			// console.log('virtual is checked for count')
+			if(calEndDate==null){
+				return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+			}
+			return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
 		}
 		// should only trigger on load
 		if(regionSelectionList.length == 0 && languageSelectionList.length == 0){
@@ -1723,10 +1756,10 @@ function runLayerQuery(search = null) {
 				return regionSelectionList.includes(feature.properties.region) && languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, calEndDate)
 			}
 		}  
-	  }); // End of filtered features 
+	}); // End of filtered features 
   
-	  console.log("set count to",Math.floor(filteredFeatures.length))
-	  $("#activity-count-result").text(Math.floor(filteredFeatures.length));
+	//   console.log("set count to",Math.floor(filteredFeatures.length))
+	$("#activity-count-result").text(Math.floor(filteredFeatures.length));
 	    
 }; // end runLayerQuery()
 
@@ -1814,10 +1847,10 @@ function buildTimeQuery() {
 //TEXT SEARCH HANDLER//
 function setKeyword() {
 	var keyword = $('#keyword').val();
+	console.log(keyword)
 	if (keyword == "") {
 		return;
 	}
-    
     
     //"maintain filters" NOT checked, reset the selection graphs
     if (!document.getElementById("resetWidgets").checked) {
@@ -1830,6 +1863,7 @@ function setKeyword() {
         // run search
     
     if(agType == "city" ){
+		console.log('here at setKeyword')
 		runLayerQuery(keyword); // run the activity layer query 
 	} else if(agType == "country" ){
 		runCountryQuery(keyword); // run the country query
@@ -1991,7 +2025,7 @@ var end_timepicker = new Pikaday({
 		aEndDate = this.getMoment();
 		// document.getElementById('selected').innerHTML = aDate.format('Do MMMM YYYY');
 		calEndDate = aEndDate.format('YYYY-MM-DD');
-		console.log('cal end', calEndDate)
+		// console.log('cal end', calEndDate)
 		if(agType == "city" ){
 			runLayerQuery(); // run the activity layer query 
 		} else if(agType == "country" ){

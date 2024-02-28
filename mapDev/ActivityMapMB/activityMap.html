@@ -166,69 +166,114 @@
     
 var takeScreenShot = function(fileType) {
       // of dates are untouched they are null
-      if (calStartDate == null || calEndDate == null) {
-        calStartDate = 1990;
-        calEndDate = sliderMaxYear;
-      }
-      //region string
-      var regions = '';
-      for (i = 0; i < regionSelectionList.length; i++) {
-        regions += regionSelectionList[i].replace(/ +(?= )/g,'').trim() + "<br>";
-      }
-      if (regions.length == 0) {
-        regions = 'All regions'
-      }
+      // if (calStartDate == null || calEndDate == null) {
+      //   calStartDate = 1990;
+      //   calEndDate = sliderMaxYear;
+      // }
+      // //region string
+      // var regions = '';
+      // for (i = 0; i < regionSelectionList.length; i++) {
+      //   regions += regionSelectionList[i].replace(/ +(?= )/g,'').trim() + "<br>";
+      // }
+      // if (regions.length == 0) {
+      //   regions = 'All regions'
+      // }
       // Lengend for save/print map functionality
-      var legend = L.control({position: 'bottomleft'});
+//       var legend = L.control({position: 'bottomleft'});
     
-      legend.onAdd = function (map) {
-      var div = L.DomUtil.create('div', 'info legend');
-      // loop through our density intervals and generate a label with a colored square for each interval
-      div.innerHTML = "<center><h4>NSRC Internet Development and Deployment</h4></center><br>" + calStartDate + " to " + calEndDate +"<br><h6><b>Region Filters:</b></h6>" +  regions +"<h6><b>Activity Filters:</b></h6>" 
-      for (a in getActivityColor) {
-        if (typeSelectionList.includes(a) || typeSelectionList.length == 0) {
-//          div.innerHTML +=
-//              '<i style="background-color:' + getActivityColor[a] + ';"></i> ' + a+'<br>';
-//          }
+//       legend.onAdd = function (map) {
+//       var div = L.DomUtil.create('div', 'info legend');
+//       // loop through our density intervals and generate a label with a colored square for each interval
+//       div.innerHTML = "<center><h4>NSRC Internet Development and Deployment</h4></center><br>" + calStartDate + " to " + calEndDate +"<br><h6><b>Region Filters:</b></h6>" +  regions +"<h6><b>Activity Filters:</b></h6>" 
+//       for (a in getActivityColor) {
+//         if (typeSelectionList.includes(a) || typeSelectionList.length == 0) {
+// //          div.innerHTML +=
+// //              '<i style="background-color:' + getActivityColor[a] + ';"></i> ' + a+'<br>';
+// //          }
           
-            div.innerHTML +=
-              '<i style="color:' + getActivityColor[a] + ';" class="fas fa-circle fa-sm"></i> ' + a+'<br>';
-          }
-      }
-      return div;
-      };
+//             div.innerHTML +=
+//               '<i style="color:' + getActivityColor[a] + ';" class="fas fa-circle fa-sm"></i> ' + a+'<br>';
+//           }
+//       }
+//       return div;
+//       };
+//       legend.addTo(map);
 
-      legend.addTo(map);
-      map.removeControl(zoomHome);
-      html2canvas(document.getElementById("map"), {
-          useCORS: true,
-          onrendered: function (canvas) { 
-              var tempcanvas=document.createElement('canvas');
-              var m = document.getElementById("map");
-              tempcanvas.width=m.clientWidth;
-              tempcanvas.height=m.clientHeight;
-              var context=tempcanvas.getContext('2d');
-              context.drawImage(canvas, 0,0);
-              var link = $('#download').get(0);
-	            link.href=tempcanvas.toDataURL('image/png');   //function blocks CORS
-              if (fileType == 'png') {
-	              link.download = 'NSRCmap.png';
-	              link.click();
-          	  }
-          	  else {
-    				    var pdf = new jsPDF({
-                orientation: 'landscape',
-                unit: 'px',
-                format: [tempcanvas.width/1.7, tempcanvas.height/1.7]
-                })
-      				  pdf.addImage(link.href, 'PNG',15,8);
-      				  pdf.save("NSRCmap.pdf");
-          	  }
-          }
-      });
-      map.removeControl(legend);
-      zoomHome.addTo(map);
-  }
+      // map.removeControl(zoomHome);
+
+      // original html2canvas call
+      // html2canvas(document.getElementById("map"), {
+      //     useCORS: true,
+      //     onrendered: function (canvas) { 
+      //         var tempcanvas=document.createElement('canvas');
+      //         var m = document.getElementById("map");
+      //         tempcanvas.width=m.clientWidth;
+      //         tempcanvas.height=m.clientHeight;
+      //         var context=tempcanvas.getContext('2d');
+      //         context.drawImage(canvas, 0,0);
+      //         var link = $('#download').get(0);
+	    //         link.href=tempcanvas.toDataURL('image/png');   //function blocks CORS
+
+      //         if (fileType == 'png') {
+	    //           link.download = 'NSRCmap.png';
+	    //           link.click();
+      //     	  }
+      //     	  else {
+    	// 			    var pdf = new jsPDF({
+      //           orientation: 'landscape',
+      //           unit: 'px',
+      //           format: [tempcanvas.width/1.7, tempcanvas.height/1.7]
+      //           })
+      // 				  pdf.addImage(link.href, 'PNG',15,8);
+      // 				  pdf.save("NSRCmap.pdf");
+      //     	  }
+      //     }
+      // });
+      
+      // map.removeControl(legend);
+      // zoomHome.addTo(map);
+      
+
+    // working new html2canvas call
+    
+    
+    console.log('taking screenshot')
+    // new function
+    html2canvas(document.getElementById("map"), { 
+      useCORS: true, 
+      onrendered: function(canvas){
+        // var pseudolink = document.createElement('a');
+        // pseudolink.download = 'myMapScreenshot.png';
+        // pseudolink.href = canvas.toDataURL()
+        // pseudolink.click();
+
+        var tempcanvas=document.createElement('canvas');
+        var m = document.getElementById("map");
+        tempcanvas.width=m.clientWidth;
+        tempcanvas.height=m.clientHeight;
+        var context=tempcanvas.getContext('2d');
+        context.drawImage(canvas, 0,0);
+        var link = $('#download').get(0);
+        link.href=tempcanvas.toDataURL('image/png');   //function blocks CORS
+        link.download = 'NSRCtest.png'
+        link.click()
+
+      }
+    })
+    // .then(function(canvas) {
+    //   var pseudolink = document.createElement('a');
+    //   pseudolink.download = 'myMapScreenshot.png';
+    //   pseudolink.href = canvas.toDataURL()
+    //   pseudolink.click();
+    // })
+        
+  } // end of takescreenshot()
+
+
+
+
+
+
     $(function(){
       if ($(window).width() <= 769) { $('.toggle-side').show(); $('#sidebar').hide();}
     
@@ -585,7 +630,8 @@ var takeScreenShot = function(fileType) {
     projection: "naturalEarth",
     attributionControl: false,
     zoom: 1, // starting zoom
-    dragRotate: false
+    dragRotate: false,
+    preserveDrawingBuffer: true
 });
 
 
@@ -670,7 +716,7 @@ var takeScreenShot = function(fileType) {
     // hover functionality for activity dots  (Mapbox)
     map.on('mouseover', 'nsrc-info', (e) => {
         map.getCanvas().style.cursor = 'pointer';
-        // console.log(e)
+        console.log('data=', e.features[0].properties)
 
         const coordinates = e.features[0].geometry.coordinates.slice();
         // console.log("coodrinates Long/Lat =", coordinates);
@@ -917,10 +963,30 @@ var takeScreenShot = function(fileType) {
       // console.log(endFilter)
       activityFilter.push(endFilter)
     }
+
+    // handler for location search
+    if(search != null){
+
+      // code will ignore/delete previous filters, only filter on search string/substring
+      map.setFilter('nsrc-info', 
+        ['any',
+          ['in', search, ['string', ['get', 'city']]],
+          ['in', search, ['string', ['get', 'country']]],
+          ['in', search, ['string', ['get', 'countrycode']]]
+        ]
+      )
+    }
+    else{
+      // this setFilter goes off without a search input, and maintains filters
+      map.setFilter('nsrc-info', activityFilter)
+    }
+
+
+
     // END OF MAPBOX FILTER //
 
-    console.log("activity filter",activityFilter)
-    map.setFilter('nsrc-info',activityFilter)
+    // console.log("activity filter",activityFilter)
+    // map.setFilter('nsrc-info',activityFilter)
   
     // BUILD geoJSON filter to get count
     let filteredFeatures = activityDataJSON.features.filter(function (feature) {
@@ -1093,6 +1159,7 @@ var takeScreenShot = function(fileType) {
           north: n
         };
       }  
+
  
 //     report zoom changes for debugging
 //     map.on("zoomend", function(){
