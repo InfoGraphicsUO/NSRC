@@ -138,7 +138,7 @@
 							<!-- chart goes here -->
 						</div>
 						<div class="buttonDiv">
-							<a href="javascript:resetLayerQueryA();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
+							<a href="javascript:resetLayerQueryA('button');"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
 						</div><!-- end button div -->
 					</div><!-- end ActivityTypeWidget -->
 					<div class="widget" id="RegionsWidget">
@@ -147,7 +147,7 @@
 							<!-- chart goes here -->
 						</div>
 						<div class="buttonDiv">
-							<a href="javascript:resetLayerQueryR();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
+							<a href="javascript:resetLayerQueryR('button');"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" type="button">Reset</button></a>
 						</div>
 						<div class="bottomleft" id="regions_c">
 							<input checked="true" id="showRegions" name="showRegions" onclick="showRegionsF();" type="checkbox"> Toggle regions <!--<br>
@@ -817,11 +817,13 @@ var takeScreenShot = function(fileType) {
      // console.log("here 3");
     };
       
-    function resetLayerQueryR() {
-      $('#keyword').val(''); //replace string in search box
+    function resetLayerQueryR(source=null) {
+      //$('#keyword').val(''); //replace string in search box
       //console.log("resetting");
       regionSelectionList = []; //clear selected list 
-      runLayerQuery(); // rerun the query with this list cleared
+      if (source != null){
+        runLayerQuery(); // rerun the query with this list cleared, otherwise wait to trigger Layer Query
+      }
 
        var selectedPoints = regionsChart.getSelectedPoints(); // find what currently selected in the chart 
        $.each(selectedPoints, function(i, p) {
@@ -846,17 +848,18 @@ var takeScreenShot = function(fileType) {
       slider.noUiSlider.set([1990, sliderMaxYear]); // reset the slider values
       calStartDate = 1990; // Changed from null to 1990 for the reset button --> check in for issues
       calEndDate = null;
-      runLayerQuery(); // run the layer query (no time involved)
+      // runLayerQuery(); // run the layer query (no time involved)
     }; 
 
-    function resetLayerQueryA() {
-      $('#keyword').val(''); //replace string in search box
+    function resetLayerQueryA(source=null) {
+      //$('#keyword').val(''); //replace string in search box
       //console.log("resetting");
-      typeSelectionList = [];//clear selected list 
-      runLayerQuery(); // rerun the query with this list cleared
+      typeSelectionList = []; //clear selected list 
+      if (source != null){
+        runLayerQuery(); // rerun the query with this list cleared, otherwise wait to trigger Layer Query
+      }
 
-
-       var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
+      var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
       //console.log(selectedPoints)
        $.each(selectedPoints, function(i, p) {
          p.select(false); //Set the selection state of the unidentified points to "false"
@@ -881,7 +884,8 @@ var takeScreenShot = function(fileType) {
       resetLayerQueryT();
       resetLayerQueryR();
       resetLayerQueryA();
-      runLayerQuery(); // run the layer query
+      
+      runLayerQuery(); // run the layer query ONCE
     }; 
 
     var popup = L.popup({closeButon: false});
@@ -937,6 +941,7 @@ var takeScreenShot = function(fileType) {
     regionFilter = []
     timeFilter=[]
     endFilter=[]
+    textFilter=[]
 
     // add activity type to filter condition
     if (typeSelectionList.length > 0) {
@@ -954,33 +959,34 @@ var takeScreenShot = function(fileType) {
     if (calStartDate != null){
       // console.log(calStartDate)
       timeFilter = [">", "start_date"].concat(calStartDate + "-01-01")
-      console.log(timeFilter)
+      //console.log(timeFilter)
       activityFilter.push(timeFilter)
     }
-    // activity end date to filer condition
+    // add activity end date to filter condition
     if (calEndDate != null){
       endFilter = ["<", "end_date"].concat(calEndDate +"-12-31")
       // console.log(endFilter)
       activityFilter.push(endFilter)
     }
 
-    // handler for location search
+    // handler for text search
+    // note: https://docs.mapbox.com/style-spec/reference/expressions/#string
     if(search != null){
-
-      // code will ignore/delete previous filters, only filter on search string/substring
-      map.setFilter('nsrc-info', 
-        ['any',
-          ['in', search, ['string', ['get', 'city']]],
-          ['in', search, ['string', ['get', 'country']]],
-          ['in', search, ['string', ['get', 'countrycode']]]
-        ]
-      )
+      textFilter =    
+      ['any',
+        ['==', 'city', search.toLowerCase()],
+        ['==', 'country', search.toLowerCase()],
+        ['==', 'countrycode', search.toLowerCase()],
+      ]
+      // add activity end date to filter condition
+      activityFilter.push(textFilter)
     }
-    else{
-      // this setFilter goes off without a search input, and maintains filters
-      map.setFilter('nsrc-info', activityFilter)
-    }
-
+    // else{
+    //   // this setFilter goes off without a search input, and maintains filters
+    //   map.setFilter('nsrc-info', activityFilter)
+    // }
+    console.log(activityFilter)
+    map.setFilter('nsrc-info', activityFilter)
 
 
     // END OF MAPBOX FILTER //
@@ -1020,7 +1026,7 @@ var takeScreenShot = function(fileType) {
       }
       // both type(s) and region(s) selected
       else{
-        console.log("BOTH")
+        // console.log("BOTH")
         if(calEndDate == null){
           return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate.toString(), eventStart, '2100-12-31');
         }
@@ -1030,7 +1036,7 @@ var takeScreenShot = function(fileType) {
 
     console.log("filtered features count=",filteredFeatures.length)
     $("#activity-count-result").text(Math.floor(filteredFeatures.length));
-    $('#keyword').val(''); //replace string in search box
+    // $('#keyword').val(''); //replace string in search box
       
   }; // END OF RunLayerQuery()
 
@@ -1090,9 +1096,9 @@ var takeScreenShot = function(fileType) {
     
     // TEXT SEARCH HANDLER
     function setKeyword() {
-	    var keyword = $('#keyword').val();
+	    var keyword = $('#keyword').val().trim();
 	    if ( keyword == "" ) {
-	        return;
+	        return; // if clicked with no value, don't run anything
 	    }
 
         //"maintain filters" not ckecked, reset the selection graphs
