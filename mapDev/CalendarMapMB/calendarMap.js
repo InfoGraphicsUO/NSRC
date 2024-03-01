@@ -320,8 +320,10 @@ var eventDataJSON;
 var otherLanguages = []
 // array of country codes and count of events
 var countryCountList = []
-// array of events that are virtual or streaming
-var virtualEvents = []
+// array of virtual events (location labels with 'Virtual' in them)
+var virtualEvents = [] 
+// array of streaming events (location labels with 'Streaming' in them)
+var streamingEvents = []
 
 // test array for country coloring (copied from countryCountList)
 var countryTest = [
@@ -858,6 +860,7 @@ map.on('load', () => {
 		'id': 'nsrc-info',
 		'type': 'circle',
 		'source': 'nsrcInfo',
+		'cluster': true,
 		'paint': {
 		  'circle-radius': 4,
 		  'circle-stroke-width': 1,
@@ -902,12 +905,16 @@ map.on('load', () => {
 			if(countryCode.length > 7){
 				// logs all virtual and streaming location labels
 				// console.log(data.features[eventData].properties.location_label)
-
 				newCode = countryCode.split(' ')
 				countryCode = newCode[0]
 				if (locationLabel.includes('Virtual')){
 					if( !(virtualEvents.includes(locationLabel)) ){
 						virtualEvents.push(locationLabel)
+					}
+				}
+				if(locationLabel.includes('Streaming')){
+					if( !(streamingEvents.includes(locationLabel)) ){
+						streamingEvents.push(locationLabel)
 					}
 				}
 			}
@@ -1605,6 +1612,7 @@ var today = new Date()
 
 var virtualButton = document.getElementById('remoteCB')
 var inPersonButton = document.getElementById('inPersonCB')
+var streamingBox = document.getElementById('streamingCB')
 
 // function to check if feature property is within the timeline bounds
 function checkDate(fromDate, currentDate, toDate){
@@ -1633,7 +1641,8 @@ function runLayerQuery(search = null) {
 	languageFilter=[]
 	virtualFilter = []
 	inPersonFilter =[]
-	locationFilter = []
+	streamingFilter = []
+	textFilter = []
 
 	// Add activity region to filter condition
 	if (regionSelectionList.length > 0){
@@ -1672,10 +1681,14 @@ function runLayerQuery(search = null) {
 	}
 	// handler for In person event type
 	if(inPersonButton.checked == true){
-		inPersonFilter = ['!=', ["in", 'location_label', virtualEvents]]
+		inPersonFilter = ["!in", 'location_label'].concat(virtualEvents)
 		activityFilter.push(inPersonFilter)
 	}
-
+	// handler for streaming checkbox
+	if(streamingBox.checked == true){
+		streamingFilter = ['in', 'location_label'].concat(streamingEvents)
+		activityFilter.push(streamingFilter)
+	}
 	// handler for location search
 	if(search != null){
 		// locationFilter = ["in", "location_label", search]
@@ -1685,11 +1698,21 @@ function runLayerQuery(search = null) {
 		// activityFilter.push(locationFilter)
 
 		// code will ignore previous filters, only filter on substring
-		map.setFilter('nsrc-info', ['in', search, ['string', ['get', 'location_label']]])
+		// map.setFilter('nsrc-info', ['in', search, ['string', ['get', 'location_label']]])
+		textFilter =    
+		['any',
+			['==', 'city', search],
+			['==', 'country', search.toUpperCase()],
+			['==', 'location_label', search],
+		]
+
+		// add activity end date to filter condition
+		activityFilter.push(textFilter)
+  
 	}
-	else{
-		map.setFilter('nsrc-info', activityFilter)
-	}
+	console.log(activityFilter)
+    map.setFilter('nsrc-info', activityFilter)
+
 
 	// below experssion will show events with Seattle, Washington, US location
 	// activityFilter.push(['in', 'location_label', 'Seattle, Washington, US'])
