@@ -49,6 +49,17 @@ h6 {
   position: relative;
 }
 
+#testLegend{
+  /* height: 300px;
+  width: 300px; */
+  background-color: oldlace;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  /* display: none; */
+  
+}
+
 #helpPanel{
   height: 245px;
   width: 375px;
@@ -363,7 +374,12 @@ h6 {
   border-radius: 8px;
   height: 90vh;
   max-height: 615px;
-  background-color: #fefefe;
+  background-color: rgba(255, 250, 250, 1);
+}
+
+.mapScreenshot{
+  /* background-color: red !important; */
+  background-color: rgba(255, 250, 250, 0) !important;
 }
 
 #map:hover {

@@ -1740,6 +1740,14 @@ function runLayerQuery(search = null) {
 			}
 			return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
 		}
+		// if the streaming event type is checked
+		if(streamingBox.checked == true){
+			// console.log('virtual is checked for count')
+			if(calEndDate==null){
+				return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+			}
+			return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
+		}
 		// should only trigger on load
 		if(regionSelectionList.length == 0 && languageSelectionList.length == 0){
 			if(calEndDate == null){

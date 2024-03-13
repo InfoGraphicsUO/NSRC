@@ -47,7 +47,6 @@
   <script src="https://code.highcharts.com/10.3/highcharts.js"></script>
   <script src="https://code.highcharts.com/10.3/modules/exporting.js"></script>
 -->
-
   
  <!-- slider src -->
   <link href="src/noUiSlider-12.0.0/distribute/nouislider.css" rel="stylesheet">
@@ -58,9 +57,12 @@
   <script src="src/Control.TouchHover.js"></script>
 -->
 
+
   <!-- screen capture -->
   <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.5.0-beta4/html2canvas.js"></script>
+  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.5.0-beta4/html2canvas.js"></script> -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.3/jspdf.min.js"></script>
 
   <!-- NSRC custom CSS -->
@@ -107,7 +109,10 @@
     
 	<div class="container-fluid">
 		<span class="btn btn-default btn-sm toggle-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-right fa-sm"></i></span>
-		<div id="map"></div><!-- sidebar -->
+		<div id="map">
+      <div id="testLegend" style="position: absolute;"></div>
+
+    </div><!-- sidebar -->
     <div id="helpPanel">
       <img id="helpExit" src="img/exitIcon.png" onclick="hideInfo()">
       <h3>Map info and instructions</h3><h4 id="helpPanelBody" style="font-weight: 1;"><p><b>Hover</b> over points for individual activity details.</p><p><b>Click</b> on a country to view the connectivity providers by country or a list of countries in the region.</p><p><b>Filter</b> activities shown on the map by dragging the <b>year</b> slider and by clicking on the <b>type</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>
@@ -161,10 +166,12 @@
 	</div><!-- End container-fluid-->
 
   <script>
-
     var activityDataJSON;
-    
+
+
 var takeScreenShot = function(fileType) {
+      console.log('taking screenshot')
+
       // of dates are untouched they are null
       // if (calStartDate == null || calEndDate == null) {
       //   calStartDate = 1990;
@@ -200,79 +207,112 @@ var takeScreenShot = function(fileType) {
 //       legend.addTo(map);
 
       // map.removeControl(zoomHome);
+   
+      // create legend on the fly
+      document.getElementById("map").classList.add("mapScreenshot"); // make the map div transparent 
+      L = document.getElementById("testLegend")
+      L.innerHTML='<i style="color:red;" class="fas fa-circle fa-sm"></i> tutorials ';
+      L.innerHTML='<i style="color:' + getActivityColor["Workshop"] + '" class="fas fa-circle fa-sm"></i> ' + "Workshop"+'<br>'
 
       // original html2canvas call
-      // html2canvas(document.getElementById("map"), {
-      //     useCORS: true,
-      //     onrendered: function (canvas) { 
-      //         var tempcanvas=document.createElement('canvas');
-      //         var m = document.getElementById("map");
-      //         tempcanvas.width=m.clientWidth;
-      //         tempcanvas.height=m.clientHeight;
-      //         var context=tempcanvas.getContext('2d');
-      //         context.drawImage(canvas, 0,0);
-      //         var link = $('#download').get(0);
-	    //         link.href=tempcanvas.toDataURL('image/png');   //function blocks CORS
+      html2canvas(document.getElementById("map"), {
+          useCORS: true,
+          onrendered: function (canvas) { 
 
-      //         if (fileType == 'png') {
-	    //           link.download = 'NSRCmap.png';
-	    //           link.click();
-      //     	  }
-      //     	  else {
-    	// 			    var pdf = new jsPDF({
-      //           orientation: 'landscape',
-      //           unit: 'px',
-      //           format: [tempcanvas.width/1.7, tempcanvas.height/1.7]
-      //           })
-      // 				  pdf.addImage(link.href, 'PNG',15,8);
-      // 				  pdf.save("NSRCmap.pdf");
-      //     	  }
-      //     }
-      // });
+
+              var tempcanvas=document.createElement('canvas');
+              var m = document.getElementById("map");
+              tempcanvas.width=m.clientWidth;
+              tempcanvas.height=m.clientHeight;
+              var context=tempcanvas.getContext('2d');
+
+              context.fillStyle = "white";
+              context.fillRect(0, 0, tempcanvas.width, tempcanvas.height); // give the canvas a background
+                         
+
+              context.drawImage(map.getCanvas(),0,0) // draw the mapbox map's canvas
+              context.drawImage(canvas, 0,0); // draw the parent divs to the canvas
+              var link = $('#download').get(0);
+	            link.href=tempcanvas.toDataURL('image/png');   //function blocks CORS
+
+             // link.href=map.getCanvas().toDataURL()
+
+
+              if (fileType == 'png') {
+	              link.download = 'NSRCmap.png';
+	              link.click();
+          	  }
+          	  else {
+    				    var pdf = new jsPDF({
+                orientation: 'landscape',
+                unit: 'px',
+                format: [tempcanvas.width/1.7, tempcanvas.height/1.7]
+                })
+      				  pdf.addImage(link.href, 'PNG',15,8);
+      				  pdf.save("NSRCmap.pdf");
+          	  }
+          }
+      });
       
       // map.removeControl(legend);
       // zoomHome.addTo(map);
+
+    // ---------------- BREAK OF ORIGINAL AND NEW CALLS ----------------
+    
+    // trying Mapbox Static Image API //
+    // var apiKey = 'pk.eyJ1IjoiZGxlZ2c0OCIsImEiOiJjbHBpcjhucDkwMXp5MmxvdXZ4OTA3ajIzIn0.VrClHW1R9SYZLfcmTzvrLA';
+    // var center = 'longitude,latitude'; // Coordinates of the center of the map
+    // var zoom = '12'; // Zoom level
+    // var width = '600'; // Width of the image in pixels
+    // var height = '400'; // Height of the image in pixels
+    // var style = 'mapbox://styles/dlegg48/clpirxpev007601q1crlyb3xj'; // Map style
+    // var apiUrl = `https://api.mapbox.com/styles/v1/${style}/static/${center},${zoom}/${width}x${height}?access_token=${apiKey}`;
+    // console.log(apiUrl)
+    // // Create an image element
+    // var img = new Image();
+    // // Set the source of the image to the Mapbox Static Images API URL
+    // img.src = apiUrl;
+    // // Append the image to the document or do further processing
+    // document.body.appendChild(img);
+
       
-
-    // working new html2canvas call
-    
-    
-    console.log('taking screenshot')
     // new function
-    html2canvas(document.getElementById("map"), { 
-      useCORS: true, 
-      onrendered: function(canvas){
-        // var pseudolink = document.createElement('a');
-        // pseudolink.download = 'myMapScreenshot.png';
-        // pseudolink.href = canvas.toDataURL()
-        // pseudolink.click();
+  //   html2canvas(document.getElementById('map'), {
+  //     useCORS: true
+  //   }).then(canvas => {
+  //       var m = document.getElementById("map");
+  //       var link = $('#download').get(0);
+  //       link.download = 'NSRCtest.png'
+  //       link.click()
+  // });
 
-        var tempcanvas=document.createElement('canvas');
-        var m = document.getElementById("map");
-        tempcanvas.width=m.clientWidth;
-        tempcanvas.height=m.clientHeight;
-        var context=tempcanvas.getContext('2d');
-        context.drawImage(canvas, 0,0);
-        var link = $('#download').get(0);
-        link.href=tempcanvas.toDataURL('image/png');   //function blocks CORS
-        link.download = 'NSRCtest.png'
-        link.click()
+  // helpful for canvas data explanation: https://stackoverflow.com/questions/42483449/mapbox-gl-js-export-map-to-png-or-pdf
 
-      }
-    })
-    // .then(function(canvas) {
-    //   var pseudolink = document.createElement('a');
-    //   pseudolink.download = 'myMapScreenshot.png';
-    //   pseudolink.href = canvas.toDataURL()
-    //   pseudolink.click();
-    // })
-        
+   // DL function
+    // html2canvas(document.querySelector('#map')).then(canvas => {
+    //   console.log(canvas)
+    //   // document.body.appendChild(canvas);
+    //   var mapCanvas = document.getElementById('map')
+    //   console.log(mapCanvas)
+
+    //   var legendDiv = document.createElement('div')
+    //   // legendDiv.setAttribute("id", "legend");
+    //   // mapCanvas.appendChild(legendDiv)
+
+    //   var link = $('#download').get(0);
+    //   link.href=map.getCanvas().toDataURL()
+    //   link.download = 'NSRCmap.png';
+    //   link.click();
+
+  // });
+
+   // reset legend etc
+    document.getElementById("map").classList.remove("mapScreenshot"); // make the map div transparent 
+    L = document.getElementById("testLegend")
+    L.innerHTML='';
+
+  
   } // end of takescreenshot()
-
-
-
-
-
 
     $(function(){
       if ($(window).width() <= 769) { $('.toggle-side').show(); $('#sidebar').hide();}
@@ -625,17 +665,14 @@ var takeScreenShot = function(fileType) {
   mapboxgl.accessToken = 'pk.eyJ1IjoiZGxlZ2c0OCIsImEiOiJjbHBpcjhucDkwMXp5MmxvdXZ4OTA3ajIzIn0.VrClHW1R9SYZLfcmTzvrLA';
 
   var map = new mapboxgl.Map({
-    container: 'map', // container ID
+    container: 'map', // container ID aka "div = "map"
     style: 'mapbox://styles/dlegg48/clpirxpev007601q1crlyb3xj', // style URL
     projection: "naturalEarth",
     attributionControl: false,
     zoom: 1, // starting zoom
     dragRotate: false,
-    preserveDrawingBuffer: true
+    preserveDrawingBuffer: true,
 });
-
-
-
 
   // initiate the help panel
   // const circle = new mapboxgl.Popup({closeOnClick: false})
@@ -681,11 +718,11 @@ var takeScreenShot = function(fileType) {
             customAttribution: '<a href="NSRC.org">NSRC</a> | <a href="infographics.uoregon.edu">UO InfoGraphics Lab</a> '            
         }));
 
-
     map.addSource('nsrcInfo', {
         type: 'geojson',
         // Use a URL for the value for the `data` property.
         data: 'https://pages.uoregon.edu/infographics/dev/NSRC/data/nsrc_activities.geojson',
+        // cluster: true
       });
 
     map.addLayer({
@@ -696,6 +733,7 @@ var takeScreenShot = function(fileType) {
           'circle-radius': 4,
           'circle-stroke-width': 1,
           'circle-stroke-color': 'white',
+          // 'circle-translate': [0, -20], // use this for chip stacking? Data-driven aka 10*"location_count"
           'circle-color': [
             'match',
             ['get', 'activity_group'],
@@ -707,6 +745,7 @@ var takeScreenShot = function(fileType) {
           ]
         }
     })
+
 
     const popup = new mapboxgl.Popup({
       closeButton: false,
@@ -799,6 +838,7 @@ var takeScreenShot = function(fileType) {
     })
 
 }); // END map.load()
+
 
     
     // map initialization, set limits if NOT on mobile
@@ -974,7 +1014,7 @@ var takeScreenShot = function(fileType) {
     if(search != null){
       textFilter =    
       ['any',
-        ['==', 'city', search.toLowerCase()],
+        ['==', 'city', search],
         ['==', 'country', search.toLowerCase()],
         ['==', 'countrycode', search.toLowerCase()],
       ]
@@ -1172,6 +1212,7 @@ var takeScreenShot = function(fileType) {
 //        zoomLev = map.getZoom();
 //        console.log(zoomLev);
 //    });
+
       
   </script>
 </body>
