@@ -110,8 +110,7 @@
 	<div class="container-fluid">
 		<span class="btn btn-default btn-sm toggle-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-right fa-sm"></i></span>
 		<div id="map">
-      <div id="testLegend" style="position: absolute;"></div>
-
+      <div id="screenshotLegend" style="position: absolute;"></div>
     </div><!-- sidebar -->
     <div id="helpPanel">
       <img id="helpExit" src="img/exitIcon.png" onclick="hideInfo()">
@@ -207,19 +206,43 @@ var takeScreenShot = function(fileType) {
 //       legend.addTo(map);
 
       // map.removeControl(zoomHome);
+
+  
    
       // create legend on the fly
       document.getElementById("map").classList.add("mapScreenshot"); // make the map div transparent 
-      L = document.getElementById("testLegend")
-      L.innerHTML='<i style="color:red;" class="fas fa-circle fa-sm"></i> tutorials ';
-      L.innerHTML='<i style="color:' + getActivityColor["Workshop"] + '" class="fas fa-circle fa-sm"></i> ' + "Workshop"+'<br>'
+      L = document.getElementById("screenshotLegend")
+      regions = ''
+      if(regionSelectionList.length == 0){
+        regions = "All regions"
+      }
+      else if(regionSelectionList.length != 0){
+        for(regionSpace in regionSelectionList){
+          console.log(regionSpace)
+          regions += '-' + regionSelectionList[regionSpace] + '-'
+        }
+      }
+
+      // L.innerHTML='<i style="color:red;" class="fas fa-circle fa-sm"></i> tutorials ';
+      // L.innerHTML='<i style="color:' + getActivityColor["Workshop"] + '" class="fas fa-circle fa-sm"></i> ' + "Workshop"+'<br>'
+      L.innerHTML = "<center><h4 style='font-size:1.0em; margin-top: 0px; border-bottom:solid;border-width:thin'>NSRC Internet Development and Deployment</h4></center><br>" + calStartDate + " to " + calEndDate +"<br><h6><b>Region Filters:</b></h6>"+ regions +"<h6><b>Activity Filters:</b></h6>" 
+
+      for (a in getActivityColor) {
+        if (typeSelectionList.includes(a) || typeSelectionList.length == 0) {
+          // L.innerHTML +=
+          //     '<i style="background-color:' + getActivityColor[a] + ';"></i> ' + a+'<br>';
+          // }
+          L.innerHTML +=
+            '<i style="color:' + getActivityColor[a] + ';" class="fas fa-circle fa-sm"></i> ' + a+'<br>';
+        }
+      }
+      
+
 
       // original html2canvas call
       html2canvas(document.getElementById("map"), {
           useCORS: true,
           onrendered: function (canvas) { 
-
-
               var tempcanvas=document.createElement('canvas');
               var m = document.getElementById("map");
               tempcanvas.width=m.clientWidth;
@@ -307,9 +330,9 @@ var takeScreenShot = function(fileType) {
   // });
 
    // reset legend etc
-    document.getElementById("map").classList.remove("mapScreenshot"); // make the map div transparent 
-    L = document.getElementById("testLegend")
-    L.innerHTML='';
+    // document.getElementById("map").classList.remove("mapScreenshot"); // make the map div transparent 
+    // L = document.getElementById("screenshotLegend")
+    // L.innerHTML='';
 
   
   } // end of takescreenshot()

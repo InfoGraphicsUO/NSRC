@@ -49,13 +49,15 @@ h6 {
   position: relative;
 }
 
-#testLegend{
+#screenshotLegend{
   /* height: 300px;
   width: 300px; */
   background-color: oldlace;
   left: 0;
   bottom: 0;
   z-index: 1;
+  border-radius: 15px;
+  padding: 10px;
   /* display: none; */
   
 }
