@@ -225,8 +225,14 @@ var takeScreenShot = function(fileType) {
 
       // L.innerHTML='<i style="color:red;" class="fas fa-circle fa-sm"></i> tutorials ';
       // L.innerHTML='<i style="color:' + getActivityColor["Workshop"] + '" class="fas fa-circle fa-sm"></i> ' + "Workshop"+'<br>'
-      L.innerHTML = "<center><h4 style='font-size:1.0em; margin-top: 0px; border-bottom:solid;border-width:thin'>NSRC Internet Development and Deployment</h4></center><br>" + calStartDate + " to " + calEndDate +"<br><h6><b>Region Filters:</b></h6>"+ regions +"<h6><b>Activity Filters:</b></h6>" 
 
+      if(calEndDate == null){
+        L.innerHTML = "<center><h4>NSRC Internet Development and Deployment</h4></center>" + "After " + calStartDate +"<br><h6><b>Region Filters:</b></h6>"+ regions +"<h6><b>Activity Filters:</b></h6>" 
+      }
+      else{
+        L.innerHTML = "<center><h4>NSRC Internet Development and Deployment</h4></center>" + calStartDate + " to " + calEndDate +"<br><h6><b>Region Filters:</b></h6>"+ regions +"<h6><b>Activity Filters:</b></h6>" 
+      }
+      
       for (a in getActivityColor) {
         if (typeSelectionList.includes(a) || typeSelectionList.length == 0) {
           // L.innerHTML +=
