@@ -1,62 +1,79 @@
 var takeScreenShot = function(fileType) {
-	// of dates are untouched they are null
-	if (calStartDate == null || calEndDate == null) {
-		calStartDate = 1990;
-		calEndDate = 2019;
-	}
-	//region string
-	var regions = '';
-	for (i = 0; i < regionSelectionList.length; i++) {
-		regions += regionSelectionList[i].replace(/ +(?= )/g, '').trim() + "<br>";
-	}
-	if (regions.length == 0) {
-		regions = 'All regions'
-	}
-	// Legend for save/print map functionality
-	var legend = L.control({
-		position: 'bottomleft'
-	});
-	legend.onAdd = function(map) {
-		var div = L.DomUtil.create('div', 'info legend');
-		// loop through our density intervals and generate a label with a colored square for each interval
-		div.innerHTML = "<center><h4>Upcoming Events</h4></center><br>" + calStartDate + " to " + calEndDate + "<br><h6><b>Region Filters:</b></h6>" + regions + "<h6><b>Language Filters:</b></h6>"
-		for (a in getLanguageColor) {
+	      // create legend on the fly
+		  document.getElementById("map").classList.add("mapScreenshot"); // make the map div transparent 
+		  L = document.getElementById("screenshotLegend")
+		  regions = ''
+		  if(regionSelectionList.length == 0){
+			regions = "All regions"
+		  }
+		  else if(regionSelectionList.length != 0){
+			for(regionSpace in regionSelectionList){
+			  console.log(regionSpace)
+			  regions += '-' + regionSelectionList[regionSpace] + '-'
+			}
+		  }
+		
+		  if(calEndDate == null){
+			L.innerHTML = "<center><h4>NSRC Internet Development and Deployment</h4></center>" + "After " + calStartDate +"<br><h6><b>Region Filters:</b></h6>"+ regions +"<h6><b>Activity Filters:</b></h6>" 
+		  }
+		  else{
+			L.innerHTML = "<center><h4>NSRC Internet Development and Deployment</h4></center>" + calStartDate + " to " + calEndDate +"<br><h6><b>Region Filters:</b></h6>"+ regions +"<h6><b>Activity Filters:</b></h6>" 
+		  }
+		  
+		  for (a in getLanguageColor) {
 			if (languageSelectionList.includes(a) || languageSelectionList.length == 0) {
-				div.innerHTML += '<i style="color:' + getLanguageColor[a] + ';" class="fas fa-circle fa-sm"></i> ' + a + '<br>';
+			  // L.innerHTML +=
+			  //     '<i style="background-color:' + getActivityColor[a] + ';"></i> ' + a+'<br>';
+			  // }
+			  L.innerHTML +=
+				'<i style="color:' + getLanguageColor[a] + ';" class="fas fa-circle fa-sm"></i> ' + a+'<br>';
 			}
-		}
-		return div;
-	};
-	legend.addTo(map);
-	map.removeControl(zoomHome);
-	html2canvas(document.getElementById("map"), {
-		useCORS: true,
-		onrendered: function(canvas) {
-			var tempcanvas = document.createElement('canvas');
-			var m = document.getElementById("map");
-			tempcanvas.width = m.clientWidth;
-			tempcanvas.height = m.clientHeight;
-			var context = tempcanvas.getContext('2d');
-			context.drawImage(canvas, 0, 0);
-			var link = $('#download').get(0);
-			link.href = tempcanvas.toDataURL('image/png'); //function blocks CORS
-			if (fileType == 'png') {
-				link.download = 'NSRCmap.png';
-				link.click();
-			} else {
-				var pdf = new jsPDF({
-					orientation: 'landscape',
-					unit: 'px',
-					format: [tempcanvas.width / 1.7, tempcanvas.height / 1.7]
+		  }
+		  
+	
+		  // original html2canvas call
+		  html2canvas(document.getElementById("map"), {
+			useCORS: true,
+			onrendered: function (canvas) { 
+				var tempcanvas=document.createElement('canvas');
+				var m = document.getElementById("map");
+				tempcanvas.width=m.clientWidth;
+				tempcanvas.height=m.clientHeight;
+				var context=tempcanvas.getContext('2d');
+
+				context.fillStyle = "white";
+				context.fillRect(0, 0, tempcanvas.width, tempcanvas.height); // give the canvas a background	
+
+				context.drawImage(map.getCanvas(),0,0) // draw the mapbox map's canvas
+				context.drawImage(canvas, 0,0); // draw the parent divs to the canvas
+				var link = $('#download').get(0);
+				link.href=tempcanvas.toDataURL('image/png');   //function blocks CORS
+
+				// link.href=map.getCanvas().toDataURL()
+				if (fileType == 'png') {
+					link.download = 'NSRCmap.png';
+					link.click();
+				}
+				else {
+					var pdf = new jsPDF({
+						orientation: 'landscape',
+						unit: 'px',
+						format: [tempcanvas.width/1.7, tempcanvas.height/1.7]
 				})
-				pdf.addImage(link.href, 'PNG', 15, 8);
-				pdf.save("NSRCmap.pdf");
+					pdf.addImage(link.href, 'PNG',12,8);
+					pdf.save("NSRCmap.pdf");
+				}
 			}
-		}
-	});
-	map.removeControl(legend);
-	zoomHome.addTo(map);
+		});
+		  
+	   	// reset legend etc
+		document.getElementById("map").classList.remove("mapScreenshot"); // make the map div transparent 
+		L = document.getElementById("screenshotLegend")
+		L.innerHTML='';
+	
 }
+
+
 $(function() {
 	if ($(window).width() <= 769) {
 		$('.toggle-side').show();
@@ -306,11 +323,9 @@ var map = new mapboxgl.Map({
     projection: "naturalEarth",
 	attributionControl: false,
     zoom: 1, // starting zoom
+	preserveDrawingBuffer: true
 });
 map.setMinZoom(1);
-map.addControl(new mapboxgl.AttributionControl({
-	customAttribution: '<a href="NSRC.org">NSRC</a> | <a href="infographics.uoregon.edu">UO InfoGraphics Lab</a> '            
-}));
 map.getCanvas().style.cursor = 'default'
 map.dragRotate.disable();
 
@@ -324,7 +339,6 @@ var countryCountList = []
 var virtualEvents = [] 
 // array of streaming events (location labels with 'Streaming' in them)
 var streamingEvents = []
-
 // test array for country coloring (copied from countryCountList)
 var countryTest = [
     {
@@ -851,6 +865,14 @@ if (!L.Browser.mobile) {
 }
 
 map.on('load', () => {
+	map.addControl(new mapboxgl.AttributionControl({
+		customAttribution: '<a href="NSRC.org">NSRC</a> | <a href="infographics.uoregon.edu">UO InfoGraphics Lab</a> '            
+	}));
+	var attribution = document.querySelector('.mapboxgl-ctrl-attrib')
+	attribution.id = 'tesatgsd'
+	attribution.classList.add('legend')
+	
+
 	// add geojson data for events
 	map.addSource('nsrcInfo', {
 		type: 'geojson',

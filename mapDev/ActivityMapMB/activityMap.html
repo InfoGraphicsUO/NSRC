@@ -171,44 +171,6 @@
 var takeScreenShot = function(fileType) {
       console.log('taking screenshot')
 
-      // of dates are untouched they are null
-      // if (calStartDate == null || calEndDate == null) {
-      //   calStartDate = 1990;
-      //   calEndDate = sliderMaxYear;
-      // }
-      // //region string
-      // var regions = '';
-      // for (i = 0; i < regionSelectionList.length; i++) {
-      //   regions += regionSelectionList[i].replace(/ +(?= )/g,'').trim() + "<br>";
-      // }
-      // if (regions.length == 0) {
-      //   regions = 'All regions'
-      // }
-      // Lengend for save/print map functionality
-//       var legend = L.control({position: 'bottomleft'});
-    
-//       legend.onAdd = function (map) {
-//       var div = L.DomUtil.create('div', 'info legend');
-//       // loop through our density intervals and generate a label with a colored square for each interval
-//       div.innerHTML = "<center><h4>NSRC Internet Development and Deployment</h4></center><br>" + calStartDate + " to " + calEndDate +"<br><h6><b>Region Filters:</b></h6>" +  regions +"<h6><b>Activity Filters:</b></h6>" 
-//       for (a in getActivityColor) {
-//         if (typeSelectionList.includes(a) || typeSelectionList.length == 0) {
-// //          div.innerHTML +=
-// //              '<i style="background-color:' + getActivityColor[a] + ';"></i> ' + a+'<br>';
-// //          }
-          
-//             div.innerHTML +=
-//               '<i style="color:' + getActivityColor[a] + ';" class="fas fa-circle fa-sm"></i> ' + a+'<br>';
-//           }
-//       }
-//       return div;
-//       };
-//       legend.addTo(map);
-
-      // map.removeControl(zoomHome);
-
-  
-   
       // create legend on the fly
       document.getElementById("map").classList.add("mapScreenshot"); // make the map div transparent 
       L = document.getElementById("screenshotLegend")
@@ -242,8 +204,6 @@ var takeScreenShot = function(fileType) {
             '<i style="color:' + getActivityColor[a] + ';" class="fas fa-circle fa-sm"></i> ' + a+'<br>';
         }
       }
-      
-
 
       // original html2canvas call
       html2canvas(document.getElementById("map"), {
@@ -258,24 +218,21 @@ var takeScreenShot = function(fileType) {
               context.fillStyle = "white";
               context.fillRect(0, 0, tempcanvas.width, tempcanvas.height); // give the canvas a background
                          
-
               context.drawImage(map.getCanvas(),0,0) // draw the mapbox map's canvas
               context.drawImage(canvas, 0,0); // draw the parent divs to the canvas
               var link = $('#download').get(0);
 	            link.href=tempcanvas.toDataURL('image/png');   //function blocks CORS
 
-             // link.href=map.getCanvas().toDataURL()
-
-
+              // link.href=map.getCanvas().toDataURL() // displays the map alone, no background or legend
               if (fileType == 'png') {
 	              link.download = 'NSRCmap.png';
 	              link.click();
           	  }
           	  else {
     				    var pdf = new jsPDF({
-                orientation: 'landscape',
-                unit: 'px',
-                format: [tempcanvas.width/1.7, tempcanvas.height/1.7]
+                  orientation: 'landscape',
+                  unit: 'px',
+                  format: [tempcanvas.width/1.7, tempcanvas.height/1.7]
                 })
       				  pdf.addImage(link.href, 'PNG',15,8);
       				  pdf.save("NSRCmap.pdf");
@@ -283,64 +240,10 @@ var takeScreenShot = function(fileType) {
           }
       });
       
-      // map.removeControl(legend);
-      // zoomHome.addTo(map);
-
-    // ---------------- BREAK OF ORIGINAL AND NEW CALLS ----------------
-    
-    // trying Mapbox Static Image API //
-    // var apiKey = 'pk.eyJ1IjoiZGxlZ2c0OCIsImEiOiJjbHBpcjhucDkwMXp5MmxvdXZ4OTA3ajIzIn0.VrClHW1R9SYZLfcmTzvrLA';
-    // var center = 'longitude,latitude'; // Coordinates of the center of the map
-    // var zoom = '12'; // Zoom level
-    // var width = '600'; // Width of the image in pixels
-    // var height = '400'; // Height of the image in pixels
-    // var style = 'mapbox://styles/dlegg48/clpirxpev007601q1crlyb3xj'; // Map style
-    // var apiUrl = `https://api.mapbox.com/styles/v1/${style}/static/${center},${zoom}/${width}x${height}?access_token=${apiKey}`;
-    // console.log(apiUrl)
-    // // Create an image element
-    // var img = new Image();
-    // // Set the source of the image to the Mapbox Static Images API URL
-    // img.src = apiUrl;
-    // // Append the image to the document or do further processing
-    // document.body.appendChild(img);
-
-      
-    // new function
-  //   html2canvas(document.getElementById('map'), {
-  //     useCORS: true
-  //   }).then(canvas => {
-  //       var m = document.getElementById("map");
-  //       var link = $('#download').get(0);
-  //       link.download = 'NSRCtest.png'
-  //       link.click()
-  // });
-
-  // helpful for canvas data explanation: https://stackoverflow.com/questions/42483449/mapbox-gl-js-export-map-to-png-or-pdf
-
-   // DL function
-    // html2canvas(document.querySelector('#map')).then(canvas => {
-    //   console.log(canvas)
-    //   // document.body.appendChild(canvas);
-    //   var mapCanvas = document.getElementById('map')
-    //   console.log(mapCanvas)
-
-    //   var legendDiv = document.createElement('div')
-    //   // legendDiv.setAttribute("id", "legend");
-    //   // mapCanvas.appendChild(legendDiv)
-
-    //   var link = $('#download').get(0);
-    //   link.href=map.getCanvas().toDataURL()
-    //   link.download = 'NSRCmap.png';
-    //   link.click();
-
-  // });
-
    // reset legend etc
-    // document.getElementById("map").classList.remove("mapScreenshot"); // make the map div transparent 
-    // L = document.getElementById("screenshotLegend")
-    // L.innerHTML='';
-
-  
+    document.getElementById("map").classList.remove("mapScreenshot"); // make the map div transparent 
+    L = document.getElementById("screenshotLegend")
+    L.innerHTML='';
   } // end of takescreenshot()
 
     $(function(){
@@ -363,7 +266,7 @@ var takeScreenShot = function(fileType) {
   });
 
     // activity colors lookup function used for the popups
-    const  getActivityColor = {
+    const getActivityColor = {
       "Workshop": '#194B91',
       "Assist with infrastructure" : '#3A9F1D',
       "Technical conference" : '#F1A400',
@@ -746,6 +649,11 @@ var takeScreenShot = function(fileType) {
     map.addControl(new mapboxgl.AttributionControl({
             customAttribution: '<a href="NSRC.org">NSRC</a> | <a href="infographics.uoregon.edu">UO InfoGraphics Lab</a> '            
         }));
+
+    var attribution = document.querySelector('.mapboxgl-ctrl-attrib')
+    attribution.id = 'tesatgsd'
+    attribution.classList.add('legend')
+
 
     map.addSource('nsrcInfo', {
         type: 'geojson',
