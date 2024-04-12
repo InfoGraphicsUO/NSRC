@@ -121,6 +121,10 @@ const getRegionColorDark = {
 	"":'transparent'
 };
 
+// variables for circles
+const fewToMostCircles = ['l1', 'l2', 'l3', 'l4', 'l5']
+const circValues = []
+
 
 //region colors used for map labels (darker shades) 
 var regionLabelColors = [
@@ -170,6 +174,10 @@ if (L.Browser.mobile) {
 	var lng = 0;
 	zoom = 0;
 }
+
+const mapNumRange = (num, inMin, inMax, outMin, outMax) =>
+((num - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
+
 
 var regionsChart = Highcharts.chart('regionsChart', {
 	chart: {
@@ -281,6 +289,7 @@ var regionsChart = Highcharts.chart('regionsChart', {
 						if(agType == "city" ){
 							runLayerQuery(); // run the activity layer query 
 						} else if(agType == "country" ){
+							console.log('at regions chart')
 							runCountryQuery(); // run the country query
 						} else if(agType == "region"){
 							runRegionQuery() // run the region query
@@ -865,6 +874,16 @@ if (!L.Browser.mobile) {
 }
 
 map.on('load', () => {
+	// sorting event values array from low to high
+	countryTest.sort(function(a, b) {
+		// Accessing the value of each object
+		var valueA = Object.values(a)[0];
+		var valueB = Object.values(b)[0];
+		
+		// Comparing the values
+		return valueA - valueB;
+	});
+
 	map.addControl(new mapboxgl.AttributionControl({
 		customAttribution: '<a href="NSRC.org">NSRC</a> | <a href="infographics.uoregon.edu">UO InfoGraphics Lab</a> '            
 	}));
@@ -968,17 +987,6 @@ map.on('load', () => {
 				}
 			}
 
-			// get country val
-				// [[US:2],[CA:30]
-
-				// get counts by unique county
-				// if data.features[eventData].properties.ISO2 in countryCountList
-				//  countryCountList[data.features[eventData].properties.ISO2][1] += 1
-			
-			// if(data.features[eventData].properties.location_label){
-			// 	console.log('here')
-			// }
-
 			// iterate the existing countryCode key value
 			if(countryCountList.some(obj => countryCode in obj)){
 				// console.log("here")
@@ -1076,9 +1084,6 @@ map.on('load', () => {
 
   // **  Working on region joins **
 
-  	// const lookupData = buildLookupData(lookupTable);
-
-
 	// trials of country filter cholorapleth
 	map.addSource('countries', {
 		type: 'vector',
@@ -1140,42 +1145,104 @@ map.on('load', () => {
 	// 	}
 	// })
 
-	
-
 	// BELOW CODE: will map out countries and thier event value to green rgb layer.
-	// const matchExpression = ['match', ['get', 'iso_3166_1']];
+	const matchExpression = ['match', ['get', 'iso_3166_1']];
+	for (const row of countryTest){
+		// console.log(row)
+		for(const key in row){
+			// console.log(row[key])
+			// console.log(key)
 
-	// for (const row of countryTest){
-	// 	// console.log(row)
-	// 	for(const key in row){
-	// 		// console.log(row[key])
-	// 		// console.log(key)
-	// 		const testColor = row[key];
-	// 		const rgbColor = `rgb(${testColor}, 0,${testColor})` 
-	// 		matchExpression.push(key, rgbColor)
-	// 	}
-	// }
-	// matchExpression.push('rgb(255, 255, 255)')
-	// const WORLDVIEW = 'US'
-	// const worldview_filter = [ "all", [ "==", ["get", "disputed"], "false" ], [ "any", [ "==", "all", ["get", "worldview"] ], [ "in", WORLDVIEW, ["get", "worldview"] ] ] ];
+			
+			maxVal = 239 // to do: get new maxVal
+			scaledCount = mapNumRange(row[key], 0, maxVal, 0, 255)
+			const thisRed = (scaledCount/1.5) 
+			const thisGreen = (scaledCount) + 50
+			const thisBlue = (scaledCount/1.25 ) + 10
+	
+			const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
 
-	// map.addLayer(
-	// 	{
-	// 	'id': 'countries-join',
-	// 	'type': 'fill',
-	// 	'source': 'countries',
-	// 	'source-layer': 'country_boundaries',
-	// 	'paint': {
-	// 		'fill-color': matchExpression
-	// 	},
-	// 	'filter': worldview_filter
-	// 	},
-	// 	'admin-1-boundary-bg'
-	// );
+			// redVal = testColor/3
+			// greenVal = testColor+50
+			// blueVal = (testColor+20)/4
+			// // const rgbColor = `rgb(${testColor}/3, ${testColor+50}, ${testColor+20}/4)` 
+			// const rgbColor = `rgb(${testColor}, ${testColor+50}, ${testColor+20})` 
 
+			// const rgbColor = `rgb(${redVal}, ${greenVal}, ${testColor+20})` 
 
-	// console.log('end map.load, matchExpression =', matchExpression)
+			matchExpression.push(key, rgbColor)
+			
+			// Add text label for each country
+			// map.addLayer({
+			// 	'id': `${key}-label`, // Unique ID for the layer
+			// 	'type': 'symbol',
+			// 	'source': 'countries',
+			// 	'source-layer': 'country_boundaries',
+			// 	'layout': {
+			// 		'text-field': ['to-string', testColor], // Display the country code and testColor value
+			// 		'text-size': 12,
+			// 		'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
+			// 		'text-radial-offset': 0.5,
+			// 		'text-justify': 'auto'
+			// 	},
+			// 	'paint': {
+			// 		'text-color': 'black'
+			// 	},
+			// 	'filter': ['==', 'iso_3166_1', key]
+			// });
+		}
+	}
+	matchExpression.push('rgb(200, 200, 200)')
 
+	const WORLDVIEW = 'US'
+	const worldview_filter = [ "all", [ "==", ["get", "disputed"], "false" ], [ "any", [ "==", "all", ["get", "worldview"] ], [ "in", WORLDVIEW, ["get", "worldview"] ] ] ];
+
+	map.addLayer(
+		{
+		'id': 'countries-join',
+		'type': 'fill',
+		'source': 'countries',
+		'source-layer': 'country_boundaries',
+		'paint': {
+			'fill-color': matchExpression
+		},
+		'layout': {
+			'visibility': 'none'
+		},
+		'filter': worldview_filter
+		},
+		'admin-1-boundary-bg'
+	);
+
+	// ----------------------------SET CIRCLE COLORS--------------------------------------
+	// function is set at top of file, for reference below
+	// const mapNumRange = (num, inMin, inMax, outMin, outMax) =>
+	// ((num - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
+	// console.log(mapNumRange(239, 0, 239, 0, 255)); // 50
+	maxVal = Object.values(countryTest[countryTest.length-1])
+	maxVal = maxVal[0]
+	minVal = 1 // unused right now, should always be 0?
+	quarterVal = Math.round(maxVal*.25)
+	halfVal = Math.round(maxVal*.50)
+	threeQuarterVal = Math.round(maxVal*.75)
+	// circValues is an empty list of integers, initialized on a scale using active json data and rgb.
+	circValues.push(mapNumRange(1, 0, maxVal, 0, 255))
+	circValues.push(mapNumRange(quarterVal, 0, maxVal, 0, 255))
+	circValues.push(mapNumRange(halfVal, 0, maxVal, 0, 255))
+	circValues.push(mapNumRange(threeQuarterVal, 0, maxVal, 0, 255))
+	circValues.push(mapNumRange(maxVal, 0, maxVal, 0, 255))
+	for(var circleID in fewToMostCircles){
+		circle = document.getElementById(`${fewToMostCircles[circleID]}`)
+		// circColor = circValues[circleID]
+		scaledCount = mapNumRange(circValues[circleID], 0, maxVal, 0, 255)
+		const thisRed = (scaledCount/1.5) 
+		const thisGreen = (scaledCount) + 50
+		const thisBlue = (scaledCount/1.25 ) + 10
+		circle.style.color  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+	}
+	// ------------------------------ END CIRCLE COLORS ---------------------------------------
+
+	console.log('end map.load, matchExpression =', matchExpression)
 })  // End map.on load
 
 
@@ -1424,114 +1491,143 @@ var refreshNumberOfActivitiesWidget = function(numActivities) {
 };
 
 function runCountryQuery(search = null) {
+	console.log('country query')
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
 	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
 	
-	// set the new where clause for the country filter
-	var sql = " "
-    var sql0 = ""
-    var sql5 = " "
-	sqlCountryEventCount_WHERE =  " ";
-	sqlCountryEventCount_SQLFields = " "
-
-	if (eventType != "all"){
-		sql = " WHERE "
-		// console.log("eventtype "+ eventType) // for anything but all // debugging
-		if (eventType == "remote") {
-			sqlCountryEventCount_SQLFields += ", remote"    // add it to the query list
-			sql = sql + " remote = 1";
-		} else if (eventType == "location_tbd") {
-			sqlCountryEventCount_SQLFields += ", location_tbd"    // add it to the query list
-			sql = sql + " location_tbd = 1";
-		} else if (eventType == "inPerson") {
-			sqlCountryEventCount_SQLFields += ", remote"    // add it to the query list
-			sql = sql + " remote = 0";
-			if (document.getElementById('streamingCB').checked){
-				sqlCountryEventCount_SQLFields += ", streaming "    // add it to the query list
-				sql = sql + " AND streaming = 1";
+	// for getting activity count number
+	let filteredFeatures = eventDataJSON.features.filter(function (feature) {
+		eventStartDate = feature.properties.date_begin		
+		// if the virtual event type is selected
+		if(virtualButton.checked == true){
+			// console.log('virtual is checked for count')
+			if(calEndDate==null){
+				return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+			}
+			return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
+		}
+		// if the streaming event type is checked
+		if(streamingBox.checked == true){
+			// console.log('virtual is checked for count')
+			if(calEndDate==null){
+				return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+			}
+			return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
+		}
+		// should only trigger on load
+		if(regionSelectionList.length == 0){
+			// console.log('here on load')
+			if(calEndDate == null){
+				return checkDate(calStartDate, eventStartDate, '2100-12-31')
+			}
+			else{
+				return checkDate(calStartDate, eventStartDate, calEndDate)
 			}
 		}
-	}
-
-	if (regionSelectionList.length == 0 && (languageSelectionList.length == 0 || languageSelectionList.length == 5)) {
-		// no region AND no or all langs are checked
-	} else {
-		if( sql.includes("WHERE")){
-			sql += ' AND ';
-		} else{
-			sql += ' WHERE ';
-		}
-		if (regionSelectionList.length > 0 && (languageSelectionList.length == 0 || languageSelectionList.length == 5)) {
-			//  region AND no or all langs are checked
-			sqlCountryEventCount_SQLFields +=  ", W.region "  // add it to the query list
-			sql = sql + buildRegionQuery();
-		} else if (regionSelectionList.length == 0 && languageSelectionList.length > 0) {
-			sqlCountryEventCount_SQLFields +=  ", language1 "  // add it to the query list
-			sql = sql + "(" + buildLanguageQuery() + ") ";
-            // wrap result in another SELECT to sum count
-            sql0 = "SELECT cartodb_id, the_geom, the_geom_webmercator, name_lng,  result.iso_a2, result.url, sum(count) AS count FROM ("
-            sql5 = " ) AS result GROUP BY result.name_lng, result.iso_a2, result.url, cartodb_id, the_geom, the_geom_webmercator";
-		} else if (regionSelectionList.length > 0 && languageSelectionList.length > 0) {
-			sqlCountryEventCount_SQLFields +=  ", W.region, language1 "  // add it to the query list
-			sql = sql + buildRegionQuery() + " AND (" + buildLanguageQuery()+") ";
-            // wrap result in another SELECT to sum count
-            sql0 = "SELECT cartodb_id, the_geom, the_geom_webmercator, name_lng,  result.iso_a2, result.url, sum(count) AS count FROM ("
-            sql5 = " ) AS result GROUP BY result.name_lng, result.iso_a2, result.url, cartodb_id, the_geom, the_geom_webmercator";
-		}
-	}
-
-	sql = sql.replaceAll("region", "W.region") // because of the join, the ambiguous region field needs to be specified
-
-
-	sqlCountryEventCount_WHERE = sql;
-	// console.log("Where clause "+ sqlCountryEventCount_WHERE) // debugging
-
-	// var sqlCountryEventCount_DATE = "AND date_begin < '2010-01-01' "
-
-		// if there are start and end dates to date into account:
-	if (calStartDate != null || calEndDate != null) {
-		//if (regionSelectionList.length == 0 && languageSelectionList.length == 0) {
-		// 	sql = sql + " WHERE " + buildTimeQuery(); // If there are only date filters add a WHERE
-		// } else {
-			sqlCountryEventCount_DATE = " AND " +  buildTimeQuery(); // if there region or type filters, add an AND
-		// }
-		// console.log(sql);
-	}
-
-        // add keyword search
-    if (search != null) {
-        
-        //replace string in search box
-		sqlCountryEventCount_WHERE = buildTextSearch(sqlCountryEventCount_WHERE, search)
-		// console.log("where: " + sqlCountryEventCount_WHERE) // debugging
-		//var queryStart = "WITH x AS ( SELECT ST_Transform(the_geom,54030) the_geom FROM nsrc_activities_12_04_2018 ";
-//		var queryStart = "SELECT ST_Extent(the_geom) FROM  workshops";
-//		var queryEnd = sqlCountryEventCount_WHERE.substring(sqlCountryEventCount_WHERE.indexOf("WHERE")); // cut everything up to where from the query
-//		var queryExtent = ") SELECT ST_Extent(the_geom) FROM x"
-//		var query = queryStart + queryEnd //+ queryExtent;
-		var input = document.getElementById("keyword");
-		input.addEventListener("keyup", function(event) {
-			if (event.keyCode === 13) {
-				event.preventDefault();
-				document.getElementById("searchButton").onclick();
+		// triggers if regionSelectionList list is populated
+		else {
+			console.log("no langs")
+			if(calEndDate == null){
+				return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, '2100-12-31')
 			}
+			else{
+				return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, calEndDate)
+			}
+		}
+	}); // End of filtered features 
+	$("#activity-count-result").text(Math.floor(filteredFeatures.length));
+
+
+	// BELOW CODE: creates match expression for the correct coloring of countries on the country filter, based on region.
+	const matchExpression = ['match', ['get', 'iso_3166_1']];
+	for (const row of countryTest){
+		// console.log(row)
+		for(const key in row){
+			// console.log(row[key])
+			// console.log(key)
+			const testColor = row[key];
+			const rgbColor = `rgb(0, ${testColor+50}, 0)` 
+			matchExpression.push(key, rgbColor)
+			
+			// Add text label for each country
+			// map.addLayer({
+			// 	'id': `${key}-label`, // Unique ID for the layer
+			// 	'type': 'symbol',
+			// 	'source': 'countries',
+			// 	'source-layer': 'country_boundaries',
+			// 	'layout': {
+			// 		'text-field': ['to-string', testColor], // Display the country code and testColor value
+			// 		'text-size': 12,
+			// 		'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
+			// 		'text-radial-offset': 0.5,
+			// 		'text-justify': 'auto'
+			// 	},
+			// 	'paint': {
+			// 		'text-color': 'black'
+			// 	},
+			// 	'filter': ['==', 'iso_3166_1', key]
+			// });
+		}
+	}
+	matchExpression.push('rgb(200, 200, 200)')
+
+	// will color the US and CA with correct rgb, greys out all other countries
+	// map.setPaintProperty(
+	// 	'countries-join',
+	// 	'fill-color',
+	// 	['match', ['get', 'iso_3166_1'], 
+	// 	"US",
+	// 	"rgb(0, 289, 0)",
+	// 	"CA",
+	// 	"rgb(0, 86, 0)",
+	// 	'rgb(200,200,200)'
+	// 	]
+	// )
+
+	if(document.getElementById('showCountryCB').checked == true){
+		// console.log('while loop')
+		map.on('mousemove', 'countries-join', (data) => {
+			console.log(data)
+			// console.log(data.features[0])
+			countryISO = data.features[0].properties.iso_3166_1
+			countryName = data.features[0].properties.name_en
+			console.log(countryISO)
+			var eventCount = searchValueByKey(countryISO.toString())
+			if(eventCount == null){
+				eventCount=0
+			}
+			console.log(eventCount)
+			
+			content2 = "<h4><img width='30' src='https://nsrc.org/nsrc_images/flags/" + countryISO.toUpperCase() 
+			+ ".gif' onerror='this.onerror=null;'> "
+			+ countryName + "</h4><h5>"
+			+ eventCount + " events in "+ countryName +" matching current filter<br>"
+			// + "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +date_query_par+"' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.name_lng + "</b></a><br>"
+			// + "View <a href='https://nsrc.org/calendar/?region=" + getRegionCode(featureEvent.data.regionb) + "' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.regionb + "</b></a></h5>";
+
+			document.getElementById("country_regionPane").innerHTML=content2;
 		});
-    }
-	
-	sqlCountryEventCount =
-    sql0 +
-	sqlCountryEventCount_SQL1 + 
-	sqlCountryEventCount_SQLFields + 
-	sqlCountryEventCount_SQL3 +
-	sqlCountryEventCount_DATE + sqlCountryEventCount_WHERE 
-	+ sqlCountryEventCount_SQL4+
-	sqlCountryEventCount_SQLFields+
-    sql5; 
 
-    
-	console.log(sqlCountryEventCount); // debugging
-	countryEventCount.setQuery(sqlCountryEventCount);
+		map.on('mouseout', 'countries_join', (data) => {
+			document.getElementById("country_regionPane").innerHTML=''
+		});
+	}	
+} // end runCountryQuery()
+
+function searchValueByKey(key) {
+    // Iterate over the array of objects
+    for (let i = 0; i < countryTest.length; i++) {
+        const obj = countryTest[i];
+        // Check if the key exists in the current object
+        if (key in obj) {
+            // Return the value if the key is found
+            return obj[key];
+        }
+    }
+    // Return null if the key is not found
+    return null;
 }
+
 
 function runRegionQuery(search = null) {
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
@@ -1816,6 +1912,22 @@ function runLayerQuery(search = null) {
 	    
 }; // end runLayerQuery()
 
+function disableLanguage(){
+	// document.getElementById("Button").disabled = true
+	document.getElementById("English").disabled = true;
+	document.getElementById("Spanish").disabled = true;
+	document.getElementById("French").disabled = true;
+	document.getElementById("Chinese").disabled = true;
+	document.getElementById("Other").disabled = true;
+}
+
+function enableLanguage(){
+	document.getElementById("English").disabled = false;
+	document.getElementById("Spanish").disabled = false;
+	document.getElementById("French").disabled = false;
+	document.getElementById("Chinese").disabled = false;
+	document.getElementById("Other").disabled = false;
+}
 
 function buildTextSearch(sql, search){
     keyword = search;
@@ -2044,6 +2156,7 @@ var start_timepicker = new Pikaday({
 			console.log("city RLQ")
 			runLayerQuery(); // run the activity layer query 
 		} else if(agType == "country" ){
+			console.log('at start timePicker')
 			runCountryQuery(); // run the country query
 		} else if(agType == "region"){
 			runRegionQuery(); // run the region query
@@ -2082,6 +2195,7 @@ var end_timepicker = new Pikaday({
 		if(agType == "city" ){
 			runLayerQuery(); // run the activity layer query 
 		} else if(agType == "country" ){
+			console.log('at end TimePicker')
 			runCountryQuery(); // run the country query
 		} else if(agType == "region"){
 			runRegionQuery(); // run the region query
@@ -2153,9 +2267,14 @@ function updateAgValue(){
 		document.getElementById("country_regionPane").style.display="none";//get rid of last hover
 		document.getElementById("country_regionPane").innerHTML="";
 		document.getElementById("aggregationlegend").style.display="none";//hide legend
-		regionsLabelLayer.show();
+		// regionsLabelLayer.show();
+		// country_regionPane
+		map.setLayoutProperty('countries-join', 'visibility', 'none')
+		map.setLayoutProperty('nsrc-info', 'visibility', 'visible')
+		document.getElementById('showRegions').checked = true
+		showRegionsF()
+		enableLanguage()
 
-		country_regionPane
 	} else if(agType == "country" ){
 		runCountryQuery(); // run the country query
 		document.getElementById('showRegions').checked = false
@@ -2164,6 +2283,11 @@ function updateAgValue(){
         document.getElementById("country_regionPane").innerHTML="";//get rid of last hover
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
 		document.getElementById("aggregationlegend").style.display="block";//show legend
+
+		map.setLayoutProperty('countries-join', 'visibility', 'visible')
+		map.setLayoutProperty('nsrc-info', 'visibility', 'none')
+
+		disableLanguage()
 
 	} else if(agType == "region" ){
 		//runRegionQuery(); // run the country query
@@ -2175,7 +2299,7 @@ function updateAgValue(){
 		document.getElementById("aggregationlegend").style.display="block";//show legend
 		// regionsLabelLayer.hide();
 	}
-	showCountry();
+	// showCountry();
 	
 	 	// if event is "in person" enable the streaming box
  //        $('input[id="streamingCB"]').prop('disabled', false);

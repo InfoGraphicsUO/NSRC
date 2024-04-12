@@ -91,7 +91,7 @@
 
     <div id="map">
       <div id="screenshotLegend" class="legend" style="position: absolute;"></div>
-      <div id="helpPanel">
+      <div id="helpPanel" style="display: none">
         <img id="helpExit" src="img/exitIcon.png" onclick="hideInfo()">
         <h3>Map info and instructions</h3><h4 id="helpPanelBody" style="font-weight: 1;"><p><b>Hover</b> over points for individual event details.</p><p><b>Filter</b> events shown on the map by selecting a start and end <b>date</b> or by clicking on the <b>language</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>      </div>  
     </div>
@@ -146,7 +146,7 @@
                             <label><input type="radio" name="aggregation_switch" value="region"  id="showRegionCB" onclick="updateAgValue() ">Region </label>
                      </form>
                      
-                     <span id="aggregationlegend" style="display: none; text-align: center;"> Fewest <span style="color:#dbfca4">&#11044;</span> <span style="color:#bcde85">&#11044;</span> <span style="color:#98bf58">&#11044;</span> <span style="color:#77a133">&#11044;</span> <span style="color:#5d851c">&#11044;</span> Most</span>
+                     <span id="aggregationlegend" style="display: none; text-align: center;"> Fewest <span id="l1" style="color:#dbfca4">&#11044;</span> <span id="l2" style="color:#bcde85">&#11044;</span> <span id="l3" style="color:#98bf58">&#11044;</span> <span id="l4" style="color:#77a133">&#11044;</span> <span id="l5" style="color:#5d851c">&#11044;</span> Most</span>
 
                      <b>Primary language</b><form id="language_switch" title="Show events with a specific primary language">
                       <label class='English'><input type="checkbox" name="language_switch" id="English" value="English" onclick="updateLanguageFilter()" checked> English </label>
