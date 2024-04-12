@@ -879,7 +879,6 @@ map.on('load', () => {
 		// Accessing the value of each object
 		var valueA = Object.values(a)[0];
 		var valueB = Object.values(b)[0];
-		
 		// Comparing the values
 		return valueA - valueB;
 	});
@@ -1064,26 +1063,6 @@ map.on('load', () => {
     },
   ]
 
-
-	// trying the region filter chloropleth
-	// map.setPaintProperty('Region fills', 'fill-color', //'#5d3da8' // awesome purple shade
-	// 	[ 
-	// 		'interpolate',  ['linear'],
-	// 		["get", "id"],
-	// 		1, '#5d3da8',
-	// 		2, "#F9CCA8",
-	// 		3, "#efd492",
-	// 		4, "#8ac9c1",
-	// 		5, "#bbb794",
-	// 		6, "#f2b1a0",
-	// 		// '#FFFFFF'
-	// 	]
-	// )
-
-
-
-  // **  Working on region joins **
-
 	// trials of country filter cholorapleth
 	map.addSource('countries', {
 		type: 'vector',
@@ -1153,13 +1132,11 @@ map.on('load', () => {
 			// console.log(row[key])
 			// console.log(key)
 
-			
 			maxVal = 239 // to do: get new maxVal
 			scaledCount = mapNumRange(row[key], 0, maxVal, 0, 255)
 			const thisRed = (scaledCount/1.5) 
 			const thisGreen = (scaledCount) + 50
 			const thisBlue = (scaledCount/1.25 ) + 10
-	
 			const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
 
 			// redVal = testColor/3
@@ -1242,10 +1219,20 @@ map.on('load', () => {
 	}
 	// ------------------------------ END CIRCLE COLORS ---------------------------------------
 
+
 	console.log('end map.load, matchExpression =', matchExpression)
 })  // End map.on load
 
 
+function hideCircles(){
+	map.setPaintProperty('nsrc-info', 'circle-stroke-width', 0)
+	map.setPaintProperty('nsrc-info', 'circle-opacity', 0)
+}
+
+function showCircles(){
+	map.setPaintProperty('nsrc-info', 'circle-stroke-width', 1)
+	map.setPaintProperty('nsrc-info', 'circle-opacity', 1)
+}
 
 //change the details in the panel
 function activityDetails(featureEvent) {
@@ -1492,9 +1479,14 @@ var refreshNumberOfActivitiesWidget = function(numActivities) {
 
 function runCountryQuery(search = null) {
 	console.log('country query')
+
+	runLayerQuery()
+	updateEventCounts()
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
 	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
-	
+	console.log('after RLQ in RCQ')
+
+
 	// for getting activity count number
 	let filteredFeatures = eventDataJSON.features.filter(function (feature) {
 		eventStartDate = feature.properties.date_begin		
@@ -1539,14 +1531,24 @@ function runCountryQuery(search = null) {
 
 
 	// BELOW CODE: creates match expression for the correct coloring of countries on the country filter, based on region.
+	// if countryCountList/countryTest is changed dynamically, base coloring off of it.
 	const matchExpression = ['match', ['get', 'iso_3166_1']];
 	for (const row of countryTest){
 		// console.log(row)
 		for(const key in row){
 			// console.log(row[key])
 			// console.log(key)
-			const testColor = row[key];
-			const rgbColor = `rgb(0, ${testColor+50}, 0)` 
+
+			maxVal = Object.values(countryTest[countryTest.length-1])
+			maxVal = maxVal[0]
+			console.log(maxVal)
+			// maxVal = 239 // to do: get new maxVal
+			scaledCount = mapNumRange(row[key], 0, maxVal, 0, 255)
+			const thisRed = (scaledCount/1.5) 
+			const thisGreen = (scaledCount) + 50
+			const thisBlue = (scaledCount/1.25 ) + 10
+			const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+
 			matchExpression.push(key, rgbColor)
 			
 			// Add text label for each country
@@ -1571,6 +1573,10 @@ function runCountryQuery(search = null) {
 	}
 	matchExpression.push('rgb(200, 200, 200)')
 
+	console.log('runConutryQ ex =', matchExpression)
+
+	map.setPaintProperty('countries-join', 'fill-color', matchExpression)
+
 	// will color the US and CA with correct rgb, greys out all other countries
 	// map.setPaintProperty(
 	// 	'countries-join',
@@ -1587,7 +1593,7 @@ function runCountryQuery(search = null) {
 	if(document.getElementById('showCountryCB').checked == true){
 		// console.log('while loop')
 		map.on('mousemove', 'countries-join', (data) => {
-			console.log(data)
+			// console.log(data)
 			// console.log(data.features[0])
 			countryISO = data.features[0].properties.iso_3166_1
 			countryName = data.features[0].properties.name_en
@@ -1614,6 +1620,56 @@ function runCountryQuery(search = null) {
 	}	
 } // end runCountryQuery()
 
+function updateEventCounts() {
+    // Perform queries based on filters
+	// map.setLayoutProperty('nsrc-info', 'visibility', 'visible')
+
+	countryTest = []
+
+    var filteredFeatures = map.queryRenderedFeatures({ layers: ['nsrc-info'] });
+	console.log('features', filteredFeatures)
+
+    // Reset counts to zero
+    countryTest.forEach(function(country) {
+        for (var key in country) {
+            country[key] = 0;
+        }
+    });
+
+    // Calculate counts for each country
+    filteredFeatures.forEach(function(feature) {
+        var countryCode = feature.properties.country.toUpperCase();
+		console.log(countryCode)
+
+		if(countryTest.some(obj => countryCode in obj)){
+			// console.log("here")
+			var countryDict = countryTest.find(obj => obj.hasOwnProperty(countryCode))
+			countryDict[countryCode]++
+		}
+		// else if country code doesn't exist, set key and val
+		else{
+			// console.log(countryCode)
+			dict = {
+				[countryCode]: 1
+			}
+			countryTest.push(dict)
+		}
+    });
+
+	countryTest.sort(function(a, b) {
+		// Accessing the value of each object
+		var valueA = Object.values(a)[0];
+		var valueB = Object.values(b)[0];
+		// Comparing the values
+		return valueA - valueB;
+	});
+
+    // Update the UI or perform other actions with the updated counts
+    console.log('new array =', countryTest);
+	// map.setLayoutProperty('nsrc-info', 'visibility', 'none')
+
+}
+
 function searchValueByKey(key) {
     // Iterate over the array of objects
     for (let i = 0; i < countryTest.length; i++) {
@@ -1627,6 +1683,23 @@ function searchValueByKey(key) {
     // Return null if the key is not found
     return null;
 }
+
+function enableEventHover(){
+	map.on('mouseover', 'nsrc-info', (dataPoint) => {
+		console.log('dataPoint', dataPoint.features[0])
+		activityDetails(dataPoint.features[0])        
+		map.getCanvas().style.cursor = 'pointer';
+	})
+	map.on('mouseleave', 'nsrc-info', () => {
+		map.getCanvas().style.cursor = 'default'
+	})
+}
+
+function disableEventHover() {
+    map.off('mouseover', 'nsrc-info');
+    map.off('mouseleave', 'nsrc-info');
+}
+
 
 
 function runRegionQuery(search = null) {
@@ -1732,6 +1805,8 @@ var virtualButton = document.getElementById('remoteCB')
 var inPersonButton = document.getElementById('inPersonCB')
 var streamingBox = document.getElementById('streamingCB')
 
+var cityButton = document.getElementById('cityButton')
+
 // function to check if feature property is within the timeline bounds
 function checkDate(fromDate, currentDate, toDate){
 	fromDate = new Date(fromDate).getTime()
@@ -1746,6 +1821,19 @@ function runLayerQuery(search = null) {
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
 	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
 	console.log("run layer query")
+
+	// ---------- taken from map.load() ---------------
+	// if(cityButton.checked == true){
+	// 	map.on('mouseover', 'nsrc-info', (dataPoint) => {
+	// 		console.log('dataPoint', dataPoint.features[0])
+	// 		activityDetails(dataPoint.features[0])        
+	// 		map.getCanvas().style.cursor = 'pointer';
+	// 	})
+	// 	map.on('mouseleave', 'nsrc-info', () => {
+	// 		map.getCanvas().style.cursor = 'default'
+	// 	})
+	// }
+
 
 	if(search != null){
 		console.log(search)
@@ -2270,10 +2358,11 @@ function updateAgValue(){
 		// regionsLabelLayer.show();
 		// country_regionPane
 		map.setLayoutProperty('countries-join', 'visibility', 'none')
-		map.setLayoutProperty('nsrc-info', 'visibility', 'visible')
+		showCircles()
 		document.getElementById('showRegions').checked = true
 		showRegionsF()
 		enableLanguage()
+		// enableEventHover()
 
 	} else if(agType == "country" ){
 		runCountryQuery(); // run the country query
@@ -2285,9 +2374,9 @@ function updateAgValue(){
 		document.getElementById("aggregationlegend").style.display="block";//show legend
 
 		map.setLayoutProperty('countries-join', 'visibility', 'visible')
-		map.setLayoutProperty('nsrc-info', 'visibility', 'none')
-
+		hideCircles()
 		disableLanguage()
+		// disableEventHover()
 
 	} else if(agType == "region" ){
 		//runRegionQuery(); // run the country query
