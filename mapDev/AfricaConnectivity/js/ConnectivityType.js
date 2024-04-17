@@ -410,8 +410,8 @@ function clearSelection(){
    document.getElementById('clearButton2').classList.add("none")
    document.getElementById('clearButton').classList.add("show")
    document.getElementById('clearButton2').classList.add("show")
-    document.getElementById('firstEmailLinkButton').style.display='none';
-    document.getElementById('expandEmailButton').style.display='none';
+   document.getElementById('firstEmailLinkButton').style.display='none';
+   document.getElementById('expandEmailButton').style.display='none';
     
     // reset click feature
     currentClickFeature = "";
@@ -467,13 +467,12 @@ function populateinfoPanel(featureEvent){
         // document.getElementById('clearButton').classList.add("none")
         // document.getElementById('clearButton2').classList.add("none") // for mobile
 
-        console.log(screen.width)
+        console.log($(window).width())
         
-        if(screen.width >= 851){
+        if($(window).width()>= 851){
             document.getElementById("clearButton").style.display = "inline"
             document.getElementById("clearButton2").style.display = "none"
-        }
-        if(screen.width <= 850){
+        } else if($(window).width() <= 850){
             document.getElementById("clearButton2").style.display = "inline"
             document.getElementById("clearButton").style.display = "none"
         }

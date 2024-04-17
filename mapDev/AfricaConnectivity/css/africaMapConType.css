@@ -358,6 +358,10 @@ table {
       display: none !important;
     }
     
+    #firstEmails {
+      height: 85%;
+    }
+    
 }
 
 @media only screen and (max-width: 600px) {
@@ -370,4 +374,7 @@ table {
     body{
         font-size: smaller;
     }
+    
+
+
 }
