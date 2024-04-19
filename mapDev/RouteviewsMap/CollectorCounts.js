@@ -233,7 +233,6 @@ function success(thisCall, key, ipv, data) {
       chartCreated = true;
       createChart(); // draw chart if everything has now returned
   }
-
 }
 
 // the list action
@@ -244,9 +243,9 @@ $("#collectorListSelect").on('change', function(){
 //    var selVal = $("#collectorList").val(); // selector value
     console.log("drawing " + label +" "+ key);
     
-    
     data_IPV6 = collectorList[key]["data_IPV6"]
     data_IPV4 = collectorList[key]["data_IPV4"]
+    console.log(data_IPV4)
     
 //    
 //    if (seriesOptionsPeerCount[selVal]!=undefined){

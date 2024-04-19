@@ -123,7 +123,7 @@ const getRegionColorDark = {
 
 // variables for circles
 const fewToMostCircles = ['l1', 'l2', 'l3', 'l4', 'l5']
-const circValues = []
+var circValues = []
 
 
 //region colors used for map labels (darker shades) 
@@ -1196,8 +1196,37 @@ map.on('load', () => {
 	// const mapNumRange = (num, inMin, inMax, outMin, outMax) =>
 	// ((num - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
 	// console.log(mapNumRange(239, 0, 239, 0, 255)); // 50
+	// maxVal = Object.values(countryTest[countryTest.length-1])
+	// maxVal = maxVal[0]
+	// minVal = 1 // unused right now, should always be 0?
+	// quarterVal = Math.round(maxVal*.25)
+	// halfVal = Math.round(maxVal*.50)
+	// threeQuarterVal = Math.round(maxVal*.75)
+	// // circValues is an empty list of integers, initialized on a scale using active json data and rgb.
+	// circValues.push(mapNumRange(1, 0, maxVal, 0, 255))
+	// circValues.push(mapNumRange(quarterVal, 0, maxVal, 0, 255))
+	// circValues.push(mapNumRange(halfVal, 0, maxVal, 0, 255))
+	// circValues.push(mapNumRange(threeQuarterVal, 0, maxVal, 0, 255))
+	// circValues.push(mapNumRange(maxVal, 0, maxVal, 0, 255))
+	// for(var circleID in fewToMostCircles){
+	// 	circle = document.getElementById(`${fewToMostCircles[circleID]}`)
+	// 	// circColor = circValues[circleID]
+	// 	scaledCount = mapNumRange(circValues[circleID], 0, maxVal, 0, 255)
+	// 	const thisRed = (scaledCount/1.5) 
+	// 	const thisGreen = (scaledCount) + 50
+	// 	const thisBlue = (scaledCount/1.25 ) + 10
+	// 	circle.style.color  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+	// }
+	// ------------------------------ END CIRCLE COLORS ---------------------------------------
+	// console.log('end map.load, matchExpression =', matchExpression)
+})  // End map.on load
+
+function setCircleLegend(){
+	circValues=[]
+	console.log('countryTest at setCircleLegend()', countryTest)
 	maxVal = Object.values(countryTest[countryTest.length-1])
 	maxVal = maxVal[0]
+	console.log('maxVal at setCircleLegend()', maxVal)
 	minVal = 1 // unused right now, should always be 0?
 	quarterVal = Math.round(maxVal*.25)
 	halfVal = Math.round(maxVal*.50)
@@ -1208,21 +1237,20 @@ map.on('load', () => {
 	circValues.push(mapNumRange(halfVal, 0, maxVal, 0, 255))
 	circValues.push(mapNumRange(threeQuarterVal, 0, maxVal, 0, 255))
 	circValues.push(mapNumRange(maxVal, 0, maxVal, 0, 255))
+	console.log('circValues after pushing', circValues)
 	for(var circleID in fewToMostCircles){
 		circle = document.getElementById(`${fewToMostCircles[circleID]}`)
 		// circColor = circValues[circleID]
-		scaledCount = mapNumRange(circValues[circleID], 0, maxVal, 0, 255)
+		// scaledCount = mapNumRange(circValues[circleID], 0, maxVal, 0, 255)
+		scaledCount = circValues[circleID]
+		// console.log(scaledCount)
 		const thisRed = (scaledCount/1.5) 
 		const thisGreen = (scaledCount) + 50
 		const thisBlue = (scaledCount/1.25 ) + 10
+		// console.log(`rgb(${thisRed}, ${thisGreen},${thisBlue})`)
 		circle.style.color  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
 	}
-	// ------------------------------ END CIRCLE COLORS ---------------------------------------
-
-
-	console.log('end map.load, matchExpression =', matchExpression)
-})  // End map.on load
-
+} // end setCircleLegend
 
 function hideCircles(){
 	map.setPaintProperty('nsrc-info', 'circle-stroke-width', 0)
@@ -1477,15 +1505,63 @@ var refreshNumberOfActivitiesWidget = function(numActivities) {
 	//console.log("Number = " + numActivities);
 };
 
+// // function clears the countryTest/countryCountList array, repopulates it with info based on filters
+function updateEventCounts() {
+    // Perform queries based on filters
+	// map.setLayoutProperty('nsrc-info', 'visibility', 'visible')
+
+	// Reset counts to zero
+    // countryTest.forEach(function(country) {
+    //     for (var key in country) {
+    //         country[key] = 0;
+    //     }
+    // });
+
+	countryTest = []
+    var filteredFeatures = map.queryRenderedFeatures({ layers: ['nsrc-info'] });
+	console.log('features', filteredFeatures)
+
+    // Calculate counts for each country
+    filteredFeatures.forEach(function(feature) {
+        var countryCode = feature.properties.country.toUpperCase();
+		// console.log(countryCode)
+
+		if(countryTest.some(obj => countryCode in obj)){
+			// console.log("here")
+			var countryDict = countryTest.find(obj => obj.hasOwnProperty(countryCode))
+			countryDict[countryCode]++
+		}
+		// else if country code doesn't exist, set key and val
+		else{
+			// console.log(countryCode)
+			dict = {
+				[countryCode]: 1
+			}
+			countryTest.push(dict)
+		}
+    });
+
+	countryTest.sort(function(a, b) {
+		// Accessing the value of each object
+		var valueA = Object.values(a)[0];
+		var valueB = Object.values(b)[0];
+		// Comparing the values
+		return valueA - valueB;
+	});
+
+    console.log('new array end of updateEventCounts() =', countryTest);
+	// map.setLayoutProperty('nsrc-info', 'visibility', 'none')
+ }
+
+
+
 function runCountryQuery(search = null) {
 	console.log('country query')
-
 	runLayerQuery()
 	updateEventCounts()
+	setCircleLegend()
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
 	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
-	console.log('after RLQ in RCQ')
-
 
 	// for getting activity count number
 	let filteredFeatures = eventDataJSON.features.filter(function (feature) {
@@ -1529,28 +1605,25 @@ function runCountryQuery(search = null) {
 	}); // End of filtered features 
 	$("#activity-count-result").text(Math.floor(filteredFeatures.length));
 
-
 	// BELOW CODE: creates match expression for the correct coloring of countries on the country filter, based on region.
 	// if countryCountList/countryTest is changed dynamically, base coloring off of it.
+	console.log('countryTest at runCountryQ(), before loop', countryTest)
 	const matchExpression = ['match', ['get', 'iso_3166_1']];
 	for (const row of countryTest){
 		// console.log(row)
 		for(const key in row){
 			// console.log(row[key])
 			// console.log(key)
-
 			maxVal = Object.values(countryTest[countryTest.length-1])
 			maxVal = maxVal[0]
-			console.log(maxVal)
+			// console.log(maxVal)
 			// maxVal = 239 // to do: get new maxVal
 			scaledCount = mapNumRange(row[key], 0, maxVal, 0, 255)
 			const thisRed = (scaledCount/1.5) 
 			const thisGreen = (scaledCount) + 50
 			const thisBlue = (scaledCount/1.25 ) + 10
 			const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
-
 			matchExpression.push(key, rgbColor)
-			
 			// Add text label for each country
 			// map.addLayer({
 			// 	'id': `${key}-label`, // Unique ID for the layer
@@ -1572,23 +1645,8 @@ function runCountryQuery(search = null) {
 		}
 	}
 	matchExpression.push('rgb(200, 200, 200)')
-
-	console.log('runConutryQ ex =', matchExpression)
-
+	console.log('runCountryQuery matchEx =', matchExpression)
 	map.setPaintProperty('countries-join', 'fill-color', matchExpression)
-
-	// will color the US and CA with correct rgb, greys out all other countries
-	// map.setPaintProperty(
-	// 	'countries-join',
-	// 	'fill-color',
-	// 	['match', ['get', 'iso_3166_1'], 
-	// 	"US",
-	// 	"rgb(0, 289, 0)",
-	// 	"CA",
-	// 	"rgb(0, 86, 0)",
-	// 	'rgb(200,200,200)'
-	// 	]
-	// )
 
 	if(document.getElementById('showCountryCB').checked == true){
 		// console.log('while loop')
@@ -1620,56 +1678,55 @@ function runCountryQuery(search = null) {
 	}	
 } // end runCountryQuery()
 
-function updateEventCounts() {
-    // Perform queries based on filters
-	// map.setLayoutProperty('nsrc-info', 'visibility', 'visible')
+// function clears the countryTest/countryCountList array, repopulates it with info based on filters
+// function updateEventCounts() {
+//     // Perform queries based on filters
+// 	// map.setLayoutProperty('nsrc-info', 'visibility', 'visible')
 
-	countryTest = []
+// 	// Reset counts to zero
+//     // countryTest.forEach(function(country) {
+//     //     for (var key in country) {
+//     //         country[key] = 0;
+//     //     }
+//     // });
 
-    var filteredFeatures = map.queryRenderedFeatures({ layers: ['nsrc-info'] });
-	console.log('features', filteredFeatures)
+// 	countryTest = []
+//     var filteredFeatures = map.queryRenderedFeatures({ layers: ['nsrc-info'] });
+// 	console.log('features', filteredFeatures)
 
-    // Reset counts to zero
-    countryTest.forEach(function(country) {
-        for (var key in country) {
-            country[key] = 0;
-        }
-    });
+//     // Calculate counts for each country
+//     filteredFeatures.forEach(function(feature) {
+//         var countryCode = feature.properties.country.toUpperCase();
+// 		// console.log(countryCode)
 
-    // Calculate counts for each country
-    filteredFeatures.forEach(function(feature) {
-        var countryCode = feature.properties.country.toUpperCase();
-		console.log(countryCode)
+// 		if(countryTest.some(obj => countryCode in obj)){
+// 			// console.log("here")
+// 			var countryDict = countryTest.find(obj => obj.hasOwnProperty(countryCode))
+// 			countryDict[countryCode]++
+// 		}
+// 		// else if country code doesn't exist, set key and val
+// 		else{
+// 			// console.log(countryCode)
+// 			dict = {
+// 				[countryCode]: 1
+// 			}
+// 			countryTest.push(dict)
+// 		}
+//     });
 
-		if(countryTest.some(obj => countryCode in obj)){
-			// console.log("here")
-			var countryDict = countryTest.find(obj => obj.hasOwnProperty(countryCode))
-			countryDict[countryCode]++
-		}
-		// else if country code doesn't exist, set key and val
-		else{
-			// console.log(countryCode)
-			dict = {
-				[countryCode]: 1
-			}
-			countryTest.push(dict)
-		}
-    });
+// 	countryTest.sort(function(a, b) {
+// 		// Accessing the value of each object
+// 		var valueA = Object.values(a)[0];
+// 		var valueB = Object.values(b)[0];
+// 		// Comparing the values
+// 		return valueA - valueB;
+// 	});
 
-	countryTest.sort(function(a, b) {
-		// Accessing the value of each object
-		var valueA = Object.values(a)[0];
-		var valueB = Object.values(b)[0];
-		// Comparing the values
-		return valueA - valueB;
-	});
+//     console.log('new array end of updateEventCounts() =', countryTest);
+// 	// map.setLayoutProperty('nsrc-info', 'visibility', 'none')
+//  }
 
-    // Update the UI or perform other actions with the updated counts
-    console.log('new array =', countryTest);
-	// map.setLayoutProperty('nsrc-info', 'visibility', 'none')
-
-}
-
+// returns the value of an array with ket arg
 function searchValueByKey(key) {
     // Iterate over the array of objects
     for (let i = 0; i < countryTest.length; i++) {
@@ -1834,7 +1891,6 @@ function runLayerQuery(search = null) {
 	// 	})
 	// }
 
-
 	if(search != null){
 		console.log(search)
 	}
@@ -1919,7 +1975,6 @@ function runLayerQuery(search = null) {
 	console.log(activityFilter)
     map.setFilter('nsrc-info', activityFilter)
 
-
 	// below experssion will show events with Seattle, Washington, US location
 	// activityFilter.push(['in', 'location_label', 'Seattle, Washington, US'])
 
@@ -1994,10 +2049,8 @@ function runLayerQuery(search = null) {
 			}
 		}  
 	}); // End of filtered features 
-  
-	//   console.log("set count to",Math.floor(filteredFeatures.length))
 	$("#activity-count-result").text(Math.floor(filteredFeatures.length));
-	    
+    
 }; // end runLayerQuery()
 
 function disableLanguage(){
@@ -2365,6 +2418,7 @@ function updateAgValue(){
 		// enableEventHover()
 
 	} else if(agType == "country" ){
+		console.log('country query at updateAGvalue()')
 		runCountryQuery(); // run the country query
 		document.getElementById('showRegions').checked = false
 		document.getElementById("hoverInstruction").innerHTML = ("Hover over a country for link to table of events")
