@@ -1,88 +1,143 @@
 <!DOCTYPE html>
 <html>
 <head>
-<script>
-    
-var array1 = [
-  [2, "A" ],
-  [20,"B" ],
-  [23,"C" ],
-  [23,"D" ]
-];
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script> 
 
-var array2 = [
-  [12,"A"],
-  [5,"B"],
-  [23,"E"],
-  [23,"F"]
-];
-
-// var array3 = [
-//   { name:"Blah", fcp:"erol" },
-//   { name:"Blah2", fcp:"tpep" }
-// ];
-
-console.log(array1);
-console.log(array2);
-
-// helper function to determine if a arg is valid number
-function isNumber (num) {
-  return (typeof num === 'number' && !isNaN(num));
-}
-
-// concat all items of all arrays into a big array
-var bigArray = [].concat(array1, array2);
-// var bigArray = [].concat(array1, array2, array3);
-
-console.log('bigArray =',bigArray);
-
-// loop over bigArray
-for (var i = 0; i < bigArray.length; i++) {
-  
-  // current obj we are processing
-  var currObj = bigArray[i];
-//   console.log(currObj)
-
-
-// Do not need, our values are numbers already
-//   // change price to number format
-//   var iPriceInNumberFormat = parseFloat(currObj.price);
-
-//   // if price is not a valid number, move onto processing next obj
-//   if (!isNumber(iPriceInNumberFormat)) {
-//     continue;
-//   }
-
-//   // update currentObj's "price" property. We need it to be in number format so we could do addition
-//   currObj.price = iPriceInNumberFormat;
-
-  // now loop over remaining items of bigArray
-  for (var j = i+1; j < bigArray.length; j++) {
-    // if there is another object further down bigArray with same "ref" value as currObj
-    if (currObj[1] === bigArray[j][1]) {
-      // convert its price to number format as well
-      var value = bigArray[j][0];
-
-      // if its not a valid number, move onto next obj
-    //   if (!isNumber(value)) {
-    //     continue;
-    //   }
-
-      // otherwise add its price value to currObj's price
-      currObj[0] += value;
-      // since we have added the price of this obj, discard it. 
-      // remove bigArray[j] from bigArray
-      bigArray.splice(j, 1);
-    }
-  }
-}
-
-// now bigArray has removed all objects with duplicate "ref" values, and has their prices added
-console.log(bigArray);
-</script>    
- 
 </head>
 
+<body>
+
+    <script>
+        var array1 = [
+        [2, "A" ],
+        [20,"B" ],
+        [23,"C" ],
+        [23,"D" ]
+        ];
+        var array2 = [
+        [12,"A"],
+        [5,"B"],
+        [23,"E"],
+        [23,"F"]
+        ];
+        var array3 = [
+            [1674691200000, 20],
+            [1674691200001, 6],
+            [1674691200002, 8],
+            [1674691200003, 2],
+            [1674691200004, 9],
+            [1674691200005, 4]
+        ]
+        var array4 = [
+            [1674691200000, 3],
+            [1674691200001, 3],
+            [1674691200002, 3],
+            [1674691200003, 3],
+            [1674691200004, 3],
+            [1674691200005, 3]
+        ]
+        var array5
+        var array6
+
+        // $.getJSON('https://archive.routeviews.org/mapdata/collector_14_ipv6_peer_count-c.json', function(data) {
+        //     // console.log(data)
+        //     array5=data
+        // })
+        $.ajax({
+            url: 'https://archive.routeviews.org/mapdata/collector_14_ipv6_peer_count-c.json',
+            type: "GET",
+            dataType: "json",
+            success: function (data) {
+                    // console.log(data); //this request details, JSON data key, IPV, ajax response data
+                    array5=data
+                    console.log(array5)
+            },
+            cache: false,
+            async: false
+        });
+
+        // $.getJSON('https://archive.routeviews.org/mapdata/collector_2_ipv6_peer_count-c.json', function(data){
+        //     array6=data
+        // })
+        $.ajax({
+            url: 'https://archive.routeviews.org/mapdata/collector_2_ipv6_peer_count-c.json',
+            type: "GET",
+            dataType: "json",
+            success: function (data) {
+                    // console.log(data); //this request details, JSON data key, IPV, ajax response data
+                    array6=data
+            },
+            cache: false,
+            async: false
+        });
+
+        // concat all items of all arrays into a big array
+        var bigArray = [].concat(array1, array2);
+        // console.log('bigArray =',bigArray);
+        var smallArray = [].concat(array3, array4)
+        // console.log('bigArray =',bigArray);
+        var totalArray = [].concat(array5, array6)
+
+        // loop over totalArray
+        for (var i = 0; i < totalArray.length; i++) {
+            // current obj we are processing -> single array [value, letter]
+            var currObj = totalArray[i];
+            // console.log(currObj)
+            // now loop over remaining items of totalArray
+            for (var j = i+1; j < totalArray.length; j++) {
+                // if there is another object further down bigArray with same letter value as currObj
+                if (currObj[0] === totalArray[j][0]) {
+                    // check values of other arrays in bigArray
+                    var value = totalArray[j][1];
+                    // console.log('idx =', totalArray[j] , 'currObj =',currObj)
+                    // otherwise add its price value to currObj's value, get rid of duplicate array with the same letter value
+                    currObj[1] += value;
+                    totalArray.splice(j, 1);
+                }
+            }
+        }
+
+        // loop over smallArray
+        // for (var i = 0; i < smallArray.length; i++) {
+        //     // current obj we are processing -> single array [value, letter]
+        //     var currObj = smallArray[i];
+        //     console.log(currObj)
+        //     // now loop over remaining items of smallArray
+        //     for (var j = i+1; j < smallArray.length; j++) {
+        //         // if there is another object further down bigArray with same letter value as currObj
+        //         if (currObj[0] === smallArray[j][0]) {
+        //             console.log('oh yeah')
+        //             // check values of other arrays in bigArray
+        //             var value = smallArray[j][1];
+        //             // otherwise add its price value to currObj's value, get rid of duplicate array with the same letter value
+        //             currObj[1] += value;
+        //             smallArray.splice(j, 1);
+        //         }
+        //     }
+        // }
+
+
+        // loop over bigArray
+        // for (var i = 0; i < bigArray.length; i++) {
+        //     // current obj we are processing -> single array [value, letter]
+        //     var currObj = bigArray[i];
+        //     // console.log(currObj)
+        //     // now loop over remaining items of bigArray
+        //     for (var j = i+1; j < bigArray.length; j++) {
+        //         // if there is another object further down bigArray with same letter value as currObj
+        //         if (currObj[1] === bigArray[j][1]) {
+        //             // check values of other arrays in bigArray
+        //             var value = bigArray[j][0];
+        //             // otherwise add its price value to currObj's value, get rid of duplicate array with the same letter value
+        //             currObj[0] += value;
+        //             bigArray.splice(j, 1);
+        //         }
+        //     }
+        // }
+
+        // console.log(bigArray);
+        // console.log(smallArray)
+        console.log(totalArray)
+    </script>    
+</body>
 </html>
-
-

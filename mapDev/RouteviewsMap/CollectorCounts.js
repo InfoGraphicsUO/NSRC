@@ -3,7 +3,8 @@ var chartCreated = false;
 var listitems = '<option value=0>ALL COLLECTORS</option>';
 var datapathIGL = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data'
 var datapathNSRC = 'https://archive.routeviews.org/mapdata'
-
+var arrayContainerIPV6=[]
+var arrayContainerIPV4=[]
 
 // get collector data
 var collectorList={}
@@ -28,9 +29,7 @@ function successCollectorList(data){
     $.each(data, function(key, value){
 //      console.log(value.id) 
 //      console.log(value.name) 
-      collectorList[value.id] = value
-
-        
+      collectorList[value.id] = value     
       listitems += '<option value=' + value.id + '>' + value.label + '</option>';
     //console.log(value.name )
 
@@ -54,6 +53,7 @@ function successCollectorList(data){
     // end sort
     
     loadData();
+    // sumData();
 }
     
 // Get collector data //
@@ -218,19 +218,24 @@ function success(thisCall, key, ipv, data) {
 //              }
     collectorList[key]["data_IPV"+ipv] = data;
 
-  if ( chartCreated === false  && collectorList[0]["data_IPV4"]!= undefined &&  collectorList[0]["data_IPV6"]!= undefined) { 
+    // we could add this value to the total here, instead of waiting until the end to sum
+     // just two
+    //collectorList[0]["data_IPV6"]  = sum collectorList[0]["data_IPV6"] +  merege collectorList[this one]["data_IPV6"] 
+
+  if ( chartCreated === false  && collectorList[1]["data_IPV4"]!= undefined &&  collectorList[1]["data_IPV6"]!= undefined) { 
 
       //TO DO: store initial data differently so the seriesOptionsPeerCount[] is not needed.
           seriesOptionsPeerCount[0][0] = {
-               name: collectorList[0].label, 
-               data:  collectorList[0]["data_IPV6"]
+               name:  collectorList[1].label, 
+               data:  collectorList[1]["data_IPV6"]
               }
           seriesOptionsPeerCount[0][1] = {
-               name: collectorList[0].label, 
-               data:  collectorList[0]["data_IPV4"]
+               name:  collectorList[1].label, 
+               data:  collectorList[1]["data_IPV4"]
               }
-
       chartCreated = true;
+
+      // check if all values have been loaded and total calculated
       createChart(); // draw chart if everything has now returned
   }
 }
@@ -277,14 +282,30 @@ function loadData(){
     //    listitems += '<option value=' + key + '>' + value.label + '</option>';
     //    console.log(value.name )
     //});
+
+
+    // If pulling in all from a different location than the rest
+//             // build URL strings
+//             if (key == "0"){
+//                 // note: "ALL" is not currently written to NSRC server, so we are using an old file that IGL is hosting
+//                 var ipv4Str = datapathIGL + '/collectors/collector_all_ipv4_peer_count-c.json';
+//                 var ipv6Str = datapathIGL + '/collectors/collector_all_ipv6_peer_count-c.json';
+//             } else {     
+//                 var ipv4Str = datapathNSRC + '/collector_'+key+'_ipv4_peer_count-c.json';
+//                 var ipv6Str = datapathNSRC + '/collector_'+key+'_ipv6_peer_count-c.json';
+// //                var ipv4Str = datapathIGL + '/collectors/collector_'+key+'_ipv4_peer_count-c.json';
+// //                var ipv6Str = datapathIGL + '/collectors/collector_'+key+'_ipv6_peer_count-c.json';
+//             }
+
+
+        // just pull in URLs> 0
             // build URL strings
             if (key == "0"){
-                // note: "ALL" is not currently written to NSRC server, so we are using an old file that IGL is hosting
-                var ipv4Str = datapathIGL + '/collectors/collector_all_ipv4_peer_count-c.json';
-                var ipv6Str = datapathIGL + '/collectors/collector_all_ipv6_peer_count-c.json';
+                return; // breaks out of the $.each
             } else {     
                 var ipv4Str = datapathNSRC + '/collector_'+key+'_ipv4_peer_count-c.json';
                 var ipv6Str = datapathNSRC + '/collector_'+key+'_ipv6_peer_count-c.json';
+                console.log(this)
 //                var ipv4Str = datapathIGL + '/collectors/collector_'+key+'_ipv4_peer_count-c.json';
 //                var ipv6Str = datapathIGL + '/collectors/collector_'+key+'_ipv6_peer_count-c.json';
             }
@@ -300,6 +321,8 @@ function loadData(){
                     //data : {username : "demo"},
                     success: function (data) {
                            success(this,key,6,data); //this request details, JSON data key, IPV, ajax response data
+                        //    var name = 'array'+key+'_ipv6'
+                        //    arrayContainerIPV6[name] = data
                        },
                     error:function(error){
                         console.log("Data for collector " + key +" IPV6 not available.")
@@ -317,6 +340,8 @@ function loadData(){
                     //data : {username : "demo"},
                     success: function (data) {
                            success(this,key,4,data); //this request details, JSON data key, IPV, ajax response data
+                        //    var name = 'array'+key+'_ipv4'
+                        //    arrayContainerIPV4[name] = data
                        },
                     error:function(error){
                         console.log("Data for collector " + key +" IPV4 not available.")
@@ -324,8 +349,9 @@ function loadData(){
                     },
                     cache: false
                 });
-
         });
+
+        console.log('here')
 }
 
 
@@ -337,4 +363,21 @@ function selectInfo(){
     var listItem = document.getElementById("collectorListSelect");
     var textListItem = listItem.options[listItem.selectedIndex].text;
     alert(Highcharts.dateFormat('%d-%m-%Y',min) +' to '+  Highcharts.dateFormat('%d-%m-%Y',max)+ '\xa0'+ textListItem);
+}
+
+
+function summData(){
+
+    console.log("this is where we sum the data")
+    // just two
+    //collectorList[0]["data_IPV6"]  = merege collectorList[40]["data_IPV6"] +  merege collectorList[40]["data_IPV6"] 
+
+    // loop through all
+    // just two
+    //collectorList[0]["data_IPV6"]  = merege  foreach collectorList[i]["data_IPV6"] +  merege collectorList[i]["data_IPV6"] 
+
+     //collectorList[0]["data_IPV4"]  = merege  foreach collectorList[i]["data_IPV4"] +  merege collectorList[i]["data_IPV4"] 
+
+
+
 }
