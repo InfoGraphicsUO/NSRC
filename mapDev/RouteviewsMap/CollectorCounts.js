@@ -225,18 +225,20 @@ function success(thisCall, key, ipv, data) {
     //collectorList[0]["data_IPV6"]  = sum collectorList[0]["data_IPV6"] +  merege collectorList[this one]["data_IPV6"] 
     //collectorList[0]["data_IPV6"]  = sum collectorList[0]["data_IPV6"] +  merege collectorList[this one]["data_IPV6"] 
 
+    if(ipv == 6){
+        collectorList[0]['data_IPV6'] = sumData(collectorList[0]['data_IPV6'], collectorList[key]['data_IPV6']) 
+    }
 
-// The first call for ipv6 work and produce a combined total array, IPV4 not working at all at the moment, potential errors adding each array twice as success is called during the ipv4 and ipv6 of each in the collector list.
-    // collectorList[0]['data_IPV6'] = sumData(collectorList[0]['data_IPV6'], collectorList[key]['data_IPV6']) 
-    // collectorList[0]['data_IPV4'] = sumData(collectorList[0]['data_IPV4'], collectorList[key]['data_IPV4'])
+    if(ipv == 4){
+        collectorList[0]['data_IPV4'] = sumData(collectorList[0]['data_IPV4'], collectorList[key]['data_IPV4'])
+    }
 
-    // collectorList[0].data_IPV6.sort()
-    // collectorList[0].data_IPV4.sort()
 
 
   if ( chartCreated === false  && collectorList[1]["data_IPV4"]!= undefined &&  collectorList[1]["data_IPV6"]!= undefined) { 
 
       //TO DO: store initial data differently so the seriesOptionsPeerCount[] is not needed.
+      // This is where the values are set for the graph that's on load.
           seriesOptionsPeerCount[0][0] = {
                name:  collectorList[1].label, 
                data:  collectorList[1]["data_IPV6"]
@@ -378,82 +380,28 @@ function selectInfo(){
 }
 
 // ---------------------------------- Curent working version with IPV6 ----------------------------------
-// function sumData(array1, array2){
-//     console.log("this is where we sum the data")
-//     console.log('array1', array1)
-//     console.log('array2', array2)
-//     // just two
-//     //collectorList[0]["data_IPV6"]  = merege collectorList[40]["data_IPV6"] +  merege collectorList[40]["data_IPV6"] 
-//     // loop through all
-//     // just two
-//     //collectorList[0]["data_IPV6"]  = merege  foreach collectorList[i]["data_IPV6"] +  merege collectorList[i]["data_IPV6"] 
-//     //collectorList[0]["data_IPV4"]  = merege  foreach collectorList[i]["data_IPV4"] +  merege collectorList[i]["data_IPV4"] 
-//     var totalArray = [].concat(array1, array2)
-//     // loop over totalArray
-//     for (var i = 0; i < totalArray.length; i++) {
-//         // current obj we are processing -> single array [value, letter]
-//         var currObj = totalArray[i];
-//         // console.log('currObj in sumdata',currObj)
-//         // now loop over remaining items of totalArray
-//         for (var j = i+1; j < totalArray.length; j++) {
-//             // if there is another object further down bigArray with same letter value as currObj
-//             if (currObj[0] === totalArray[j][0]) {
-//                 // check values of other arrays in bigArray
-//                 var value = totalArray[j][1];
-//                 // console.log('idx =', totalArray[j] , 'currObj =',currObj)
-//                 // otherwise add its price value to currObj's value, get rid of duplicate array with the same letter value
-//                 currObj[1] += value;
-//                 totalArray.splice(j, 1);
-//             }
-//         }
-//     }
-//     return totalArray.sort()
-// }
-
-
-// ---------------------------------- WORK IN PROGRESS ----------------------------------
-var totalArrayIPV6 = []
-function sumData(arrayList){
+function sumData(array1, array2){
     console.log("this is where we sum the data")
-    // just two
-    //collectorList[0]["data_IPV6"]  = merege collectorList[40]["data_IPV6"] +  merege collectorList[40]["data_IPV6"] 
-    // loop through all
-    // just two
-    //collectorList[0]["data_IPV6"]  = merege  foreach collectorList[i]["data_IPV6"] +  merege collectorList[i]["data_IPV6"] 
-    //collectorList[0]["data_IPV4"]  = merege  foreach collectorList[i]["data_IPV4"] +  merege collectorList[i]["data_IPV4"] 
-    // var totalArrayIPV6 = []
-
-    for(var i=0; i<Object.keys(collectorList).length; i++){
-        try{
-            console.log(collectorList[i].data_IPV6)
-            totalArrayIPV6.concat(collectorList[i].data_IPV6)
-        }
-        catch (error){
-            console.log('no data!')
-        }
-        // console.log(collectorList[i])
-        // totalArrayIPV6.concat(collectorList[i].data_IPV6)
-    }
-    console.log(totalArrayIPV6)
-
-
+    console.log('array1', array1)
+    console.log('array2', array2)
+    var totalArray = [].concat(array1, array2)
     // loop over totalArray
-    // for (var i = 0; i < totalArray.length; i++) {
-    //     // current obj we are processing -> single array [value, letter]
-    //     var currObj = totalArray[i];
-    //     // console.log('currObj in sumdata',currObj)
-    //     // now loop over remaining items of totalArray
-    //     for (var j = i+1; j < totalArray.length; j++) {
-    //         // if there is another object further down bigArray with same letter value as currObj
-    //         if (currObj[0] === totalArray[j][0]) {
-    //             // check values of other arrays in bigArray
-    //             var value = totalArray[j][1];
-    //             // console.log('idx =', totalArray[j] , 'currObj =',currObj)
-    //             // otherwise add its price value to currObj's value, get rid of duplicate array with the same letter value
-    //             currObj[1] += value;
-    //             totalArray.splice(j, 1);
-    //         }
-    //     }
-    // }
-    // return totalArray.sort()
+    for (var i = 0; i < totalArray.length; i++) {
+        // current obj we are processing -> single array [value, letter]
+        var currObj = totalArray[i];
+        // console.log('currObj in sumdata',currObj)
+        // now loop over remaining items of totalArray
+        for (var j = i+1; j < totalArray.length; j++) {
+            // if there is another object further down bigArray with same letter value as currObj
+            if (currObj[0] === totalArray[j][0]) {
+                // check values of other arrays in bigArray
+                var value = totalArray[j][1];
+                // console.log('idx =', totalArray[j] , 'currObj =',currObj)
+                // otherwise add its price value to currObj's value, get rid of duplicate array with the same letter value
+                currObj[1] += value;
+                totalArray.splice(j, 1);
+            }
+        }
+    }
+    return totalArray.sort()
 }
