@@ -240,12 +240,12 @@ function success(thisCall, key, ipv, data) {
       //TO DO: store initial data differently so the seriesOptionsPeerCount[] is not needed.
       // This is where the values are set for the graph that's on load.
           seriesOptionsPeerCount[0][0] = {
-               name:  collectorList[1].label, 
-               data:  collectorList[1]["data_IPV6"]
+               name:  collectorList[0].label, 
+               data:  collectorList[0]["data_IPV6"]
               }
           seriesOptionsPeerCount[0][1] = {
-               name:  collectorList[1].label, 
-               data:  collectorList[1]["data_IPV4"]
+               name:  collectorList[0].label, 
+               data:  collectorList[0]["data_IPV4"]
               }
       chartCreated = true;
 
