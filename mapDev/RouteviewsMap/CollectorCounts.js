@@ -5,6 +5,8 @@ var datapathIGL = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap
 var datapathNSRC = 'https://archive.routeviews.org/mapdata'
 var arrayContainerIPV6=[]
 var arrayContainerIPV4=[]
+var expectedCollectorCount = 0;
+var currentCollectorCount = 0;
 
 // get collector data
 var collectorList={}
@@ -27,6 +29,7 @@ function successCollectorList(data){
 //        "name": "All collectors",
 //        "label": "All collectors"
 //  }
+    expectedCollectorCount = data.length; // how many collectors were listed in the CSV
 //    
     $.each(data, function(key, value){
 //      console.log(value.id) 
@@ -71,6 +74,7 @@ Papa.parse('https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/c
 //		console.log(results);
         successCollectorList(results.data)
 	}
+    
 });
 
 
@@ -234,9 +238,10 @@ function success(thisCall, key, ipv, data) {
     }
 
 
+  console.log(currentCollectorCount)
 
-  if ( chartCreated === false  && collectorList[0]["data_IPV4"].length == 23727 &&  collectorList[0]["data_IPV6"].length == 23727) { 
-
+  if ( chartCreated === false  && (currentCollectorCount == (expectedCollectorCount*2))) { 
+      console.log("Time to draw the chart")
       //TO DO: store initial data differently so the seriesOptionsPeerCount[] is not needed.
       // This is where the values are set for the graph that's on load.
           seriesOptionsPeerCount[0][0] = {
@@ -252,6 +257,7 @@ function success(thisCall, key, ipv, data) {
       // check if all values have been loaded and total calculated
       createChart(); // draw chart if everything has now returned
   }
+
 }
 
 // the list action
@@ -264,8 +270,8 @@ $("#collectorListSelect").on('change', function(){
     
     data_IPV6 = collectorList[key]["data_IPV6"]
     data_IPV4 = collectorList[key]["data_IPV4"]
-    console.log(data_IPV4)
-    console.log(data_IPV6)
+//    console.log(data_IPV4)
+//    console.log(data_IPV6)
     
 //    
 //    if (seriesOptionsPeerCount[selVal]!=undefined){
@@ -335,11 +341,13 @@ function loadData(){
                     keyValue: key,
                     //data : {username : "demo"},
                     success: function (data) {
+                           currentCollectorCount++; // URL worked
                            success(this,key,6,data); //this request details, JSON data key, IPV, ajax response data
                         //    var name = 'array'+key+'_ipv6'
                         //    arrayContainerIPV6[name] = data
                        },
                     error:function(error){
+                        currentCollectorCount++; // URL didn't work, but we tired. 
                         console.log("Data for collector " + key +" IPV6 not available.")
     //                    console.error(error);
                     },
@@ -354,11 +362,13 @@ function loadData(){
                     dataType: "json",
                     //data : {username : "demo"},
                     success: function (data) {
+                           currentCollectorCount++; // URL worked
                            success(this,key,4,data); //this request details, JSON data key, IPV, ajax response data
                         //    var name = 'array'+key+'_ipv4'
                         //    arrayContainerIPV4[name] = data
                        },
                     error:function(error){
+                        currentCollectorCount++; // URL didn't work, but we tired. 
                         console.log("Data for collector " + key +" IPV4 not available.")
     //                    console.error(error);
                     },
@@ -366,7 +376,7 @@ function loadData(){
                 });
         });
 
-        console.log('here')
+//        console.log('here')
 }
 
 //Script info select button
@@ -381,9 +391,9 @@ function selectInfo(){
 
 // ---------------------------------- Curent working version with IPV6 ----------------------------------
 function sumData(array1, array2){
-    console.log("this is where we sum the data")
-    console.log('array1', array1)
-    console.log('array2', array2)
+//    console.log("this is where we sum the data")
+//    console.log('array1', array1)
+//    console.log('array2', array2)
     var totalArray = [].concat(array1, array2)
     // loop over totalArray
     for (var i = 0; i < totalArray.length; i++) {
