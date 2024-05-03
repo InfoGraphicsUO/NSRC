@@ -29,8 +29,8 @@ function successCollectorList(data){
 //        "name": "All collectors",
 //        "label": "All collectors"
 //  }
-    expectedCollectorCount = data.length; // how many collectors were listed in the CSV
-//    
+    expectedCollectorCount = data.length -1; // how many collectors were listed in the CSV
+    console.log(data)
     $.each(data, function(key, value){
 //      console.log(value.id) 
 //      console.log(value.name) 
