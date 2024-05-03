@@ -1223,10 +1223,10 @@ map.on('load', () => {
 
 function setCircleLegend(){
 	circValues=[]
-	console.log('countryTest at setCircleLegend()', countryTest)
+	// console.log('countryTest at setCircleLegend()', countryTest)
 	maxVal = Object.values(countryTest[countryTest.length-1])
 	maxVal = maxVal[0]
-	console.log('maxVal at setCircleLegend()', maxVal)
+	// console.log('maxVal at setCircleLegend()', maxVal)
 	minVal = 1 // unused right now, should always be 0?
 	quarterVal = Math.round(maxVal*.25)
 	halfVal = Math.round(maxVal*.50)
@@ -1237,7 +1237,7 @@ function setCircleLegend(){
 	circValues.push(mapNumRange(halfVal, 0, maxVal, 0, 255))
 	circValues.push(mapNumRange(threeQuarterVal, 0, maxVal, 0, 255))
 	circValues.push(mapNumRange(maxVal, 0, maxVal, 0, 255))
-	console.log('circValues after pushing', circValues)
+	// console.log('circValues after pushing', circValues)
 	for(var circleID in fewToMostCircles){
 		circle = document.getElementById(`${fewToMostCircles[circleID]}`)
 		// circColor = circValues[circleID]
@@ -1549,7 +1549,7 @@ function updateEventCounts() {
 		return valueA - valueB;
 	});
 
-    console.log('new array end of updateEventCounts() =', countryTest);
+    // console.log('new array end of updateEventCounts() =', countryTest);
 	// map.setLayoutProperty('nsrc-info', 'visibility', 'none')
  }
 
@@ -1645,7 +1645,7 @@ function runCountryQuery(search = null) {
 		}
 	}
 	matchExpression.push('rgb(200, 200, 200)')
-	console.log('runCountryQuery matchEx =', matchExpression)
+	// console.log('runCountryQuery matchEx =', matchExpression)
 	map.setPaintProperty('countries-join', 'fill-color', matchExpression)
 
 	if(document.getElementById('showCountryCB').checked == true){
@@ -1678,54 +1678,6 @@ function runCountryQuery(search = null) {
 	}	
 } // end runCountryQuery()
 
-// function clears the countryTest/countryCountList array, repopulates it with info based on filters
-// function updateEventCounts() {
-//     // Perform queries based on filters
-// 	// map.setLayoutProperty('nsrc-info', 'visibility', 'visible')
-
-// 	// Reset counts to zero
-//     // countryTest.forEach(function(country) {
-//     //     for (var key in country) {
-//     //         country[key] = 0;
-//     //     }
-//     // });
-
-// 	countryTest = []
-//     var filteredFeatures = map.queryRenderedFeatures({ layers: ['nsrc-info'] });
-// 	console.log('features', filteredFeatures)
-
-//     // Calculate counts for each country
-//     filteredFeatures.forEach(function(feature) {
-//         var countryCode = feature.properties.country.toUpperCase();
-// 		// console.log(countryCode)
-
-// 		if(countryTest.some(obj => countryCode in obj)){
-// 			// console.log("here")
-// 			var countryDict = countryTest.find(obj => obj.hasOwnProperty(countryCode))
-// 			countryDict[countryCode]++
-// 		}
-// 		// else if country code doesn't exist, set key and val
-// 		else{
-// 			// console.log(countryCode)
-// 			dict = {
-// 				[countryCode]: 1
-// 			}
-// 			countryTest.push(dict)
-// 		}
-//     });
-
-// 	countryTest.sort(function(a, b) {
-// 		// Accessing the value of each object
-// 		var valueA = Object.values(a)[0];
-// 		var valueB = Object.values(b)[0];
-// 		// Comparing the values
-// 		return valueA - valueB;
-// 	});
-
-//     console.log('new array end of updateEventCounts() =', countryTest);
-// 	// map.setLayoutProperty('nsrc-info', 'visibility', 'none')
-//  }
-
 // returns the value of an array with ket arg
 function searchValueByKey(key) {
     // Iterate over the array of objects
@@ -1756,8 +1708,6 @@ function disableEventHover() {
     map.off('mouseover', 'nsrc-info');
     map.off('mouseleave', 'nsrc-info');
 }
-
-
 
 function runRegionQuery(search = null) {
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
@@ -2050,7 +2000,7 @@ function runLayerQuery(search = null) {
 		}  
 	}); // End of filtered features 
 	$("#activity-count-result").text(Math.floor(filteredFeatures.length));
-    
+
 }; // end runLayerQuery()
 
 function disableLanguage(){
@@ -2280,7 +2230,6 @@ var start_timepicker = new Pikaday({
 
 	// earliest date in data
 	minDate: new Date('1995, 06, 18'),
-
 	maxDate: moment().add(10,'years').toDate(),
 	yearRange: [1980, 2100],
 	showTime: true,
@@ -2457,7 +2406,7 @@ function updateAgValue(){
 
 
 function updateDateFilter(){
-
+	console.log('here')
 	//check with type of date range is selected
 	val = $('input[name="date_switch"]:checked').val();
 	switch(val) {
@@ -2470,11 +2419,11 @@ function updateDateFilter(){
 		    start_timepicker.setDate(moment().toDate())
 			// console.log(start_timepicker)
 		    end_timepicker.setDate('2215-01-01') // dates will be capped by calpicker's "datemax"
-		    break;
+			break;
 		  case 'all':
 		    start_timepicker.setDate('1815-01-01') // dates will be capped by calpicker's "datemin"
 		    end_timepicker.setDate('2215-01-01') // dates will be capped by calpicker's "datemax"
-		    break;
+			break;
 		  case 'specified':
 		    //start_timepicker.setDate('2015-01-01')
 		    //end_timepicker.setDate('2015-01-01')

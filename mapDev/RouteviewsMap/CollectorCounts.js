@@ -235,7 +235,7 @@ function success(thisCall, key, ipv, data) {
 
 
 
-  if ( chartCreated === false  && collectorList[1]["data_IPV4"]!= undefined &&  collectorList[1]["data_IPV6"]!= undefined) { 
+  if ( chartCreated === false  && collectorList[0]["data_IPV4"].length == 23727 &&  collectorList[0]["data_IPV6"].length == 23727) { 
 
       //TO DO: store initial data differently so the seriesOptionsPeerCount[] is not needed.
       // This is where the values are set for the graph that's on load.
