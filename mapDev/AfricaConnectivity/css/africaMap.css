@@ -1,4 +1,4 @@
-body{
+body, .w3-modal{
     max-width: 1200px;
 }
 
@@ -254,7 +254,7 @@ input:checked + .slider:before {
             clear: both;
             background-color: whitesmoke;
             padding: 5px;
-            height: 100%;
+            height: 98%;
             max-height: inherit;
             overflow: scroll;
         }

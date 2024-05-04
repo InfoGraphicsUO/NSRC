@@ -186,26 +186,28 @@
                     
                     <span onclick="document.getElementById('helpWindow-HowTo').style.display='none'" class="w3-button w3-display-topright">&times;</span>
 
-                    <span onclick="document.getElementById('helpWindow-HowTo').style.display='none'" class="w3-button w3-display-bottomright">Close</span>
+                    <span onclick="document.getElementById('helpWindow-HowTo').style.display='none'" class="w3-button w3-display-bottomright w3-text-extra-bold">Close</span>
 
                     <div class="main_div">
                   
                         <div class="first-div">
                               <div class='modal_title'><b>How to use this map</b></div>
                               <div class='modal_steps_half'>
-                                  <b>1.</b> The diagram shows the color of the selected connectivity type. Change which connectivity types are displayed by using the check boxes or clicking on the diagram. <br>
+                                  <b>1.</b> The map shows what selected connectivity types each country has had.<br>
                               </div>
-                              <div class='modal_steps_half'>
-                                  <img src="img\info\info2.jpg" alt="The legend with FIDO box selected">  
-                              </div>
-                              <div class='modal_steps_half'>
-                                  <b>2.</b> Countries that have the selected connectivity type(s) are shown on the map.
-                                  </div>
                               <div class='modal_steps_half'>
                                   <img src="img\info\info3.jpg" alt="The countries with FIDO selected">
                               </div> 
+                              <div class='modal_steps_half'>
+                                  <b>2.</b> The diagram shows which connectivity types are currently selected. Change which connectivity types are displayed by clicking on the check boxes or diagram.
+                              </div>
+                              <div class='modal_steps_half'>
+                              <img src="img\info\info2.jpg" alt="The legend with FIDO box selected">  
+                              </div>
+
+                              
                               <div class='modal_steps_half'> 
-                                  <b>3.</b> If two or more connectivity types are selected, the map displays a color for countries with each type of connection and a mixed color for countries with both.
+                                  <b>3.</b> If two or more connectivity types are selected, the map displays a color for countries which used each type of connection and a mixed color for countries which used both.
                                   </div>
                               <div class='modal_steps_half'>
                                   <img src="img\info\info4.jpg" alt="The countries and legend with both FIDO and UUCP selected"> 
@@ -221,7 +223,8 @@
                         <div class="second-div">
                               <div class='modal_title'><b>How to view connectivity <br> dates by country</b></div>
                               <div class='modal_steps'>
-                                Click on a country and the dates they first received network connectivity appear. The selected connection types are highlighted. <br> 
+                                <b>1.</b> Click on the map to reveal the dates a country first received network connectivity. The selected connection types are highlighted. <br> 
+                                <b>2.</b> Click on mail icon to see the content of the first ping or email recorded. <br> 
                                 <img src="img\info\info6.jpg" alt="The connectivity date of the country selected"> 
                               </div>
                               <div id='DNSSEC_title' class='modal_title'><b>How to see DNSSEC status</b></div>
