@@ -1494,7 +1494,7 @@ function updateEventCounts() {
 
     console.log('countryTest at end of updateEventCounts() =', countryTest);
 	// map.setLayoutProperty('nsrc-info', 'visibility', 'none')
- }
+}
 
 function runCountryQuery(search = null) {
 	console.log('country query')
