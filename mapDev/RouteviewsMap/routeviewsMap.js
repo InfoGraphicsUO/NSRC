@@ -1102,6 +1102,21 @@ function resetLayerQueryR() {
 	regionsChart.redraw(); // redraw the chart now that is has no selection
 };
 
+
+// Set the collector counts iframe to go off on click 
+peerTab = document.getElementById('peerCountTab')
+peerTab.addEventListener('click', function(){
+	console.log('peer tab clicked')
+	graphContainer = document.getElementById('tab3')
+	if (!graphContainer.querySelector('iframe')) {
+		var iframe = document.createElement('iframe')
+		iframe.src = 'CollectorCounts.html';
+		iframe.frameborder = '0';
+		graphContainer.appendChild(iframe)
+	}
+})
+
+
 function resetLayerQueryT() {
 	//console.log("resetting");
 //	$('#keyword').val(''); //replace string in search box

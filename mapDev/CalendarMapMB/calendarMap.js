@@ -1071,58 +1071,6 @@ map.on('load', () => {
 
 	// notes: 
 	// iso_3166_1 is a field in country-boundaries-v1 that represents the 2 character ISO code for a country (US, CA, ZA, etc)
-	// countryCountList is set up as [{US:239}, {CA:120}, {ZA:74}, etc]
-
-	// trying seperate fill color expression
-	// this makes the US purple, everything else white.
-	// const fillExpression = ['match', ['get', 'iso_3166_1'], "US", "rgb(122, 34, 200)", "rgb(255,255, 255)"]
-
-	// const fillExpression = ['interpolate', ["linear"], ["get", "iso_3166_1", countryTest],  1, "lightgreen", 239, "darkgreen", "black"]
-
-	// map.addLayer({
-	// 	id: 'country-view',
-	// 	type: 'fill',
-	// 	source: 'countries',
-	// 	'source-layer': 'country_boundaries',
-	// 	'paint': {
-	// 		'fill-color':  //'red' makes all countries red
-	// 		// // trial 1
-	// 		// [
-	// 		// 	'interpolate',
-	// 		// 	['linear'],
-	// 		// 	["get", "iso_3166_1"],
-	// 		// 	// // ['get', ['number', countryTest]], 
-	// 		// 	// // ['literal', countryTest.flatMap(obj => Object.values(obj))], 
-	// 		// 	// 1, 'white',
-	// 		// 	// 239, 'green',
-	// 		// 	1, 'lightgreen',
-	// 		// 	239, 'darkgreen',
-	// 		// ]
-
-	// 		// // trial 2
-	// 		// [
-	// 		// 	'interpolate',
-	// 		// 	['linear'],
-	// 		// 	['feature-state', 'value'],
-	// 		// 	1, "lightgreen", 
-	// 		// 	239, "darkgreen", 
-	// 		// 	// "black"
-	// 		// ]
-
-	// 		// trial 3
-	// 		[
-	// 			'interpolate',
-	// 			['linear'],
-	// 			["get", "color_group"],
-	// 			// // ['get', ['number', countryTest]], 
-	// 			// // ['literal', countryTest.flatMap(obj => Object.values(obj))], 
-	// 			1, 'white',
-	// 			// 239, 'green',
-	// 			//1, 'lightgreen',
-	// 			6, 'darkgreen',
-	// 		]
-	// 	}
-	// })
 
 	// BELOW CODE: will map out countries and thier event value to green rgb layer.
 	const matchExpression = ['match', ['get', 'iso_3166_1']];
@@ -1507,22 +1455,17 @@ var refreshNumberOfActivitiesWidget = function(numActivities) {
 
 // // function clears the countryTest/countryCountList array, repopulates it with info based on filters
 function updateEventCounts() {
+	console.log('update event counts')
     // Perform queries based on filters
 	// map.setLayoutProperty('nsrc-info', 'visibility', 'visible')
-
-	// Reset counts to zero
-    // countryTest.forEach(function(country) {
-    //     for (var key in country) {
-    //         country[key] = 0;
-    //     }
-    // });
+	// runLayerQuery()
 
 	countryTest = []
-    var filteredFeatures = map.queryRenderedFeatures({ layers: ['nsrc-info'] });
-	console.log('features', filteredFeatures)
+    var filtered = map.queryRenderedFeatures({ layers: ['nsrc-info'] });
+	console.log('features', filtered)
 
     // Calculate counts for each country
-    filteredFeatures.forEach(function(feature) {
+    filtered.forEach(function(feature) {
         var countryCode = feature.properties.country.toUpperCase();
 		// console.log(countryCode)
 
@@ -1549,17 +1492,17 @@ function updateEventCounts() {
 		return valueA - valueB;
 	});
 
-    // console.log('new array end of updateEventCounts() =', countryTest);
+    console.log('countryTest at end of updateEventCounts() =', countryTest);
 	// map.setLayoutProperty('nsrc-info', 'visibility', 'none')
  }
 
-
-
 function runCountryQuery(search = null) {
 	console.log('country query')
+
 	runLayerQuery()
 	updateEventCounts()
 	setCircleLegend()
+
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
 	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
 
@@ -1607,7 +1550,7 @@ function runCountryQuery(search = null) {
 
 	// BELOW CODE: creates match expression for the correct coloring of countries on the country filter, based on region.
 	// if countryCountList/countryTest is changed dynamically, base coloring off of it.
-	console.log('countryTest at runCountryQ(), before loop', countryTest)
+	console.log('countryTest before loop at runCountryQuery()', countryTest)
 	const matchExpression = ['match', ['get', 'iso_3166_1']];
 	for (const row of countryTest){
 		// console.log(row)
@@ -1676,6 +1619,7 @@ function runCountryQuery(search = null) {
 			document.getElementById("country_regionPane").innerHTML=''
 		});
 	}	
+
 } // end runCountryQuery()
 
 // returns the value of an array with ket arg
@@ -1824,23 +1768,10 @@ function checkDate(fromDate, currentDate, toDate){
 }
 
 function runLayerQuery(search = null) {
+	console.log("run layer query")
 	$('#keyword').val(''); //replace string in search box
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
 	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
-	console.log("run layer query")
-
-	// ---------- taken from map.load() ---------------
-	// if(cityButton.checked == true){
-	// 	map.on('mouseover', 'nsrc-info', (dataPoint) => {
-	// 		console.log('dataPoint', dataPoint.features[0])
-	// 		activityDetails(dataPoint.features[0])        
-	// 		map.getCanvas().style.cursor = 'pointer';
-	// 	})
-	// 	map.on('mouseleave', 'nsrc-info', () => {
-	// 		map.getCanvas().style.cursor = 'default'
-	// 	})
-	// }
-
 	if(search != null){
 		console.log(search)
 	}
@@ -2001,6 +1932,7 @@ function runLayerQuery(search = null) {
 	}); // End of filtered features 
 	$("#activity-count-result").text(Math.floor(filteredFeatures.length));
 
+	console.log('end runlayerQuery()')
 }; // end runLayerQuery()
 
 function disableLanguage(){
@@ -2206,11 +2138,11 @@ function parseExtent(extent) {
 		north: n
 	};
 }
-    // report zoom changes for debugging
-    map.on("zoomend", function(){
-       zoomLev = map.getZoom();
-       // console.log(zoomLev); // debugging
-   });
+// report zoom changes for debugging
+map.on("zoomend", function(){
+	zoomLev = map.getZoom();
+	// console.log(zoomLev); // debugging
+});
 
 
 // initial aggregation value
@@ -2237,16 +2169,15 @@ var start_timepicker = new Pikaday({
 	autoClose: false,
 	use24hour: false,
 	onSelect: function() {
+		console.log('start_timePicker')
 		// moment date formatting https://momentjs.com/docs/#/displaying/format/
 		// var thisDate = document.createTextNode(this.getMoment().format('Do MMMM YYYY') + ' '); // use to print or log
 		aStartDate = this.getMoment();
 		//document.getElementById('selected').innerHTML = aStartDate.format('YYYY-MM-DD');
 		calStartDate = aStartDate.format('YYYY-MM-DD');
 		if(agType == "city" ){
-			console.log("city RLQ")
 			runLayerQuery(); // run the activity layer query 
 		} else if(agType == "country" ){
-			console.log('at start timePicker')
 			runCountryQuery(); // run the country query
 		} else if(agType == "region"){
 			runRegionQuery(); // run the region query
@@ -2276,7 +2207,7 @@ var end_timepicker = new Pikaday({
 	autoClose: false,
 	use24hour: false,
 	onSelect: function() {
-		
+		console.log('at end TimePicker')
 		// moment date formatting https://momentjs.com/docs/#/displaying/format/
 		aEndDate = this.getMoment();
 		// document.getElementById('selected').innerHTML = aDate.format('Do MMMM YYYY');
@@ -2285,7 +2216,6 @@ var end_timepicker = new Pikaday({
 		if(agType == "city" ){
 			runLayerQuery(); // run the activity layer query 
 		} else if(agType == "country" ){
-			console.log('at end TimePicker')
 			runCountryQuery(); // run the country query
 		} else if(agType == "region"){
 			runRegionQuery(); // run the region query
@@ -2297,8 +2227,6 @@ var end_timepicker = new Pikaday({
 		document.forms["date_switch"]["specified"].checked=true;
 	}
 });
-
-console.log("past end_timepicker initilized", end_timepicker)
 
 //reset time when the page loads
 //resetLayerQueryT()
@@ -2326,7 +2254,6 @@ function updateLanguageFilter(){
 
 // set boxes (fight firefox cache)
 resetLayerQueryL();
-
 
 function updateIPValue(){
 	eventType = $('input[name="virtual_switch"]:checked').val();
@@ -2403,17 +2330,14 @@ function updateAgValue(){
 
 }
 
-
-
 function updateDateFilter(){
-	console.log('here')
+	console.log('updateDateFilter()')
 	//check with type of date range is selected
 	val = $('input[name="date_switch"]:checked').val();
 	switch(val) {
 		  case 'past':
 		    start_timepicker.setDate('1815-01-01') // dates will be capped by calpicker's "datemin"
 		    end_timepicker.setDate(moment().toDate())
-			console.log("End picker", end_timepicker)
 		    break;
 		  case 'future':
 		    start_timepicker.setDate(moment().toDate())
