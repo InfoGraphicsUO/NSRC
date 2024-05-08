@@ -54,6 +54,8 @@ function successCollectorList(data){
     $("#collectorListSelect").empty().append( my_options );
     $("#collectorListSelect").val(selected);
     $('#collectorListSelect').val(0); // set to first value
+    
+    $('#loaderText').html((data.length -1)*2); // set to first value
 
     // end sort
     
@@ -130,6 +132,7 @@ Highcharts.setOptions({
  */
 function createChart() {
   console.log("creating chart");
+  $('#loaderText').html(''); // set loading expectation
   collectorChart = new Highcharts.stockChart('container', {
 
     rangeSelector: {
@@ -240,7 +243,8 @@ function success(thisCall, key, ipv, data) {
 
   console.log(currentCollectorCount)
 
-  if ( chartCreated === false  && (currentCollectorCount == (expectedCollectorCount*2))) { 
+
+  if ( chartCreated === false  && (currentCollectorCount >= (expectedCollectorCount*2))) { 
       console.log("Time to draw the chart")
       //TO DO: store initial data differently so the seriesOptionsPeerCount[] is not needed.
       // This is where the values are set for the graph that's on load.
@@ -342,12 +346,14 @@ function loadData(){
                     //data : {username : "demo"},
                     success: function (data) {
                            currentCollectorCount++; // URL worked
+                           $('#loaderText').html((expectedCollectorCount*2) - currentCollectorCount); // set loading expectation
                            success(this,key,6,data); //this request details, JSON data key, IPV, ajax response data
                         //    var name = 'array'+key+'_ipv6'
                         //    arrayContainerIPV6[name] = data
                        },
                     error:function(error){
                         currentCollectorCount++; // URL didn't work, but we tired. 
+                        $('#loaderText').html((expectedCollectorCount*2) - currentCollectorCount); // set loading expectation
                         console.log("Data for collector " + key +" IPV6 not available.")
     //                    console.error(error);
                     },
@@ -363,6 +369,8 @@ function loadData(){
                     //data : {username : "demo"},
                     success: function (data) {
                            currentCollectorCount++; // URL worked
+                           $('#loaderText').html((expectedCollectorCount*2) - currentCollectorCount); // set loading expectation
+                           $('#loaderText').html((expectedCollectorCount*2)- currentCollectorCount); // set loading expectation
                            success(this,key,4,data); //this request details, JSON data key, IPV, ajax response data
                         //    var name = 'array'+key+'_ipv4'
                         //    arrayContainerIPV4[name] = data

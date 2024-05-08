@@ -587,6 +587,16 @@ form{
   left: 50%;
   top: 25%;
   position: absolute;
+  z-index: 999;
+}
+
+#loaderText {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  top: calc(25% + 60px - 1em);
+  left: 60px;
+  font-weight: bold;
 }
 
 @keyframes spin {
