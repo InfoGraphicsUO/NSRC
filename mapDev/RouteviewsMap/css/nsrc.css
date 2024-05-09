@@ -22,7 +22,7 @@ body{
 
 h4 {
   color: #222;
-  font-family: "Open sans";
+  font-family: "Open sans", Helvetica, Arial, sans-serif;
   font-size: 1.2em;
   font-weight: 700;
   margin-bottom: 0;
@@ -461,6 +461,7 @@ roatate pointer
   padding: 0 0;
   margin: 0 0;
   font-weight: 900;
+  font-weight: 900;
   font-size: 1.5em;
 }
 */
@@ -597,6 +598,15 @@ form{
   top: calc(25% + 60px - 1em);
   left: 60px;
 }
+
+#noDataText {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  top: calc(50% - 1em);
+    font-weight: 500;
+}
+
 
 @keyframes spin {
   0% { transform: rotate(0deg); }

@@ -267,6 +267,7 @@ function success(thisCall, key, ipv, data) {
 // the list action
 $("#collectorListSelect").on('change', function(){
     console.log("redraw");
+    $("#noDataText").html("")
     var label = this.options[this.selectedIndex].text;  // collector name
     var key = this.options[this.selectedIndex].value; // collector ID
 //    var selVal = $("#collectorList").val(); // selector value
@@ -278,15 +279,19 @@ $("#collectorListSelect").on('change', function(){
 //    console.log(data_IPV6)
     
 //    
-//    if (seriesOptionsPeerCount[selVal]!=undefined){
+//    if (collectorList[key]["data_IPV6"]!=undefined && collectorList[key]["data_IPV4"]){
         collectorChart.series[0].update({name:label+' IPV6'});
         collectorChart.series[0].setData(data_IPV6);
         collectorChart.series[1].update({name:label + ' IPV4'});
         collectorChart.series[1].setData(data_IPV4);
         collectorChart.redraw();
-//    } else {
+
 //        alert.log("Data for selected collector not available.")
-//    }
+       
+    
+    if (collectorList[key]["data_IPV6"]==undefined && collectorList[key]["data_IPV4"]==undefined){
+        $("#noDataText").html("Data for selected collector unavailable")
+    }
     
     collectorChart.redraw();
   
