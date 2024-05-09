@@ -596,7 +596,6 @@ form{
   text-align: center;
   top: calc(25% + 60px - 1em);
   left: 60px;
-  font-weight: bold;
 }
 
 @keyframes spin {
