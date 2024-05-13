@@ -916,10 +916,36 @@ map.on('load', () => {
 		  ]
 		}
 	})
+
+	var northAmericaCount = 90
+
+	map.addLayer({
+        'id': 'text-layer',
+        'type': 'symbol',
+        'source': {
+            'type': 'geojson',
+            'data': {
+                'type': 'FeatureCollection',
+                'features': [{
+                    'type': 'Feature',
+                    'geometry': {
+                        'type': 'Point',
+                        'coordinates': [-100.91, 41.56] // Update with desired coordinates
+                    },
+                    'properties': {
+                        'text': 'North America\n' + northAmericaCount // Initial text
+                    }
+                }]
+            }
+        },
+        'layout': {
+            'text-field': ['get', 'text'],
+            'text-size': 14
+        }
+    });
 	
 	// set the intial date on load to today
 	start_timepicker.setDate(moment().toDate())
-
 
 	// load region data onto highcharts
 	$.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/data/workshops.geojson', function(data){
@@ -1018,19 +1044,8 @@ map.on('load', () => {
 
 		// load number of events (upcoming on load)
 		// $("#activity-count-result").text(Math.floor(eventDataJSON.features.length)); // set count of data loaded in
-
-
 	}) // End getJSON function
 
-	// on hover of event circle, display the event's info in the eventPane and set mouse pointer
-	// map.on('mouseover', 'nsrc-info', (dataPoint) => {
-	// 	console.log('dataPoint', dataPoint.features[0])
-	// 	activityDetails(dataPoint.features[0])        
-	// 	map.getCanvas().style.cursor = 'pointer';
-	// })
-	// map.on('mouseleave', 'nsrc-info', () => {
-	// 	map.getCanvas().style.cursor = 'default'
-	// })
 
 	// trials of country filter cholorapleth
 	map.addSource('countries', {
@@ -1038,8 +1053,6 @@ map.on('load', () => {
 		url: 'mapbox://mapbox.country-boundaries-v1'
 	})
 
-	// notes: 
-	// iso_3166_1 is a field in country-boundaries-v1 that represents the 2 character ISO code for a country (US, CA, ZA, etc)
 
 	// BELOW CODE: will map out countries and thier event value to green rgb layer.
 	const matchExpression = ['match', ['get', 'iso_3166_1']];
@@ -1108,40 +1121,16 @@ map.on('load', () => {
 		'admin-1-boundary-bg'
 	);
 
-	// ----------------------------SET CIRCLE COLORS--------------------------------------
-	// function is set at top of file, for reference below
-	// const mapNumRange = (num, inMin, inMax, outMin, outMax) =>
-	// ((num - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
-	// console.log(mapNumRange(239, 0, 239, 0, 255)); // 50
-	// maxVal = Object.values(countryTest[countryTest.length-1])
-	// maxVal = maxVal[0]
-	// minVal = 1 // unused right now, should always be 0?
-	// quarterVal = Math.round(maxVal*.25)
-	// halfVal = Math.round(maxVal*.50)
-	// threeQuarterVal = Math.round(maxVal*.75)
-	// // circValues is an empty list of integers, initialized on a scale using active json data and rgb.
-	// circValues.push(mapNumRange(1, 0, maxVal, 0, 255))
-	// circValues.push(mapNumRange(quarterVal, 0, maxVal, 0, 255))
-	// circValues.push(mapNumRange(halfVal, 0, maxVal, 0, 255))
-	// circValues.push(mapNumRange(threeQuarterVal, 0, maxVal, 0, 255))
-	// circValues.push(mapNumRange(maxVal, 0, maxVal, 0, 255))
-	// for(var circleID in fewToMostCircles){
-	// 	circle = document.getElementById(`${fewToMostCircles[circleID]}`)
-	// 	// circColor = circValues[circleID]
-	// 	scaledCount = mapNumRange(circValues[circleID], 0, maxVal, 0, 255)
-	// 	const thisRed = (scaledCount/1.5) 
-	// 	const thisGreen = (scaledCount) + 50
-	// 	const thisBlue = (scaledCount/1.25 ) + 10
-	// 	circle.style.color  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
-	// }
-	// ------------------------------ END CIRCLE COLORS ---------------------------------------
-	// console.log('end map.load, matchExpression =', matchExpression)
 })  // End map.on load
 
 function setCircleLegend(){
 	circValues=[]
 	// console.log('countryTest at setCircleLegend()', countryTest)
 	maxVal = Object.values(countryTest[countryTest.length-1])
+	if(agType == 'region'){
+		// console.log('REGION at set circle legend')
+		maxval = Object.values(regionCounts[regionCounts.length-1])
+	}
 	maxVal = maxVal[0]
 	// console.log('maxVal at setCircleLegend()', maxVal)
 	minVal = 1 // unused right now, should always be 0?
@@ -1592,6 +1581,22 @@ function runCountryQuery(search = null) {
 
 } // end runCountryQuery()
 
+// returns region count from regionCounts array
+function searchRegionValue(key) {
+    // Iterate over the array of objects
+    for (let i = 0; i < regionCounts.length; i++) {
+        const obj = regionCounts[i];
+        // Check if the key exists in the current object
+        if (key in obj) {
+            // Return the value if the key is found
+            return obj[key];
+        }
+    }
+    // Return null if the key is not found
+    return null;
+}
+
+
 // returns the value of an array with ket arg
 function searchValueByKey(key) {
     // Iterate over the array of objects
@@ -1607,19 +1612,18 @@ function searchValueByKey(key) {
     return null;
 }
 
+// these three functions are all for enabling or disabling the hover feature on data circle points
 function pointHover(dataPoint) {
 	console.log('dataPoint', dataPoint.features[0])
 	activityDetails(dataPoint.features[0])        
 	map.getCanvas().style.cursor = 'pointer';
 }
-
 function enableEventHover(){
 	map.on('mouseenter', 'nsrc-info', pointHover)
 	map.on('mouseleave', 'nsrc-info', () => {
 		map.getCanvas().style.cursor = 'default'
 	})
 }
-
 function disableEventHover() {
     map.off('mouseenter', 'nsrc-info', pointHover);
     map.off('mouseleave', 'nsrc-info', pointHover);
@@ -1639,7 +1643,7 @@ function runRegionQuery(search = null) {
         var regionCode = feature.properties.region;
 		// console.log(regionCode)
 
-		if(regionCounts.some(obj => regionCode in obj)){
+		if((regionCounts.some(obj => regionCode in obj)) && regionCode != "" && regionCode != "Global"){
 			// console.log("here")
 			var regionDict = regionCounts.find(obj => obj.hasOwnProperty(regionCode))
 			regionDict[regionCode]++
@@ -1647,10 +1651,12 @@ function runRegionQuery(search = null) {
 		// else if country code doesn't exist, set key and val
 		else{
 			// console.log(regionCode)
-			dict = {
-				[regionCode]: 1
+			if(regionCode!="" && regionCode!="Global"){
+				dict = {
+					[regionCode]: 1
+				}
+				regionCounts.push(dict)
 			}
-			regionCounts.push(dict)
 		}
     });
 	regionCounts.sort(function(a, b) {
@@ -1660,8 +1666,7 @@ function runRegionQuery(search = null) {
 		// Comparing the values
 		return valueA - valueB;
 	});
-	console.log(regionCounts)
-
+	console.log('regionCounts array =',regionCounts)
 	setCircleLegend()
 
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
@@ -1694,7 +1699,23 @@ function runRegionQuery(search = null) {
 	if(document.getElementById('showRegionCB').checked == true){
 		map.on('mouseenter', 'Region fills', (data) => {
 			console.log(data)
+			// countryISO = data.features[0].properties.iso_3166_1
+			regionName = data.features[0].properties.Cal_Region
+			var eventCount = searchRegionValue(regionName)
+			if(eventCount == null){
+				eventCount=0
+			}
+			content2 = "<h5>"
+			+ eventCount + " events in "+ regionName +" matching current filter<br>"
+			// + "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +date_query_par+"' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.name_lng + "</b></a><br>"
+			// + "View <a href='https://nsrc.org/calendar/?region=" + getRegionCode(featureEvent.data.regionb) + "' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.regionb + "</b></a></h5>";
+
+			document.getElementById("country_regionPane").innerHTML=content2;
 		})
+
+		map.on('mouseout', 'Region fills', (data) => {
+			document.getElementById("country_regionPane").innerHTML=''
+		});
 	}
 
 	//set activity count number
@@ -2294,8 +2315,9 @@ function updateAgValue(){
 		document.getElementById("country_regionPane").style.display="none";//get rid of last hover
 		document.getElementById("country_regionPane").innerHTML="";
 		document.getElementById("aggregationlegend").style.display="none";//hide legend
-		// regionsLabelLayer.show();
-		// country_regionPane
+
+
+		map.setLayoutProperty('activitylabels', 'visibility', 'visible')
 		map.setLayoutProperty('countries-join', 'visibility', 'none')
 		map.setPaintProperty("Region fills", 'fill-color', [
 			"match",
@@ -2330,7 +2352,6 @@ function updateAgValue(){
 			"rgba(224, 224, 224, 0)"
 		])
 
-
 		showCircles()
 		document.getElementById('showRegions').checked = true
 		showRegionsF()
@@ -2346,7 +2367,7 @@ function updateAgValue(){
         document.getElementById("country_regionPane").innerHTML="";//get rid of last hover
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
 		document.getElementById("aggregationlegend").style.display="block";//show legend
-
+		map.setLayoutProperty('activitylabels', 'visibility', 'none')
 		map.setLayoutProperty('countries-join', 'visibility', 'visible')
 		hideCircles()
 		disableLanguage()
@@ -2364,6 +2385,8 @@ function updateAgValue(){
 		hideCircles()
 	    disableLanguage()
 		map.setLayoutProperty('countries-join', 'visibility', 'none')
+		map.setLayoutProperty('activitylabels', 'visibility', 'none')
+
 
 
 	}
