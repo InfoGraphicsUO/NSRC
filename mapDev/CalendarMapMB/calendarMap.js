@@ -1654,93 +1654,111 @@ function disableEventHover() {
 }
 
 function runRegionQuery(search = null) {
+	console.log('runRegionQuery()')
+	runLayerQuery()
+
+	regionCounts = []
+    var filtered = map.queryRenderedFeatures({ layers: ['nsrc-info'] });
+	console.log('features', filtered)
+
+    // Calculate counts for each region
+    filtered.forEach(function(feature) {
+        var regionCode = feature.properties.region;
+		// console.log(regionCode)
+
+		if(regionCounts.some(obj => regionCode in obj)){
+			// console.log("here")
+			var regionDict = regionCounts.find(obj => obj.hasOwnProperty(regionCode))
+			regionDict[regionCode]++
+		}
+		// else if country code doesn't exist, set key and val
+		else{
+			// console.log(regionCode)
+			dict = {
+				[regionCode]: 1
+			}
+			regionCounts.push(dict)
+		}
+    });
+	regionCounts.sort(function(a, b) {
+		// Accessing the value of each object
+		var valueA = Object.values(a)[0];
+		var valueB = Object.values(b)[0];
+		// Comparing the values
+		return valueA - valueB;
+	});
+	console.log(regionCounts)
+
+	setCircleLegend()
+
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
 	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
-	//$("#activity-count-result").text("x");
+	
+	const matchExpression = ['match', ['get', 'Cal_Region']];
+	for (const row of regionCounts){
+		// console.log(row)
+		for(const key in row){
+			// console.log(row[key])
+			// console.log(key)
+			maxVal = Object.values(regionCounts[regionCounts.length-1])
+			maxVal = maxVal[0]
+			// console.log(maxVal)
+			// maxVal = 239 // to do: get new maxVal
+			scaledCount = mapNumRange(row[key], 0, maxVal, 0, 255)
+			const thisRed = (scaledCount/1.5) 
+			const thisGreen = (scaledCount) + 50
+			const thisBlue = (scaledCount/1.25 ) + 10
+			const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+			matchExpression.push(key, rgbColor)
+		}
+	}
+	matchExpression.push('rgb(200, 200, 200)')
+	console.log('runRegionQuery() matchEx =', matchExpression)
+	map.setPaintProperty('Region fills', 'fill-color', matchExpression)
 
-	// set the new where clause for the Region filter
-	var sql = " "
-    var sql0 = ""
-    var sql5 = " "
-	sqlRegionEventCount_WHERE =  " ";
-	sqlRegionEventCount_SQLFields = " "
 
-	if (eventType != "all"){
-		sql = " WHERE "
-//		console.log("eventtype "+ eventType) // for anything but all // debugging
-		if (eventType == "remote") {
-			sqlRegionEventCount_SQLFields += ", remote"    // add it to the query list
-			sql = sql + " remote = 1";
-		} else if (eventType == "location_tbd") {
-			sqlRegionEventCount_SQLFields += ", location_tbd"    // add it to the query list
-			sql = sql + " location_tbd = 1";
-		} else if (eventType == "inPerson") {
-			sqlRegionEventCount_SQLFields += ", remote"    // add it to the query list
-			sql = sql + " remote = 0";
-			if (document.getElementById('streamingCB').checked){
-				sqlRegionEventCount_SQLFields += ", streaming "    // add it to the query list
-				sql = sql + " AND streaming = 1";
+	//set activity count number
+	let filteredFeatures = eventDataJSON.features.filter(function (feature) {
+		eventStartDate = feature.properties.date_begin		
+		// if the virtual event type is selected
+		if(virtualButton.checked == true){
+			// console.log('virtual is checked for count')
+			if(calEndDate==null){
+				return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+			}
+			return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
+		}
+		// if the streaming event type is checked
+		if(streamingBox.checked == true){
+			// console.log('virtual is checked for count')
+			if(calEndDate==null){
+				return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+			}
+			return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
+		}
+		// should only trigger on load
+		if(regionSelectionList.length == 0){
+			// console.log('here on load')
+			if(calEndDate == null){
+				return checkDate(calStartDate, eventStartDate, '2100-12-31')
+			}
+			else{
+				return checkDate(calStartDate, eventStartDate, calEndDate)
 			}
 		}
-	}
-
-	if (regionSelectionList.length == 0 && (languageSelectionList.length == 0 || languageSelectionList.length == 5)) {
-		// no region AND no or all langs are checked
-	} else {
-		if( sql.includes("WHERE")){
-			sql += ' AND ';
-		} else{
-			sql += ' WHERE ';
+		// triggers if regionSelectionList list is populated
+		else {
+			console.log("no langs")
+			if(calEndDate == null){
+				return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+			}
+			else{
+				return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, calEndDate)
+			}
 		}
-		if (regionSelectionList.length > 0 && (languageSelectionList.length == 0 || languageSelectionList.length == 5)) {
-			//  region AND no or all langs are checked
-			//sqlRegionEventCount_SQLFields +=  ", W.region "  // don't need region already in list
-			sql = sql + buildRegionQuery();
-		} else if (regionSelectionList.length == 0 && languageSelectionList.length > 0) {
-            // no selected regions, some selected languages
-			sqlRegionEventCount_SQLFields +=  ", language1"  // add it to the query list
-            // wrap result in another SELECT to sum count
-            sql0 = "SELECT cartodb_id, the_geom, the_geom_webmercator, region ,sum(count) AS count FROM ("
-            sql5 = ") AS result GROUP BY result.region, cartodb_id, the_geom, the_geom_webmercator";
-            
-			sql = sql + "(" + buildLanguageQuery() + ") ";
-		} else if (regionSelectionList.length > 0 && languageSelectionList.length > 0) {
-            // selected regions and languages
-			sqlRegionEventCount_SQLFields +=  ", language1 "  // add it to the query list // no region - already in list
-            sql = sql + buildRegionQuery() + " AND (" + buildLanguageQuery()+") ";
-            // wrap result in another SELECT to sum count
-            sql0 = "SELECT cartodb_id, the_geom, the_geom_webmercator, region ,sum(count) AS count FROM ("
-            sql5 = ") AS result GROUP BY result.region, cartodb_id, the_geom, the_geom_webmercator";
-		}
-	}
+	}); 
+	$("#activity-count-result").text(Math.floor(filteredFeatures.length));
 
-	sql = sql.replaceAll("region", "W.region") // because of the join, the ambiguous region field needs to be specified
-
-
-	sqlRegionEventCount_WHERE = sql;
-//	console.log("Where clause "+ sqlRegionEventCount_WHERE) // debugging
-
-	// var sqlRegionEventCount_DATE = "AND date_begin < '2010-01-01' "
-
-		// if there are start and end dates to date into account:
-	if (calStartDate != null || calEndDate != null) {
-        sqlRegionEventCount_DATE = " AND " +  buildTimeQuery(); // if there region or type 
-		// console.log(sql);
-	}
-
-	
-	sqlRegionEventCount = 
-    sql0 +
-	sqlRegionEventCount_SQL1 + 
-	sqlRegionEventCount_SQLFields + 
-	sqlRegionEventCount_SQL3 +
-	sqlRegionEventCount_DATE + sqlRegionEventCount_WHERE 
-	+ sqlRegionEventCount_SQL4+
-	sqlRegionEventCount_SQLFields
-    + sql5; 
-	
-	console.log(sqlRegionEventCount); // debugging
-	regionEventCount.setQuery(sqlRegionEventCount);
 }
 
 // language selection boxes
@@ -2287,6 +2305,40 @@ function updateAgValue(){
 		// regionsLabelLayer.show();
 		// country_regionPane
 		map.setLayoutProperty('countries-join', 'visibility', 'none')
+		map.setPaintProperty("Region fills", 'fill-color', [
+			"match",
+			[
+				"get",
+				"Cal_Region"
+			],
+			[
+				"Africa"
+			],
+			"#c3acba",
+			[
+				"Europe"
+			],
+			"#F9CCA8",
+			[
+				"Latin America/Caribbean islands"
+			],
+			"#efd492",
+			[
+				"North America"
+			],
+			"#8ac9c1",
+			[
+				"Asia/Australia/Pacific"
+			],
+			"#bbb794",
+			[
+				"Middle East"
+			],
+			"#f2b1a0",
+			"rgba(224, 224, 224, 0)"
+		])
+
+
 		showCircles()
 		document.getElementById('showRegions').checked = true
 		showRegionsF()
@@ -2309,7 +2361,7 @@ function updateAgValue(){
 		// disableEventHover()
 
 	} else if(agType == "region" ){
-		//runRegionQuery(); // run the country query
+		runRegionQuery(); // run the country query
 		document.getElementById('showRegions').checked = false
 		document.getElementById("hoverInstruction").innerHTML = ("Hover over a region for link to table of events")
 		document.getElementById("country_regionPane").style.display="block";
@@ -2317,6 +2369,11 @@ function updateAgValue(){
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
 		document.getElementById("aggregationlegend").style.display="block";//show legend
 		// regionsLabelLayer.hide();
+		hideCircles()
+	    disableLanguage()
+		map.setLayoutProperty('countries-join', 'visibility', 'none')
+
+
 	}
 	// showCountry();
 	
