@@ -1023,45 +1023,14 @@ map.on('load', () => {
 	}) // End getJSON function
 
 	// on hover of event circle, display the event's info in the eventPane and set mouse pointer
-	map.on('mouseover', 'nsrc-info', (dataPoint) => {
-		console.log('dataPoint', dataPoint.features[0])
-		activityDetails(dataPoint.features[0])        
-		map.getCanvas().style.cursor = 'pointer';
-	})
-	map.on('mouseleave', 'nsrc-info', () => {
-		map.getCanvas().style.cursor = 'default'
-	})
-
-	// CODE FROM MB STUDIO FOR REGION FILLS
-	// [
-	// 	"match",
-	// 	["get", "Cal_Region"],
-	// 	["Africa"],
-	// 	"#c3acba",
-	// 	["Europe"],
-	// 	"#F9CCA8",
-	// 	[
-	// 	  "Latin America/Caribbean islands"
-	// 	],
-	// 	"#efd492",
-	// 	["North America"],
-	// 	"#8ac9c1",
-	// 	["Asia/Australia/Pacific"],
-	// 	"#bbb794",
-	// 	["Middle East"],
-	// 	"#f2b1a0",
-	// 	"rgba(224, 224, 224, 0)"
-	//   ]
-
- regionTest= [
-    {
-        "Africa": 239
-    },{
-        "Europe": 36
-    },{
-        "North America": 80
-    },
-  ]
+	// map.on('mouseover', 'nsrc-info', (dataPoint) => {
+	// 	console.log('dataPoint', dataPoint.features[0])
+	// 	activityDetails(dataPoint.features[0])        
+	// 	map.getCanvas().style.cursor = 'pointer';
+	// })
+	// map.on('mouseleave', 'nsrc-info', () => {
+	// 	map.getCanvas().style.cursor = 'default'
+	// })
 
 	// trials of country filter cholorapleth
 	map.addSource('countries', {
@@ -1592,8 +1561,9 @@ function runCountryQuery(search = null) {
 	map.setPaintProperty('countries-join', 'fill-color', matchExpression)
 
 	if(document.getElementById('showCountryCB').checked == true){
+		// disableEventHover()
 		// console.log('while loop')
-		map.on('mousemove', 'countries-join', (data) => {
+		map.on('mouseenter', 'countries-join', (data) => {
 			// console.log(data)
 			// console.log(data.features[0])
 			countryISO = data.features[0].properties.iso_3166_1
@@ -1637,20 +1607,23 @@ function searchValueByKey(key) {
     return null;
 }
 
+function pointHover(dataPoint) {
+	console.log('dataPoint', dataPoint.features[0])
+	activityDetails(dataPoint.features[0])        
+	map.getCanvas().style.cursor = 'pointer';
+}
+
 function enableEventHover(){
-	map.on('mouseover', 'nsrc-info', (dataPoint) => {
-		console.log('dataPoint', dataPoint.features[0])
-		activityDetails(dataPoint.features[0])        
-		map.getCanvas().style.cursor = 'pointer';
-	})
+	map.on('mouseenter', 'nsrc-info', pointHover)
 	map.on('mouseleave', 'nsrc-info', () => {
 		map.getCanvas().style.cursor = 'default'
 	})
 }
 
 function disableEventHover() {
-    map.off('mouseover', 'nsrc-info');
-    map.off('mouseleave', 'nsrc-info');
+    map.off('mouseenter', 'nsrc-info', pointHover);
+    map.off('mouseleave', 'nsrc-info', pointHover);
+
 }
 
 function runRegionQuery(search = null) {
@@ -1716,6 +1689,13 @@ function runRegionQuery(search = null) {
 	console.log('runRegionQuery() matchEx =', matchExpression)
 	map.setPaintProperty('Region fills', 'fill-color', matchExpression)
 
+
+	// hover features for regions
+	if(document.getElementById('showRegionCB').checked == true){
+		map.on('mouseenter', 'Region fills', (data) => {
+			console.log(data)
+		})
+	}
 
 	//set activity count number
 	let filteredFeatures = eventDataJSON.features.filter(function (feature) {
@@ -1787,6 +1767,18 @@ function checkDate(fromDate, currentDate, toDate){
 
 function runLayerQuery(search = null) {
 	console.log("run layer query")
+
+
+	if(cityButton.checked && document.getElementById('showCountryCB').checked == false && document.getElementById('showRegionCB').checked == false){
+		console.log('at RLQ event hover')
+		enableEventHover()
+	}
+	else{
+		console.log('at RLW disable hover')
+		disableEventHover()
+	}
+
+
 	$('#keyword').val(''); //replace string in search box
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
 	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
