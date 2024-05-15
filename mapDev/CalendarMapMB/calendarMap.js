@@ -858,6 +858,8 @@ var countryTest = [
         "KG": 1
     }
 ]
+// var for array of region count, built up as {'North America':15, 'Africa': 23, etc}
+var regionCounts = []
 
 $.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/data/workshops.geojson', function(data){
 	eventDataJSON = data
@@ -916,33 +918,6 @@ map.on('load', () => {
 		  ]
 		}
 	})
-
-	var northAmericaCount = 90
-
-	map.addLayer({
-        'id': 'text-layer',
-        'type': 'symbol',
-        'source': {
-            'type': 'geojson',
-            'data': {
-                'type': 'FeatureCollection',
-                'features': [{
-                    'type': 'Feature',
-                    'geometry': {
-                        'type': 'Point',
-                        'coordinates': [-100.91, 41.56] // Update with desired coordinates
-                    },
-                    'properties': {
-                        'text': 'North America\n' + northAmericaCount // Initial text
-                    }
-                }]
-            }
-        },
-        'layout': {
-            'text-field': ['get', 'text'],
-            'text-size': 14
-        }
-    });
 	
 	// set the intial date on load to today
 	start_timepicker.setDate(moment().toDate())
@@ -1454,336 +1429,77 @@ function updateEventCounts() {
 	// map.setLayoutProperty('nsrc-info', 'visibility', 'none')
 }
 
-function runCountryQuery(search = null) {
-	console.log('country query')
+const regionLabelCoords = [
+	{'North America': [-142.00, 41.00]},
+	{'Latin America/Caribbean islands': [-97.700255, -18.688333]},
+	{'Europe': [-22.607843, 46.237454]},
+	{'Africa': [-10.679806, -5.465903]},
+	{'Asia/Australia/Pacific': [138.0, 19.0]},
+	{'Middle East': [63.0, 2.50]}
+]
 
-	runLayerQuery()
-	updateEventCounts()
-	setCircleLegend()
+const regionTextLayerIDS = [
+	'North America_count',
+	'Latin America/Caribbean islands_count',
+	'Europe_count',
+	'Africa_count',
+	'Asia/Australia/Pacific_count',
+	'Middle East_count'
+]
 
-	document.getElementById("eventPane").style.display="none";//get rid of last hover
-	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
-
-	// for getting activity count number
-	let filteredFeatures = eventDataJSON.features.filter(function (feature) {
-		eventStartDate = feature.properties.date_begin		
-		// if the virtual event type is selected
-		if(virtualButton.checked == true){
-			// console.log('virtual is checked for count')
-			if(calEndDate==null){
-				return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
-			}
-			return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
+function clearRegionLabels(){
+	console.log('clearRegionLabels()')
+	for(var i=0;i<regionTextLayerIDS.length;i++){
+		try{
+			console.log(regionTextLayerIDS[i])
+			map.removeLayer(regionTextLayerIDS[i])
+			map.removeSource(regionTextLayerIDS[i])
+		} catch(err){
+			console.log('layer not found')
 		}
-		// if the streaming event type is checked
-		if(streamingBox.checked == true){
-			// console.log('virtual is checked for count')
-			if(calEndDate==null){
-				return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
-			}
-			return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
-		}
-		// should only trigger on load
-		if(regionSelectionList.length == 0){
-			// console.log('here on load')
-			if(calEndDate == null){
-				return checkDate(calStartDate, eventStartDate, '2100-12-31')
-			}
-			else{
-				return checkDate(calStartDate, eventStartDate, calEndDate)
-			}
-		}
-		// triggers if regionSelectionList list is populated
-		else {
-			console.log("no langs")
-			if(calEndDate == null){
-				return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, '2100-12-31')
-			}
-			else{
-				return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, calEndDate)
-			}
-		}
-	}); // End of filtered features 
-	$("#activity-count-result").text(Math.floor(filteredFeatures.length));
-
-	// BELOW CODE: creates match expression for the correct coloring of countries on the country filter, based on region.
-	// if countryCountList/countryTest is changed dynamically, base coloring off of it.
-	console.log('countryTest before loop at runCountryQuery()', countryTest)
-	const matchExpression = ['match', ['get', 'iso_3166_1']];
-	for (const row of countryTest){
-		// console.log(row)
-		for(const key in row){
-			// console.log(row[key])
-			// console.log(key)
-			maxVal = Object.values(countryTest[countryTest.length-1])
-			maxVal = maxVal[0]
-			// console.log(maxVal)
-			// maxVal = 239 // to do: get new maxVal
-			scaledCount = mapNumRange(row[key], 0, maxVal, 0, 255)
-			const thisRed = (scaledCount/1.5) 
-			const thisGreen = (scaledCount) + 50
-			const thisBlue = (scaledCount/1.25 ) + 10
-			const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
-			matchExpression.push(key, rgbColor)
-			// Add text label for each country
-			// map.addLayer({
-			// 	'id': `${key}-label`, // Unique ID for the layer
-			// 	'type': 'symbol',
-			// 	'source': 'countries',
-			// 	'source-layer': 'country_boundaries',
-			// 	'layout': {
-			// 		'text-field': ['to-string', testColor], // Display the country code and testColor value
-			// 		'text-size': 12,
-			// 		'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
-			// 		'text-radial-offset': 0.5,
-			// 		'text-justify': 'auto'
-			// 	},
-			// 	'paint': {
-			// 		'text-color': 'black'
-			// 	},
-			// 	'filter': ['==', 'iso_3166_1', key]
-			// });
-		}
-	}
-	matchExpression.push('rgb(200, 200, 200)')
-	// console.log('runCountryQuery matchEx =', matchExpression)
-	map.setPaintProperty('countries-join', 'fill-color', matchExpression)
-
-	if(document.getElementById('showCountryCB').checked == true){
-		// disableEventHover()
-		// console.log('while loop')
-		map.on('mouseenter', 'countries-join', (data) => {
-			// console.log(data)
-			// console.log(data.features[0])
-			countryISO = data.features[0].properties.iso_3166_1
-			countryName = data.features[0].properties.name_en
-			console.log(countryISO)
-			var eventCount = searchValueByKey(countryISO.toString())
-			if(eventCount == null){
-				eventCount=0
-			}
-			console.log(eventCount)
-			
-			content2 = "<h4><img width='30' src='https://nsrc.org/nsrc_images/flags/" + countryISO.toUpperCase() 
-			+ ".gif' onerror='this.onerror=null;'> "
-			+ countryName + "</h4><h5>"
-			+ eventCount + " events in "+ countryName +" matching current filter<br>"
-			// + "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +date_query_par+"' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.name_lng + "</b></a><br>"
-			// + "View <a href='https://nsrc.org/calendar/?region=" + getRegionCode(featureEvent.data.regionb) + "' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.regionb + "</b></a></h5>";
-
-			document.getElementById("country_regionPane").innerHTML=content2;
-		});
-
-		map.on('mouseout', 'countries_join', (data) => {
-			document.getElementById("country_regionPane").innerHTML=''
-		});
-	}	
-
-} // end runCountryQuery()
-
-// returns region count from regionCounts array
-function searchRegionValue(key) {
-    // Iterate over the array of objects
-    for (let i = 0; i < regionCounts.length; i++) {
-        const obj = regionCounts[i];
-        // Check if the key exists in the current object
-        if (key in obj) {
-            // Return the value if the key is found
-            return obj[key];
-        }
-    }
-    // Return null if the key is not found
-    return null;
+	} 
 }
 
+// function will place text labels on the map with region counts when the region button is selected
+function showRegionLabels(){
+	console.log('showRegionLabels()')
+	console.log('regionCounts in showLabels', regionCounts)
+	clearRegionLabels()
 
-// returns the value of an array with ket arg
-function searchValueByKey(key) {
-    // Iterate over the array of objects
-    for (let i = 0; i < countryTest.length; i++) {
-        const obj = countryTest[i];
-        // Check if the key exists in the current object
-        if (key in obj) {
-            // Return the value if the key is found
-            return obj[key];
-        }
-    }
-    // Return null if the key is not found
-    return null;
-}
-
-// these three functions are all for enabling or disabling the hover feature on data circle points
-function pointHover(dataPoint) {
-	console.log('dataPoint', dataPoint.features[0])
-	activityDetails(dataPoint.features[0])        
-	map.getCanvas().style.cursor = 'pointer';
-}
-function enableEventHover(){
-	map.on('mouseenter', 'nsrc-info', pointHover)
-	map.on('mouseleave', 'nsrc-info', () => {
-		map.getCanvas().style.cursor = 'default'
-	})
-}
-function disableEventHover() {
-    map.off('mouseenter', 'nsrc-info', pointHover);
-    map.off('mouseleave', 'nsrc-info', pointHover);
-
-}
-
-function runRegionQuery(search = null) {
-	console.log('runRegionQuery()')
-	runLayerQuery()
-
-	regionCounts = []
-    var filtered = map.queryRenderedFeatures({ layers: ['nsrc-info'] });
-	console.log('features', filtered)
-
-    // Calculate counts for each region
-    filtered.forEach(function(feature) {
-        var regionCode = feature.properties.region;
-		// console.log(regionCode)
-
-		if((regionCounts.some(obj => regionCode in obj)) && regionCode != "" && regionCode != "Global"){
-			// console.log("here")
-			var regionDict = regionCounts.find(obj => obj.hasOwnProperty(regionCode))
-			regionDict[regionCode]++
-		}
-		// else if country code doesn't exist, set key and val
-		else{
-			// console.log(regionCode)
-			if(regionCode!="" && regionCode!="Global"){
-				dict = {
-					[regionCode]: 1
+	for(var i =0; i<regionCounts.length; i++){
+		var regionGroup = regionCounts[i]
+		// region name like North America, Africa, etc
+		var regionKey = Object.keys(regionGroup)[0]
+		console.log(regionKey)
+		// var regionCount = searchValueByKey()
+		var coords = searchValueByKey(regionKey, regionLabelCoords)
+		var regionCount = searchValueByKey(regionKey, regionCounts)
+		console.log('regionCount', regionCount)
+		map.addLayer({
+			'id': regionKey + '_count',
+			'type': 'symbol',
+			'source': {
+				'type': 'geojson',
+				'data': {
+					'type': 'FeatureCollection',
+					'features': [{
+						'type': 'Feature',
+						'geometry': {
+							'type': 'Point',
+							'coordinates': coords // Update with desired coordinates
+						},
+						'properties': {
+							'text': regionKey +'\n' + regionCount // Initial text
+						}
+					}]
 				}
-				regionCounts.push(dict)
+			},
+			'layout': {
+				'text-field': ['get', 'text'],
+				'text-size': 14
 			}
-		}
-    });
-	regionCounts.sort(function(a, b) {
-		// Accessing the value of each object
-		var valueA = Object.values(a)[0];
-		var valueB = Object.values(b)[0];
-		// Comparing the values
-		return valueA - valueB;
-	});
-	console.log('regionCounts array =',regionCounts)
-	setCircleLegend()
-
-	document.getElementById("eventPane").style.display="none";//get rid of last hover
-	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
-	
-	const matchExpression = ['match', ['get', 'Cal_Region']];
-	for (const row of regionCounts){
-		// console.log(row)
-		for(const key in row){
-			// console.log(row[key])
-			// console.log(key)
-			maxVal = Object.values(regionCounts[regionCounts.length-1])
-			maxVal = maxVal[0]
-			// console.log(maxVal)
-			// maxVal = 239 // to do: get new maxVal
-			scaledCount = mapNumRange(row[key], 0, maxVal, 0, 255)
-			const thisRed = (scaledCount/1.5) 
-			const thisGreen = (scaledCount) + 50
-			const thisBlue = (scaledCount/1.25 ) + 10
-			const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
-			matchExpression.push(key, rgbColor)
-		}
-	}
-	matchExpression.push('rgb(200, 200, 200)')
-	console.log('runRegionQuery() matchEx =', matchExpression)
-	map.setPaintProperty('Region fills', 'fill-color', matchExpression)
-
-
-	// hover features for regions
-	if(document.getElementById('showRegionCB').checked == true){
-		map.on('mouseenter', 'Region fills', (data) => {
-			console.log(data)
-			// countryISO = data.features[0].properties.iso_3166_1
-			regionName = data.features[0].properties.Cal_Region
-			var eventCount = searchRegionValue(regionName)
-			if(eventCount == null){
-				eventCount=0
-			}
-			content2 = "<h5>"
-			+ eventCount + " events in "+ regionName +" matching current filter<br>"
-			// + "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +date_query_par+"' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.name_lng + "</b></a><br>"
-			// + "View <a href='https://nsrc.org/calendar/?region=" + getRegionCode(featureEvent.data.regionb) + "' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.regionb + "</b></a></h5>";
-
-			document.getElementById("country_regionPane").innerHTML=content2;
-		})
-
-		map.on('mouseout', 'Region fills', (data) => {
-			document.getElementById("country_regionPane").innerHTML=''
 		});
 	}
-
-	//set activity count number
-	let filteredFeatures = eventDataJSON.features.filter(function (feature) {
-		eventStartDate = feature.properties.date_begin		
-		// if the virtual event type is selected
-		if(virtualButton.checked == true){
-			// console.log('virtual is checked for count')
-			if(calEndDate==null){
-				return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
-			}
-			return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
-		}
-		// if the streaming event type is checked
-		if(streamingBox.checked == true){
-			// console.log('virtual is checked for count')
-			if(calEndDate==null){
-				return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
-			}
-			return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
-		}
-		// should only trigger on load
-		if(regionSelectionList.length == 0){
-			// console.log('here on load')
-			if(calEndDate == null){
-				return checkDate(calStartDate, eventStartDate, '2100-12-31')
-			}
-			else{
-				return checkDate(calStartDate, eventStartDate, calEndDate)
-			}
-		}
-		// triggers if regionSelectionList list is populated
-		else {
-			console.log("no langs")
-			if(calEndDate == null){
-				return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, '2100-12-31')
-			}
-			else{
-				return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, calEndDate)
-			}
-		}
-	}); 
-	$("#activity-count-result").text(Math.floor(filteredFeatures.length));
-
-}
-
-// language selection boxes
-var englishBox = document.getElementById("English")
-var spanishBox = document.getElementById("Spanish")
-var frenchBox = document.getElementById("French")
-var chineseBox = document.getElementById("Chinese")
-var otherBox = document.getElementById("Other")
-
-var today = new Date()
-
-var virtualButton = document.getElementById('remoteCB')
-var inPersonButton = document.getElementById('inPersonCB')
-var streamingBox = document.getElementById('streamingCB')
-
-var cityButton = document.getElementById('cityButton')
-
-// function to check if feature property is within the timeline bounds
-function checkDate(fromDate, currentDate, toDate){
-	fromDate = new Date(fromDate).getTime()
-	toDate = new Date(toDate).getTime()
-	currentDate = new Date(currentDate).getTime()
-	// console.log("vars =", fromDate, '<=', currentDate, '<=', toDate)
-	return (fromDate <= currentDate && currentDate <= toDate)
 }
 
 function runLayerQuery(search = null) {
@@ -1965,6 +1681,574 @@ function runLayerQuery(search = null) {
 
 	console.log('end runlayerQuery()')
 }; // end runLayerQuery()
+
+function runCountryQuery(search = null) {
+	console.log('country query')
+	runLayerQuery()
+
+	setTimeout(() => {
+		updateEventCounts()
+		setCircleLegend()
+		document.getElementById("eventPane").style.display="none";//get rid of last hover
+		document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
+		// for getting activity count number
+		let filteredFeatures = eventDataJSON.features.filter(function (feature) {
+			eventStartDate = feature.properties.date_begin		
+			// if the virtual event type is selected
+			if(virtualButton.checked == true){
+				// console.log('virtual is checked for count')
+				if(calEndDate==null){
+					return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+				}
+				return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
+			}
+			// if the streaming event type is checked
+			if(streamingBox.checked == true){
+				// console.log('virtual is checked for count')
+				if(calEndDate==null){
+					return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+				}
+				return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
+			}
+			// should only trigger on load
+			if(regionSelectionList.length == 0){
+				// console.log('here on load')
+				if(calEndDate == null){
+					return checkDate(calStartDate, eventStartDate, '2100-12-31')
+				}
+				else{
+					return checkDate(calStartDate, eventStartDate, calEndDate)
+				}
+			}
+			// triggers if regionSelectionList list is populated
+			else {
+				console.log("no langs")
+				if(calEndDate == null){
+					return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+				}
+				else{
+					return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, calEndDate)
+				}
+			}
+		}); // End of filtered features 
+		$("#activity-count-result").text(Math.floor(filteredFeatures.length));
+		// BELOW CODE: creates match expression for the correct coloring of countries on the country filter, based on region.
+		// if countryCountList/countryTest is changed dynamically, base coloring off of it.
+		console.log('countryTest before loop at runCountryQuery()', countryTest)
+		const matchExpression = ['match', ['get', 'iso_3166_1']];
+		for (const row of countryTest){
+			// console.log(row)
+			for(const key in row){
+				// console.log(row[key])
+				// console.log(key)
+				maxVal = Object.values(countryTest[countryTest.length-1])
+				maxVal = maxVal[0]
+				// console.log(maxVal)
+				// maxVal = 239 // to do: get new maxVal
+				scaledCount = mapNumRange(row[key], 0, maxVal, 0, 255)
+				const thisRed = (scaledCount/1.5) 
+				const thisGreen = (scaledCount) + 50
+				const thisBlue = (scaledCount/1.25 ) + 10
+				const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+				matchExpression.push(key, rgbColor)
+				// Add text label for each country
+				// map.addLayer({
+				// 	'id': `${key}-label`, // Unique ID for the layer
+				// 	'type': 'symbol',
+				// 	'source': 'countries',
+				// 	'source-layer': 'country_boundaries',
+				// 	'layout': {
+				// 		'text-field': ['to-string', testColor], // Display the country code and testColor value
+				// 		'text-size': 12,
+				// 		'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
+				// 		'text-radial-offset': 0.5,
+				// 		'text-justify': 'auto'
+				// 	},
+				// 	'paint': {
+				// 		'text-color': 'black'
+				// 	},
+				// 	'filter': ['==', 'iso_3166_1', key]
+				// });
+			}
+		}
+		matchExpression.push('rgb(200, 200, 200)')
+		// console.log('runCountryQuery matchEx =', matchExpression)
+		map.setPaintProperty('countries-join', 'fill-color', matchExpression)
+		if(document.getElementById('showCountryCB').checked == true){
+			// disableEventHover()
+			// console.log('while loop')
+			map.on('mouseenter', 'countries-join', (data) => {
+				// console.log(data)
+				// console.log(data.features[0])
+				countryISO = data.features[0].properties.iso_3166_1
+				countryName = data.features[0].properties.name_en
+				console.log(countryISO)
+				var eventCount = searchValueByKey(countryISO.toString(), countryTest)
+				if(eventCount == null){
+					eventCount=0
+				}
+				console.log(eventCount)
+				
+				content2 = "<h4><img width='30' src='https://nsrc.org/nsrc_images/flags/" + countryISO.toUpperCase() 
+				+ ".gif' onerror='this.onerror=null;'> "
+				+ countryName + "</h4><h5>"
+				+ eventCount + " events in "+ countryName +" matching current filter<br>"
+				// + "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +date_query_par+"' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.name_lng + "</b></a><br>"
+				// + "View <a href='https://nsrc.org/calendar/?region=" + getRegionCode(featureEvent.data.regionb) + "' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.regionb + "</b></a></h5>";
+	
+				document.getElementById("country_regionPane").innerHTML=content2;
+			});
+	
+			map.on('mouseout', 'countries_join', (data) => {
+				document.getElementById("country_regionPane").innerHTML=''
+			});
+		}	
+	},100)
+
+
+	// everything at this point in original position, if setTimeout testing goes bad
+	// updateEventCounts()
+	// setCircleLegend()
+	// document.getElementById("eventPane").style.display="none";//get rid of last hover
+	// document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
+	// // for getting activity count number
+	// let filteredFeatures = eventDataJSON.features.filter(function (feature) {
+	// 	eventStartDate = feature.properties.date_begin		
+	// 	// if the virtual event type is selected
+	// 	if(virtualButton.checked == true){
+	// 		// console.log('virtual is checked for count')
+	// 		if(calEndDate==null){
+	// 			return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+	// 		}
+	// 		return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
+	// 	}
+	// 	// if the streaming event type is checked
+	// 	if(streamingBox.checked == true){
+	// 		// console.log('virtual is checked for count')
+	// 		if(calEndDate==null){
+	// 			return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+	// 		}
+	// 		return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
+	// 	}
+	// 	// should only trigger on load
+	// 	if(regionSelectionList.length == 0){
+	// 		// console.log('here on load')
+	// 		if(calEndDate == null){
+	// 			return checkDate(calStartDate, eventStartDate, '2100-12-31')
+	// 		}
+	// 		else{
+	// 			return checkDate(calStartDate, eventStartDate, calEndDate)
+	// 		}
+	// 	}
+	// 	// triggers if regionSelectionList list is populated
+	// 	else {
+	// 		console.log("no langs")
+	// 		if(calEndDate == null){
+	// 			return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+	// 		}
+	// 		else{
+	// 			return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, calEndDate)
+	// 		}
+	// 	}
+	// }); // End of filtered features 
+	// $("#activity-count-result").text(Math.floor(filteredFeatures.length));
+	// // BELOW CODE: creates match expression for the correct coloring of countries on the country filter, based on region.
+	// // if countryCountList/countryTest is changed dynamically, base coloring off of it.
+	// console.log('countryTest before loop at runCountryQuery()', countryTest)
+	// const matchExpression = ['match', ['get', 'iso_3166_1']];
+	// for (const row of countryTest){
+	// 	// console.log(row)
+	// 	for(const key in row){
+	// 		// console.log(row[key])
+	// 		// console.log(key)
+	// 		maxVal = Object.values(countryTest[countryTest.length-1])
+	// 		maxVal = maxVal[0]
+	// 		// console.log(maxVal)
+	// 		// maxVal = 239 // to do: get new maxVal
+	// 		scaledCount = mapNumRange(row[key], 0, maxVal, 0, 255)
+	// 		const thisRed = (scaledCount/1.5) 
+	// 		const thisGreen = (scaledCount) + 50
+	// 		const thisBlue = (scaledCount/1.25 ) + 10
+	// 		const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+	// 		matchExpression.push(key, rgbColor)
+	// 		// Add text label for each country
+	// 		// map.addLayer({
+	// 		// 	'id': `${key}-label`, // Unique ID for the layer
+	// 		// 	'type': 'symbol',
+	// 		// 	'source': 'countries',
+	// 		// 	'source-layer': 'country_boundaries',
+	// 		// 	'layout': {
+	// 		// 		'text-field': ['to-string', testColor], // Display the country code and testColor value
+	// 		// 		'text-size': 12,
+	// 		// 		'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
+	// 		// 		'text-radial-offset': 0.5,
+	// 		// 		'text-justify': 'auto'
+	// 		// 	},
+	// 		// 	'paint': {
+	// 		// 		'text-color': 'black'
+	// 		// 	},
+	// 		// 	'filter': ['==', 'iso_3166_1', key]
+	// 		// });
+	// 	}
+	// }
+	// matchExpression.push('rgb(200, 200, 200)')
+	// // console.log('runCountryQuery matchEx =', matchExpression)
+	// map.setPaintProperty('countries-join', 'fill-color', matchExpression)
+	// if(document.getElementById('showCountryCB').checked == true){
+	// 	// disableEventHover()
+	// 	// console.log('while loop')
+	// 	map.on('mouseenter', 'countries-join', (data) => {
+	// 		// console.log(data)
+	// 		// console.log(data.features[0])
+	// 		countryISO = data.features[0].properties.iso_3166_1
+	// 		countryName = data.features[0].properties.name_en
+	// 		console.log(countryISO)
+	// 		var eventCount = searchValueByKey(countryISO.toString(), countryTest)
+	// 		if(eventCount == null){
+	// 			eventCount=0
+	// 		}
+	// 		console.log(eventCount)
+			
+	// 		content2 = "<h4><img width='30' src='https://nsrc.org/nsrc_images/flags/" + countryISO.toUpperCase() 
+	// 		+ ".gif' onerror='this.onerror=null;'> "
+	// 		+ countryName + "</h4><h5>"
+	// 		+ eventCount + " events in "+ countryName +" matching current filter<br>"
+	// 		// + "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +date_query_par+"' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.name_lng + "</b></a><br>"
+	// 		// + "View <a href='https://nsrc.org/calendar/?region=" + getRegionCode(featureEvent.data.regionb) + "' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.regionb + "</b></a></h5>";
+
+	// 		document.getElementById("country_regionPane").innerHTML=content2;
+	// 	});
+
+	// 	map.on('mouseout', 'countries_join', (data) => {
+	// 		document.getElementById("country_regionPane").innerHTML=''
+	// 	});
+	// }	
+
+} // end runCountryQuery()
+
+function runRegionQuery(search = null) {
+	console.log('runRegionQuery()')
+	runLayerQuery()
+
+	setTimeout(() => {
+		regionCounts = []
+		var filtered = map.queryRenderedFeatures({ layers: ['nsrc-info'] });
+		console.log('features', filtered)
+	
+		// Calculate counts for each region
+		filtered.forEach(function(feature) {
+			var regionCode = feature.properties.region;
+			// console.log(regionCode)
+	
+			if((regionCounts.some(obj => regionCode in obj)) && regionCode != "" && regionCode != "Global"){
+				// console.log("here")
+				var regionDict = regionCounts.find(obj => obj.hasOwnProperty(regionCode))
+				regionDict[regionCode]++
+			}
+			// else if country code doesn't exist, set key and val
+			else{
+				// console.log(regionCode)
+				if(regionCode!="" && regionCode!="Global"){
+					dict = {
+						[regionCode]: 1
+					}
+					regionCounts.push(dict)
+				}
+			}
+		});
+		regionCounts.sort(function(a, b) {
+			// Accessing the value of each object
+			var valueA = Object.values(a)[0];
+			var valueB = Object.values(b)[0];
+			// Comparing the values
+			return valueA - valueB;
+		});
+		console.log('regionCounts array =',regionCounts)
+		setCircleLegend()
+		showRegionLabels()
+	
+	
+		document.getElementById("eventPane").style.display="none";//get rid of last hover
+		document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
+		
+		const matchExpression = ['match', ['get', 'Cal_Region']];
+		for (const row of regionCounts){
+			// console.log(row)
+			for(const key in row){
+				// console.log(row[key])
+				// console.log(key)
+				maxVal = Object.values(regionCounts[regionCounts.length-1])
+				maxVal = maxVal[0]
+				// console.log(maxVal)
+				// maxVal = 239 // to do: get new maxVal
+				scaledCount = mapNumRange(row[key], 0, maxVal, 0, 255)
+				const thisRed = (scaledCount/1.5) 
+				const thisGreen = (scaledCount) + 50
+				const thisBlue = (scaledCount/1.25 ) + 10
+				const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+				matchExpression.push(key, rgbColor)
+			}
+		}
+		matchExpression.push('rgb(200, 200, 200)')
+		console.log('runRegionQuery() matchEx =', matchExpression)
+		map.setPaintProperty('Region fills', 'fill-color', matchExpression)
+	
+	
+		// hover features for regions
+		if(document.getElementById('showRegionCB').checked == true){
+			map.on('mouseenter', 'Region fills', (data) => {
+				console.log(data)
+				// countryISO = data.features[0].properties.iso_3166_1
+				regionName = data.features[0].properties.Cal_Region
+				var eventCount = searchValueByKey(regionName, regionCounts)
+				if(eventCount == null){
+					eventCount=0
+				}
+				content2 = "<h5>"
+				+ eventCount + " events in "+ regionName +" matching current filter<br>"
+				// + "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +date_query_par+"' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.name_lng + "</b></a><br>"
+				// + "View <a href='https://nsrc.org/calendar/?region=" + getRegionCode(featureEvent.data.regionb) + "' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.regionb + "</b></a></h5>";
+	
+				document.getElementById("country_regionPane").innerHTML=content2;
+			})
+	
+			map.on('mouseout', 'Region fills', (data) => {
+				document.getElementById("country_regionPane").innerHTML=''
+			});
+		}
+	
+		//set activity count number
+		let filteredFeatures = eventDataJSON.features.filter(function (feature) {
+			eventStartDate = feature.properties.date_begin		
+			// if the virtual event type is selected
+			if(virtualButton.checked == true){
+				// console.log('virtual is checked for count')
+				if(calEndDate==null){
+					return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+				}
+				return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
+			}
+			// if the streaming event type is checked
+			if(streamingBox.checked == true){
+				// console.log('virtual is checked for count')
+				if(calEndDate==null){
+					return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+				}
+				return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
+			}
+			// should only trigger on load
+			if(regionSelectionList.length == 0){
+				// console.log('here on load')
+				if(calEndDate == null){
+					return checkDate(calStartDate, eventStartDate, '2100-12-31')
+				}
+				else{
+					return checkDate(calStartDate, eventStartDate, calEndDate)
+				}
+			}
+			// triggers if regionSelectionList list is populated
+			else {
+				console.log("no langs")
+				if(calEndDate == null){
+					return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+				}
+				else{
+					return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, calEndDate)
+				}
+			}
+		}); 
+		$("#activity-count-result").text(Math.floor(filteredFeatures.length));
+	
+	},100)
+
+	// Everything here in the original place, testing for setTimeout
+	// regionCounts = []
+	// var filtered = map.queryRenderedFeatures({ layers: ['nsrc-info'] });
+	// console.log('features', filtered)
+
+    // // Calculate counts for each region
+    // filtered.forEach(function(feature) {
+    //     var regionCode = feature.properties.region;
+	// 	// console.log(regionCode)
+
+	// 	if((regionCounts.some(obj => regionCode in obj)) && regionCode != "" && regionCode != "Global"){
+	// 		// console.log("here")
+	// 		var regionDict = regionCounts.find(obj => obj.hasOwnProperty(regionCode))
+	// 		regionDict[regionCode]++
+	// 	}
+	// 	// else if country code doesn't exist, set key and val
+	// 	else{
+	// 		// console.log(regionCode)
+	// 		if(regionCode!="" && regionCode!="Global"){
+	// 			dict = {
+	// 				[regionCode]: 1
+	// 			}
+	// 			regionCounts.push(dict)
+	// 		}
+	// 	}
+    // });
+	// regionCounts.sort(function(a, b) {
+	// 	// Accessing the value of each object
+	// 	var valueA = Object.values(a)[0];
+	// 	var valueB = Object.values(b)[0];
+	// 	// Comparing the values
+	// 	return valueA - valueB;
+	// });
+	// console.log('regionCounts array =',regionCounts)
+	// setCircleLegend()
+	// showRegionLabels()
+
+
+	// document.getElementById("eventPane").style.display="none";//get rid of last hover
+	// document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
+	
+	// const matchExpression = ['match', ['get', 'Cal_Region']];
+	// for (const row of regionCounts){
+	// 	// console.log(row)
+	// 	for(const key in row){
+	// 		// console.log(row[key])
+	// 		// console.log(key)
+	// 		maxVal = Object.values(regionCounts[regionCounts.length-1])
+	// 		maxVal = maxVal[0]
+	// 		// console.log(maxVal)
+	// 		// maxVal = 239 // to do: get new maxVal
+	// 		scaledCount = mapNumRange(row[key], 0, maxVal, 0, 255)
+	// 		const thisRed = (scaledCount/1.5) 
+	// 		const thisGreen = (scaledCount) + 50
+	// 		const thisBlue = (scaledCount/1.25 ) + 10
+	// 		const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+	// 		matchExpression.push(key, rgbColor)
+	// 	}
+	// }
+	// matchExpression.push('rgb(200, 200, 200)')
+	// console.log('runRegionQuery() matchEx =', matchExpression)
+	// map.setPaintProperty('Region fills', 'fill-color', matchExpression)
+
+
+	// // hover features for regions
+	// if(document.getElementById('showRegionCB').checked == true){
+	// 	map.on('mouseenter', 'Region fills', (data) => {
+	// 		console.log(data)
+	// 		// countryISO = data.features[0].properties.iso_3166_1
+	// 		regionName = data.features[0].properties.Cal_Region
+	// 		var eventCount = searchValueByKey(regionName, regionCounts)
+	// 		if(eventCount == null){
+	// 			eventCount=0
+	// 		}
+	// 		content2 = "<h5>"
+	// 		+ eventCount + " events in "+ regionName +" matching current filter<br>"
+	// 		// + "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +date_query_par+"' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.name_lng + "</b></a><br>"
+	// 		// + "View <a href='https://nsrc.org/calendar/?region=" + getRegionCode(featureEvent.data.regionb) + "' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.regionb + "</b></a></h5>";
+
+	// 		document.getElementById("country_regionPane").innerHTML=content2;
+	// 	})
+
+	// 	map.on('mouseout', 'Region fills', (data) => {
+	// 		document.getElementById("country_regionPane").innerHTML=''
+	// 	});
+	// }
+
+	// //set activity count number
+	// let filteredFeatures = eventDataJSON.features.filter(function (feature) {
+	// 	eventStartDate = feature.properties.date_begin		
+	// 	// if the virtual event type is selected
+	// 	if(virtualButton.checked == true){
+	// 		// console.log('virtual is checked for count')
+	// 		if(calEndDate==null){
+	// 			return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+	// 		}
+	// 		return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
+	// 	}
+	// 	// if the streaming event type is checked
+	// 	if(streamingBox.checked == true){
+	// 		// console.log('virtual is checked for count')
+	// 		if(calEndDate==null){
+	// 			return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+	// 		}
+	// 		return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
+	// 	}
+	// 	// should only trigger on load
+	// 	if(regionSelectionList.length == 0){
+	// 		// console.log('here on load')
+	// 		if(calEndDate == null){
+	// 			return checkDate(calStartDate, eventStartDate, '2100-12-31')
+	// 		}
+	// 		else{
+	// 			return checkDate(calStartDate, eventStartDate, calEndDate)
+	// 		}
+	// 	}
+	// 	// triggers if regionSelectionList list is populated
+	// 	else {
+	// 		console.log("no langs")
+	// 		if(calEndDate == null){
+	// 			return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+	// 		}
+	// 		else{
+	// 			return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, calEndDate)
+	// 		}
+	// 	}
+	// }); 
+	// $("#activity-count-result").text(Math.floor(filteredFeatures.length));
+
+} // end runRegionQuery()
+
+
+// returns the value of an array with ket arg
+function searchValueByKey(key, array) {
+    // Iterate over the array of objects
+    for (let i = 0; i < array.length; i++) {
+        const obj = array[i];
+        // Check if the key exists in the current object
+        if (key in obj) {
+            // Return the value if the key is found
+            return obj[key];
+        }
+    }
+    // Return null if the key is not found
+    return null;
+}
+
+// these three functions are all for enabling or disabling the hover feature on data circle points
+function pointHover(dataPoint) {
+	console.log('dataPoint', dataPoint.features[0])
+	activityDetails(dataPoint.features[0])        
+	map.getCanvas().style.cursor = 'pointer';
+}
+function enableEventHover(){
+	map.on('mouseenter', 'nsrc-info', pointHover)
+	map.on('mouseleave', 'nsrc-info', () => {
+		map.getCanvas().style.cursor = 'default'
+	})
+}
+function disableEventHover() {
+    map.off('mouseenter', 'nsrc-info', pointHover);
+    map.off('mouseleave', 'nsrc-info', pointHover);
+
+}
+
+// language selection boxes
+var englishBox = document.getElementById("English")
+var spanishBox = document.getElementById("Spanish")
+var frenchBox = document.getElementById("French")
+var chineseBox = document.getElementById("Chinese")
+var otherBox = document.getElementById("Other")
+
+var today = new Date()
+
+var virtualButton = document.getElementById('remoteCB')
+var inPersonButton = document.getElementById('inPersonCB')
+var streamingBox = document.getElementById('streamingCB')
+
+var cityButton = document.getElementById('cityButton')
+
+// function to check if feature property is within the timeline bounds
+function checkDate(fromDate, currentDate, toDate){
+	fromDate = new Date(fromDate).getTime()
+	toDate = new Date(toDate).getTime()
+	currentDate = new Date(currentDate).getTime()
+	// console.log("vars =", fromDate, '<=', currentDate, '<=', toDate)
+	return (fromDate <= currentDate && currentDate <= toDate)
+}
 
 function disableLanguage(){
 	// document.getElementById("Button").disabled = true
@@ -2356,6 +2640,7 @@ function updateAgValue(){
 		document.getElementById('showRegions').checked = true
 		showRegionsF()
 		enableLanguage()
+		clearRegionLabels()
 		// enableEventHover()
 
 	} else if(agType == "country" ){
@@ -2371,6 +2656,7 @@ function updateAgValue(){
 		map.setLayoutProperty('countries-join', 'visibility', 'visible')
 		hideCircles()
 		disableLanguage()
+		clearRegionLabels()
 		// disableEventHover()
 
 	} else if(agType == "region" ){
@@ -2386,6 +2672,8 @@ function updateAgValue(){
 	    disableLanguage()
 		map.setLayoutProperty('countries-join', 'visibility', 'none')
 		map.setLayoutProperty('activitylabels', 'visibility', 'none')
+
+		showRegionLabels()
 
 
 
