@@ -1101,12 +1101,17 @@ map.on('load', () => {
 function setCircleLegend(){
 	circValues=[]
 	// console.log('countryTest at setCircleLegend()', countryTest)
-	maxVal = Object.values(countryTest[countryTest.length-1])
-	if(agType == 'region'){
-		// console.log('REGION at set circle legend')
-		maxval = Object.values(regionCounts[regionCounts.length-1])
+	try{
+		maxVal = Object.values(countryTest[countryTest.length-1])
+		if(agType == 'region'){
+			// console.log('REGION at set circle legend')
+			maxval = Object.values(regionCounts[regionCounts.length-1])
+		}
+		maxVal = maxVal[0]
+	} catch (error){
+		console.log('error in setCircleLegend()')
+		maxval = 0
 	}
-	maxVal = maxVal[0]
 	// console.log('maxVal at setCircleLegend()', maxVal)
 	minVal = 1 // unused right now, should always be 0?
 	quarterVal = Math.round(maxVal*.25)
@@ -1515,6 +1520,12 @@ function runLayerQuery(search = null) {
 		disableEventHover()
 	}
 
+	if(streamingBox.checked == true){
+		diableEventTypes()
+	} else if (streamingBox.checked == false){
+		enableEventTypes()
+	}
+
 
 	$('#keyword').val(''); //replace string in search box
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
@@ -1751,28 +1762,10 @@ function runCountryQuery(search = null) {
 				const thisBlue = (scaledCount/1.25 ) + 10
 				const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
 				matchExpression.push(key, rgbColor)
-				// Add text label for each country
-				// map.addLayer({
-				// 	'id': `${key}-label`, // Unique ID for the layer
-				// 	'type': 'symbol',
-				// 	'source': 'countries',
-				// 	'source-layer': 'country_boundaries',
-				// 	'layout': {
-				// 		'text-field': ['to-string', testColor], // Display the country code and testColor value
-				// 		'text-size': 12,
-				// 		'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
-				// 		'text-radial-offset': 0.5,
-				// 		'text-justify': 'auto'
-				// 	},
-				// 	'paint': {
-				// 		'text-color': 'black'
-				// 	},
-				// 	'filter': ['==', 'iso_3166_1', key]
-				// });
 			}
 		}
 		matchExpression.push('rgb(200, 200, 200)')
-		// console.log('runCountryQuery matchEx =', matchExpression)
+		console.log('runCountryQuery matchEx =', matchExpression)
 		map.setPaintProperty('countries-join', 'fill-color', matchExpression)
 		if(document.getElementById('showCountryCB').checked == true){
 			// disableEventHover()
@@ -2250,6 +2243,7 @@ function checkDate(fromDate, currentDate, toDate){
 	return (fromDate <= currentDate && currentDate <= toDate)
 }
 
+// functions below disable or enable the language checkboxes
 function disableLanguage(){
 	// document.getElementById("Button").disabled = true
 	document.getElementById("English").disabled = true;
@@ -2258,7 +2252,6 @@ function disableLanguage(){
 	document.getElementById("Chinese").disabled = true;
 	document.getElementById("Other").disabled = true;
 }
-
 function enableLanguage(){
 	document.getElementById("English").disabled = false;
 	document.getElementById("Spanish").disabled = false;
@@ -2266,6 +2259,19 @@ function enableLanguage(){
 	document.getElementById("Chinese").disabled = false;
 	document.getElementById("Other").disabled = false;
 }
+
+// functions below disable or enable event type buttons
+function diableEventTypes(){
+	document.getElementById('remoteCB').disabled = true
+	document.getElementById('allCB').disabled = true
+	document.getElementById('tbdCB').disabled = true
+}
+function enableEventTypes(){
+	document.getElementById('remoteCB').disabled = false
+	document.getElementById('allCB').disabled = false
+	document.getElementById('tbdCB').disabled = false
+}
+
 
 function buildTextSearch(sql, search){
     keyword = search;
