@@ -428,6 +428,7 @@ d3.text("https://pages.uoregon.edu/infographics/dev/NSRC/AfricaConnectivity/img/
 /***   FUNCTIONS  ***/
 
 function clearEmailPanel(){
+    console.log('clearEmailPanel()')
 
     // reset email buttons
     $('#noEmail').css('display', "block");
@@ -516,11 +517,14 @@ function clearSelection(){
     document.getElementById("clearButton").style.display = "none"
     document.getElementById("clearButton2").style.display = "none"
 
+    // clear selector panel
+    selectPanel.selectedIndex = 0
+
 }
 
 // Trigger function by clicking on a country
 function populateinfoPanel(featureEvent){
-
+    console.log('populateinfoPanel(), featureEvent =', featureEvent)
     // only set if entering a new country 
     if (currentClickFeature != featureEvent.data.country){
         // // display correct "clear selection button"
@@ -529,7 +533,7 @@ function populateinfoPanel(featureEvent){
         // document.getElementById('clearButton').classList.add("none")
         // document.getElementById('clearButton2').classList.add("none") // for mobile
 
-        console.log($(window).width())
+        // console.log($(window).width())
         
         if($(window).width()>= 851){
             document.getElementById("clearButton").style.display = "inline"
@@ -553,7 +557,7 @@ function populateinfoPanel(featureEvent){
         // map.closePopup(popup); 
         currentClickFeature = featureEvent.data.country; // get map data
         currentClickCountryCode = featureEvent.data.iso_a2; // get map data
-        //console.log(featureEvent.data); // debug
+        console.log(featureEvent.data); // debug
 
         
         // Set connectivity date values from map data
@@ -564,6 +568,7 @@ function populateinfoPanel(featureEvent){
         var first = "TBD"
         var tcp_ip = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
 
+        // console.log(fido, uucp, tcp_ip)
         // Check there is data for this coutnry, if so, check for an email string
         //"first" is currently a long string that needs to be formatted:
         if (firstEmailData[featureEvent.data.iso_a2] != undefined){
@@ -640,7 +645,6 @@ function populateinfoPanel(featureEvent){
         clearEmailPanel();
         setEmailPanel(country_ISO);
         //updateEmailHeaderText("Email: First TCP/IP ping");
-
         // set email icons if data exists
         buttonToggle(country_ISO);
 
@@ -663,7 +667,6 @@ function populateinfoPanel(featureEvent){
         document.getElementById("countryCode").style.display = "none"
 
     }
-    
     // Once the infoPanel is populated, sort the rows
     sortTableByDate()
 }
@@ -698,7 +701,7 @@ function buttonToggle(country_ISO){
                 firstIcon.style.display = "inline"
             }
         }
-    };
+};
 
 // Function specifically for html button toggle
 function secondButtonToggle(){
@@ -800,7 +803,6 @@ function setEmailPanel(country_ISO){
         $('#emailInner').css('display', "none");
     }
 }
-
 function setFirstEmailPanel(country_ISO){
     if (firstEmailData[country_ISO] != undefined){
         $('#emailInner').css('display', "block");
@@ -873,7 +875,55 @@ function setFirstEmailPanel(country_ISO){
         $('#emailInner').css('display', "none");
     }
 }
- 
+
+var selectPanel = document.getElementById("countrySelect");
+// this will stop the oceanlayer.click of clearSelection() going off, if the mouse is on the selector
+selectPanel.addEventListener('click', function(event){
+    event.stopPropagation()
+})
+// load data from json into selector
+for(var data in selectorData){
+    // console.log(firstEmailData[data])
+    var option = document.createElement("option");
+    var countryName = selectorData[data].country
+    var countryISO = data
+    option.text = countryName;
+    option.value = countryISO;
+    selectPanel.appendChild(option);
+}
+
+// function off of selector
+// populateinfoPanel({data:{
+//     "country": "Algeria",
+//     "dns_name": ".dz",
+//     "dnssec": "TRUE",
+//     "fido": null,
+//     "iso_a2": "DZ",
+//     "tcp_ip": "1994-10-24",
+//     "uucp": "1992-10-29"
+// }}) 
+
+function selectorInfo(){
+    console.log('selectorInfo()', selectPanel.value)
+    var countryISO = selectPanel.value
+    // console.log(countryISO.toString())
+    var array = selectorData[countryISO.toString()]
+    console.log(array)
+
+    // populateinfoPanel({
+    //     "data": {
+    //         "country": "South Africa",
+    //         "dns_name": ".za",
+    //         "dnssec": "TRUE",
+    //         "iso_a2": "ZA",
+    //         "fido": "1988-10-01",
+    //         "tcp_ip": "1991-11-01",
+    //         "uucp": "1989-02-21"
+    //     }
+    // })
+    populateinfoPanel({'data':array})
+}
+
 // Toggle DNSSEC label colors on map
 function setDNSSec(){
     if(document.getElementById("DNS").checked == true){

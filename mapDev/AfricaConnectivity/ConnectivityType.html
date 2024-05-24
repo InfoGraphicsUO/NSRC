@@ -176,7 +176,11 @@
 
         <div class="flex-child">
             <!--    Flex Column 2-->
-            <div id="map"></div>
+            <div id="map">
+              <select onchange="selectorInfo()" name="countrySelect" id="countrySelect">
+                <option value="" disabled selected hidden>Select Country</option>
+              </select>
+            </div>
         </div>
         
         <!--  helpWindow-HowTo window -->
