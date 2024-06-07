@@ -5,6 +5,20 @@ var datapathIGL = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap
 var datapathNSRC = 'https://archive.routeviews.org/mapdata'
 var arrayContainerIPV6=[]
 var arrayContainerIPV4=[]
+var regionArray = {
+    "AFRINICV4": [],
+    "AFRINICV6": [],
+    "APNICV4": [],
+    "APNICV6": [],
+    "ARINV4": [],
+    "ARINV6": [],
+    "LACNICV4": [],
+    "LACNICV6": [],
+    "RIPEV4": [],
+    "RIPEV6": [],
+    "OTHER": [],
+}
+
 var expectedCollectorCount = 0;
 var currentCollectorCount = 0;
 
@@ -214,6 +228,7 @@ function createChart() {
 
 function success(thisCall, key, ipv, data) {
    console.log("loaded")
+   console.log('data:', data)
    console.log(key + " ipv: " + ipv)
 //    console.log("thisCall.url: " + thisCall.url)
 //    console.log("data " + data);
@@ -225,6 +240,8 @@ function success(thisCall, key, ipv, data) {
 //                name: collectorList[key].label, 
 //                data: data
 //              }
+    var region =  collectorList[key]['rir_region']
+    console.log('region:', region)
     collectorList[key]["data_IPV"+ipv] = data;
 
     // we could add this value to the total here, instead of waiting until the end to sum
@@ -232,17 +249,33 @@ function success(thisCall, key, ipv, data) {
     //collectorList[0]["data_IPV6"]  = sum collectorList[0]["data_IPV6"] +  merege collectorList[this one]["data_IPV6"] 
     //collectorList[0]["data_IPV6"]  = sum collectorList[0]["data_IPV6"] +  merege collectorList[this one]["data_IPV6"] 
 
+    // if(regionArray.some(obj => region in obj)){
+    //     // console.log("here")
+    //     var countryDict = regionArray.find(obj => obj.hasOwnProperty(region))
+    //     countryDict[region]++
+    // }
+    // // else if country code doesn't exist, set key and val
+    // else{
+    //     // console.log(region)
+    //     dict = {
+    //         [region]: 1
+    //     }
+    //     regionArray.push(dict)
+    // }
+
     if(ipv == 6){
-        collectorList[0]['data_IPV6'] = sumData(collectorList[0]['data_IPV6'], collectorList[key]['data_IPV6']) 
+        collectorList[0]['data_IPV6'] = sumData(collectorList[0]['data_IPV6'], collectorList[key]['data_IPV6'])
+        // regionArray[region+'V6'] = sumData(regionArray[region+'V6'], collectorList[key]['data_IPV6'] ) 
     }
 
     if(ipv == 4){
         collectorList[0]['data_IPV4'] = sumData(collectorList[0]['data_IPV4'], collectorList[key]['data_IPV4'])
+        // regionArray[region+'V4'] = sumData(regionArray[region+'V4'], collectorList[key]['data_IPV4'] ) 
+
     }
 
 
   console.log(currentCollectorCount)
-
 
   if ( chartCreated === false  && (currentCollectorCount >= (expectedCollectorCount*2))) { 
       console.log("Time to draw the chart")
@@ -426,5 +459,6 @@ function sumData(array1, array2){
             }
         }
     }
+    console.log(totalArray.sort())
     return totalArray.sort()
 }
