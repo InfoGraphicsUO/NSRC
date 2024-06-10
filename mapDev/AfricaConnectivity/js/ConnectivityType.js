@@ -74,9 +74,9 @@ var oceanLayer = new carto.layer.Layer(oceansData, oceanStyle,{
 oceanLayer.on('featureClicked', function() {
     clearSelection();
 });
-// oceanLayer.on('hover', function(){
-//     document.style.cursor = 'auto'
-// })
+oceanLayer.on('mouseover', function(){
+    document.getElementById('map').style.cursor = 'auto !important'
+})
 // end ocean layer
 
 //background regions
@@ -210,7 +210,7 @@ var currentHoverFeature = "";
 
 connectivityLayer.on('featureOver', function(featureEvent) {
     console.log('connect layer')
-    document.getElementById('#map').style.cursor = 'pointer'
+    document.getElementById('map').style.cursor = 'pointer !important'
 
     popup.setLatLng(featureEvent.latLng);
 //        console.log(featureEvent.data)
