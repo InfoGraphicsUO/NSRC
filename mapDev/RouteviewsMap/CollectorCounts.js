@@ -228,7 +228,7 @@ function createChart() {
 
 function success(thisCall, key, ipv, data) {
    console.log("loaded")
-   console.log('data:', data)
+//    console.log('data:', data)
    console.log(key + " ipv: " + ipv)
 //    console.log("thisCall.url: " + thisCall.url)
 //    console.log("data " + data);
@@ -262,16 +262,19 @@ function success(thisCall, key, ipv, data) {
     //     }
     //     regionArray.push(dict)
     // }
+    
+    if(region == 'RIPE NCC'){
+        region = 'RIPE'
+    }
 
     if(ipv == 6){
-        collectorList[0]['data_IPV6'] = sumData(collectorList[0]['data_IPV6'], collectorList[key]['data_IPV6'])
+        // collectorList[0]['data_IPV6'] = sumData(collectorList[0]['data_IPV6'], collectorList[key]['data_IPV6'])
         // regionArray[region+'V6'] = sumData(regionArray[region+'V6'], collectorList[key]['data_IPV6'] ) 
     }
 
     if(ipv == 4){
-        collectorList[0]['data_IPV4'] = sumData(collectorList[0]['data_IPV4'], collectorList[key]['data_IPV4'])
+        // collectorList[0]['data_IPV4'] = sumData(collectorList[0]['data_IPV4'], collectorList[key]['data_IPV4'])
         // regionArray[region+'V4'] = sumData(regionArray[region+'V4'], collectorList[key]['data_IPV4'] ) 
-
     }
 
 
@@ -438,8 +441,8 @@ function selectInfo(){
 // ---------------------------------- Curent working version with IPV6 ----------------------------------
 function sumData(array1, array2){
 //    console.log("this is where we sum the data")
-//    console.log('array1', array1)
-//    console.log('array2', array2)
+   console.log('array1', array1)
+   console.log('array2', array2)
     var totalArray = [].concat(array1, array2)
     // loop over totalArray
     for (var i = 0; i < totalArray.length; i++) {
@@ -459,6 +462,6 @@ function sumData(array1, array2){
             }
         }
     }
-    console.log(totalArray.sort())
+    console.log('merged =',totalArray.sort())
     return totalArray.sort()
 }

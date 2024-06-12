@@ -98,6 +98,7 @@ function success(data) {
     name: name,
     data: data
   };  
+
   seriesCounter += 1;
 
   if (seriesCounter === names.length) {
