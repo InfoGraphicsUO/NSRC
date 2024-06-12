@@ -43,8 +43,13 @@ function successCollectorList(data){
 //        "name": "All collectors",
 //        "label": "All collectors"
 //  }
+    
+    data = data.slice(0,5) // for debug, just use first 5 collectors
+
     expectedCollectorCount = data.length -1; // how many collectors were listed in the CSV
     console.log(data)
+
+
     $.each(data, function(key, value){
 //      console.log(value.id) 
 //      console.log(value.name) 
@@ -269,12 +274,12 @@ function success(thisCall, key, ipv, data) {
 
     if(ipv == 6){
         // collectorList[0]['data_IPV6'] = sumData(collectorList[0]['data_IPV6'], collectorList[key]['data_IPV6'])
-        // regionArray[region+'V6'] = sumData(regionArray[region+'V6'], collectorList[key]['data_IPV6'] ) 
+       // regionArray[region+'V6'] = sumData(regionArray[region+'V6'], collectorList[key]['data_IPV6'] ) 
     }
 
     if(ipv == 4){
         // collectorList[0]['data_IPV4'] = sumData(collectorList[0]['data_IPV4'], collectorList[key]['data_IPV4'])
-        // regionArray[region+'V4'] = sumData(regionArray[region+'V4'], collectorList[key]['data_IPV4'] ) 
+       // regionArray[region+'V4'] = sumData(regionArray[region+'V4'], collectorList[key]['data_IPV4'] ) 
     }
 
 
