@@ -20,8 +20,8 @@ const text_color = '#333'
       maxZoom: 6,
       minZoom: 3,
       maxBounds: ([
-          [43.0, 85.0],
-          [-45, -55]
+          [47.0, 85.0], // NE corner
+          [-45, -55] // SW corner
       ])
       }).setView([2, 10.5], 3.5);
   map.scrollWheelZoom.disable();
@@ -74,7 +74,7 @@ var oceanLayer = new carto.layer.Layer(oceansData, oceanStyle,{
 oceanLayer.on('featureClicked', function() {
     clearSelection();
 });
-oceanLayer.on('mouseover', function(){
+oceanLayer.on('hover', function(){
     document.getElementById('map').style.cursor = 'auto !important'
 })
 // end ocean layer

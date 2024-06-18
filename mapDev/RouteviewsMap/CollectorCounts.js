@@ -44,7 +44,7 @@ function successCollectorList(data){
 //        "label": "All collectors"
 //  }
     
-    data = data.slice(0,5) // for debug, just use first 5 collectors
+    // data = data.slice(0,5) // for debug, just use first 5 collectors
 
     expectedCollectorCount = data.length -1; // how many collectors were listed in the CSV
     console.log(data)
@@ -233,7 +233,7 @@ function createChart() {
 
 function success(thisCall, key, ipv, data) {
    console.log("loaded")
-//    console.log('data:', data)
+   console.log('data:', data)
    console.log(key + " ipv: " + ipv)
 //    console.log("thisCall.url: " + thisCall.url)
 //    console.log("data " + data);
@@ -248,42 +248,35 @@ function success(thisCall, key, ipv, data) {
     var region =  collectorList[key]['rir_region']
     console.log('region:', region)
     collectorList[key]["data_IPV"+ipv] = data;
-
+ 
     // we could add this value to the total here, instead of waiting until the end to sum
      // just two
     //collectorList[0]["data_IPV6"]  = sum collectorList[0]["data_IPV6"] +  merege collectorList[this one]["data_IPV6"] 
     //collectorList[0]["data_IPV6"]  = sum collectorList[0]["data_IPV6"] +  merege collectorList[this one]["data_IPV6"] 
 
-    // if(regionArray.some(obj => region in obj)){
-    //     // console.log("here")
-    //     var countryDict = regionArray.find(obj => obj.hasOwnProperty(region))
-    //     countryDict[region]++
-    // }
-    // // else if country code doesn't exist, set key and val
-    // else{
-    //     // console.log(region)
-    //     dict = {
-    //         [region]: 1
-    //     }
-    //     regionArray.push(dict)
-    // }
     
     if(region == 'RIPE NCC'){
         region = 'RIPE'
     }
 
+    // collectorList[0]["data_IPV"+ipv] = sumData(collectorList[0]["data_IPV"+ipv], data);
+
+
     if(ipv == 6){
-        // collectorList[0]['data_IPV6'] = sumData(collectorList[0]['data_IPV6'], collectorList[key]['data_IPV6'])
-       // regionArray[region+'V6'] = sumData(regionArray[region+'V6'], collectorList[key]['data_IPV6'] ) 
+        console.log('merging on ipv 6')
+        collectorList[0]['data_IPV6'] = sumData(collectorList[0]['data_IPV6'], collectorList[key]['data_IPV6'])
+        regionArray[region+'V6'] = sumData(regionArray[region+'V6'], collectorList[key]['data_IPV6'] ) 
     }
 
     if(ipv == 4){
-        // collectorList[0]['data_IPV4'] = sumData(collectorList[0]['data_IPV4'], collectorList[key]['data_IPV4'])
-       // regionArray[region+'V4'] = sumData(regionArray[region+'V4'], collectorList[key]['data_IPV4'] ) 
+        console.log('merging on ipv 4')
+        collectorList[0]['data_IPV4'] = sumData(collectorList[0]['data_IPV4'], collectorList[key]['data_IPV4'])
+        regionArray[region+'V4'] = sumData(regionArray[region+'V4'], collectorList[key]['data_IPV4'] ) 
+
     }
 
 
-  console.log(currentCollectorCount)
+//   console.log(currentCollectorCount)
 
   if ( chartCreated === false  && (currentCollectorCount >= (expectedCollectorCount*2))) { 
       console.log("Time to draw the chart")
@@ -444,29 +437,41 @@ function selectInfo(){
 }
 
 // ---------------------------------- Curent working version with IPV6 ----------------------------------
-function sumData(array1, array2){
-//    console.log("this is where we sum the data")
-   console.log('array1', array1)
-   console.log('array2', array2)
-    var totalArray = [].concat(array1, array2)
-    // loop over totalArray
-    for (var i = 0; i < totalArray.length; i++) {
-        // current obj we are processing -> single array [value, letter]
-        var currObj = totalArray[i];
-        // console.log('currObj in sumdata',currObj)
-        // now loop over remaining items of totalArray
-        for (var j = i+1; j < totalArray.length; j++) {
-            // if there is another object further down bigArray with same letter value as currObj
-            if (currObj[0] === totalArray[j][0]) {
-                // check values of other arrays in bigArray
-                var value = totalArray[j][1];
-                // console.log('idx =', totalArray[j] , 'currObj =',currObj)
-                // otherwise add its price value to currObj's value, get rid of duplicate array with the same letter value
-                currObj[1] += value;
-                totalArray.splice(j, 1);
-            }
-        }
+function sumData(a, b){
+    // console.log('sum')
+    // console.log('a', a)
+    // console.log('b', b)
+    // var totalArray = [].concat(a, b)
+    // // loop over totalArray
+    // for (var i = 0; i < totalArray.length; i++) {
+    //     // current obj we are processing -> single array [value, letter]
+    //     var currObj = totalArray[i];
+    //     // console.log('currObj in sumdata',currObj)
+    //     // now loop over remaining items of totalArray
+    //     for (var j = i+1; j < totalArray.length; j++) {
+    //         // if there is another object further down bigArray with same letter value as currObj
+    //         if (currObj[0] === totalArray[j][0]) {
+    //             // check values of other arrays in bigArray
+    //             var value = totalArray[j][1];
+    //             // console.log('idx =', totalArray[j] , 'currObj =',currObj)
+    //             // otherwise add its price value to currObj's value, get rid of duplicate array with the same letter value
+    //             currObj[1] += value;
+    //             totalArray.splice(j, 1);
+    //         }
+    //     }
+    // }
+    // // console.log('merged =',totalArray.sort())
+    // return totalArray.sort()
+
+
+    // this below code is taken from: https://leetcode.com/problems/merge-two-2d-arrays-by-summing-values/solutions/3205601/javascript-2570-merge-two-2d-arrays-by-summing-values/
+
+    let o = new Map(a);
+    for (let [i, v] of b) {
+        o.set(i, (o.get(i) || 0) + v);
     }
-    console.log('merged =',totalArray.sort())
-    return totalArray.sort()
+    return [...o].sort((a, b) => a[0] - b[0]);
+
 }
+
+
