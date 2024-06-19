@@ -89,14 +89,17 @@ function createChart() {
   });
 }
 
+console.log('regionsData', regionsData)
+
 function success(data) {
   var name = this.url.match(/(afrinicv4|afrinicv6|apnicv4|apnicv6|arinv4|arinv6|lacnicv4|lacnicv6|ripev4|ripev6|other)/)[0].toUpperCase();
   var i = names.indexOf(name);
-  console.log(data, name)
+  console.log(data, name, i)
 
   seriesOptions[i] = {
     name: name,
-    data: data
+    // data: data
+    data: regionsData[name]
   };  
 
   seriesCounter += 1;

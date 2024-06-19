@@ -236,7 +236,6 @@ function success(thisCall, key, ipv, data) {
    console.log('data:', data)
    console.log(key + " ipv: " + ipv)
 //    console.log("thisCall.url: " + thisCall.url)
-//    console.log("data " + data);
  
  //   colNumber = ipv ==6 ? 0 : 1; // load data for ipv6 into col 0, otherwise ipv4 into col 1
 //    console.log(colNumber);
@@ -248,40 +247,34 @@ function success(thisCall, key, ipv, data) {
     var region =  collectorList[key]['rir_region']
     console.log('region:', region)
     collectorList[key]["data_IPV"+ipv] = data;
- 
-    // we could add this value to the total here, instead of waiting until the end to sum
-     // just two
-    //collectorList[0]["data_IPV6"]  = sum collectorList[0]["data_IPV6"] +  merege collectorList[this one]["data_IPV6"] 
-    //collectorList[0]["data_IPV6"]  = sum collectorList[0]["data_IPV6"] +  merege collectorList[this one]["data_IPV6"] 
-
     
     if(region == 'RIPE NCC'){
         region = 'RIPE'
     }
 
-    // collectorList[0]["data_IPV"+ipv] = sumData(collectorList[0]["data_IPV"+ipv], data);
-
-
     if(ipv == 6){
-        console.log('merging on ipv 6')
+        // console.log('merging on ipv 6')
         collectorList[0]['data_IPV6'] = sumData(collectorList[0]['data_IPV6'], collectorList[key]['data_IPV6'])
         regionArray[region+'V6'] = sumData(regionArray[region+'V6'], collectorList[key]['data_IPV6'] ) 
     }
 
     if(ipv == 4){
-        console.log('merging on ipv 4')
+        // console.log('merging on ipv 4')
         collectorList[0]['data_IPV4'] = sumData(collectorList[0]['data_IPV4'], collectorList[key]['data_IPV4'])
         regionArray[region+'V4'] = sumData(regionArray[region+'V4'], collectorList[key]['data_IPV4'] ) 
-
     }
 
 
 //   console.log(currentCollectorCount)
 
   if ( chartCreated === false  && (currentCollectorCount >= (expectedCollectorCount*2))) { 
-      console.log("Time to draw the chart")
-      //TO DO: store initial data differently so the seriesOptionsPeerCount[] is not needed.
-      // This is where the values are set for the graph that's on load.
+        console.log("Time to draw the chart")
+        // delete the no value data on all collectors
+        collectorList[0]['data_IPV6'] = collectorList[0]['data_IPV6'].slice(1,)
+        collectorList[0]['data_IPV4'] = collectorList[0]['data_IPV4'].slice(1,)
+      
+        //TO DO: store initial data differently so the seriesOptionsPeerCount[] is not needed.
+        // This is where the values are set for the graph that's on load.
           seriesOptionsPeerCount[0][0] = {
                name:  collectorList[0].label, 
                data:  collectorList[0]["data_IPV6"]
