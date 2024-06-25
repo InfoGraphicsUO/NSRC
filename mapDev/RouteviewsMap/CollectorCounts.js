@@ -245,7 +245,7 @@ function success(thisCall, key, ipv, data) {
 //                data: data
 //              }
     var region =  collectorList[key]['rir_region']
-    console.log('region:', region)
+    // console.log('region:', region)
     collectorList[key]["data_IPV"+ipv] = data;
     
     if(region == 'RIPE NCC'){
@@ -264,31 +264,27 @@ function success(thisCall, key, ipv, data) {
         regionArray[region+'V4'] = sumData(regionArray[region+'V4'], collectorList[key]['data_IPV4'] ) 
     }
 
+    if ( chartCreated === false  && (currentCollectorCount >= (expectedCollectorCount*2))) { 
+            console.log("Time to draw the chart")
+            // delete the no value data on all collectors
+            collectorList[0]['data_IPV6'] = collectorList[0]['data_IPV6'].slice(1,)
+            collectorList[0]['data_IPV4'] = collectorList[0]['data_IPV4'].slice(1,)
+        
+            //TO DO: store initial data differently so the seriesOptionsPeerCount[] is not needed.
+            // This is where the values are set for the graph that's on load.
+            seriesOptionsPeerCount[0][0] = {
+                name:  collectorList[0].label, 
+                data:  collectorList[0]["data_IPV6"]
+                }
+            seriesOptionsPeerCount[0][1] = {
+                name:  collectorList[0].label, 
+                data:  collectorList[0]["data_IPV4"]
+                }
+        chartCreated = true;
 
-//   console.log(currentCollectorCount)
-
-  if ( chartCreated === false  && (currentCollectorCount >= (expectedCollectorCount*2))) { 
-        console.log("Time to draw the chart")
-        // delete the no value data on all collectors
-        collectorList[0]['data_IPV6'] = collectorList[0]['data_IPV6'].slice(1,)
-        collectorList[0]['data_IPV4'] = collectorList[0]['data_IPV4'].slice(1,)
-      
-        //TO DO: store initial data differently so the seriesOptionsPeerCount[] is not needed.
-        // This is where the values are set for the graph that's on load.
-          seriesOptionsPeerCount[0][0] = {
-               name:  collectorList[0].label, 
-               data:  collectorList[0]["data_IPV6"]
-              }
-          seriesOptionsPeerCount[0][1] = {
-               name:  collectorList[0].label, 
-               data:  collectorList[0]["data_IPV4"]
-              }
-      chartCreated = true;
-
-      // check if all values have been loaded and total calculated
-      createChart(); // draw chart if everything has now returned
-  }
-
+        // check if all values have been loaded and total calculated
+        createChart(); // draw chart if everything has now returned
+    }
 }
 
 // the list action
@@ -429,34 +425,8 @@ function selectInfo(){
     alert(Highcharts.dateFormat('%d-%m-%Y',min) +' to '+  Highcharts.dateFormat('%d-%m-%Y',max)+ '\xa0'+ textListItem);
 }
 
-// ---------------------------------- Curent working version with IPV6 ----------------------------------
+// merges two arrays by summing identical keys
 function sumData(a, b){
-    // console.log('sum')
-    // console.log('a', a)
-    // console.log('b', b)
-    // var totalArray = [].concat(a, b)
-    // // loop over totalArray
-    // for (var i = 0; i < totalArray.length; i++) {
-    //     // current obj we are processing -> single array [value, letter]
-    //     var currObj = totalArray[i];
-    //     // console.log('currObj in sumdata',currObj)
-    //     // now loop over remaining items of totalArray
-    //     for (var j = i+1; j < totalArray.length; j++) {
-    //         // if there is another object further down bigArray with same letter value as currObj
-    //         if (currObj[0] === totalArray[j][0]) {
-    //             // check values of other arrays in bigArray
-    //             var value = totalArray[j][1];
-    //             // console.log('idx =', totalArray[j] , 'currObj =',currObj)
-    //             // otherwise add its price value to currObj's value, get rid of duplicate array with the same letter value
-    //             currObj[1] += value;
-    //             totalArray.splice(j, 1);
-    //         }
-    //     }
-    // }
-    // // console.log('merged =',totalArray.sort())
-    // return totalArray.sort()
-
-
     // this below code is taken from: https://leetcode.com/problems/merge-two-2d-arrays-by-summing-values/solutions/3205601/javascript-2570-merge-two-2d-arrays-by-summing-values/
 
     let o = new Map(a);
@@ -464,7 +434,6 @@ function sumData(a, b){
         o.set(i, (o.get(i) || 0) + v);
     }
     return [...o].sort((a, b) => a[0] - b[0]);
-
 }
 
 
