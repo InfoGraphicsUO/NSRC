@@ -885,9 +885,9 @@ map.on('load', () => {
 		return valueA - valueB;
 	});
 
-	map.addControl(new mapboxgl.AttributionControl({
-		customAttribution: '<a href="NSRC.org">NSRC</a> | <a href="infographics.uoregon.edu">UO InfoGraphics Lab</a> '            
-	}));
+    map.addControl(new mapboxgl.AttributionControl({
+        customAttribution: '<a href="https://nsrc.org/" target="_blank">NSRC</a> | <a href="https://infographics.uoregon.edu/" target="_blank">UO InfoGraphics Lab</a> '            
+    }));
 	var attribution = document.querySelector('.mapboxgl-ctrl-attrib')
 	attribution.id = 'tesatgsd'
 	attribution.classList.add('legend')
