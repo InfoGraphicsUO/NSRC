@@ -89,7 +89,7 @@ function createChart() {
   });
 }
 
-console.log('regionsData', regionsData)
+console.log('regionsData', regionsData)  // "regionsData" loaded from data/regionsArray.json 
 
 function success(data) {
   var name = this.url.match(/(afrinicv4|afrinicv6|apnicv4|apnicv6|arinv4|arinv6|lacnicv4|lacnicv6|ripev4|ripev6|other)/)[0].toUpperCase();
@@ -99,7 +99,7 @@ function success(data) {
   seriesOptions[i] = {
     name: name,
     // data: data
-    data: regionsData[name]
+    data: regionsData[name] // "regionsData" loaded from data/regionsArray.json 
   };  
 
   seriesCounter += 1;
@@ -108,6 +108,9 @@ function success(data) {
     createChart();
   }
 }
+
+
+// Getting region data from a server
 
 // path for data. path is relative if on pages (""), path is absolute for dev ()
 var devPath = "";
