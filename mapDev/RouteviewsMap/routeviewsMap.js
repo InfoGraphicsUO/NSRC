@@ -1106,11 +1106,24 @@ function resetLayerQueryR() {
 // Set the collector counts iframe to go off on click 
 peerTab = document.getElementById('peerCountTab')
 peerTab.addEventListener('click', function(){
-	console.log('peer tab clicked')
+	// console.log('peer tab clicked')
 	graphContainer = document.getElementById('tab3')
 	if (!graphContainer.querySelector('iframe')) {
 		var iframe = document.createElement('iframe')
 		iframe.src = 'CollectorCounts.html';
+		iframe.frameborder = '0';
+		graphContainer.appendChild(iframe)
+	}
+})
+
+// Set the regional counts iframe to show on click of region tab
+regionTab = document.getElementById('regionCountTab')
+regionTab.addEventListener('click', function(){
+	// console.log('region tab clicked')
+	graphContainer = document.getElementById('tab2')
+	if (!graphContainer.querySelector('iframe')) {
+		var iframe = document.createElement('iframe')
+		iframe.src = 'regionalCounts.html';
 		iframe.frameborder = '0';
 		graphContainer.appendChild(iframe)
 	}
