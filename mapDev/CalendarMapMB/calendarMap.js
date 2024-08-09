@@ -871,7 +871,7 @@ if (!L.Browser.mobile) {
 		[-225, -90],
 		[225, 75]
 	]);
-	map.setMinZoom(1);
+	map.setMinZoom(0);
 	map.setMaxZoom(8);
 }
 
