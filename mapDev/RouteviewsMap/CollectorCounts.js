@@ -267,8 +267,8 @@ function success(thisCall, key, ipv, data) {
     if ( chartCreated === false  && (currentCollectorCount >= (expectedCollectorCount*2))) { 
             console.log("Time to draw the chart")
             // delete the no value data on all collectors
-            // collectorList[0]['data_IPV6'] = collectorList[0]['data_IPV6'].slice(1,)
-            // collectorList[0]['data_IPV4'] = collectorList[0]['data_IPV4'].slice(1,)
+            collectorList[0]['data_IPV6'] = collectorList[0]['data_IPV6'].slice(1,)
+            collectorList[0]['data_IPV4'] = collectorList[0]['data_IPV4'].slice(1,)
         
             //TO DO: store initial data differently so the seriesOptionsPeerCount[] is not needed.
             // This is where the values are set for the graph that's on load.

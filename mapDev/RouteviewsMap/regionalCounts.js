@@ -154,7 +154,6 @@ function success(thisCall, key, ipv, data) {
       // console.log('merging on ipv 6')
       regionArray[region+'V6'] = sumData(regionArray[region+'V6'], collectorList[key]['data_IPV6'] ) 
   }
-
   if(ipv == 4){
       // console.log('merging on ipv 4')
       regionArray[region+'V4'] = sumData(regionArray[region+'V4'], collectorList[key]['data_IPV4'] ) 
@@ -198,11 +197,11 @@ if ( chartCreated === false  && (currentCollectorCount >= (expectedCollectorCoun
 // Getting region data from a server
 
 // path for data. path is relative if on pages (""), path is absolute for dev ()
-var devPath = "";
-if (window.location.href.includes("mapDev")|| window.location.href.includes("/dev/")){ devPath = "https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/"} // absolute path to data on dev server
-else { devPath = "https://pages.uoregon.edu/infographics/NSRC/RouteviewsMap/"} // absolute path to data on production server
+// var devPath = "";
+// if (window.location.href.includes("mapDev")|| window.location.href.includes("/dev/")){ devPath = "https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/"} // absolute path to data on dev server
+// else { devPath = "https://pages.uoregon.edu/infographics/NSRC/RouteviewsMap/"} // absolute path to data on production server
 
-console.log (window.location.href)
+// console.log (window.location.href)
 
 // var datapathIGL = "https://pages.uoregon.edu/infographics/NSRC/RouteviewsMap/data"
 

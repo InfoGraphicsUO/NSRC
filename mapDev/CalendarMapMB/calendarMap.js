@@ -865,6 +865,85 @@ $.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/data/workshops.geojso
 	eventDataJSON = data
 })
 
+// var baseLng = 10
+// var baseLat = 10
+// // setTimeout for eventDataJSON to load fully [lng, lat]
+// setTimeout(() => {
+// 	eventDataJSON.features.sort((a, b) => {
+// 		const cityA = a.properties.city.toLowerCase();
+// 		const cityB = b.properties.city.toLowerCase();
+// 		return cityA.localeCompare(cityB);
+// 	});
+// 	console.log('eventDataJSON after sort',eventDataJSON);
+
+// 	// set initial base lng and lat to first object of geoJSON
+// 	// baseLng = eventDataJSON.features[0].geometry.coordinates[0]
+// 	// baseLat = eventDataJSON.features[0].geometry.coordinates[1]
+
+// 	for(value in eventDataJSON.features){
+// 		var activity = eventDataJSON.features[value]
+// 		// console.log(activity) // logs full geoJSON object
+// 		currentLng = activity.geometry.coordinates[0]
+// 		currentLat = activity.geometry.coordinates[1]
+// 		// console.log('Base coordinates:', baseLng, baseLat)
+// 		// console.log('Current coordinates:', currentLng, currentLat)
+
+// 		if(currentLng != 0 && currentLat != 0){
+// 			if((currentLng == baseLng) && (currentLat == baseLat)){
+// 				// console.log('Matching lng and lat! shift here', activity.properties.city)
+// 			} else {
+// 				// console.log('Change base lng/lat!', activity.properties.city)
+// 				baseLng = currentLng
+// 				baseLat = currentLat
+// 			}
+// 		}
+// 	}
+
+// }, 500);
+var baseLng = 10
+var baseLat = 10
+const shiftFactor = 0.1
+var shiftValue = 0.1
+function moveChips(jsonData){
+	console.log(jsonData)
+	jsonData.sort((a, b) => {
+		const cityA = a.properties.city.toLowerCase();
+		const cityB = b.properties.city.toLowerCase();
+		return cityA.localeCompare(cityB);
+	});
+	console.log('jsonData after sort',jsonData);
+
+	for(value in jsonData){
+		var activity = jsonData[value]
+		// console.log(activity) // logs full geoJSON object
+		currentLng = activity.geometry.coordinates[0]
+		currentLat = activity.geometry.coordinates[1]
+		// console.log('Base coordinates:', baseLng, baseLat)
+		// console.log('Current coordinates:', currentLng, currentLat)
+
+		if(currentLng != 0 && currentLat != 0){
+			if((currentLng == baseLng) && (currentLat == baseLat)){
+				console.log('Matching lng and lat! shift here', activity.properties.city)
+				console.log(currentLng, currentLat)
+				activity.geometry.coordinates[1] = (currentLat + shiftValue)
+				shiftValue += shiftFactor
+			} else {
+				console.log('Change base lng/lat!', activity.properties.city)
+				baseLng = currentLng
+				baseLat = currentLat
+				shiftValue = 0.1
+			}
+		}
+		
+		console.log('activity after shift', activity)
+	}
+
+	console.log('AFTER SHIFTING', jsonData)
+	map.getSource('nsrcInfo').setData({type: 'FeatureCollection', features: jsonData})
+
+}
+
+
 // map initialization, set limits if NOT on mobile
 if (!L.Browser.mobile) {
 	map.setMaxBounds([
@@ -902,7 +981,7 @@ map.on('load', () => {
 		'id': 'nsrc-info',
 		'type': 'circle',
 		'source': 'nsrcInfo',
-		'cluster': true,
+		// 'cluster': true,
 		'paint': {
 		  'circle-radius': 4,
 		  'circle-stroke-width': 1,
@@ -918,6 +997,8 @@ map.on('load', () => {
 		  ]
 		}
 	})
+
+	
 	
 	// set the intial date on load to today
 	start_timepicker.setDate(moment().toDate())
@@ -1097,6 +1178,7 @@ map.on('load', () => {
 	);
 
 })  // End map.on load
+
 
 function setCircleLegend(){
 	circValues=[]
@@ -1507,6 +1589,8 @@ function showRegionLabels(){
 	}
 }
 
+var filteredTester
+
 function runLayerQuery(search = null) {
 	console.log("run layer query")
 
@@ -1690,7 +1774,11 @@ function runLayerQuery(search = null) {
 	}); // End of filtered features 
 	$("#activity-count-result").text(Math.floor(filteredFeatures.length));
 
-	console.log('end runlayerQuery()')
+	moveChips(filteredFeatures)
+	filteredTester = filteredFeatures
+	// test.setData({type: 'FeatureCollection', features: filteredTester})
+	// console.log('end runlayerQuery()', filteredFeatures)
+	
 }; // end runLayerQuery()
 
 function runCountryQuery(search = null) {
