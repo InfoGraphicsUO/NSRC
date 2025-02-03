@@ -902,44 +902,50 @@ $.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/data/workshops.geojso
 // }, 500);
 var baseLng = 10
 var baseLat = 10
-const shiftFactor = 0.1
-var shiftValue = 0.1
+const shiftFactor = 0.3 // increase total lat shift value with each successive event in a city
+var shiftValue = 0.3 // latitude increase for each successive event in a city (.3, .6, .9, etc with a shiftFactor of .3)
+const baseShift = 0.3
+
+
 function moveChips(jsonData){
-	console.log(jsonData)
+	console.log('moveChips()')
 	jsonData.sort((a, b) => {
 		const cityA = a.properties.city.toLowerCase();
 		const cityB = b.properties.city.toLowerCase();
 		return cityA.localeCompare(cityB);
 	});
-	console.log('jsonData after sort',jsonData);
 
 	for(value in jsonData){
 		var activity = jsonData[value]
 		// console.log(activity) // logs full geoJSON object
+		
+		// var city = activity.properties.city
+		// console.log('base city =',city, activity.geometry.coordinates)
+		// if(city.includes(',')){
+		// 	var sliceIdx = city.indexOf(",");
+		// 	console.log('sliced =',city.slice(0, sliceIdx), activity.geometry.coordinates)
+		// }
+
 		currentLng = activity.geometry.coordinates[0]
 		currentLat = activity.geometry.coordinates[1]
-		// console.log('Base coordinates:', baseLng, baseLat)
-		// console.log('Current coordinates:', currentLng, currentLat)
-
 		if(currentLng != 0 && currentLat != 0){
 			if((currentLng == baseLng) && (currentLat == baseLat)){
-				console.log('Matching lng and lat! shift here', activity.properties.city)
-				console.log(currentLng, currentLat)
+				// console.log('Matching lng and lat! shift here', activity.properties.city)
 				activity.geometry.coordinates[1] = (currentLat + shiftValue)
 				shiftValue += shiftFactor
 			} else {
-				console.log('Change base lng/lat!', activity.properties.city)
+				// console.log('Change base lng/lat!', activity.properties.city)
 				baseLng = currentLng
 				baseLat = currentLat
-				shiftValue = 0.1
+				shiftValue = baseShift
 			}
-		}
-		
-		console.log('activity after shift', activity)
+		}		
 	}
 
-	console.log('AFTER SHIFTING', jsonData)
+	// console.log('jsonData after sort and shift', jsonData)
+
 	map.getSource('nsrcInfo').setData({type: 'FeatureCollection', features: jsonData})
+	// console.log('source after moveChips()', map.getSource('nsrcInfo'))
 
 }
 
@@ -983,18 +989,23 @@ map.on('load', () => {
 		'source': 'nsrcInfo',
 		// 'cluster': true,
 		'paint': {
-		  'circle-radius': 4,
-		  'circle-stroke-width': 1,
-		  'circle-stroke-color': 'white',
-		  'circle-color': [
-			'match',
-			['get', 'language1'],
-			"English", '#3A9F1D', // green
-			"Spanish", 'orange', // orange
-			"French", '#7F1919', // maroon
-			"Chinese (Traditional)", '#194B91', //blue
-			'#000000'
-		  ]
+		//   'circle-radius': 4,
+			'circle-radius': [
+				'interpolate', ['linear'], ['zoom'],
+					1, 4, 
+					8, 10
+			],
+			'circle-stroke-width': 1,
+			'circle-stroke-color': 'white',
+			'circle-color': [
+				'match',
+				['get', 'language1'],
+				"English", '#3A9F1D', // green
+				"Spanish", 'orange', // orange
+				"French", '#7F1919', // maroon
+				"Chinese (Traditional)", '#194B91', //blue
+				'#000000'
+			]
 		}
 	})
 
@@ -1589,11 +1600,11 @@ function showRegionLabels(){
 	}
 }
 
-var filteredTester
+// var filteredTester
 
 function runLayerQuery(search = null) {
-	console.log("run layer query")
-
+	// map.getSource('nsrcInfo').setData('https://pages.uoregon.edu/infographics/dev/NSRC/data/workshops.geojson')
+	// console.log("run layer query", map.getSource('nsrcInfo'))
 
 	if(cityButton.checked && document.getElementById('showCountryCB').checked == false && document.getElementById('showRegionCB').checked == false){
 		console.log('at RLQ event hover')
@@ -1774,12 +1785,11 @@ function runLayerQuery(search = null) {
 	}); // End of filtered features 
 	$("#activity-count-result").text(Math.floor(filteredFeatures.length));
 
-	moveChips(filteredFeatures)
-	filteredTester = filteredFeatures
-	// test.setData({type: 'FeatureCollection', features: filteredTester})
-	// console.log('end runlayerQuery()', filteredFeatures)
+
+	let filteredTester = structuredClone(filteredFeatures)
+	moveChips(filteredTester)
 	
-}; // end runLayerQuery()
+};
 
 function runCountryQuery(search = null) {
 	console.log('country query')
@@ -2291,7 +2301,7 @@ function searchValueByKey(key, array) {
 
 // these three functions are all for enabling or disabling the hover feature on data circle points
 function pointHover(dataPoint) {
-	console.log('dataPoint', dataPoint.features[0])
+	// console.log('dataPoint', dataPoint.features[0])
 	activityDetails(dataPoint.features[0])        
 	map.getCanvas().style.cursor = 'pointer';
 }
