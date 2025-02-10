@@ -667,8 +667,12 @@ var takeScreenShot = function(fileType) {
         'type': 'circle',
         'source': 'nsrcInfo',
         'paint': {
-          'circle-radius': 4,
-          'circle-stroke-width': 1,
+          'circle-radius': [
+            'interpolate', ['linear'], ['zoom'],
+              1, 4, 
+              8, 10
+          ],
+          'circle-stroke-width': .5,
           'circle-stroke-color': 'white',
           // 'circle-translate': [0, -20], // use this for chip stacking? Data-driven aka 10*"location_count"
           'circle-color': [
@@ -692,7 +696,7 @@ var takeScreenShot = function(fileType) {
     // hover functionality for activity dots  (Mapbox)
     map.on('mouseover', 'nsrc-info', (e) => {
         map.getCanvas().style.cursor = 'pointer';
-        console.log('data=', e.features[0].properties)
+        // console.log('data=', e.features[0].properties)
 
         const coordinates = e.features[0].geometry.coordinates.slice();
         // console.log("coodrinates Long/Lat =", coordinates);
@@ -773,6 +777,8 @@ var takeScreenShot = function(fileType) {
       
       // refreshNumberOfActivitiesWidget(workshopCount+infrastructureCount+technicalCount+presentationCount)
     })
+
+    
 
 }); // END map.load()
 
@@ -895,8 +901,44 @@ var takeScreenShot = function(fileType) {
       // console.log("vars =", fromDate, '<=', currentDate, '<=', toDate)
       return (fromDate <= currentDate && currentDate <= toDate)
     }
+    
+  var baseLng = 10
+  var baseLat = 10
+  const shiftFactor = 0.3 // increase total lat shift value with each successive event in a city
+  var shiftValue = 0.3 // latitude increase for each successive event in a city (.3, .6, .9, etc with a shiftFactor of .3)
+  const baseShift = 0.3
+
+function moveChips(jsonData){
+	console.log('moveChips()')
+	jsonData.sort((a, b) => {
+		const cityA = a.properties.city.toLowerCase();
+		const cityB = b.properties.city.toLowerCase();
+		return cityA.localeCompare(cityB);
+	});
+
+	for(value in jsonData){
+		var activity = jsonData[value]
+		currentLng = activity.geometry.coordinates[0]
+		currentLat = activity.geometry.coordinates[1]
+		if(currentLng != 0 && currentLat != 0){
+			if((currentLng == baseLng) && (currentLat == baseLat)){
+				// console.log('Matching lng and lat! shift here', activity.properties.city)
+				activity.geometry.coordinates[1] = (currentLat + shiftValue)
+				shiftValue += shiftFactor
+			} else {
+				// console.log('Change base lng/lat!', activity.properties.city)
+				baseLng = currentLng
+				baseLat = currentLat
+				shiftValue = baseShift
+			}
+		}		
+	}
+	// reset data layer to show shifted circles
+	map.getSource('nsrcInfo').setData({type: 'FeatureCollection', features: jsonData})
+}
 
   function runLayerQuery(search=null) {
+    console.log('runLayerQuery()')
     // NOTE: concatenations below produce arrays that are structured something like this: 
     // activityFilter=[
     //   "all",
@@ -1014,8 +1056,16 @@ var takeScreenShot = function(fileType) {
     console.log("filtered features count=",filteredFeatures.length)
     $("#activity-count-result").text(Math.floor(filteredFeatures.length));
     // $('#keyword').val(''); //replace string in search box
-      
+
+    let eventsCopy = structuredClone(filteredFeatures)
+    moveChips(eventsCopy)
+
   }; // END OF RunLayerQuery()
+
+  // runLayerQuery after load, to stack chips
+  setTimeout(() => {
+    runLayerQuery()
+  }, 1000)
 
     
     // hard coded start date for checkDate function 
@@ -1151,7 +1201,7 @@ var takeScreenShot = function(fileType) {
 //    });
 
       
-  </script>
+</script>
 </body>
 
 </html>

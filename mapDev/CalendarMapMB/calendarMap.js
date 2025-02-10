@@ -865,47 +865,12 @@ $.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/data/workshops.geojso
 	eventDataJSON = data
 })
 
-// var baseLng = 10
-// var baseLat = 10
-// // setTimeout for eventDataJSON to load fully [lng, lat]
-// setTimeout(() => {
-// 	eventDataJSON.features.sort((a, b) => {
-// 		const cityA = a.properties.city.toLowerCase();
-// 		const cityB = b.properties.city.toLowerCase();
-// 		return cityA.localeCompare(cityB);
-// 	});
-// 	console.log('eventDataJSON after sort',eventDataJSON);
 
-// 	// set initial base lng and lat to first object of geoJSON
-// 	// baseLng = eventDataJSON.features[0].geometry.coordinates[0]
-// 	// baseLat = eventDataJSON.features[0].geometry.coordinates[1]
-
-// 	for(value in eventDataJSON.features){
-// 		var activity = eventDataJSON.features[value]
-// 		// console.log(activity) // logs full geoJSON object
-// 		currentLng = activity.geometry.coordinates[0]
-// 		currentLat = activity.geometry.coordinates[1]
-// 		// console.log('Base coordinates:', baseLng, baseLat)
-// 		// console.log('Current coordinates:', currentLng, currentLat)
-
-// 		if(currentLng != 0 && currentLat != 0){
-// 			if((currentLng == baseLng) && (currentLat == baseLat)){
-// 				// console.log('Matching lng and lat! shift here', activity.properties.city)
-// 			} else {
-// 				// console.log('Change base lng/lat!', activity.properties.city)
-// 				baseLng = currentLng
-// 				baseLat = currentLat
-// 			}
-// 		}
-// 	}
-
-// }, 500);
 var baseLng = 10
 var baseLat = 10
 const shiftFactor = 0.3 // increase total lat shift value with each successive event in a city
 var shiftValue = 0.3 // latitude increase for each successive event in a city (.3, .6, .9, etc with a shiftFactor of .3)
 const baseShift = 0.3
-
 
 function moveChips(jsonData){
 	console.log('moveChips()')
@@ -917,15 +882,6 @@ function moveChips(jsonData){
 
 	for(value in jsonData){
 		var activity = jsonData[value]
-		// console.log(activity) // logs full geoJSON object
-		
-		// var city = activity.properties.city
-		// console.log('base city =',city, activity.geometry.coordinates)
-		// if(city.includes(',')){
-		// 	var sliceIdx = city.indexOf(",");
-		// 	console.log('sliced =',city.slice(0, sliceIdx), activity.geometry.coordinates)
-		// }
-
 		currentLng = activity.geometry.coordinates[0]
 		currentLat = activity.geometry.coordinates[1]
 		if(currentLng != 0 && currentLat != 0){
@@ -941,12 +897,8 @@ function moveChips(jsonData){
 			}
 		}		
 	}
-
-	// console.log('jsonData after sort and shift', jsonData)
-
+	// reset data layer to show shifted circles
 	map.getSource('nsrcInfo').setData({type: 'FeatureCollection', features: jsonData})
-	// console.log('source after moveChips()', map.getSource('nsrcInfo'))
-
 }
 
 
@@ -977,7 +929,6 @@ map.on('load', () => {
 	attribution.id = 'tesatgsd'
 	attribution.classList.add('legend')
 	
-
 	// add geojson data for events
 	map.addSource('nsrcInfo', {
 		type: 'geojson',
@@ -987,15 +938,13 @@ map.on('load', () => {
 		'id': 'nsrc-info',
 		'type': 'circle',
 		'source': 'nsrcInfo',
-		// 'cluster': true,
 		'paint': {
-		//   'circle-radius': 4,
 			'circle-radius': [
 				'interpolate', ['linear'], ['zoom'],
 					1, 4, 
 					8, 10
 			],
-			'circle-stroke-width': 1,
+			'circle-stroke-width': .5,
 			'circle-stroke-color': 'white',
 			'circle-color': [
 				'match',
@@ -1009,8 +958,6 @@ map.on('load', () => {
 		}
 	})
 
-	
-	
 	// set the intial date on load to today
 	start_timepicker.setDate(moment().toDate())
 
@@ -1232,6 +1179,7 @@ function setCircleLegend(){
 } // end setCircleLegend
 
 function hideCircles(){
+	console.log('hideCircles()')
 	map.setPaintProperty('nsrc-info', 'circle-stroke-width', 0)
 	map.setPaintProperty('nsrc-info', 'circle-opacity', 0)
 }
@@ -1293,34 +1241,6 @@ function activityDetails(featureEvent) {
 		//popup.openOn(map);
 	// }
 }
-
-// -------------------------------------- Saving this leaflet code for reference -> port to mapbox? ------------------------------------------
-// var circle = L.circle([-20, 0], {
-// 	color: 'transparent',
-// 	fillColor: 'transparent',
-// 	fillOpacity: 0,
-// 	radius: 1
-// }).addTo(map);
-// var customOptions = {
-// 	autoClose: false,
-// 	className: 'welcomePopup'
-// }
-// new pane so welcome popups tays over other popups
-// map.createPane('welcome');
-// map.getPane('welcome').style.zIndex = 999999; // standard popup pane in Z-index 700
-
-// get firefox version to check for 
-// var thisBRowser = navigator.userAgent.indexOf("Firefox");
-// var match = navigator.userAgent.match(/Firefox\/([0-9]+)\./);
-// var ver = match ? parseInt(match[1]) : 0;
-// if (thisBRowser > 0 && ver == 64) {
-// 	circle.bindPopup("<h4>It looks like your Firefox is out of date. The map filter tools may not work correctly.<br>Please restart Firefox to update to the latest version.</h4>").openPopup();
-// } else {
-// 	circle.bindPopup('<h3>Map info and instructions</h3><h4><p><b>Hover</b> over points for individual event details.</p><p><b>Filter</b> events shown on the map by selecting a start and end <b>date</b> or by clicking on the <b>language</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
-// 	if (!L.Browser.mobile) { // open the welcome window on desktop only
-// 		//circle.openPopup();
-// 	}
-// }
 
 function openInfo(){
     var infoPanel = document.getElementById("helpPanel")
@@ -1486,7 +1406,7 @@ var refreshNumberOfActivitiesWidget = function(numActivities) {
 
 // // function clears the countryTest/countryCountList array, repopulates it with info based on filters
 function updateEventCounts() {
-	console.log('update event counts')
+	console.log('updateEventCounts()')
     // Perform queries based on filters
 	// map.setLayoutProperty('nsrc-info', 'visibility', 'visible')
 	// runLayerQuery()
@@ -1600,11 +1520,9 @@ function showRegionLabels(){
 	}
 }
 
-// var filteredTester
 
 function runLayerQuery(search = null) {
-	// map.getSource('nsrcInfo').setData('https://pages.uoregon.edu/infographics/dev/NSRC/data/workshops.geojson')
-	// console.log("run layer query", map.getSource('nsrcInfo'))
+	console.log("runLayerQuery()")
 
 	if(cityButton.checked && document.getElementById('showCountryCB').checked == false && document.getElementById('showRegionCB').checked == false){
 		console.log('at RLQ event hover')
@@ -1616,7 +1534,7 @@ function runLayerQuery(search = null) {
 	}
 
 	if(streamingBox.checked == true){
-		diableEventTypes()
+		disableEventTypes()
 	} else if (streamingBox.checked == false){
 		enableEventTypes()
 	}
@@ -1783,16 +1701,14 @@ function runLayerQuery(search = null) {
 			}
 		}  
 	}); // End of filtered features 
+
 	$("#activity-count-result").text(Math.floor(filteredFeatures.length));
-
-
-	let filteredTester = structuredClone(filteredFeatures)
-	moveChips(filteredTester)
-	
+	let eventsCopy = structuredClone(filteredFeatures)
+	moveChips(eventsCopy)
 };
 
 function runCountryQuery(search = null) {
-	console.log('country query')
+	console.log('runCountryQuery()')
 	runLayerQuery()
 
 	setTimeout(() => {
@@ -1843,7 +1759,6 @@ function runCountryQuery(search = null) {
 		$("#activity-count-result").text(Math.floor(filteredFeatures.length));
 		// BELOW CODE: creates match expression for the correct coloring of countries on the country filter, based on region.
 		// if countryCountList/countryTest is changed dynamically, base coloring off of it.
-		console.log('countryTest before loop at runCountryQuery()', countryTest)
 		const matchExpression = ['match', ['get', 'iso_3166_1']];
 		for (const row of countryTest){
 			// console.log(row)
@@ -1863,22 +1778,19 @@ function runCountryQuery(search = null) {
 			}
 		}
 		matchExpression.push('rgb(200, 200, 200)')
-		console.log('runCountryQuery matchEx =', matchExpression)
+		// console.log('runCountryQuery matchEx =', matchExpression)
 		map.setPaintProperty('countries-join', 'fill-color', matchExpression)
 		if(document.getElementById('showCountryCB').checked == true){
 			// disableEventHover()
-			// console.log('while loop')
 			map.on('mouseenter', 'countries-join', (data) => {
-				// console.log(data)
-				// console.log(data.features[0])
 				countryISO = data.features[0].properties.iso_3166_1
 				countryName = data.features[0].properties.name_en
-				console.log(countryISO)
+				// console.log(countryISO)
 				var eventCount = searchValueByKey(countryISO.toString(), countryTest)
 				if(eventCount == null){
 					eventCount=0
 				}
-				console.log(eventCount)
+				// console.log(eventCount)
 				
 				content2 = "<h4><img width='30' src='https://nsrc.org/nsrc_images/flags/" + countryISO.toUpperCase() 
 				+ ".gif' onerror='this.onerror=null;'> "
@@ -1895,125 +1807,6 @@ function runCountryQuery(search = null) {
 			});
 		}	
 	},100)
-
-
-	// everything at this point in original position, if setTimeout testing goes bad
-	// updateEventCounts()
-	// setCircleLegend()
-	// document.getElementById("eventPane").style.display="none";//get rid of last hover
-	// document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
-	// // for getting activity count number
-	// let filteredFeatures = eventDataJSON.features.filter(function (feature) {
-	// 	eventStartDate = feature.properties.date_begin		
-	// 	// if the virtual event type is selected
-	// 	if(virtualButton.checked == true){
-	// 		// console.log('virtual is checked for count')
-	// 		if(calEndDate==null){
-	// 			return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
-	// 		}
-	// 		return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
-	// 	}
-	// 	// if the streaming event type is checked
-	// 	if(streamingBox.checked == true){
-	// 		// console.log('virtual is checked for count')
-	// 		if(calEndDate==null){
-	// 			return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
-	// 		}
-	// 		return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
-	// 	}
-	// 	// should only trigger on load
-	// 	if(regionSelectionList.length == 0){
-	// 		// console.log('here on load')
-	// 		if(calEndDate == null){
-	// 			return checkDate(calStartDate, eventStartDate, '2100-12-31')
-	// 		}
-	// 		else{
-	// 			return checkDate(calStartDate, eventStartDate, calEndDate)
-	// 		}
-	// 	}
-	// 	// triggers if regionSelectionList list is populated
-	// 	else {
-	// 		console.log("no langs")
-	// 		if(calEndDate == null){
-	// 			return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, '2100-12-31')
-	// 		}
-	// 		else{
-	// 			return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, calEndDate)
-	// 		}
-	// 	}
-	// }); // End of filtered features 
-	// $("#activity-count-result").text(Math.floor(filteredFeatures.length));
-	// // BELOW CODE: creates match expression for the correct coloring of countries on the country filter, based on region.
-	// // if countryCountList/countryTest is changed dynamically, base coloring off of it.
-	// console.log('countryTest before loop at runCountryQuery()', countryTest)
-	// const matchExpression = ['match', ['get', 'iso_3166_1']];
-	// for (const row of countryTest){
-	// 	// console.log(row)
-	// 	for(const key in row){
-	// 		// console.log(row[key])
-	// 		// console.log(key)
-	// 		maxVal = Object.values(countryTest[countryTest.length-1])
-	// 		maxVal = maxVal[0]
-	// 		// console.log(maxVal)
-	// 		// maxVal = 239 // to do: get new maxVal
-	// 		scaledCount = mapNumRange(row[key], 0, maxVal, 0, 255)
-	// 		const thisRed = (scaledCount/1.5) 
-	// 		const thisGreen = (scaledCount) + 50
-	// 		const thisBlue = (scaledCount/1.25 ) + 10
-	// 		const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
-	// 		matchExpression.push(key, rgbColor)
-	// 		// Add text label for each country
-	// 		// map.addLayer({
-	// 		// 	'id': `${key}-label`, // Unique ID for the layer
-	// 		// 	'type': 'symbol',
-	// 		// 	'source': 'countries',
-	// 		// 	'source-layer': 'country_boundaries',
-	// 		// 	'layout': {
-	// 		// 		'text-field': ['to-string', testColor], // Display the country code and testColor value
-	// 		// 		'text-size': 12,
-	// 		// 		'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
-	// 		// 		'text-radial-offset': 0.5,
-	// 		// 		'text-justify': 'auto'
-	// 		// 	},
-	// 		// 	'paint': {
-	// 		// 		'text-color': 'black'
-	// 		// 	},
-	// 		// 	'filter': ['==', 'iso_3166_1', key]
-	// 		// });
-	// 	}
-	// }
-	// matchExpression.push('rgb(200, 200, 200)')
-	// // console.log('runCountryQuery matchEx =', matchExpression)
-	// map.setPaintProperty('countries-join', 'fill-color', matchExpression)
-	// if(document.getElementById('showCountryCB').checked == true){
-	// 	// disableEventHover()
-	// 	// console.log('while loop')
-	// 	map.on('mouseenter', 'countries-join', (data) => {
-	// 		// console.log(data)
-	// 		// console.log(data.features[0])
-	// 		countryISO = data.features[0].properties.iso_3166_1
-	// 		countryName = data.features[0].properties.name_en
-	// 		console.log(countryISO)
-	// 		var eventCount = searchValueByKey(countryISO.toString(), countryTest)
-	// 		if(eventCount == null){
-	// 			eventCount=0
-	// 		}
-	// 		console.log(eventCount)
-			
-	// 		content2 = "<h4><img width='30' src='https://nsrc.org/nsrc_images/flags/" + countryISO.toUpperCase() 
-	// 		+ ".gif' onerror='this.onerror=null;'> "
-	// 		+ countryName + "</h4><h5>"
-	// 		+ eventCount + " events in "+ countryName +" matching current filter<br>"
-	// 		// + "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +date_query_par+"' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.name_lng + "</b></a><br>"
-	// 		// + "View <a href='https://nsrc.org/calendar/?region=" + getRegionCode(featureEvent.data.regionb) + "' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.regionb + "</b></a></h5>";
-
-	// 		document.getElementById("country_regionPane").innerHTML=content2;
-	// 	});
-
-	// 	map.on('mouseout', 'countries_join', (data) => {
-	// 		document.getElementById("country_regionPane").innerHTML=''
-	// 	});
-	// }	
 
 } // end runCountryQuery()
 
@@ -2359,7 +2152,7 @@ function enableLanguage(){
 }
 
 // functions below disable or enable event type buttons
-function diableEventTypes(){
+function disableEventTypes(){
 	document.getElementById('remoteCB').disabled = true
 	document.getElementById('allCB').disabled = true
 	document.getElementById('tbdCB').disabled = true
