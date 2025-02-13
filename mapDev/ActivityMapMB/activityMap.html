@@ -654,6 +654,8 @@ var takeScreenShot = function(fileType) {
     attribution.id = 'tesatgsd'
     attribution.classList.add('legend')
 
+    // map.setLayoutProperty('nsrcInfo', 'text-field', ['downcase', ['get', 'city']]);
+
 
     map.addSource('nsrcInfo', {
         type: 'geojson',
@@ -666,6 +668,9 @@ var takeScreenShot = function(fileType) {
         'id': 'nsrc-info',
         'type': 'circle',
         'source': 'nsrcInfo',
+        // 'layout': {
+        //   'text-field': ['downcase', ['get', 'city']]
+        // },
         'paint': {
           'circle-radius': [
             'interpolate', ['linear'], ['zoom'],
@@ -696,7 +701,7 @@ var takeScreenShot = function(fileType) {
     // hover functionality for activity dots  (Mapbox)
     map.on('mouseover', 'nsrc-info', (e) => {
         map.getCanvas().style.cursor = 'pointer';
-        // console.log('data=', e.features[0].properties)
+        console.log('data=', e.features[0].properties)
 
         const coordinates = e.features[0].geometry.coordinates.slice();
         // console.log("coodrinates Long/Lat =", coordinates);
@@ -977,38 +982,104 @@ function moveChips(jsonData){
     // add activity start date to filter condition
     if (calStartDate != null){
       // console.log(calStartDate)
-      timeFilter = [">", "start_date"].concat(calStartDate + "-01-01")
+      // timeFilter = [">", "start_date"].concat(calStartDate + "-01-01")
+      
+      timeFilter = [">",  ["get", "start_date"]].concat(calStartDate + "-01-01")
       //console.log(timeFilter)
       activityFilter.push(timeFilter)
     }
     // add activity end date to filter condition
     if (calEndDate != null){
-      endFilter = ["<", "end_date"].concat(calEndDate +"-12-31")
+      // endFilter = ["<", "end_date"].concat(calEndDate +"-12-31")
+
+      endFilter = ["<", ["get", "end_date"]].concat(calEndDate +"-12-31")
       // console.log(endFilter)
       activityFilter.push(endFilter)
     }
 
+    // map.setFilter('nsrc-info', ['==', ['downcase', ['get', 'city']], 'eugene']);
+
+    // this filters city to eugene
+    // map.setFilter('nsrc-info',[
+      //   "all",
+      //   ['==', ['downcase', ['get', 'city']], 'eugene']        
+      // ])
+
+      // this works for Eug dates !! need to work the date part into filter
+    //   map.setFilter('nsrc-info', [
+    //     "all",
+    //     [
+    //         ">",
+    //         ["get", "start_date"],
+    //         "1990-01-01"
+    //     ],
+    //     ['==', ['downcase', ['get', 'city']], 'eugene']
+    // ])
+
+    // also works! with original exp makeup
+    // map.setFilter('nsrc-info', [
+    // "all",
+    // [
+    //     ">",
+    //     ["get", "start_date"],
+    //     "1990-01-01"
+    // ],
+    // ['any',
+    //     ['==', ['downcase', ['get', 'city']], 'eugene'],
+    //   ]
+    // ])
+
+//     map.setFilter('nsrc-info', [
+//     "all",
+//     [
+//         ">",
+//         ["get", "start_date"],
+//         "1990-01-01"
+//     ],
+//     ['any',
+//         ['==', ['downcase', ['get', 'country']], 'united states'],
+//       ]
+// ])
+
     // handler for text search
     // note: https://docs.mapbox.com/style-spec/reference/expressions/#string
     if(search != null){
+      console.log(search)
+      // textFilter =    
+      // ['any',
+      //   ['==', 'city', search.toLowerCase()],
+      //   ['==', 'country', search.toLowerCase()],
+      //   ['==', 'countrycode', search.toLowerCase()],
+      // ]
+
+      // captures events with exact search to json property matching
+      // search: seattle, washington -> seattle events but not those with "seattle, wa" name -- Issue!
+      // search: us -> captures only usa activities
+      // textFilter =    
+      // ['any',
+      //   ['==', ['downcase', ['get', 'city']], search.toLowerCase()],
+      //   ['==', ['downcase', ['get', 'country']], search.toLowerCase()],
+      //   ['==', ['downcase', ['get', 'countrycode']], search.toLowerCase()],
+      // ]
+
+      // will capture all activities in the substring of search
+      // search: seattle -> pulls all seattle activities even though geoJSON city property is "Seattle, Washington"
+      // search: us -> pulls all usa events, but also cities with us such as Austria -- Issue!
       textFilter =    
       ['any',
-        ['==', 'city', search],
-        ['==', 'country', search.toLowerCase()],
-        ['==', 'countrycode', search.toLowerCase()],
+        ['in', search.toLowerCase(), ['downcase', ['get', 'city']]],
+        ['in', search.toLowerCase(), ['downcase', ['get', 'country']]],
+        ['in', search.toLowerCase(), ['downcase', ['get', 'countrycode']]],
       ]
+
+
+
       // add activity end date to filter condition
       activityFilter.push(textFilter)
     }
-    // else{
-    //   // this setFilter goes off without a search input, and maintains filters
-    //   map.setFilter('nsrc-info', activityFilter)
-    // }
     console.log(activityFilter)
     map.setFilter('nsrc-info', activityFilter)
 
-
-    // END OF MAPBOX FILTER //
 
     // console.log("activity filter",activityFilter)
     // map.setFilter('nsrc-info',activityFilter)

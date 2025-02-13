@@ -1579,12 +1579,12 @@ function runLayerQuery(search = null) {
 	}
 	// adding From start date to filter
 	if(calStartDate != null){
-		startDateFilter = [">=", "date_begin"].concat(calStartDate)
+		startDateFilter = [">=", ["get","date_begin"]].concat(calStartDate)
 		activityFilter.push(startDateFilter)  
 	}
 	// adding To end date to filter
 	if(calEndDate != null){
-		endDateFilter = ["<=", "date_end"].concat(calEndDate)
+		endDateFilter = ["<=", ["get","date_end"]].concat(calEndDate)
 		activityFilter.push(endDateFilter)
 	}
 	// handler for virtual event type
@@ -1605,24 +1605,43 @@ function runLayerQuery(search = null) {
 	}
 	// handler for location search
 	if(search != null){
-		// locationFilter = ["in", "location_label", search]
-
-		// code that follows the structure of above filters (should be used if maintain filters is on)
-		// locationFilter = ['in', "Seattle", ['string', ['get', 'location_label']]]
-		// activityFilter.push(locationFilter)
-
 		// code will ignore previous filters, only filter on substring
 		// map.setFilter('nsrc-info', ['in', search, ['string', ['get', 'location_label']]])
+		
+		// properties to check for (ex with an event in Catania, Italy):
+		// city: Catania
+		// country: it
+		// location_label: Catania, IT
+
+		// textFilter =    
+		// ['any',
+		// 	['==', 'city', search],
+		// 	['==', 'country', search.toUpperCase()],
+		// 	['==', 'location_label', search],
+		// ]
+
+		// captures events with exact search to json property matching
+		// search: seattle, washington -> seattle events but not those with "seattle, wa" name -- Issue!
+		// search: us -> captures only usa activities
 		textFilter =    
 		['any',
-			['==', 'city', search],
-			['==', 'country', search.toUpperCase()],
-			['==', 'location_label', search],
+		  ['==', ['downcase', ['get', 'city']], search.toLowerCase()],
+		  ['==', ['downcase', ['get', 'country']], search.toLowerCase()],
+		  ['==', ['downcase', ['get', 'location_label']], search.toLowerCase()],
 		]
+
+		// will capture allactivities in the substring of search
+		// search: seattle - > pulls all seattle activities even though geoJSON city property is "Seattle, Washington"
+		// search: us -> pulls all usa events, but also cities with us such as Austria -- Issue!
+		//   textFilter =    
+		//   ['any',
+		//     ['in', search.toLowerCase(), ['downcase', ['get', 'city']]],
+		//     ['in', search.toLowerCase(), ['downcase', ['get', 'country']]],
+		//     ['in', search.toLowerCase(), ['downcase', ['get', 'countrycode']]],
+		//   ]
 
 		// add activity end date to filter condition
 		activityFilter.push(textFilter)
-  
 	}
 	console.log(activityFilter)
     map.setFilter('nsrc-info', activityFilter)
@@ -1785,7 +1804,7 @@ function runCountryQuery(search = null) {
 			map.on('mouseenter', 'countries-join', (data) => {
 				countryISO = data.features[0].properties.iso_3166_1
 				countryName = data.features[0].properties.name_en
-				// console.log(countryISO)
+				console.log(countryISO)
 				var eventCount = searchValueByKey(countryISO.toString(), countryTest)
 				if(eventCount == null){
 					eventCount=0
