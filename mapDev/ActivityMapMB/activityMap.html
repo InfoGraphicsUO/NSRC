@@ -647,8 +647,12 @@ var takeScreenShot = function(fileType) {
     
 
     map.addControl(new mapboxgl.AttributionControl({
-            customAttribution: '<a href="https://nsrc.org/" target="_blank">NSRC</a> | <a href="https://infographics.uoregon.edu/" target="_blank">UO InfoGraphics Lab</a> '            
-        }));
+        customAttribution: '<a href="https://nsrc.org/" target="_blank">NSRC</a> | <a href="https://infographics.uoregon.edu/" target="_blank">UO InfoGraphics Lab</a> '            
+    }));
+    map.addControl(new mapboxgl.NavigationControl({
+      showCompass: false
+    }), 'top-right')
+
 
     var attribution = document.querySelector('.mapboxgl-ctrl-attrib')
     attribution.id = 'tesatgsd'
@@ -656,11 +660,11 @@ var takeScreenShot = function(fileType) {
 
     // map.setLayoutProperty('nsrcInfo', 'text-field', ['downcase', ['get', 'city']]);
 
-
+    // two places for the data to be! look at highcharts
     map.addSource('nsrcInfo', {
         type: 'geojson',
         // Use a URL for the value for the `data` property.
-        data: 'https://pages.uoregon.edu/infographics/dev/NSRC/data/nsrc_activities.geojson',
+        data: 'https://pages.uoregon.edu/infographics/dev/NSRC/ActivityMapMB/data/nsrc_activities.geojson',
         // cluster: true
       });
 
@@ -721,9 +725,8 @@ var takeScreenShot = function(fileType) {
         popup.remove();
     });
 
-  
     // load data onto highcharts graphs
-    $.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/data/nsrc_activities.geojson', function(data){
+    $.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/ActivityMapMB/data/nsrc_activities.geojson', function(data){
        console.log(data.features)
       // store data
       activityDataJSON = data

@@ -861,7 +861,7 @@ var countryTest = [
 // var for array of region count, built up as {'North America':15, 'Africa': 23, etc}
 var regionCounts = []
 
-$.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/data/workshops.geojson', function(data){
+$.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/CalendarMapMB/data/workshops.geojson', function(data){
 	eventDataJSON = data
 })
 
@@ -925,6 +925,9 @@ map.on('load', () => {
     map.addControl(new mapboxgl.AttributionControl({
         customAttribution: '<a href="https://nsrc.org/" target="_blank">NSRC</a> | <a href="https://infographics.uoregon.edu/" target="_blank">UO InfoGraphics Lab</a> '            
     }));
+	map.addControl(new mapboxgl.NavigationControl({
+		showCompass: false
+	}), 'top-right')
 	var attribution = document.querySelector('.mapboxgl-ctrl-attrib')
 	attribution.id = 'tesatgsd'
 	attribution.classList.add('legend')
@@ -932,7 +935,7 @@ map.on('load', () => {
 	// add geojson data for events
 	map.addSource('nsrcInfo', {
 		type: 'geojson',
-		data: 'https://pages.uoregon.edu/infographics/dev/NSRC/data/workshops.geojson'
+		data: 'https://pages.uoregon.edu/infographics/dev/NSRC/CalendarMapMB/data/workshops.geojson'
 	})
 	map.addLayer({
 		'id': 'nsrc-info',
@@ -962,7 +965,7 @@ map.on('load', () => {
 	start_timepicker.setDate(moment().toDate())
 
 	// load region data onto highcharts
-	$.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/data/workshops.geojson', function(data){
+	$.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/CalendarMapMB/data/workshops.geojson', function(data){
 		console.log(data)
 		// storing data in this global variable
 		// eventDataJSON = data
@@ -1783,10 +1786,10 @@ function runCountryQuery(search = null) {
 			// console.log(row)
 			for(const key in row){
 				// console.log(row[key])
-				// console.log(key)
+				console.log(key)
 				maxVal = Object.values(countryTest[countryTest.length-1])
 				maxVal = maxVal[0]
-				// console.log(maxVal)
+				console.log(maxVal)
 				// maxVal = 239 // to do: get new maxVal
 				scaledCount = mapNumRange(row[key], 0, maxVal, 0, 255)
 				const thisRed = (scaledCount/1.5) 
