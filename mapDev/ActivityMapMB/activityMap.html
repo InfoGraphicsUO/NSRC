@@ -1042,7 +1042,6 @@ var searchTerm=[]
     map.setFilter('nsrc-info', activityFilter)
   
     // build geoJSON filter to get count
-    console.log('procssing data in filtered features', activityDataJSON)
     let filteredFeatures = activityDataJSON.features.filter(function (feature) {
       var searchCondition = (feature.properties.city.toLowerCase().includes(searchTerm) || feature.properties.country.toLowerCase().includes(searchTerm) || feature.properties.countrycode.toLowerCase().includes(searchTerm) || feature.properties.activity.toLowerCase().includes(searchTerm))
       eventStart = feature.properties.start_date

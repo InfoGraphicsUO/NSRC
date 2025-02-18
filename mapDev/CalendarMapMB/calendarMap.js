@@ -866,42 +866,6 @@ $.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/CalendarMapMB/data/wo
 })
 
 
-var baseLng = 10
-var baseLat = 10
-const shiftFactor = 0.3 // increase total lat shift value with each successive event in a city
-var shiftValue = 0.3 // latitude increase for each successive event in a city (.3, .6, .9, etc with a shiftFactor of .3)
-const baseShift = 0.3
-
-function moveChips(jsonData){
-	console.log('moveChips()')
-	jsonData.sort((a, b) => {
-		const cityA = a.properties.city.toLowerCase();
-		const cityB = b.properties.city.toLowerCase();
-		return cityA.localeCompare(cityB);
-	});
-
-	for(value in jsonData){
-		var activity = jsonData[value]
-		currentLng = activity.geometry.coordinates[0]
-		currentLat = activity.geometry.coordinates[1]
-		if(currentLng != 0 && currentLat != 0){
-			if((currentLng == baseLng) && (currentLat == baseLat)){
-				// console.log('Matching lng and lat! shift here', activity.properties.city)
-				activity.geometry.coordinates[1] = (currentLat + shiftValue)
-				shiftValue += shiftFactor
-			} else {
-				// console.log('Change base lng/lat!', activity.properties.city)
-				baseLng = currentLng
-				baseLat = currentLat
-				shiftValue = baseShift
-			}
-		}		
-	}
-	console.log(jsonData)
-	// reset data layer to show shifted circles
-	map.getSource('nsrcInfo').setData({type: 'FeatureCollection', features: jsonData})
-}
-
 
 // map initialization, set limits if NOT on mobile
 if (!L.Browser.mobile) {
@@ -1524,7 +1488,43 @@ function showRegionLabels(){
 	}
 }
 
+var baseLng = 10
+var baseLat = 10
+const shiftFactor = 0.3 // increase total lat shift value with each successive event in a city
+var shiftValue = 0.3 // latitude increase for each successive event in a city (.3, .6, .9, etc with a shiftFactor of .3)
+const baseShift = 0.3
 
+function moveChips(jsonData){
+	console.log('moveChips()', jsonData)
+	jsonData.sort((a, b) => {
+		const cityA = a.properties.city.toLowerCase();
+		const cityB = b.properties.city.toLowerCase();
+		return cityA.localeCompare(cityB);
+	});
+
+	for(value in jsonData){
+		var activity = jsonData[value]
+		currentLng = activity.geometry.coordinates[0]
+		currentLat = activity.geometry.coordinates[1]
+		if(currentLng != 0 && currentLat != 0){
+			if((currentLng == baseLng) && (currentLat == baseLat)){
+				// console.log('Matching lng and lat! shift here', activity.properties.city)
+				activity.geometry.coordinates[1] = (currentLat + shiftValue)
+				shiftValue += shiftFactor
+			} else {
+				// console.log('Change base lng/lat!', activity.properties.city)
+				baseLng = currentLng
+				baseLat = currentLat
+				shiftValue = baseShift
+			}
+		}		
+	}
+	console.log(jsonData)
+	// reset data layer to show shifted circles
+	map.getSource('nsrcInfo').setData({type: 'FeatureCollection', features: jsonData})
+}
+
+var searchTerm=[]
 function runLayerQuery(search = null) {
 	console.log("runLayerQuery()")
 
@@ -1608,47 +1608,40 @@ function runLayerQuery(search = null) {
 		activityFilter.push(streamingFilter)
 	}
 	// handler for location search
-	if(search != null){
-		// code will ignore previous filters, only filter on substring
-		// map.setFilter('nsrc-info', ['in', search, ['string', ['get', 'location_label']]])
-		
+	if(search != null){		
+		searchTerm.pop()
+		searchTerm.push(search.toString().toLowerCase())  
 		// properties to check for (ex with an event in Catania, Italy):
 		// city: Catania
 		// country: it
 		// location_label: Catania, IT
 
-		// textFilter =    
-		// ['any',
-		// 	['==', 'city', search],
-		// 	['==', 'country', search.toUpperCase()],
-		// 	['==', 'location_label', search],
-		// ]
-
 		// captures events with exact search to json property matching
 		// search: seattle, washington -> seattle events but not those with "seattle, wa" name -- Issue!
 		// search: us -> captures only usa activities
-		textFilter =    
-		['any',
-		  ['==', ['downcase', ['get', 'city']], search.toLowerCase()],
-		  ['==', ['downcase', ['get', 'country']], search.toLowerCase()],
-		  ['==', ['downcase', ['get', 'location_label']], search.toLowerCase()],
-		]
+		// textFilter =    
+		// ['any',
+		//   ['==', ['downcase', ['get', 'city']], search.toLowerCase()],
+		//   ['==', ['downcase', ['get', 'country']], search.toLowerCase()],
+		//   ['==', ['downcase', ['get', 'location_label']], search.toLowerCase()],
+		// ]
 
 		// will capture allactivities in the substring of search
 		// search: seattle - > pulls all seattle activities even though geoJSON city property is "Seattle, Washington"
 		// search: us -> pulls all usa events, but also cities with us such as Austria -- Issue!
-		//   textFilter =    
-		//   ['any',
-		//     ['in', search.toLowerCase(), ['downcase', ['get', 'city']]],
-		//     ['in', search.toLowerCase(), ['downcase', ['get', 'country']]],
-		//     ['in', search.toLowerCase(), ['downcase', ['get', 'countrycode']]],
-		//   ]
+		  textFilter =    
+		  ['any',
+		    ['in', search.toLowerCase(), ['downcase', ['get', 'city']]],
+		    ['in', search.toLowerCase(), ['downcase', ['get', 'country']]],
+		    ['in', search.toLowerCase(), ['downcase', ['get', 'location_label']]],
+		  ]
 
 		// add activity end date to filter condition
 		activityFilter.push(textFilter)
 	}
 	console.log(activityFilter)
     map.setFilter('nsrc-info', activityFilter)
+	console.log(map.getFilter('nsrc-info'))
 
 	// below experssion will show events with Seattle, Washington, US location
 	// activityFilter.push(['in', 'location_label', 'Seattle, Washington, US'])
@@ -1663,6 +1656,12 @@ function runLayerQuery(search = null) {
 	// for getting activity count number
 	let filteredFeatures = eventDataJSON.features.filter(function (feature) {
 		eventStartDate = feature.properties.date_begin
+		// console.log(searchTerm)
+		var searchCondition = (feature.properties.city.toLowerCase().includes(searchTerm) || feature.properties.country.toLowerCase().includes(searchTerm) || feature.properties.location_label.toLowerCase().includes(searchTerm) || feature.properties.title.toLowerCase().includes(searchTerm))
+		var endDate = '2100-12-31'
+		if(calEndDate != null){
+			endDate = calEndDate
+		}
 		
 		// if NO language box is checked
 		if(englishBox.checked == false && spanishBox.checked == false && frenchBox.checked == false && chineseBox.checked == false && otherBox.checked == false){
@@ -1684,22 +1683,20 @@ function runLayerQuery(search = null) {
 			}
 			return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
 		}
-		// should only trigger on load
+		// should only trigger on load, fires on search after load
 		if(regionSelectionList.length == 0 && languageSelectionList.length == 0){
-			if(calEndDate == null){
-				return checkDate(calStartDate, eventStartDate, '2100-12-31')
+			if(search){
+				return checkDate(calStartDate, eventStartDate, endDate) && searchCondition
 			}
-			else{
-				return checkDate(calStartDate, eventStartDate, calEndDate)
-			}
+			return checkDate(calStartDate, eventStartDate, endDate)
 		}
 		// if no regions are selected (filter on langs and date)
 		if (regionSelectionList.length == 0){
 			console.log('no regions')
-			if(calEndDate == null){
-				return languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+			if(search){
+				return languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, endDate) && searchCondition
 			}
-			return languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, calEndDate)
+			return languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, endDate)
 		}
 		// if no languages are selected (only triggers with region interactivity while the page is loaded and lang list len = 0)
 		if (languageSelectionList.length == 0){
