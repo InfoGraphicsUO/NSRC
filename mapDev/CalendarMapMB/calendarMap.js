@@ -897,6 +897,7 @@ function moveChips(jsonData){
 			}
 		}		
 	}
+	console.log(jsonData)
 	// reset data layer to show shifted circles
 	map.getSource('nsrcInfo').setData({type: 'FeatureCollection', features: jsonData})
 }
@@ -1712,7 +1713,7 @@ function runLayerQuery(search = null) {
 		}
 		// main conditional where both the lang list and regions are interacted with.
 		else{
-			// console.log("ELSE DO ALL")
+			console.log("ELSE DO ALL")
 			if(calEndDate == null){
 				console.log('null calEndDate')
 				return regionSelectionList.includes(feature.properties.region) && languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, '2100-12-31')

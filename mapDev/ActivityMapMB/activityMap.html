@@ -85,7 +85,7 @@
         </div>
         <div class="col-4"> 
          <div id="search" class="right col-4" >
-                <input id="keyword" class="js-keyword" type="keyword" placeholder="Search by activity, or location">&nbsp;
+                <input id="keyword" class="js-keyword" type="keyword" placeholder="Search by activity, or location" autocomplete="off">&nbsp;
 
                 <button id="searchButton" type="button" class="btn btn-default btn-sm" onclick="setKeyword()"><i class="fas fa-search"></i></button>
 
@@ -293,6 +293,7 @@ var takeScreenShot = function(fileType) {
     // Highcharts code
     var typeSelectionList = [];
     var regionSelectionList = [];
+    
 
     var sqlActivities1 = $('#sql_template1').html();
     var sqlActivities2 = $('#sql_template2').html();
@@ -302,6 +303,7 @@ var takeScreenShot = function(fileType) {
      // bounds example: https://bl.ocks.org/ivanmalagon/4c6607df493cca652624e094568593ec  from https://gis.stackexchange.com/questions/274352/fitting-bounds-with-carto-js
      var apiKey= 'Uz1nqPBWCQVSAD_NrX23Lw';
      var username= 'infographics';
+
       
 
     var previousPoint = null;
@@ -658,13 +660,13 @@ var takeScreenShot = function(fileType) {
     attribution.id = 'tesatgsd'
     attribution.classList.add('legend')
 
-    // map.setLayoutProperty('nsrcInfo', 'text-field', ['downcase', ['get', 'city']]);
+    var dataSourceLink = 'https://pages.uoregon.edu/infographics/dev/NSRC/ActivityMapMB/data/nsrc_activities.geojson'     
 
     // two places for the data to be! look at highcharts
     map.addSource('nsrcInfo', {
         type: 'geojson',
         // Use a URL for the value for the `data` property.
-        data: 'https://pages.uoregon.edu/infographics/dev/NSRC/ActivityMapMB/data/nsrc_activities.geojson',
+        data: dataSourceLink,
         // cluster: true
       });
 
@@ -726,7 +728,7 @@ var takeScreenShot = function(fileType) {
     });
 
     // load data onto highcharts graphs
-    $.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/ActivityMapMB/data/nsrc_activities.geojson', function(data){
+    $.getJSON(dataSourceLink, function(data){
        console.log(data.features)
       // store data
       activityDataJSON = data
@@ -917,7 +919,7 @@ var takeScreenShot = function(fileType) {
   const baseShift = 0.3
 
 function moveChips(jsonData){
-	console.log('moveChips()')
+	console.log('moveChips()', jsonData)
 	jsonData.sort((a, b) => {
 		const cityA = a.properties.city.toLowerCase();
 		const cityB = b.properties.city.toLowerCase();
@@ -941,12 +943,16 @@ function moveChips(jsonData){
 			}
 		}		
 	}
+
+  // console.log('new data =',jsonData)
+  // console.log(map.getFilter('nsrc-info'))
 	// reset data layer to show shifted circles
 	map.getSource('nsrcInfo').setData({type: 'FeatureCollection', features: jsonData})
 }
+var searchTerm=[]
 
   function runLayerQuery(search=null) {
-    console.log('runLayerQuery()')
+    console.log('runLayerQuery()', search, map.getFilter('nsrc-info'))
     // NOTE: concatenations below produce arrays that are structured something like this: 
     // activityFilter=[
     //   "all",
@@ -984,79 +990,33 @@ function moveChips(jsonData){
     }
     // add activity start date to filter condition
     if (calStartDate != null){
-      // console.log(calStartDate)
-      // timeFilter = [">", "start_date"].concat(calStartDate + "-01-01")
-      
-      timeFilter = [">",  ["get", "start_date"]].concat(calStartDate + "-01-01")
-      //console.log(timeFilter)
+      if(search){
+        // console.log('SEARCHIN')
+        timeFilter = [">",  ["get", "start_date"]].concat(calStartDate + "-01-01")
+      } else {
+        timeFilter = [">",  "start_date"].concat(calStartDate + "-01-01")
+      }
       activityFilter.push(timeFilter)
     }
     // add activity end date to filter condition
     if (calEndDate != null){
-      // endFilter = ["<", "end_date"].concat(calEndDate +"-12-31")
-
-      endFilter = ["<", ["get", "end_date"]].concat(calEndDate +"-12-31")
+      if(search){
+        endFilter = ["<", ["get", "end_date"]].concat(calEndDate +"-12-31")
+      } else{
+        endFilter = ["<", "end_date"].concat(calEndDate +"-12-31")
+      }
       // console.log(endFilter)
       activityFilter.push(endFilter)
     }
 
-    // map.setFilter('nsrc-info', ['==', ['downcase', ['get', 'city']], 'eugene']);
-
-    // this filters city to eugene
-    // map.setFilter('nsrc-info',[
-      //   "all",
-      //   ['==', ['downcase', ['get', 'city']], 'eugene']        
-      // ])
-
-      // this works for Eug dates !! need to work the date part into filter
-    //   map.setFilter('nsrc-info', [
-    //     "all",
-    //     [
-    //         ">",
-    //         ["get", "start_date"],
-    //         "1990-01-01"
-    //     ],
-    //     ['==', ['downcase', ['get', 'city']], 'eugene']
-    // ])
-
-    // also works! with original exp makeup
-    // map.setFilter('nsrc-info', [
-    // "all",
-    // [
-    //     ">",
-    //     ["get", "start_date"],
-    //     "1990-01-01"
-    // ],
-    // ['any',
-    //     ['==', ['downcase', ['get', 'city']], 'eugene'],
-    //   ]
-    // ])
-
-//     map.setFilter('nsrc-info', [
-//     "all",
-//     [
-//         ">",
-//         ["get", "start_date"],
-//         "1990-01-01"
-//     ],
-//     ['any',
-//         ['==', ['downcase', ['get', 'country']], 'united states'],
-//       ]
-// ])
-
     // handler for text search
     // note: https://docs.mapbox.com/style-spec/reference/expressions/#string
     if(search != null){
-      console.log(search)
-      // textFilter =    
-      // ['any',
-      //   ['==', 'city', search.toLowerCase()],
-      //   ['==', 'country', search.toLowerCase()],
-      //   ['==', 'countrycode', search.toLowerCase()],
-      // ]
-
+      console.log('search is found for map.setFilter')
+      searchTerm.pop()
+      searchTerm.push(search.toString().toLowerCase())
       // captures events with exact search to json property matching
-      // search: seattle, washington -> seattle events but not those with "seattle, wa" name -- Issue!
+      // search: seattle, washington -> seattle events but not those with "seattle, wa" name -- Issue?
       // search: us -> captures only usa activities
       // textFilter =    
       // ['any',
@@ -1067,7 +1027,7 @@ function moveChips(jsonData){
 
       // will capture all activities in the substring of search
       // search: seattle -> pulls all seattle activities even though geoJSON city property is "Seattle, Washington"
-      // search: us -> pulls all usa events, but also cities with us such as Austria -- Issue!
+      // search: us -> pulls all usa events, but also cities with us such as Austria -- Issue?
       textFilter =    
       ['any',
         ['in', search.toLowerCase(), ['downcase', ['get', 'city']]],
@@ -1075,56 +1035,56 @@ function moveChips(jsonData){
         ['in', search.toLowerCase(), ['downcase', ['get', 'countrycode']]],
         ['in', search.toLowerCase(), ['downcase', ['get', 'activity']]],
       ]
-
-
-
       // add activity end date to filter condition
       activityFilter.push(textFilter)
     }
     console.log(activityFilter)
     map.setFilter('nsrc-info', activityFilter)
-
-
-    // console.log("activity filter",activityFilter)
-    // map.setFilter('nsrc-info',activityFilter)
   
-    // BUILD geoJSON filter to get count
+    // build geoJSON filter to get count
+    console.log('procssing data in filtered features', activityDataJSON)
     let filteredFeatures = activityDataJSON.features.filter(function (feature) {
-      // console.log(feature.properties.start_date)
+      var searchCondition = (feature.properties.city.toLowerCase().includes(searchTerm) || feature.properties.country.toLowerCase().includes(searchTerm) || feature.properties.countrycode.toLowerCase().includes(searchTerm) || feature.properties.activity.toLowerCase().includes(searchTerm))
       eventStart = feature.properties.start_date
-      // for resetting charts -> should only be on load and reset button click
-      if (typeSelectionList.length == 0 && regionSelectionList.length == 0){
-        // console.log('reset')
-        // console.log('json len=', activityDataJSON.features.length, 'checkdate =', calStartDate.toString(), eventStart, calEndDate+'-12-31')
-        if(calEndDate == null){
-          return activityDataJSON.features.length && checkDate(calStartDate.toString(), eventStart, '2100-12-31')
-        }
-        return activityDataJSON.features.length && checkDate(calStartDate.toString(), eventStart, calEndDate+'-12-31')
+      var endDate = '2100-12-31'
+      if(calEndDate != null){
+          endDate = calEndDate + '-12-31'
       }
-      // if only regions are selected
-      if (typeSelectionList.length == 0){
-        // console.log("no types")
-        if(calEndDate == null){
-          return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate.toString(), eventStart, '2100-12-31')
-        }
-        return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate.toString(), eventStart, calEndDate+'-12-31')
-      }
-      // if only types are selected
-      else if (regionSelectionList.length == 0){
-        // console.log('no regions')
-        if(calEndDate == null){
-          return typeSelectionList.includes(feature.properties.activity_group) && checkDate(calStartDate.toString(), eventStart, '2100-12-31')
 
+      // console.log('woooo')
+
+      // for resetting charts -> should only be on load, reset button click, search with no other filters
+      if (typeSelectionList.length == 0 && regionSelectionList.length == 0){
+        console.log('NO type or region filter')
+        if(search){
+          return activityDataJSON.features.length && checkDate(calStartDate.toString(), eventStart, endDate) && searchCondition
         }
-        return typeSelectionList.includes(feature.properties.activity_group) && checkDate(calStartDate.toString(), eventStart, calEndDate+'-12-31')
+        return activityDataJSON.features.length && checkDate(calStartDate.toString(), eventStart, endDate) 
+      }
+      // if only region filters are selected
+      if (typeSelectionList.length == 0){
+        console.log('region filter active')
+        if(search){
+          return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate.toString(), eventStart, endDate) && searchCondition
+        }
+        return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate.toString(), eventStart, endDate)
+      }
+      // if only type filters are selected
+      else if (regionSelectionList.length == 0){
+        console.log('type filter active')
+        if(search){
+          return typeSelectionList.includes(feature.properties.activity_group) && checkDate(calStartDate.toString(), eventStart, endDate) && searchCondition
+        }
+        return typeSelectionList.includes(feature.properties.activity_group) && checkDate(calStartDate.toString(), eventStart, endDate)
       }
       // both type(s) and region(s) selected
       else{
-        // console.log("BOTH")
-        if(calEndDate == null){
-          return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate.toString(), eventStart, '2100-12-31');
+        console.log('type AND region filter active')
+        if(search){
+          console.log('search term found with activity+region filters')
+          return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate.toString(), eventStart, endDate) && searchCondition
         }
-        return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate.toString(), eventStart, calEndDate+'-12-31'); // example of single value by variable format
+        return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate.toString(), eventStart, endDate)
       }
     }); // END OF filteredFeatures.filter call
 
@@ -1198,6 +1158,7 @@ function moveChips(jsonData){
     
     // TEXT SEARCH HANDLER
     function setKeyword() {
+      console.log('setKeyword()')
 	    var keyword = $('#keyword').val().trim();
 	    if ( keyword == "" ) {
 	        return; // if clicked with no value, don't run anything
