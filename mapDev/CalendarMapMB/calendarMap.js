@@ -1519,14 +1519,14 @@ function moveChips(jsonData){
 			}
 		}		
 	}
-	console.log(jsonData)
+	// console.log(jsonData)
 	// reset data layer to show shifted circles
 	map.getSource('nsrcInfo').setData({type: 'FeatureCollection', features: jsonData})
 }
 
 var searchTerm=[]
 function runLayerQuery(search = null) {
-	console.log("runLayerQuery()")
+	console.log("runLayerQuery()", search)
 
 	if(cityButton.checked && document.getElementById('showCountryCB').checked == false && document.getElementById('showRegionCB').checked == false){
 		console.log('at RLQ event hover')
@@ -1547,9 +1547,6 @@ function runLayerQuery(search = null) {
 	$('#keyword').val(''); //replace string in search box
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
 	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
-	if(search != null){
-		console.log(search)
-	}
 	
 	// Building Mapbox Filter
 	activityFilter=["all"] // entire filter constructor
@@ -1569,26 +1566,30 @@ function runLayerQuery(search = null) {
 	}
 	// add language to filter cond
 	if(languageSelectionList.length > 0){
-		// console.log("initial langselectList", languageSelectionList)
 		// if Other box is checked, include those languages in filter
 		otherBox = document.getElementById('Other')
 		if(otherBox.checked && languageSelectionList.length < 10){
-		// console.log('other box checked')
 			languageSelectionList = languageSelectionList.concat(otherLanguages)
-			// console.log("NEW LIST", languageSelectionList)
 		}
-		console.log("lang list getting concatted", languageSelectionList)
 		languageFilter = ['in', 'language1'].concat(languageSelectionList)
 		activityFilter.push(languageFilter)
 	}
 	// adding From start date to filter
 	if(calStartDate != null){
-		startDateFilter = [">=", ["get","date_begin"]].concat(calStartDate)
+		if(search){
+			startDateFilter = [">=", ["get","date_begin"]].concat(calStartDate)
+		} else{
+			startDateFilter = [">=", "date_begin"].concat(calStartDate)
+		}
 		activityFilter.push(startDateFilter)  
 	}
 	// adding To end date to filter
 	if(calEndDate != null){
-		endDateFilter = ["<=", ["get","date_end"]].concat(calEndDate)
+		if(search){
+			endDateFilter = ["<=", ["get","date_end"]].concat(calEndDate)
+		} else {
+			endDateFilter = ["<=", "date_end"].concat(calEndDate)
+		}
 		activityFilter.push(endDateFilter)
 	}
 	// handler for virtual event type
@@ -1615,6 +1616,7 @@ function runLayerQuery(search = null) {
 		// city: Catania
 		// country: it
 		// location_label: Catania, IT
+		// title: TERENA Networking Conference 2006 (bold text under event count)
 
 		// captures events with exact search to json property matching
 		// search: seattle, washington -> seattle events but not those with "seattle, wa" name -- Issue!
@@ -1624,6 +1626,7 @@ function runLayerQuery(search = null) {
 		//   ['==', ['downcase', ['get', 'city']], search.toLowerCase()],
 		//   ['==', ['downcase', ['get', 'country']], search.toLowerCase()],
 		//   ['==', ['downcase', ['get', 'location_label']], search.toLowerCase()],
+		//   ['in', search.toLowerCase(), ['downcase', ['get', 'title']]]
 		// ]
 
 		// will capture allactivities in the substring of search
@@ -1634,6 +1637,7 @@ function runLayerQuery(search = null) {
 		    ['in', search.toLowerCase(), ['downcase', ['get', 'city']]],
 		    ['in', search.toLowerCase(), ['downcase', ['get', 'country']]],
 		    ['in', search.toLowerCase(), ['downcase', ['get', 'location_label']]],
+			['in', search.toLowerCase(), ['downcase', ['get', 'title']]]
 		  ]
 
 		// add activity end date to filter condition
@@ -1641,49 +1645,36 @@ function runLayerQuery(search = null) {
 	}
 	console.log(activityFilter)
     map.setFilter('nsrc-info', activityFilter)
-	console.log(map.getFilter('nsrc-info'))
-
-	// below experssion will show events with Seattle, Washington, US location
-	// activityFilter.push(['in', 'location_label', 'Seattle, Washington, US'])
-
-	// WORKING setFilter that works as intended
-	// console.log("activity Filter", activityFilter)
-	// map.setFilter('nsrc-info', activityFilter)
-
-	// below code gets Seattle events to show! and any substring ex: Sea (case sensitive)
-	// map.setFilter('nsrc-info', ['in', "Seattle", ['string', ['get', 'location_label']]])
 
 	// for getting activity count number
 	let filteredFeatures = eventDataJSON.features.filter(function (feature) {
 		eventStartDate = feature.properties.date_begin
-		// console.log(searchTerm)
 		var searchCondition = (feature.properties.city.toLowerCase().includes(searchTerm) || feature.properties.country.toLowerCase().includes(searchTerm) || feature.properties.location_label.toLowerCase().includes(searchTerm) || feature.properties.title.toLowerCase().includes(searchTerm))
 		var endDate = '2100-12-31'
 		if(calEndDate != null){
 			endDate = calEndDate
 		}
-		
 		// if NO language box is checked
 		if(englishBox.checked == false && spanishBox.checked == false && frenchBox.checked == false && chineseBox.checked == false && otherBox.checked == false){
 			return 0
 		}
-		// if the virtual event type is selected
+		// virtual event type is selected
 		if(virtualButton.checked == true){
 			// console.log('virtual is checked for count')
-			if(calEndDate==null){
-				return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+			if(search){
+				return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, endDate) && searchCondition
 			}
-			return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
+			return virtualEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, endDate)
 		}
-		// if the streaming event type is checked
+		// streaming event type is checked
 		if(streamingBox.checked == true){
-			// console.log('virtual is checked for count')
-			if(calEndDate==null){
-				return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+			// console.log('streaming box condition')
+			if(search){
+				return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, endDate) && searchCondition
 			}
-			return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, calEndDate)
+			return streamingEvents.includes(feature.properties.location_label) && checkDate(calStartDate, eventStartDate, endDate) 
 		}
-		// should only trigger on load, fires on search after load
+		// should only trigger on load, fires on searches after load
 		if(regionSelectionList.length == 0 && languageSelectionList.length == 0){
 			if(search){
 				return checkDate(calStartDate, eventStartDate, endDate) && searchCondition
@@ -1692,7 +1683,6 @@ function runLayerQuery(search = null) {
 		}
 		// if no regions are selected (filter on langs and date)
 		if (regionSelectionList.length == 0){
-			console.log('no regions')
 			if(search){
 				return languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, endDate) && searchCondition
 			}
@@ -1700,25 +1690,21 @@ function runLayerQuery(search = null) {
 		}
 		// if no languages are selected (only triggers with region interactivity while the page is loaded and lang list len = 0)
 		if (languageSelectionList.length == 0){
-			console.log("no langs")
-			if(calEndDate == null){
-				return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+			if(search){
+				return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, endDate) && searchCondition
 			}
 			else{
-				return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, calEndDate)
+				return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate, eventStartDate, endDate)
 			}
 		}
 		// main conditional where both the lang list and regions are interacted with.
 		else{
-			console.log("ELSE DO ALL")
-			if(calEndDate == null){
-				console.log('null calEndDate')
-				return regionSelectionList.includes(feature.properties.region) && languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, '2100-12-31')
+			console.log('else conditional on filteredFeatures')
+			if(search){
+				return regionSelectionList.includes(feature.properties.region) && languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, endDate) && searchCondition
 			}
-			else{
-				console.log("ELSE with calEndDate")
-				return regionSelectionList.includes(feature.properties.region) && languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, calEndDate)
-			}
+			return regionSelectionList.includes(feature.properties.region) && languageSelectionList.includes(feature.properties.language1) && checkDate(calStartDate, eventStartDate, endDate)
+			
 		}  
 	}); // End of filtered features 
 
