@@ -949,10 +949,37 @@ function moveChips(jsonData){
 	// reset data layer to show shifted circles
 	map.getSource('nsrcInfo').setData({type: 'FeatureCollection', features: jsonData})
 }
-var searchTerm=[]
 
+function filterData(data){
+  if(search){
+    console.log(search, searchTerm)
+  }
+	let newData = data.features.filter(function (feature) {    
+    var searchCondition = search ? (feature.properties.city.toLowerCase().includes(searchTerm) || feature.properties.country.toLowerCase().includes(searchTerm) || feature.properties.countrycode.toLowerCase().includes(searchTerm) || feature.properties.activity.toLowerCase().includes(searchTerm)) : true
+    let typeFilterCondition = typeSelectionList.length > 0 ? typeSelectionList.includes(feature.properties.activity_group) : true
+    let regionFilterCondition = regionSelectionList.length > 0 ? regionSelectionList.includes(feature.properties.region) : true
+
+    var startDate = feature.properties.start_date
+    var endDate = '2100-12-31'
+    if(calEndDate != null){
+        endDate = calEndDate + '-12-31'
+    }
+
+    // if(search){
+    //   // console.log('searcg', searchTerm)
+    // }
+
+    return checkDate(calStartDate.toString(), startDate, endDate) && typeFilterCondition && regionFilterCondition && searchCondition
+
+  });
+  console.log(newData)
+  return newData
+}
+
+var searchTerm=[]
   function runLayerQuery(search=null) {
     console.log('runLayerQuery()', search, map.getFilter('nsrc-info'))
+    $('#keyword').val('')
     // NOTE: concatenations below produce arrays that are structured something like this: 
     // activityFilter=[
     //   "all",
@@ -1011,9 +1038,10 @@ var searchTerm=[]
 
     // handler for text search
     // note: https://docs.mapbox.com/style-spec/reference/expressions/#string
+    searchTerm.pop()
+
     if(search != null){
       console.log('search is found for map.setFilter')
-      searchTerm.pop()
       searchTerm.push(search.toString().toLowerCase())
       // captures events with exact search to json property matching
       // search: seattle, washington -> seattle events but not those with "seattle, wa" name -- Issue?
@@ -1038,56 +1066,10 @@ var searchTerm=[]
       // add activity end date to filter condition
       activityFilter.push(textFilter)
     }
-    console.log(activityFilter)
+    console.log(activityFilter, map.getSource('nsrcInfo'))
     map.setFilter('nsrc-info', activityFilter)
-  
-    // build geoJSON filter to get count
-    let filteredFeatures = activityDataJSON.features.filter(function (feature) {
-      var searchCondition = (feature.properties.city.toLowerCase().includes(searchTerm) || feature.properties.country.toLowerCase().includes(searchTerm) || feature.properties.countrycode.toLowerCase().includes(searchTerm) || feature.properties.activity.toLowerCase().includes(searchTerm))
-      eventStart = feature.properties.start_date
-      var endDate = '2100-12-31'
-      if(calEndDate != null){
-          endDate = calEndDate + '-12-31'
-      }
 
-      // console.log('woooo')
-
-      // for resetting charts -> should only be on load, reset button click, search with no other filters
-      if (typeSelectionList.length == 0 && regionSelectionList.length == 0){
-        console.log('NO type or region filter')
-        if(search){
-          return activityDataJSON.features.length && checkDate(calStartDate.toString(), eventStart, endDate) && searchCondition
-        }
-        return activityDataJSON.features.length && checkDate(calStartDate.toString(), eventStart, endDate) 
-      }
-      // if only region filters are selected
-      if (typeSelectionList.length == 0){
-        console.log('region filter active')
-        if(search){
-          return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate.toString(), eventStart, endDate) && searchCondition
-        }
-        return regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate.toString(), eventStart, endDate)
-      }
-      // if only type filters are selected
-      else if (regionSelectionList.length == 0){
-        console.log('type filter active')
-        if(search){
-          return typeSelectionList.includes(feature.properties.activity_group) && checkDate(calStartDate.toString(), eventStart, endDate) && searchCondition
-        }
-        return typeSelectionList.includes(feature.properties.activity_group) && checkDate(calStartDate.toString(), eventStart, endDate)
-      }
-      // both type(s) and region(s) selected
-      else{
-        console.log('type AND region filter active')
-        if(search){
-          console.log('search term found with activity+region filters')
-          return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate.toString(), eventStart, endDate) && searchCondition
-        }
-        return typeSelectionList.includes(feature.properties.activity_group) && regionSelectionList.includes(feature.properties.region) && checkDate(calStartDate.toString(), eventStart, endDate)
-      }
-    }); // END OF filteredFeatures.filter call
-
-    console.log("filtered features count=",filteredFeatures.length)
+    let filteredFeatures = filterData(activityDataJSON)
     $("#activity-count-result").text(Math.floor(filteredFeatures.length));
     // $('#keyword').val(''); //replace string in search box
 

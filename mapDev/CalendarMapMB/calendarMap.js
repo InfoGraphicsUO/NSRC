@@ -338,6 +338,7 @@ map.setMinZoom(1);
 map.getCanvas().style.cursor = 'default'
 map.dragRotate.disable();
 
+var dataLink = 'https://pages.uoregon.edu/infographics/dev/NSRC/CalendarMapMB/data/workshops.geojson'
 // initilizer for JSON data
 var eventDataJSON;
 // // list of OTHER languages (not part of main 4)
@@ -348,521 +349,11 @@ var countryCountList = []
 var virtualEvents = [] 
 // array of streaming events (location labels with 'Streaming' in them)
 var streamingEvents = []
-// test array for country coloring (copied from countryCountList)
-var countryTest = [
-    {
-        "US": 239
-    },
-    {
-        "CA": 36
-    },
-    {
-        "MY": 40
-    },
-    {
-        "CH": 32
-    },
-    {
-        "ZA": 42
-    },
-    {
-        "JP": 63
-    },
-    {
-        "GH": 14
-    },
-    {
-        "TG": 2
-    },
-    {
-        "BR": 18
-    },
-    {
-        "NP": 24
-    },
-    {
-        "TH": 90
-    },
-    {
-        "UG": 12
-    },
-    {
-        "LK": 16
-    },
-    {
-        "IN": 40
-    },
-    {
-        "EC": 6
-    },
-    {
-        "KR": 14
-    },
-    {
-        "SN": 13
-    },
-    {
-        "NL": 52
-    },
-    {
-        "FJ": 20
-    },
-    {
-        "GB": 125
-    },
-    {
-        "PE": 4
-    },
-    {
-        "CR": 3
-    },
-    {
-        "CM": 5
-    },
-    {
-        "BT": 18
-    },
-    {
-        "BD": 31
-    },
-    {
-        "MZ": 3
-    },
-    {
-        "VE": 4
-    },
-    {
-        "FR": 15
-    },
-    {
-        "TW": 24
-    },
-    {
-        "KI": 2
-    },
-    {
-        "VN": 17
-    },
-    {
-        "KE": 17
-    },
-    {
-        "AU": 53
-    },
-    {
-        "TN": 7
-    },
-    {
-        "HR": 7
-    },
-    {
-        "EG": 12
-    },
-    {
-        "QA": 4
-    },
-    {
-        "MX": 13
-    },
-    {
-        "NZ": 37
-    },
-    {
-        "CN": 26
-    },
-    {
-        "TR": 6
-    },
-    {
-        "IE": 18
-    },
-    {
-        "SE": 22
-    },
-    {
-        "IT": 37
-    },
-    {
-        "GT": 2
-    },
-    {
-        "WS": 6
-    },
-    {
-        "MA": 13
-    },
-    {
-        "SG": 36
-    },
-    {
-        "NG": 30
-    },
-    {
-        "PK": 19
-    },
-    {
-        "TO": 9
-    },
-    {
-        "BE": 6
-    },
-    {
-        "RU": 14
-    },
-    {
-        "DE": 43
-    },
-    {
-        "GR": 11
-    },
-    {
-        "BH": 7
-    },
-    {
-        "MU": 5
-    },
-    {
-        "PH": 44
-    },
-    {
-        "GY": 1
-    },
-    {
-        "ID": 39
-    },
-    {
-        "CZ": 20
-    },
-    {
-        "PT": 7
-    },
-    {
-        "PR": 6
-    },
-    {
-        "EE": 3
-    },
-    {
-        "CK": 3
-    },
-    {
-        "FI": 16
-    },
-    {
-        "SV": 1
-    },
-    {
-        "SB": 5
-    },
-    {
-        "AR": 9
-    },
-    {
-        "AT": 7
-    },
-    {
-        "ES": 13
-    },
-    {
-        "JO": 7
-    },
-    {
-        "BW": 4
-    },
-    {
-        "NA": 1
-    },
-    {
-        "KW": 2
-    },
-    {
-        "VU": 12
-    },
-    {
-        "PL": 16
-    },
-    {
-        "MR": 1
-    },
-    {
-        "AE": 21
-    },
-    {
-        "LS": 3
-    },
-    {
-        "BI": 1
-    },
-    {
-        "ET": 4
-    },
-    {
-        "MG": 1
-    },
-    {
-        "DO": 3
-    },
-    {
-        "TZ": 13
-    },
-    {
-        "JE": 1
-    },
-    {
-        "PA": 6
-    },
-    {
-        "GA": 2
-    },
-    {
-        "PF": 1
-    },
-    {
-        "CL": 3
-    },
-    {
-        "PG": 8
-    },
-    {
-        "DK": 14
-    },
-    {
-        "CO": 8
-    },
-    {
-        "LB": 7
-    },
-    {
-        "BJ": 3
-    },
-    {
-        "SA": 6
-    },
-    {
-        "AN": 2
-    },
-    {
-        "RW": 12
-    },
-    {
-        "AS": 2
-    },
-    {
-        "NO": 7
-    },
-    {
-        "BO": 2
-    },
-    {
-        "LC": 2
-    },
-    {
-        "FM": 1
-    },
-    {
-        "HK": 19
-    },
-    {
-        "TBD": 53
-    },
-    {
-        "OM": 3
-    },
-    {
-        "NC": 6
-    },
-    {
-        "SI": 7
-    },
-    {
-        "GM": 2
-    },
-    {
-        "UA": 5
-    },
-    {
-        "TT": 3
-    },
-    {
-        "BF": 1
-    },
-    {
-        "TD": 4
-    },
-    {
-        "CI": 5
-    },
-    {
-        "KH": 17
-    },
-    {
-        "MN": 12
-    },
-    {
-        "CD": 3
-    },
-    {
-        "UY": 3
-    },
-    {
-        "SD": 9
-    },
-    {
-        "BB": 4
-    },
-    {
-        "MK": 1
-    },
-    {
-        "LA": 10
-    },
-    {
-        "MM": 17
-    },
-    {
-        "ZM": 6
-    },
-    {
-        "BZ": 2
-    },
-    {
-        "NI": 1
-    },
-    {
-        "MW": 1
-    },
-    {
-        "CF": 1
-    },
-    {
-        "CW": 4
-    },
-    {
-        "DZ": 2
-    },
-    {
-        "BN": 3
-    },
-    {
-        "BG": 3
-    },
-    {
-        "TV": 2
-    },
-    {
-        "DM": 1
-    },
-    {
-        "DJ": 1
-    },
-    {
-        "KZ": 2
-    },
-    {
-        "SZ": 2
-    },
-    {
-        "AZ": 1
-    },
-    {
-        "RO": 10
-    },
-    {
-        "IR": 5
-    },
-    {
-        "RS": 5
-    },
-    {
-        "BS": 1
-    },
-    {
-        "AM": 6
-    },
-    {
-        "CG": 3
-    },
-    {
-        "GU": 3
-    },
-    {
-        "HU": 3
-    },
-    {
-        "JM": 2
-    },
-    {
-        "AL": 5
-    },
-    {
-        "LU": 8
-    },
-    {
-        "HN": 1
-    },
-    {
-        "MV": 2
-    },
-    {
-        "MO": 2
-    },
-    {
-        "ME": 1
-    },
-    {
-        "BY": 1
-    },
-    {
-        "SK": 1
-    },
-    {
-        "TK": 2
-    },
-    {
-        "TJ": 1
-    },
-    {
-        "MH": 1
-    },
-    {
-        "BA": 1
-    },
-    {
-        "IS": 1
-    },
-    {
-        "GE": 2
-    },
-    {
-        "NR": 1
-    },
-    {
-        "AO": 5
-    },
-    {
-        "(Virtual)": 73
-    },
-    {
-        "ZZ": 3
-    },
-    {
-        "SO": 1
-    },
-    {
-        "UZ": 2
-    },
-    {
-        "AF": 1
-    },
-    {
-        "KG": 1
-    }
-]
 var fullStreamingData
 // var for array of region count, built up as {'North America':15, 'Africa': 23, etc}
-var regionCounts = []
+var regionCountList = []
 
-$.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/CalendarMapMB/data/workshops.geojson', function(data){
+$.getJSON(dataLink, function(data){
 	eventDataJSON = data
 })
 
@@ -879,14 +370,6 @@ if (!L.Browser.mobile) {
 }
 
 map.on('load', () => {
-	// sorting event values array from low to high
-	countryTest.sort(function(a, b) {
-		// Accessing the value of each object
-		var valueA = Object.values(a)[0];
-		var valueB = Object.values(b)[0];
-		// Comparing the values
-		return valueA - valueB;
-	});
 
     map.addControl(new mapboxgl.AttributionControl({
         customAttribution: '<a href="https://nsrc.org/" target="_blank">NSRC</a> | <a href="https://infographics.uoregon.edu/" target="_blank">UO InfoGraphics Lab</a> '            
@@ -901,7 +384,7 @@ map.on('load', () => {
 	// add geojson data for events
 	map.addSource('nsrcInfo', {
 		type: 'geojson',
-		data: 'https://pages.uoregon.edu/infographics/dev/NSRC/CalendarMapMB/data/workshops.geojson'
+		data: dataLink
 	})
 	map.addLayer({
 		'id': 'nsrc-info',
@@ -934,7 +417,7 @@ map.on('load', () => {
 	var virtualData = []
 
 	// load region data onto highcharts
-	$.getJSON('https://pages.uoregon.edu/infographics/dev/NSRC/CalendarMapMB/data/workshops.geojson', function(data){
+	$.getJSON(dataLink, function(data){
 		console.log(data)
 		// storing data in this global variable
 		// eventDataJSON = data
@@ -1050,54 +533,6 @@ map.on('load', () => {
 		url: 'mapbox://mapbox.country-boundaries-v1'
 	})
 
-
-	// BELOW CODE: will map out countries and thier event value to green rgb layer.
-	const matchExpression = ['match', ['get', 'iso_3166_1']];
-	for (const row of countryTest){
-		// console.log(row)
-		for(const key in row){
-			// console.log(row[key])
-			// console.log(key)
-
-			maxVal = 239 // to do: get new maxVal
-			scaledCount = mapNumRange(row[key], 0, maxVal, 0, 255)
-			const thisRed = (scaledCount/1.5) 
-			const thisGreen = (scaledCount) + 50
-			const thisBlue = (scaledCount/1.25 ) + 10
-			const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
-
-			// redVal = testColor/3
-			// greenVal = testColor+50
-			// blueVal = (testColor+20)/4
-			// // const rgbColor = `rgb(${testColor}/3, ${testColor+50}, ${testColor+20}/4)` 
-			// const rgbColor = `rgb(${testColor}, ${testColor+50}, ${testColor+20})` 
-
-			// const rgbColor = `rgb(${redVal}, ${greenVal}, ${testColor+20})` 
-
-			matchExpression.push(key, rgbColor)
-			
-			// Add text label for each country
-			// map.addLayer({
-			// 	'id': `${key}-label`, // Unique ID for the layer
-			// 	'type': 'symbol',
-			// 	'source': 'countries',
-			// 	'source-layer': 'country_boundaries',
-			// 	'layout': {
-			// 		'text-field': ['to-string', testColor], // Display the country code and testColor value
-			// 		'text-size': 12,
-			// 		'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
-			// 		'text-radial-offset': 0.5,
-			// 		'text-justify': 'auto'
-			// 	},
-			// 	'paint': {
-			// 		'text-color': 'black'
-			// 	},
-			// 	'filter': ['==', 'iso_3166_1', key]
-			// });
-		}
-	}
-	matchExpression.push('rgb(200, 200, 200)')
-
 	const WORLDVIEW = 'US'
 	const worldview_filter = [ "all", [ "==", ["get", "disputed"], "false" ], [ "any", [ "==", "all", ["get", "worldview"] ], [ "in", WORLDVIEW, ["get", "worldview"] ] ] ];
 
@@ -1107,9 +542,6 @@ map.on('load', () => {
 		'type': 'fill',
 		'source': 'countries',
 		'source-layer': 'country_boundaries',
-		'paint': {
-			'fill-color': matchExpression
-		},
 		'layout': {
 			'visibility': 'none'
 		},
@@ -1123,12 +555,12 @@ map.on('load', () => {
 
 function setCircleLegend(){
 	circValues=[]
-	// console.log('countryTest at setCircleLegend()', countryTest)
+	// console.log('countryCountList at setCircleLegend()', countryCountList)
 	try{
-		maxVal = Object.values(countryTest[countryTest.length-1])
+		maxVal = Object.values(countryCountList[countryCountList.length-1])
 		if(agType == 'region'){
 			// console.log('REGION at set circle legend')
-			maxval = Object.values(regionCounts[regionCounts.length-1])
+			maxval = Object.values(regionCountList[regionCountList.length-1])
 		}
 		maxVal = maxVal[0]
 	} catch (error){
@@ -1162,13 +594,12 @@ function setCircleLegend(){
 } // end setCircleLegend
 
 function hideCircles(){
-	console.log('hideCircles()')
 	map.setPaintProperty('nsrc-info', 'circle-stroke-width', 0)
 	map.setPaintProperty('nsrc-info', 'circle-opacity', 0)
 }
 
 function showCircles(){
-	map.setPaintProperty('nsrc-info', 'circle-stroke-width', 1)
+	map.setPaintProperty('nsrc-info', 'circle-stroke-width', .5)
 	map.setPaintProperty('nsrc-info', 'circle-opacity', 1)
 }
 
@@ -1387,33 +818,33 @@ var refreshNumberOfActivitiesWidget = function(numActivities) {
 	//console.log("Number = " + numActivities);
 };
 
-// // function clears the countryTest/countryCountList array, repopulates it with info based on filters
+// // function clears the countryCountList and regionCountList array, repopulates it with info based on filters
 function updateEventCounts(data) {
 	console.log('updateEventCounts()', data)
-	countryTest = []
-	regionCounts = []	
+	countryCountList = []
+	regionCountList = []	
 
     // Calculate counts for each country
     data.forEach(function(feature) {
-		// update countryTest Array for country filter
+		// update countryCountList Array for country filter
         var countryCode = feature.properties.country.toUpperCase();
-		if(countryTest.some(obj => countryCode in obj)){
+		if(countryCountList.some(obj => countryCode in obj)){
 			// console.log("here")
-			var countryDict = countryTest.find(obj => obj.hasOwnProperty(countryCode))
+			var countryDict = countryCountList.find(obj => obj.hasOwnProperty(countryCode))
 			countryDict[countryCode]++
 		} else { // if country code doesn't exist, set key and val
 			// console.log(countryCode)
 			dict = {
 				[countryCode]: 1
 			}
-			countryTest.push(dict)
+			countryCountList.push(dict)
 		}
 
-		// update regionCounts array for region filter
+		// update regionCountList array for region filter
 		var regionCode = feature.properties.region;	
-		if((regionCounts.some(obj => regionCode in obj)) && regionCode != "" && regionCode != "Global"){
+		if((regionCountList.some(obj => regionCode in obj)) && regionCode != "" && regionCode != "Global"){
 			// console.log("here")
-			var regionDict = regionCounts.find(obj => obj.hasOwnProperty(regionCode))
+			var regionDict = regionCountList.find(obj => obj.hasOwnProperty(regionCode))
 			regionDict[regionCode]++
 		} else{
 			// console.log(regionCode)
@@ -1421,18 +852,18 @@ function updateEventCounts(data) {
 				dict = {
 					[regionCode]: 1
 				}
-				regionCounts.push(dict)
+				regionCountList.push(dict)
 			}
 		}
 	});
-	countryTest.sort(function(a, b) {
+	countryCountList.sort(function(a, b) {
 		// Accessing the value of each object
 		var valueA = Object.values(a)[0];
 		var valueB = Object.values(b)[0];
 		// Comparing the values
 		return valueA - valueB;
 	});
-	regionCounts.sort(function(a, b) {
+	regionCountList.sort(function(a, b) {
 		// Accessing the value of each object
 		var valueA = Object.values(a)[0];
 		var valueB = Object.values(b)[0];
@@ -1475,17 +906,17 @@ function clearRegionLabels(){
 // function will place text labels on the map with region counts when the region button is selected
 function showRegionLabels(){
 	console.log('showRegionLabels()')
-	console.log('regionCounts in showLabels', regionCounts)
+	console.log('regionCountList in showLabels', regionCountList)
 	clearRegionLabels()
 
-	for(var i =0; i<regionCounts.length; i++){
-		var regionGroup = regionCounts[i]
+	for(var i =0; i<regionCountList.length; i++){
+		var regionGroup = regionCountList[i]
 		// region name like North America, Africa, etc
 		var regionKey = Object.keys(regionGroup)[0]
 		// console.log(regionKey)
 		// var regionCount = searchValueByKey()
 		var coords = searchValueByKey(regionKey, regionLabelCoords)
-		var regionCount = searchValueByKey(regionKey, regionCounts)
+		var regionCount = searchValueByKey(regionKey, regionCountList)
 		// console.log('regionCount', regionCount)
 		map.addLayer({
 			'id': regionKey + '_count',
@@ -1570,7 +1001,7 @@ function filterData(data){
 		if(englishBox.checked == false && spanishBox.checked == false && frenchBox.checked == false && chineseBox.checked == false && otherBox.checked == false){
 			return 0
 		}
-		return checkDate(calStartDate, eventStartDate, endDate) && longitude!=0 && searchCondition && regionCondition && languageCondition && virtualCondition && streamingCondition
+		return checkDate(calStartDate, eventStartDate, endDate) && longitude!=0 && searchCondition && regionCondition && languageCondition && virtualCondition && streamingCondition //&& remoteProperty!='1'
 	});
 	return newData
 }
@@ -1691,7 +1122,7 @@ function runLayerQuery(search = null) {
 		activityFilter.push(textFilter)
 	}
 
-	console.log('activityFilter =', activityFilter)
+	console.log('applying filter', activityFilter, map.getSource('nsrcInfo'))
     map.setFilter('nsrc-info', activityFilter)
 
 	let filteredFeatures = filterData(eventDataJSON)
@@ -1713,15 +1144,13 @@ function runCountryQuery(search = null) {
 		document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
 		$("#activity-count-result").text(Math.floor(filteredFeatures.length));
 		
-		// BELOW CODE: creates match expression for the correct coloring of countries on the country filter, based on region.
-		// if countryCountList/countryTest is changed dynamically, base coloring off of it.
 		const matchExpression = ['match', ['get', 'iso_3166_1']];
-		for (const row of countryTest){
+		for (const row of countryCountList){
 			// console.log(row)
 			for(const key in row){
 				// console.log(row[key])
 				// console.log(key)
-				maxVal = Object.values(countryTest[countryTest.length-1])
+				maxVal = Object.values(countryCountList[countryCountList.length-1])
 				maxVal = maxVal[0]
 				// console.log(maxVal)
 				// maxVal = 239 // to do: get new maxVal
@@ -1734,8 +1163,8 @@ function runCountryQuery(search = null) {
 			}
 		}
 		matchExpression.push('rgb(200, 200, 200)')
-		// console.log('runCountryQuery matchEx =', matchExpression)
 		map.setPaintProperty('countries-join', 'fill-color', matchExpression)
+
 		if(document.getElementById('showCountryCB').checked == true){
 			// disableEventHover()
 			map.on('mouseenter', 'countries-join', (data) => {
@@ -1743,7 +1172,7 @@ function runCountryQuery(search = null) {
 				countryName = data.features[0].properties.name_en
 				// block antarctica from searches
 				if(countryISO != "AQ"){
-					var eventCount = searchValueByKey(countryISO.toString(), countryTest)
+					var eventCount = searchValueByKey(countryISO.toString(), countryCountList)
 					if(eventCount == null){
 						eventCount=0
 					}
@@ -1763,7 +1192,6 @@ function runCountryQuery(search = null) {
 			});
 		}	
 	},100)
-
 } // end runCountryQuery()
 
 function runRegionQuery(search = null) {
@@ -1782,12 +1210,10 @@ function runRegionQuery(search = null) {
 		document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
 		
 		const matchExpression = ['match', ['get', 'Cal_Region']];
-		for (const row of regionCounts){
+		for (const row of regionCountList){
 			// console.log(row)
 			for(const key in row){
-				// console.log(row[key])
-				// console.log(key)
-				maxVal = Object.values(regionCounts[regionCounts.length-1])
+				maxVal = Object.values(regionCountList[regionCountList.length-1])
 				maxVal = maxVal[0]
 				// console.log(maxVal)
 				// maxVal = 239 // to do: get new maxVal
@@ -1800,7 +1226,6 @@ function runRegionQuery(search = null) {
 			}
 		}
 		matchExpression.push('rgb(200, 200, 200)')
-		console.log('runRegionQuery() matchEx =', matchExpression)
 		map.setPaintProperty('Region fills', 'fill-color', matchExpression)
 	
 	
@@ -1810,7 +1235,7 @@ function runRegionQuery(search = null) {
 				console.log(data)
 				// countryISO = data.features[0].properties.iso_3166_1
 				regionName = data.features[0].properties.Cal_Region
-				var eventCount = searchValueByKey(regionName, regionCounts)
+				var eventCount = searchValueByKey(regionName, regionCountList)
 				if(eventCount == null){
 					eventCount=0
 				}
