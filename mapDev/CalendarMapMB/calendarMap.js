@@ -326,10 +326,15 @@ var regionsChart = Highcharts.chart('regionsChart', {
 
 // Initiating Map
 mapboxgl.accessToken = 'pk.eyJ1IjoiZGxlZ2c0OCIsImEiOiJjbHBpcjhucDkwMXp5MmxvdXZ4OTA3ajIzIn0.VrClHW1R9SYZLfcmTzvrLA';
+const styleLink = 'mapbox://styles/dlegg48/clpirxpev007601q1crlyb3xj'
+
+// mapboxgl.accessToken = "pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzdmx0N3U2dWU5NW8ifQ.fVbTCmIrqILIzv5QGtVJ2Q"
+// var styleLink = 'mapbox://styles/infographics/cm7jn5ugd006g01t2gywg8h46'
+
 var map = new mapboxgl.Map({
     container: 'map', // container ID
-    style: 'mapbox://styles/dlegg48/clpirxpev007601q1crlyb3xj', // style URL
-    projection: "naturalEarth",
+    style: styleLink,
+    // projection: "naturalEarth",
 	attributionControl: false,
     zoom: 1, // starting zoom
 	preserveDrawingBuffer: true

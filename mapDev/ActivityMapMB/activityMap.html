@@ -13,9 +13,8 @@
    integrity="sha512-nMMmRyTVoLYqjP9hrbed9S+FzjZHW5gY1TWCHA5ckwXZBadntCNs8kEqAWdrb9O7rxbCaA4lKTIWjDXZxflOcA=="
    crossorigin=""></script>
 
-  <!-- Include mapbox libraries -->
-  <link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet">
-  <script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.css" rel="stylesheet">
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.js"></script>
 
   <!--     for reading CSV  - Papa.parse    -->  
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" integrity="sha512-dfX5uYVXzyU8+KHqj8bjo7UkOdg18PaOtpa48djpNbZHwExddghZ+ZmzWT06R5v6NSk3ZUfsH6FNEDepLx9hPQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -596,17 +595,25 @@ var takeScreenShot = function(fileType) {
         }
 
   // Initializing Mapbox map
-  mapboxgl.accessToken = 'pk.eyJ1IjoiZGxlZ2c0OCIsImEiOiJjbHBpcjhucDkwMXp5MmxvdXZ4OTA3ajIzIn0.VrClHW1R9SYZLfcmTzvrLA';
+  // mapboxgl.accessToken = 'pk.eyJ1IjoiZGxlZ2c0OCIsImEiOiJjbHBpcjhucDkwMXp5MmxvdXZ4OTA3ajIzIn0.VrClHW1R9SYZLfcmTzvrLA';
+  // var styleLink = 'mapbox://styles/dlegg48/clpirxpev007601q1crlyb3xj'
+
+	mapboxgl.accessToken = 'pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzdmx0N3U2dWU5NW8ifQ.fVbTCmIrqILIzv5QGtVJ2Q';
+  var styleLink = 'mapbox://styles/infographics/cm7jn5ugd006g01t2gywg8h46'
+
+  // var styleLink = 'mapbox://styles/mapbox/streets-v11'
 
   var map = new mapboxgl.Map({
     container: 'map', // container ID aka "div = "map"
-    style: 'mapbox://styles/dlegg48/clpirxpev007601q1crlyb3xj', // style URL
+    style: styleLink, // style URL
     projection: "naturalEarth",
     attributionControl: false,
     zoom: 1, // starting zoom
     dragRotate: false,
     preserveDrawingBuffer: true,
 });
+
+console.log('map', map)
 
   // initiate the help panel
   // const circle = new mapboxgl.Popup({closeOnClick: false})
@@ -637,9 +644,10 @@ var takeScreenShot = function(fileType) {
 
   var activityArray = []
   var regionArray = []
-
+  console.log('maps')
   // load the data points using its geoJSON
   map.on('load', () => {
+    console.log('map.load()')
 
     // // initiate the help panel
     // const circle = new mapboxgl.Popup({closeOnClick: false})
@@ -951,9 +959,7 @@ function moveChips(jsonData){
 }
 
 function filterData(data){
-  if(search){
-    console.log(search, searchTerm)
-  }
+  console.log(data)
 	let newData = data.features.filter(function (feature) {    
     var searchCondition = search ? (feature.properties.city.toLowerCase().includes(searchTerm) || feature.properties.country.toLowerCase().includes(searchTerm) || feature.properties.countrycode.toLowerCase().includes(searchTerm) || feature.properties.activity.toLowerCase().includes(searchTerm)) : true
     let typeFilterCondition = typeSelectionList.length > 0 ? typeSelectionList.includes(feature.properties.activity_group) : true
@@ -972,7 +978,7 @@ function filterData(data){
     return checkDate(calStartDate.toString(), startDate, endDate) && typeFilterCondition && regionFilterCondition && searchCondition
 
   });
-  console.log(newData)
+  // console.log(newData)
   return newData
 }
 
@@ -1080,8 +1086,9 @@ var searchTerm=[]
 
   // runLayerQuery after load, to stack chips
   setTimeout(() => {
+    console.log('sheesh')
     runLayerQuery()
-  }, 1000)
+  }, 1500)
 
     
     // hard coded start date for checkDate function 
