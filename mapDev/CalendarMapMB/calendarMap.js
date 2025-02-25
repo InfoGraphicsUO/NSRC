@@ -510,8 +510,8 @@ map.on('load', () => {
 
 		} // end for loop
 
-		console.log("STREAMING LIST AFTER CREATION", streamingData)
-		console.log("VIRTUAL AFTER CREATION", virtualData)
+		// console.log("STREAMING LIST AFTER CREATION", streamingData)
+		// console.log("VIRTUAL AFTER CREATION", virtualData)
 
 		fullStreamingData = streamingData
 
@@ -976,11 +976,9 @@ function moveChips(jsonData){
 			}
 		}		
 	}
-	// console.log(jsonData)
-	// reset data layer to show shifted circles
 	map.getSource('nsrcInfo').setData({type: 'FeatureCollection', features: jsonData})
 }
-
+var testNum
 function filterData(data){
 	console.log("filterData()")
 	let newData = data.features.filter(function (feature) {
@@ -1003,6 +1001,7 @@ function filterData(data){
 		}
 		return checkDate(calStartDate, eventStartDate, endDate) && longitude!=0 && searchCondition && regionCondition && languageCondition && virtualCondition && streamingCondition //&& remoteProperty!='1'
 	});
+	console.log('returning filtered newData', newData)
 	return newData
 }
 var searchTerm=[]
@@ -1023,6 +1022,8 @@ function runLayerQuery(search = null) {
 	}
 
 	$('#keyword').val(''); //replace string in search box
+	searchTerm.pop()
+
 	document.getElementById("eventPane").style.display="none";//get rid of last hover
 	document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
 	
@@ -1088,7 +1089,6 @@ function runLayerQuery(search = null) {
 	}
 	// handler for location search
 	if(search != null){		
-		searchTerm.pop()
 		searchTerm.push(search.toString().toLowerCase())  
 		// properties to check for (ex with an event in Catania, Italy):
 		// city: Catania
@@ -1446,6 +1446,7 @@ function setKeyword() {
 		console.log('here at setKeyword')
 		runLayerQuery(keyword); // run the activity layer query 
 	} else if(agType == "country" ){
+		console.log('here at agType==country', keyword)
 		runCountryQuery(keyword); // run the country query
 	} else if(agType == "region"){
 		runRegionQuery(keyword); // run the region query
@@ -1570,6 +1571,7 @@ var start_timepicker = new Pikaday({
 		if(agType == "city" ){
 			runLayerQuery(); // run the activity layer query 
 		} else if(agType == "country" ){
+
 			runCountryQuery(); // run the country query
 		} else if(agType == "region"){
 			runRegionQuery(); // run the region query
