@@ -271,6 +271,7 @@ var regionsChart = Highcharts.chart('regionsChart', {
 						//        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
 						// FOR GREYING OUT NON SELECTED BARs
 						if (regionSelectionList.length > 0) {
+							console.log('HERE')
 							var series = this.series;
 							for (var i = 0; i < series.data.length; i++) {
 								var point = series.data[i];
@@ -351,10 +352,6 @@ var eventDataJSON;
 var otherLanguages = []
 // array of country codes and count of events
 var countryCountList
-// array of virtual events (location labels with 'Virtual' in them)
-var virtualEvents = [] 
-// array of streaming events (location labels with 'Streaming' in them)
-var streamingEvents = []
 // var for array of region count, built up as {'North America':15, 'Africa': 23, etc}
 var regionCountList
 
@@ -433,40 +430,6 @@ map.on('load', () => {
 
 		// loop for counters and other languages list
 		for(var eventData in data.features){
-			// placeholder dictionary value for appending to countryCountList
-			var dict = {}
-			var splitLocationString = data.features[eventData].properties.location_label.split(', ')
-			// var countryCode = data.features[eventData].properties.location_label.split(', ')
-			var countryCode = splitLocationString[splitLocationString.length - 1]
-			// console.log(countryCode)
-			var locationLabel = data.features[eventData].properties.location_label
-			var streamingProperty = data.features[eventData].properties.streaming
-			var remoteProperty = data.features[eventData].properties.remote
-			var longitude =  data.features[eventData].geometry.coordinates[0]
-
-
-			// some of the data has no location data, below conditional for virutal & streaming events. Nothing is done with streaming at the moment 02/26/24
-			if(countryCode.length > 7){
-				// logs all virtual and streaming location labels
-				// console.log(data.features[eventData].properties.location_label)
-				newCode = countryCode.split(' ')
-				countryCode = newCode[0]
-				// longitude is checked to match data point count on map, and (02/24/25) CARTO calendar map
-				if (remoteProperty == '1' && longitude!=0){
-					// console.log('remote count')
-					// console.log(data.features[eventData])
-					virtualData.push(data.features[eventData])
-					if( !(virtualEvents.includes(locationLabel)) ){
-						virtualEvents.push(locationLabel)
-					}
-				}
-				if(streamingProperty == '1'){
-					streamingData.push(data.features[eventData])
-					if( !(streamingEvents.includes(locationLabel)) ){
-						streamingEvents.push(locationLabel)
-					}
-				}
-			}
 
 			var regionValue = data.features[eventData].properties.region
 			var lang1 = data.features[eventData].properties.language1
@@ -807,17 +770,15 @@ var refreshNumberOfActivitiesWidget = function(numActivities) {
 // // function clears the countryCountList and regionCountList array, repopulates it with info based on filters
 function updateEventCounts(data) {
 	console.log('updateEventCounts()')
-	countryCountList = {}
-
 	var countryTester = {}
-	// regionCountList =[]
 	regionCountList = {
 		"Latin America/Caribbean islands": 0,
 		"Africa": 0,
 		"North America": 0,
 		"Asia/Australia/Pacific": 0,
 		"Europe": 0,
-		"Middle East" : 0
+		"Middle East" : 0,
+		"Global": 0
 	}
 
     // Calculate counts for each country
@@ -833,40 +794,23 @@ function updateEventCounts(data) {
 		
 		// Update region count
         let regionCode = feature.properties.region;
-        if (regionCode && regionCode !== "Global") {
+        if (regionCode) {
             if (regionCountList.hasOwnProperty(regionCode)) {
                 regionCountList[regionCode]++;
             } 
         }
 	});
 
-	// countryTester = Object.entries(countryTester).sort((a, b) => a[1] - b[1])
-	// var sortedCountryObject = Object.fromEntries(countryTester);
-	// countryCountList = structuredClone(sortedCountryObject)
-
-	countryTester = Object.fromEntries(
+	sortedCountries = Object.fromEntries(
 		Object.entries(countryTester).sort((a, b) => a[1] - b[1])
 	);
-	countryCountList = structuredClone(countryTester);
+	countryCountList = structuredClone(sortedCountries);
 	
-	// var sortedCountries = Object.entries(countryTester).sort((a, b) => a[1] - b[1]);
-	// var sortedCountriesObject = Object.fromEntries(sortedCountries);
-	// countryTester=structuredClone(sortedCountriesObject)
-	// console.log('countryTester afer =', countryTester)
 
 
 	var sortedRegions = Object.entries(regionCountList).sort((a, b) => a[1] - b[1]);
 	var sortedRegionObject = Object.fromEntries(sortedRegions);
 	regionCountList=structuredClone(sortedRegionObject)
-
-	// countryCountList.sort(function(a, b) {
-	// 	// Accessing the value of each object
-	// 	var valueA = Object.values(a)[0];
-	// 	var valueB = Object.values(b)[0];
-	// 	// Comparing the values
-	// 	return valueA - valueB;
-	// });
-
 
 	console.log('regionCountList after update', regionCountList)
 	console.log('countryCountList after update', countryCountList)
@@ -940,19 +884,19 @@ function moveChips(jsonData){
 	}
 	map.getSource('nsrcInfo').setData({type: 'FeatureCollection', features: jsonData})
 }
-var testNum
+
 function filterData(data){
 	console.log("filterData()")
 	let newData = data.features.filter(function (feature) {
 		var eventStartDate = feature.properties.date_begin
 		var remoteProperty = feature.properties.remote
+		var streamingProperty = feature.properties.streaming
 		var longitude = feature.geometry.coordinates[0]
-		// conditions that apply to filter if they exist
 		var searchCondition = search ? (feature.properties.city.toLowerCase().includes(searchTerm) || feature.properties.country.toLowerCase().includes(searchTerm) || feature.properties.location_label.toLowerCase().includes(searchTerm) || feature.properties.title.toLowerCase().includes(searchTerm)) : true
 		let regionCondition = regionSelectionList.length > 0 ? regionSelectionList.includes(feature.properties.region) : true;
 		let languageCondition = languageSelectionList.length > 0 ? languageSelectionList.includes(feature.properties.language1) : true;
-		let virtualCondition = virtualButton.checked == true ? virtualEvents.includes(feature.properties.location_label) : true
-		let streamingCondition = streamingBox.checked==true ? streamingEvents.includes(feature.properties.location_label) : true
+		let virtualCondition = virtualButton.checked == true ? remoteProperty=='1' : true
+		let streamingCondition = streamingBox.checked==true ? streamingProperty =='1' : true
 
 		var endDate = '2100-12-31'
 		if(calEndDate != null){
@@ -961,7 +905,7 @@ function filterData(data){
 		if(englishBox.checked == false && spanishBox.checked == false && frenchBox.checked == false && chineseBox.checked == false && otherBox.checked == false){
 			return 0
 		}
-		return checkDate(calStartDate, eventStartDate, endDate) && longitude!=0 && searchCondition && regionCondition && languageCondition && virtualCondition && streamingCondition //&& remoteProperty!='1'
+		return checkDate(calStartDate, eventStartDate, endDate) && longitude!=0 && searchCondition && regionCondition && languageCondition && virtualCondition && streamingCondition 
 	});
 	// console.log('returning filtered newData', newData)
 	return newData
@@ -1008,7 +952,6 @@ function runLayerQuery(search = null) {
 	// add language to filter cond
 	if(languageSelectionList.length > 0){
 		// if Other box is checked, include those languages in filter
-		otherBox = document.getElementById('Other')
 		if(otherBox.checked && languageSelectionList.length < 10){
 			languageSelectionList = languageSelectionList.concat(otherLanguages)
 		}
@@ -1036,17 +979,18 @@ function runLayerQuery(search = null) {
 	// handler for virtual event type
 	if (virtualButton.checked == true){
 		// console.log('virtal events')
-		virtualFilter = ["in", 'location_label'].concat(virtualEvents)
+		virtualFilter = ["==", 'remote', '1']
+
 		activityFilter.push(virtualFilter)
 	}
 	// handler for In person event type
 	if(inPersonButton.checked == true){
-		inPersonFilter = ["!in", 'location_label'].concat(virtualEvents)
+		inPersonFilter = ["!=", 'remote', '1']
 		activityFilter.push(inPersonFilter)
 	}
 	// handler for streaming checkbox
 	if(streamingBox.checked == true){
-		streamingFilter = ['in', 'location_label'].concat(streamingEvents)
+		streamingFilter = ['==', 'streaming', '1']
 		activityFilter.push(streamingFilter)
 	}
 	// handler for location search
@@ -1094,9 +1038,9 @@ function runLayerQuery(search = null) {
 	moveChips(eventsCopy)
 	
 	// Convert object to array and sort by value descending
-	const regionArray = Object.entries(regionCountList).sort((a, b) => b[1] - a[1]);	
-	// Call the function with the formatted array
-	refreshRegionsWidget(regionArray);
+	// const regionArray = Object.entries(regionCountList).sort((a, b) => b[1] - a[1]);	
+	// // Call the function with the formatted array
+	// refreshRegionsWidget(regionArray);
 };
 
 
@@ -1126,7 +1070,6 @@ function runCountryQuery(search = null) {
 		map.setPaintProperty('countries-join', 'fill-color', matchExpression)
 
 		if(document.getElementById('showCountryCB').checked == true){
-			// disableEventHover()
 			map.on('mousemove', 'countries-join', (data) => {
 				countryISO = data.features[0].properties.iso_3166_1
 				countryName = data.features[0].properties.name_en
@@ -1136,7 +1079,6 @@ function runCountryQuery(search = null) {
 					if(eventCount == null){
 						eventCount=0
 					}
-					// console.log(eventCount)
 					
 					content2 = "<h4><img width='30' src='https://nsrc.org/nsrc_images/flags/" + countryISO.toUpperCase() 
 					+ ".gif' onerror='this.onerror=null;'> "
@@ -1144,11 +1086,21 @@ function runCountryQuery(search = null) {
 					+ eventCount + " events in "+ countryName +" matching current filter<br>"
 	
 					document.getElementById("country_regionPane").innerHTML=content2;
-					}
+				}
+
+				// highlight country border?
+				map.setPaintProperty('admin-0-boundary', 'line-color', [
+					'case',
+					['!=', ['index-of', countryISO, ['get', 'iso_3166_1']], -1],
+					'red',
+					'white'
+				  ]);			
 			});
 	
-			map.on('mouseout', 'countries_join', (data) => {
+			map.on('mouseout', 'countries-join', (data) => {
 				document.getElementById("country_regionPane").innerHTML=''
+				map.setPaintProperty('admin-0-boundary', 'line-color', 'white');			
+
 			});
 		}	
 	},100)
@@ -1707,7 +1659,7 @@ function updateAgValue(){
 		hideCircles()
 	    disableLanguage()
 		map.setLayoutProperty('countries-join', 'visibility', 'none')
-		// map.setLayoutProperty('Region Labels', 'visibility', 'none')
+		map.setLayoutProperty('Region Labels', 'visibility', 'visible')
 		map.setLayoutProperty('Region Borders Top', 'visibility', 'none')
 		map.setLayoutProperty('Region Borders Mid', 'visibility', 'none')
 		map.setLayoutProperty('Region Borders Bottom', 'visibility', 'none')
