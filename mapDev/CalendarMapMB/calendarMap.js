@@ -350,14 +350,13 @@ var eventDataJSON;
 // // list of OTHER languages (not part of main 4)
 var otherLanguages = []
 // array of country codes and count of events
-var countryCountList = []
+var countryCountList
 // array of virtual events (location labels with 'Virtual' in them)
 var virtualEvents = [] 
 // array of streaming events (location labels with 'Streaming' in them)
 var streamingEvents = []
-var fullStreamingData
 // var for array of region count, built up as {'North America':15, 'Africa': 23, etc}
-var regionCountList = []
+var regionCountList
 
 $.getJSON(dataLink, function(data){
 	eventDataJSON = data
@@ -497,11 +496,6 @@ map.on('load', () => {
 			}
 		} // end for loop
 
-		// console.log("STREAMING LIST AFTER CREATION", streamingData)
-		// console.log("VIRTUAL AFTER CREATION", virtualData)
-
-		fullStreamingData = streamingData
-
 		// Create regions array and data for regions graph
 		regionArray = [["Africa", africaCount], ["Asia/Australia/Pacific", asiaCount], ["North America", naCount], ["Latin America/Caribbean islands", latinCount], ["Europe", europeCount], ["Middle East", mideastCount], ["Global", globalCount]]
 		regionArray.sort(function(a, b) {
@@ -545,16 +539,17 @@ function setCircleLegend(){
 	// console.log('countryCountList at setCircleLegend()', countryCountList)
 	try{
 		// seting for country filter
-		maxVal = Object.values(countryCountList[countryCountList.length-1])
-		minVal = Object.values(countryCountList[0])
-		minVal = minVal[0]
-		maxVal = maxVal[0]
-
 		if(agType == 'region'){
-			console.log('REGION at set circle legend')
+			console.log('REGION TIME')
 			minVal = Math.min(...Object.values(regionCountList));
 			maxVal = Math.max(...Object.values(regionCountList));
+		} else {
+			console.log('COUNTRY TIME', countryCountList)
+			minVal = Math.min(...Object.values(countryCountList));
+			maxVal = Math.max(...Object.values(countryCountList));
+
 		}
+
 	} catch (error){
 		console.log('error in setCircleLegend()')
 		maxVal = 0
@@ -812,7 +807,7 @@ var refreshNumberOfActivitiesWidget = function(numActivities) {
 // // function clears the countryCountList and regionCountList array, repopulates it with info based on filters
 function updateEventCounts(data) {
 	console.log('updateEventCounts()')
-	countryCountList = []
+	countryCountList = {}
 
 	var countryTester = {}
 	// regionCountList =[]
@@ -827,24 +822,11 @@ function updateEventCounts(data) {
 
     // Calculate counts for each country
     data.forEach(function(feature) {
-		// update countryCountList Array for country filter
-        var countryCode = feature.properties.country.toUpperCase();
-		if(countryCountList.some(obj => countryCode in obj)){
-			// console.log("here")
-			var countryDict = countryCountList.find(obj => obj.hasOwnProperty(countryCode))
-			countryDict[countryCode]++
-		} else { // if country code doesn't exist, set key and val
-			// console.log(countryCode)
-			dict = {
-				[countryCode]: 1
-			}
-			countryCountList.push(dict)
-		}
 
 		// update Country counts
 		var countryCodeTest = feature.properties.country.toUpperCase()
-		if(countryTester.hasOwnProperty(countryCode)){
-			countryTester[countryCode]++
+		if(countryTester.hasOwnProperty(countryCodeTest)){
+			countryTester[countryCodeTest]++
 		} else {
 			countryTester[countryCodeTest] = 1
 		}
@@ -858,20 +840,32 @@ function updateEventCounts(data) {
         }
 	});
 
-	console.log(countryTester)
+	// countryTester = Object.entries(countryTester).sort((a, b) => a[1] - b[1])
+	// var sortedCountryObject = Object.fromEntries(countryTester);
+	// countryCountList = structuredClone(sortedCountryObject)
+
+	countryTester = Object.fromEntries(
+		Object.entries(countryTester).sort((a, b) => a[1] - b[1])
+	);
+	countryCountList = structuredClone(countryTester);
+	
+	// var sortedCountries = Object.entries(countryTester).sort((a, b) => a[1] - b[1]);
+	// var sortedCountriesObject = Object.fromEntries(sortedCountries);
+	// countryTester=structuredClone(sortedCountriesObject)
+	// console.log('countryTester afer =', countryTester)
+
 
 	var sortedRegions = Object.entries(regionCountList).sort((a, b) => a[1] - b[1]);
 	var sortedRegionObject = Object.fromEntries(sortedRegions);
 	regionCountList=structuredClone(sortedRegionObject)
 
-
-	countryCountList.sort(function(a, b) {
-		// Accessing the value of each object
-		var valueA = Object.values(a)[0];
-		var valueB = Object.values(b)[0];
-		// Comparing the values
-		return valueA - valueB;
-	});
+	// countryCountList.sort(function(a, b) {
+	// 	// Accessing the value of each object
+	// 	var valueA = Object.values(a)[0];
+	// 	var valueB = Object.values(b)[0];
+	// 	// Comparing the values
+	// 	return valueA - valueB;
+	// });
 
 
 	console.log('regionCountList after update', regionCountList)
@@ -978,11 +972,11 @@ function runLayerQuery(search = null) {
 	if(cityButton.checked && document.getElementById('showCountryCB').checked == false && document.getElementById('showRegionCB').checked == false){
 		console.log('at RLQ event hover')
 		enableEventHover()
-	}
-	else{
+	} else{
 		console.log('at RLW disable hover')
 		disableEventHover()
 	}
+	
 	if(streamingBox.checked == true){
 		disableEventTypes()
 	} else if (streamingBox.checked == false){
@@ -1098,6 +1092,11 @@ function runLayerQuery(search = null) {
 	updateEventCounts(filteredFeatures)
 	let eventsCopy = structuredClone(filteredFeatures)
 	moveChips(eventsCopy)
+	
+	// Convert object to array and sort by value descending
+	const regionArray = Object.entries(regionCountList).sort((a, b) => b[1] - a[1]);	
+	// Call the function with the formatted array
+	refreshRegionsWidget(regionArray);
 };
 
 
@@ -1106,40 +1105,34 @@ function runCountryQuery(search = null) {
 	runLayerQuery(search)
 
 	setTimeout(() => {
-		// updateEventCounts(filteredFeatures)
 		setCircleLegend()
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
 		document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
 		
 		const matchExpression = ['match', ['get', 'iso_3166_1']];
-		for (const row of countryCountList){
-			// console.log(row)
-			for(const key in row){
-				// console.log(row[key])
-				// console.log(key)
-				maxVal = Object.values(countryCountList[countryCountList.length-1])
-				maxVal = maxVal[0]
-				// console.log(maxVal)
-				// maxVal = 239 // to do: get new maxVal
-				scaledCount = mapNumRange(row[key], 0, maxVal, 0, 255)
-				const thisRed = (scaledCount/1.5) 
-				const thisGreen = (scaledCount) + 50
-				const thisBlue = (scaledCount/1.25 ) + 10
-				const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
-				matchExpression.push(key, rgbColor)
-			}
+		var maxVal = Math.max(...Object.values(countryCountList));
+
+		for (var country in countryCountList){
+			// console.log(countryCountList[country])
+			var countryCount = countryCountList[country]
+			scaledCount = mapNumRange(countryCount, 0, maxVal, 0, 255)
+			const thisRed = (scaledCount/1.5) 
+			const thisGreen = (scaledCount) + 50
+			const thisBlue = (scaledCount/1.25 ) + 10
+			const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+			matchExpression.push(country, rgbColor)
 		}
 		matchExpression.push('rgb(200, 200, 200)')
 		map.setPaintProperty('countries-join', 'fill-color', matchExpression)
 
 		if(document.getElementById('showCountryCB').checked == true){
 			// disableEventHover()
-			map.on('mouseenter', 'countries-join', (data) => {
+			map.on('mousemove', 'countries-join', (data) => {
 				countryISO = data.features[0].properties.iso_3166_1
 				countryName = data.features[0].properties.name_en
 				// block antarctica from searches
 				if(countryISO != "AQ"){
-					var eventCount = searchValueByKey(countryISO.toString(), countryCountList)
+					var eventCount = countryCountList[countryISO]
 					if(eventCount == null){
 						eventCount=0
 					}
@@ -1168,15 +1161,12 @@ function runRegionQuery(search = null) {
 	setTimeout(() => {
 		setCircleLegend()
 		showRegionLabels()
-	
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
 		document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
 		
 		const matchExpression = ['match', ['get', 'Cal_Region']];
-		// console.log('LIST TIME',regionCountList, regionCountList[regionCountList.length-1])
 		var maxVal = Math.max(...Object.values(regionCountList));
 		for (const region in regionCountList){
-			// region == region name such as "North America", "Europe"
 			var regionCount = regionCountList[region]
 			if(regionCount != 0){
 				scaledCount = mapNumRange(regionCount, 0, maxVal, 0, 255)
@@ -1194,11 +1184,11 @@ function runRegionQuery(search = null) {
 
 		// hover features for regions
 		if(document.getElementById('showRegionCB').checked == true){
-			map.on('mouseenter', 'Calendar Map Regions', (data) => {
-				console.log(data)
+			map.on('mousemove', 'Calendar Map Regions', (data) => {
+				// console.log(data)
 				// countryISO = data.features[0].properties.iso_3166_1
 				regionName = data.features[0].properties.Cal_Region
-				var eventCount = searchValueByKey(regionName, regionCountList)
+				var eventCount = regionCountList[regionName]
 				if(eventCount == null){
 					eventCount=0
 				}
@@ -1249,6 +1239,7 @@ function enableEventHover(){
 }
 function disableEventHover() {
     map.off('mouseenter', 'nsrc-info', pointHover);
+	map.off('mouseover', 'nsrc-info', pointHover);
     map.off('mouseleave', 'nsrc-info', pointHover);
 
 }
