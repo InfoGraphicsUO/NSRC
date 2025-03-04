@@ -220,6 +220,7 @@ var regionsChart = Highcharts.chart('regionsChart', {
 			point: {
 				events: {
 					click: function(e) {
+						console.log('click on regionsChart')
 						$('#keyword').val(''); //replace string in search box
 						if (e.shiftKey || e.ctrlKey) { //Shift-Click       
 							// check if it was already selected.
@@ -273,13 +274,16 @@ var regionsChart = Highcharts.chart('regionsChart', {
 						if (regionSelectionList.length > 0) {
 							console.log('HERE')
 							var series = this.series;
+							console.log(series.data)
 							for (var i = 0; i < series.data.length; i++) {
 								var point = series.data[i];
 								if (!regionSelectionList.includes(point.name)) { // if not selected
+									// console.log('Going grey on', point.name)
 									point.update({
 										color: '#CCCCCC'
 									}); // make grey
 								} else {
+									// console.log('Color time on', point.name, point, getRegionColor[point.name])
 									point.update({
 										color: getRegionColor[point.name]
 									}); // other get color
@@ -359,8 +363,6 @@ $.getJSON(dataLink, function(data){
 	eventDataJSON = data
 })
 
-
-
 // map initialization, set limits if NOT on mobile
 if (!L.Browser.mobile) {
 	map.setMaxBounds([
@@ -412,6 +414,10 @@ map.on('load', () => {
 		}
 	})
 
+	// add country borders with ocean
+
+	
+
 	// set the intial date on load to today
 	start_timepicker.setDate(moment().toDate())
 
@@ -460,11 +466,11 @@ map.on('load', () => {
 		} // end for loop
 
 		// Create regions array and data for regions graph
-		regionArray = [["Africa", africaCount], ["Asia/Australia/Pacific", asiaCount], ["North America", naCount], ["Latin America/Caribbean islands", latinCount], ["Europe", europeCount], ["Middle East", mideastCount], ["Global", globalCount]]
-		regionArray.sort(function(a, b) {
-		  return b[1] - a[1]
-		})
-		refreshRegionsWidget(regionArray)
+		// regionArray = [["Africa", africaCount], ["Asia/Australia/Pacific", asiaCount], ["North America", naCount], ["Latin America/Caribbean islands", latinCount], ["Europe", europeCount], ["Middle East", mideastCount], ["Global", globalCount]]
+		// regionArray.sort(function(a, b) {
+		//   return b[1] - a[1]
+		// })
+		// refreshRegionsWidget(regionArray)
 
 		// load number of events (upcoming on load)
 		// $("#activity-count-result").text(Math.floor(eventDataJSON.features.length)); // set count of data loaded in
@@ -620,9 +626,24 @@ function hideInfo(){
 }
 
 function refreshRegionsWidget(regionsVar) {
+	// console.log(regionsChart)
 	regionsChart.series[0].setData(regionsVar, true);
 	// console.log("here 3");
+	console.log(regionsChart.series[0])
+	var chartData = regionsChart.series[0].data
+	chartData.forEach(region => {
+		console.log(region)
+		region.update({
+			color: getRegionColor[region.name]
+		}); // other get color
+	})
 };
+
+// setTimeout(() => {
+// 	const regionArray = Object.entries(regionCountList).sort((a, b) => b[1] - a[1]);	
+// 	refreshRegionsWidget(regionArray);
+
+// }, 1000)
 
 function resetLayerQueryR() {
 	$('#keyword').val(''); //replace string in search box
@@ -1037,11 +1058,11 @@ function runLayerQuery(search = null) {
 	let eventsCopy = structuredClone(filteredFeatures)
 	moveChips(eventsCopy)
 	
-	// Convert object to array and sort by value descending
-	// const regionArray = Object.entries(regionCountList).sort((a, b) => b[1] - a[1]);	
-	// // Call the function with the formatted array
-	// refreshRegionsWidget(regionArray);
+	var regionArray = Object.entries(regionCountList).sort((a, b) => b[1] - a[1]);	
+	refreshRegionsWidget(regionArray);
 };
+
+
 
 
 function runCountryQuery(search = null) {
@@ -1089,12 +1110,23 @@ function runCountryQuery(search = null) {
 				}
 
 				// highlight country border?
-				map.setPaintProperty('admin-0-boundary', 'line-color', [
+				// map.setPaintProperty('admin-0-boundary', 'line-color', [
+				// 	'case',
+				// 	['!=', ['index-of', countryISO, ['get', 'iso_3166_1']], -1],
+				// 	'red',
+				// 	'white'
+				//   ]);			
+				// FIPS_10 propery hsl(5, 37%, 52%)
+				console.log(countryISO)
+
+				  map.setPaintProperty('Full Country Borders', 'line-color', [
 					'case',
-					['!=', ['index-of', countryISO, ['get', 'iso_3166_1']], -1],
-					'red',
-					'white'
-				  ]);			
+					['all',
+					  ['!=', ['index-of', countryISO, ['get', 'FIPS_10']], -1],
+					],
+					'hsl(5, 37%, 52%)',
+					'rgba(255, 255, 255, 0)'
+				  ]);
 			});
 	
 			map.on('mouseout', 'countries-join', (data) => {
