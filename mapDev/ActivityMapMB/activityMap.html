@@ -673,6 +673,7 @@ var takeScreenShot = function(fileType) {
         data: dataSourceLink,
       });
 
+      
     map.addLayer({
         'id': 'nsrc-info',
         'type': 'circle',
@@ -695,7 +696,10 @@ var takeScreenShot = function(fileType) {
             "Presentation or Tutorial", '#7F1919',
             '#3e393b'
           ]
-        }
+        },
+        // 'layout': {
+        //   'circle-sort-key': ['get', 'event_id'] 
+        // }
     })
 
 
@@ -744,7 +748,7 @@ var takeScreenShot = function(fileType) {
     }
 
     function refreshRegionsWidget(regionsVar) {
-      console.log(regionsVar)
+      // console.log(regionsVar)
       regionsChart.series[0].setData(regionsVar, true);
 
       var chartData = regionsChart.series[0].data
@@ -757,7 +761,7 @@ var takeScreenShot = function(fileType) {
     };
 
     function refreshActivityTypesWidget(activityTypes) {
-      console.log(activityTypes);
+      // console.log(activityTypes);
       activityTypesChart.series[0].setData(activityTypes, true);
       var chartData = activityTypesChart.series[0].data
       chartData.forEach(activity => {
@@ -877,11 +881,18 @@ function moveChips(jsonData){
 	jsonData.sort((a, b) => {
 		const cityA = a.properties.city.toLowerCase();
 		const cityB = b.properties.city.toLowerCase();
-		return cityA.localeCompare(cityB);
+    const dateA = new Date(a.properties.start_date); 
+    const dateB = new Date(b.properties.end_date);
+		// return cityA.localeCompare(cityB);
+    if (cityA !== cityB) {
+        return cityA.localeCompare(cityB);
+    }
+    return dateA - dateB;
 	});
 
 	for(value in jsonData){
 		var activity = jsonData[value]
+    console.log(activity)
 		currentLng = activity.geometry.coordinates[0]
 		currentLat = activity.geometry.coordinates[1]
 		if(currentLng != 0 && currentLat != 0){
@@ -898,10 +909,11 @@ function moveChips(jsonData){
 		}		
 	}
 
-  // console.log('new data =',jsonData)
+  console.log('setting new source data',jsonData)
   // console.log(map.getFilter('nsrc-info'))
 	// reset data layer to show shifted circles
 	map.getSource('nsrcInfo').setData({type: 'FeatureCollection', features: jsonData})
+  map.setLayoutProperty('nsrc-info', 'circle-sort-key', ['get', 'event_id'])
 }
 
 function filterData(data){
