@@ -374,6 +374,8 @@ if (!L.Browser.mobile) {
 }
 
 map.on('load', () => {
+	map.setFilter('Region Labels', ['!=', ['get', 'name'], 'Global']);
+
 
     map.addControl(new mapboxgl.AttributionControl({
         customAttribution: '<a href="https://nsrc.org/" target="_blank">NSRC</a> | <a href="https://infographics.uoregon.edu/" target="_blank">UO InfoGraphics Lab</a> '            
@@ -414,11 +416,8 @@ map.on('load', () => {
 		}
 	})
 
-	// add country borders with ocean
-
 	
-
-	// set the intial date on load to today
+	// set the intial date on load to todayf
 	start_timepicker.setDate(moment().toDate())
 
 	var streamingData = []
@@ -499,6 +498,55 @@ map.on('load', () => {
 		},
 		'admin-1-boundary-bg'
 	);
+
+	map.addLayer(
+		{
+		'id': 'countries-borders',
+		'type': 'line',
+		'source': 'countries',
+		'source-layer': 'country_boundaries',
+		// 'layout': {
+		// 	'visibility': 'none'
+		// },
+		'paint': {
+            'line-color': 'rgba(0,0,0,0)', 
+			// 'line-color': 'orchid', 
+
+            'line-width': 4
+        },
+		'filter': worldview_filter
+		},
+		'countries-join'
+	);
+
+	// global regions text
+	// map.addLayer({
+	// 	'id': 'globalText',
+	// 	'type': 'symbol',
+	// 	'source': {
+	// 		'type': 'geojson',
+	// 		'data': {
+	// 			'type': 'FeatureCollection',
+	// 			'features': [{
+	// 				'type': 'Feature',
+	// 				'geometry': {
+	// 					'type': 'Point',
+	// 					'coordinates': [-19.069, -21.369]
+	// 				},
+	// 				'properties': {
+	// 					'text': 'Global'
+	// 				}
+	// 			}]
+	// 		}
+	// 	},
+	// 	'layout': {
+	// 		'text-field': ['get', 'text'],
+	// 		'text-size': 18,
+	// 		'visibility': 'none',
+	// 		'text-halo-width': .5,
+	// 		'text-halo-color': 'white'
+	// 	}
+	// }, 'Region Labels')
 
 })  // End map.on load
 
@@ -632,7 +680,7 @@ function refreshRegionsWidget(regionsVar) {
 	console.log(regionsChart.series[0])
 	var chartData = regionsChart.series[0].data
 	chartData.forEach(region => {
-		console.log(region)
+		// console.log(region)
 		region.update({
 			color: getRegionColor[region.name]
 		}); // other get color
@@ -865,11 +913,41 @@ function showRegionLabels(){
 				'Asia/Australia/Pacific', regionCountList['Asia/Australia/Pacific'],
 				'Europe', regionCountList['Europe'],
 				'Middle East', regionCountList['Middle East'],
+				'Global', regionCountList['Global'],
 				0 // default value if no match
 			],
 		],
 		{'text-color': "black"}
 	]);
+
+	map.setFilter('Region Labels', null);
+
+
+	// map.setLayoutProperty('Region Labels', 'visibility', [
+	// 	'case',
+	// 	['==', ['get', 'textId'], 'id_of_text_to_hide'], 
+	// 	'none', 
+	// 	'visible'
+	// ]);
+
+	// map.setLayoutProperty('globalText', 'text-field', [
+	// 	'format',
+	// 	['get', 'text'], // Keep the original text
+	// 	{			
+	// 		'text-halo-width': .5,
+	// 		'text-halo-color': 'white'
+	// 	},
+	// 	'\n',
+	// 	[
+	// 		'to-string',
+	// 		regionCountList['Global'],
+	// 	],
+	// 	{
+	// 		'text-halo-width': .5,
+	// 		'text-halo-color': 'white'
+	// 	}
+	// ]);
+
 }
 
 var baseLng = 10
@@ -928,7 +1006,7 @@ function filterData(data){
 		}
 		return checkDate(calStartDate, eventStartDate, endDate) && longitude!=0 && searchCondition && regionCondition && languageCondition && virtualCondition && streamingCondition 
 	});
-	// console.log('returning filtered newData', newData)
+	console.log('returning filtered newData', newData)
 	return newData
 }
 var searchTerm=[]
@@ -1062,9 +1140,6 @@ function runLayerQuery(search = null) {
 	refreshRegionsWidget(regionArray);
 };
 
-
-
-
 function runCountryQuery(search = null) {
 	console.log('runCountryQuery()')
 	runLayerQuery(search)
@@ -1109,30 +1184,52 @@ function runCountryQuery(search = null) {
 					document.getElementById("country_regionPane").innerHTML=content2;
 				}
 
-				// highlight country border?
-				// map.setPaintProperty('admin-0-boundary', 'line-color', [
-				// 	'case',
-				// 	['!=', ['index-of', countryISO, ['get', 'iso_3166_1']], -1],
-				// 	'red',
-				// 	'white'
-				//   ]);			
-				// FIPS_10 propery hsl(5, 37%, 52%)
-				console.log(countryISO)
+				// highlighting country on hover
 
-				  map.setPaintProperty('Full Country Borders', 'line-color', [
+				// country boundaries (on land)
+				map.setPaintProperty('admin-0-boundary', 'line-color', [
 					'case',
-					['all',
-					  ['!=', ['index-of', countryISO, ['get', 'FIPS_10']], -1],
-					],
-					'hsl(5, 37%, 52%)',
-					'rgba(255, 255, 255, 0)'
-				  ]);
+					['!=', ['index-of', countryISO, ['get', 'iso_3166_1']], -1],
+					'hsl(5, 37%, 50%)',
+					'white'
+				]);
+				map.setPaintProperty('admin-0-boundary', 'line-width', [
+					'case',
+					['!=', ['index-of', countryISO, ['get', 'iso_3166_1']], -1],
+					2,
+					1
+				]);
+
+				// disputed boundaries
+				map.setPaintProperty('admin-0-boundary-disputed', 'line-color', [
+					'case',
+					['!=', ['index-of', countryISO, ['get', 'iso_3166_1']], -1],
+					'hsl(5, 37%, 50%)',
+					'white'
+				]);
+				map.setPaintProperty('admin-0-boundary-disputed', 'line-width', [
+					'case',
+					['!=', ['index-of', countryISO, ['get', 'iso_3166_1']], -1],
+					2,
+					1
+				]);
+
+				// country borders (on ocean)
+				map.setPaintProperty('countries-borders', 'line-color', [
+					'case',
+					['==', ['get', 'iso_3166_1'], countryISO],
+					'hsl(5, 37%, 50%)', // Color when hovered
+					'rgba(0,0,0,0)' // Default color
+				]);
 			});
 	
 			map.on('mouseout', 'countries-join', (data) => {
 				document.getElementById("country_regionPane").innerHTML=''
-				map.setPaintProperty('admin-0-boundary', 'line-color', 'white');			
-
+				map.setPaintProperty('countries-borders', 'line-color', 'rgba(0,0,0,0)');			
+                map.setPaintProperty('admin-0-boundary', 'line-color', 'white');
+				map.setPaintProperty('admin-0-boundary', 'line-width', 1)
+				map.setPaintProperty('admin-0-boundary-disputed', 'line-color', 'white');
+				map.setPaintProperty('admin-0-boundary-disputed', 'line-width', 1)            
 			});
 		}	
 	},100)
@@ -1157,7 +1254,10 @@ function runRegionQuery(search = null) {
 				const thisRed = (scaledCount/1.5) 
 				const thisGreen = (scaledCount) + 50
 				const thisBlue = (scaledCount/1.25 ) + 10
-				const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+				var rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+				if(region == 'Global'){
+					rgbColor = 'rgba(0,0,0,0)'
+				}
 				matchExpression.push(region, rgbColor)
 			}
 		}
@@ -1617,6 +1717,7 @@ function updateAgValue(){
 		document.getElementById("country_regionPane").innerHTML="";
 		document.getElementById("aggregationlegend").style.display="none";//hide legend
 		map.setLayoutProperty('Region Labels', 'visibility', 'visible')
+		map.setFilter('Region Labels', ['!=', ['get', 'name'], 'Global']);
 		map.setLayoutProperty('countries-join', 'visibility', 'none')
 		map.setPaintProperty("Calendar Map Regions", 'fill-color', [
 			"match",
@@ -1670,9 +1771,11 @@ function updateAgValue(){
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
 		document.getElementById("aggregationlegend").style.display="block";//show legend
 		map.setLayoutProperty('Region Labels', 'visibility', 'none')
+		map.setFilter('Region Labels', ['!=', ['get', 'name'], 'Global']);
 		map.setLayoutProperty('Region Borders Top', 'visibility', 'none')
 		map.setLayoutProperty('Region Borders Mid', 'visibility', 'none')
 		map.setLayoutProperty('Region Borders Bottom', 'visibility', 'none')
+		map.setLayoutProperty('Region Borders', 'visibility', 'none')
 		map.setLayoutProperty('countries-join', 'visibility', 'visible')
 		hideCircles()
 		disableLanguage()
@@ -1690,12 +1793,14 @@ function updateAgValue(){
 		// regionsLabelLayer.hide();
 		hideCircles()
 	    disableLanguage()
-		map.setLayoutProperty('countries-join', 'visibility', 'none')
+		map.setLayoutProperty('countries-join', 'visibility', 'none')		
 		map.setLayoutProperty('Region Labels', 'visibility', 'visible')
 		map.setLayoutProperty('Region Borders Top', 'visibility', 'none')
 		map.setLayoutProperty('Region Borders Mid', 'visibility', 'none')
 		map.setLayoutProperty('Region Borders Bottom', 'visibility', 'none')
-		showRegionLabels()
+		map.setLayoutProperty('Region Borders', 'visibility', 'none')
+
+		// showRegionLabels()
 
 	}
 	// showCountry();
