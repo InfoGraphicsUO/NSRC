@@ -170,11 +170,11 @@ var currentHoverFeature = ""
 // home extent  
 var lat = 0;
 var lng = 0; // -40 for activity map
-var zoom = 2;
-if (L.Browser.mobile) {
-	var lng = 0;
-	zoom = 0;
-}
+var zoom = 0.6971;
+// if (L.Browser.mobile) {
+// 	var lng = 0;
+// 	zoom = 0;
+// }
 
 const mapNumRange = (num, inMin, inMax, outMin, outMax) =>
 ((num - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
@@ -342,10 +342,10 @@ var map = new mapboxgl.Map({
     style: styleLink,
     // projection: "naturalEarth",
 	attributionControl: false,
-    zoom: 1, // starting zoom
+    zoom: zoom, // starting zoom (gloabls set earlier)
 	preserveDrawingBuffer: true
 });
-map.setMinZoom(1);
+map.setMinZoom(0.6);
 map.getCanvas().style.cursor = 'default'
 map.dragRotate.disable();
 
@@ -533,16 +533,6 @@ function setCircleLegend(){
 		circle.style.color  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
 	}
 } // end setCircleLegend
-
-function hideCircles(){
-	map.setPaintProperty('nsrc-info', 'circle-stroke-width', 0)
-	map.setPaintProperty('nsrc-info', 'circle-opacity', 0)
-}
-
-function showCircles(){
-	map.setPaintProperty('nsrc-info', 'circle-stroke-width', .5)
-	map.setPaintProperty('nsrc-info', 'circle-opacity', 1)
-}
 
 //change the details in the panel
 function activityDetails(featureEvent) {
@@ -1635,6 +1625,7 @@ function updateAgValue(){
 	// console.log(agType) // debugging
     $('#keyword').val(''); //replace string in search box
 	if(agType == "city" ){
+		map.setLayoutProperty('nsrcInfo', 'visibility', 'visible') // ensure points are visible
 		runLayerQuery(); // run the activity layer query 
 		document.getElementById("hoverInstruction").innerHTML = ("Hover over events for details")
 		document.getElementById("country_regionPane").style.display="none";//get rid of last hover
@@ -1678,8 +1669,6 @@ function updateAgValue(){
 		map.setLayoutProperty('Region Borders Top', 'visibility', 'visible')
 		map.setLayoutProperty('Region Borders Mid', 'visibility', 'visible')
 		map.setLayoutProperty('Region Borders Bottom', 'visibility', 'visible')
-
-		showCircles()
 		document.getElementById('showRegions').checked = true
 		showRegionsF()
 		enableLanguage()
@@ -1701,7 +1690,7 @@ function updateAgValue(){
 		map.setLayoutProperty('Region Borders Bottom', 'visibility', 'none')
 		map.setLayoutProperty('Region Borders', 'visibility', 'none')
 		map.setLayoutProperty('countries-join', 'visibility', 'visible')
-		hideCircles()
+		map.setLayoutProperty('nsrc-info', 'visibility', 'none') // hide points so they don't show on hover
 		disableLanguage()
 		clearRegionLabels()
 		// disableEventHover()
@@ -1715,7 +1704,7 @@ function updateAgValue(){
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
 		document.getElementById("aggregationlegend").style.display="block";//show legend
 		// regionsLabelLayer.hide();
-		hideCircles()
+		map.setLayoutProperty('nsrc-info', 'visibility', 'none') // hide points so they don't show on hover
 	    disableLanguage()
 		map.setLayoutProperty('countries-join', 'visibility', 'none')		
 		map.setLayoutProperty('Region Labels', 'visibility', 'visible')

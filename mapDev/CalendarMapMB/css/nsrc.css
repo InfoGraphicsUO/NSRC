@@ -372,11 +372,12 @@ a {
   flex: 1;
   position:absolute;
   top: 53vh;
-  width: 98%; /*   width: 965px; simulating drupal site */
+  /* width: 98%;  */
+  width: 850px; /*  simulating drupal site*/
   z-index: 1;
   border-radius: 8px;
 
-*/}
+}
 
 .leaflet-bar a {
   display: inline-block!important;
