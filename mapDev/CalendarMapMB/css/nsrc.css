@@ -398,6 +398,10 @@ a {
   right: 10px;
 }
 
+.mapboxgl-canvas-container.mapboxgl-interactive{
+  cursor: grab !important;
+}
+
 
 /*#search-tools{
     position: absolute;

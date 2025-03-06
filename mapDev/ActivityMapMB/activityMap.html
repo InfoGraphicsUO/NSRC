@@ -672,7 +672,6 @@ var takeScreenShot = function(fileType) {
         type: 'geojson',
         data: dataSourceLink,
       });
-
       
     map.addLayer({
         'id': 'nsrc-info',
@@ -702,7 +701,6 @@ var takeScreenShot = function(fileType) {
         // }
     })
 
-
     const popup = new mapboxgl.Popup({
       closeButton: false,
       closeOnClick: false
@@ -730,8 +728,6 @@ var takeScreenShot = function(fileType) {
         map.getCanvas().style.cursor = '';
         popup.remove();
     });
-
-
 }); // END map.load()
 
 
@@ -892,7 +888,7 @@ function moveChips(jsonData){
 
 	for(value in jsonData){
 		var activity = jsonData[value]
-    console.log(activity)
+    // console.log(activity)
 		currentLng = activity.geometry.coordinates[0]
 		currentLat = activity.geometry.coordinates[1]
 		if(currentLng != 0 && currentLat != 0){
@@ -1165,19 +1161,25 @@ var searchTerm=[]
     };
 
         
-   function showRegionsF() {
-            if (document.getElementById('showRegions').checked == true) 
-            {
-              console.log("show regions")
-              map.setLayoutProperty('Region fills', 'visibility', 'visible')
-            } else {
-              console.log("hide")
-              // to view map style layers
-              // var layers = map.getStyle().layers;
-              // console.log('layers =', layers)
-              map.setLayoutProperty('Region fills', 'visibility', 'none')
-            }
-     }
+    function showRegionsF() {
+      if (document.getElementById('showRegions').checked == true){
+        console.log("show regions")
+        map.setLayoutProperty('Activity Map Regions', 'visibility', 'visible')
+        map.getStyle().layers.forEach(function(layer) {
+          if (layer.id.includes('Region Borders')) {
+            map.setLayoutProperty(layer.id, 'visibility', 'visible');
+          }
+        });
+      } else {
+        console.log("hide regions")
+        map.setLayoutProperty('Activity Map Regions', 'visibility', 'none')
+        map.getStyle().layers.forEach(function(layer) {
+          if (layer.id.includes('Region Borders')) {
+            map.setLayoutProperty(layer.id, 'visibility', 'none');
+          }
+        });
+      }
+    }
 
 // text search box
     var input= document.getElementById("keyword");
