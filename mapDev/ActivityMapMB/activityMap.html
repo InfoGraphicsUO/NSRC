@@ -594,14 +594,8 @@ var takeScreenShot = function(fileType) {
             className : 'welcomePopup'
         }
 
-  // Initializing Mapbox map
-  // mapboxgl.accessToken = 'pk.eyJ1IjoiZGxlZ2c0OCIsImEiOiJjbHBpcjhucDkwMXp5MmxvdXZ4OTA3ajIzIn0.VrClHW1R9SYZLfcmTzvrLA';
-  // var styleLink = 'mapbox://styles/dlegg48/clpirxpev007601q1crlyb3xj'
-
 	mapboxgl.accessToken = 'pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzdmx0N3U2dWU5NW8ifQ.fVbTCmIrqILIzv5QGtVJ2Q';
   var styleLink = 'mapbox://styles/infographics/cm7jn5ugd006g01t2gywg8h46'
-
-  // var styleLink = 'mapbox://styles/mapbox/streets-v11'
 
   var map = new mapboxgl.Map({
     container: 'map', // container ID aka "div = "map"
@@ -613,7 +607,6 @@ var takeScreenShot = function(fileType) {
     preserveDrawingBuffer: true,
 });
 
-console.log('map', map)
 
   // initiate the help panel
   // const circle = new mapboxgl.Popup({closeOnClick: false})
@@ -642,12 +635,18 @@ console.log('map', map)
     document.getElementById("helpPanel").style.display = "none"
   }
 
-  var activityArray = []
-  var regionArray = []
+  var activityCountList 
+  var regionCountList
+
+  var dataSourceLink = 'https://pages.uoregon.edu/infographics/dev/NSRC/ActivityMapMB/data/nsrc_activities.geojson'     
+  $.getJSON(dataSourceLink, function(data){
+      activityDataJSON = data
+  })
+
+
   console.log('maps')
   // load the data points using its geoJSON
   map.on('load', () => {
-    console.log('map.load()')
 
     // // initiate the help panel
     // const circle = new mapboxgl.Popup({closeOnClick: false})
@@ -668,23 +667,17 @@ console.log('map', map)
     attribution.id = 'tesatgsd'
     attribution.classList.add('legend')
 
-    var dataSourceLink = 'https://pages.uoregon.edu/infographics/dev/NSRC/ActivityMapMB/data/nsrc_activities.geojson'     
-
     // two places for the data to be! look at highcharts
     map.addSource('nsrcInfo', {
         type: 'geojson',
-        // Use a URL for the value for the `data` property.
         data: dataSourceLink,
-        // cluster: true
       });
 
+      
     map.addLayer({
         'id': 'nsrc-info',
         'type': 'circle',
         'source': 'nsrcInfo',
-        // 'layout': {
-        //   'text-field': ['downcase', ['get', 'city']]
-        // },
         'paint': {
           'circle-radius': [
             'interpolate', ['linear'], ['zoom'],
@@ -703,7 +696,10 @@ console.log('map', map)
             "Presentation or Tutorial", '#7F1919',
             '#3e393b'
           ]
-        }
+        },
+        // 'layout': {
+        //   'circle-sort-key': ['get', 'event_id'] 
+        // }
     })
 
 
@@ -735,68 +731,6 @@ console.log('map', map)
         popup.remove();
     });
 
-    // load data onto highcharts graphs
-    $.getJSON(dataSourceLink, function(data){
-       console.log(data.features)
-      // store data
-      activityDataJSON = data
-
-      // counter initialization for graphs
-      var workshopCount = 0, infrastructureCount = 0, technicalCount = 0, presentationCount = 0
-      var africaCount = 0, asiaCount = 0, naCount = 0, latinCount = 0, europeCount = 0, mideastCount = 0
-      
-      // loop for data counters
-      for(var pointData in data.features){
-        // console.log(data.features[pointData])
-        var actValue = data.features[pointData].properties.activity_group
-        var regionValue = data.features[pointData].properties.region
-        // console.log(actValue)
-
-        // counters for activity graph
-        if(actValue === "Workshop"){
-          workshopCount += 1
-        } else if(actValue === "Assist with infrastructure"){
-            infrastructureCount += 1
-        } else if(actValue === "Technical conference"){
-            technicalCount += 1
-        } else if(actValue === "Presentation or Tutorial"){
-            presentationCount += 1
-        }
-        
-        // counters for region graph
-        if(regionValue === "Africa"){
-          africaCount+=1
-        } else if(regionValue === "Asia/Australia/Pacific"){
-          asiaCount+=1
-        } else if(regionValue === "North America"){
-          naCount+=1
-        } else if(regionValue === "Latin America/Caribbean islands"){
-          latinCount+=1
-        } else if(regionValue === "Europe"){
-          europeCount+=1
-        } else if(regionValue === "Middle East"){
-          mideastCount+=1
-        }
-      }
-
-      activityArray = [["Workshop", workshopCount], ["Assist with infrastructure", infrastructureCount], ["Technical conference", technicalCount], ["Presentation or Tutorial", presentationCount]]
-      activityArray.sort(function(a, b) {
-        return b[1] - a[1]
-      })
-      
-      regionArray = [["Africa", africaCount], ["Asia/Australia/Pacific", asiaCount], ["North America", naCount], ["Latin America/Caribbean islands", latinCount], ["Europe", europeCount], ["Middle East", mideastCount]]
-      regionArray.sort(function(a, b) {
-        return b[1] - a[1]
-      })
-
-      refreshActivityTypesWidget(activityArray) // populate activity type graph with loaded data
-      refreshRegionsWidget(regionArray) // populate region graph with loaded data
-      $("#activity-count-result").text(Math.floor(workshopCount+infrastructureCount+technicalCount+presentationCount)); // set count of data loaded in
-      
-      // refreshNumberOfActivitiesWidget(workshopCount+infrastructureCount+technicalCount+presentationCount)
-    })
-
-    
 
 }); // END map.load()
 
@@ -814,9 +748,31 @@ console.log('map', map)
     }
 
     function refreshRegionsWidget(regionsVar) {
+      // console.log(regionsVar)
       regionsChart.series[0].setData(regionsVar, true);
-     // console.log("here 3");
+
+      var chartData = regionsChart.series[0].data
+      chartData.forEach(region => {
+        // console.log(region)
+        region.update({
+          color: getRegionColor[region.name]
+        }); // other get color
+      })
     };
+
+    function refreshActivityTypesWidget(activityTypes) {
+      // console.log(activityTypes);
+      activityTypesChart.series[0].setData(activityTypes, true);
+      var chartData = activityTypesChart.series[0].data
+      chartData.forEach(activity => {
+        // console.log(activity)
+        activity.update({
+          color: getActivityColor[activity.name]
+        }); // other get color
+      })
+
+    };
+
       
     function resetLayerQueryR(source=null) {
       //$('#keyword').val(''); //replace string in search box
@@ -906,12 +862,6 @@ console.log('map', map)
 	      console.log(x);
 	    };
 
-    function refreshActivityTypesWidget(activityTypes) {
-      //console.log(activityTypes);
-      activityTypesChart.series[0].setData(activityTypes, true);
-     
-    };
-
     function checkDate(fromDate, currentDate, toDate){
       fromDate = new Date(fromDate).getTime()
       toDate = new Date(toDate).getTime()
@@ -927,15 +877,22 @@ console.log('map', map)
   const baseShift = 0.3
 
 function moveChips(jsonData){
-	console.log('moveChips()', jsonData)
+	console.log('moveChips()')
 	jsonData.sort((a, b) => {
 		const cityA = a.properties.city.toLowerCase();
 		const cityB = b.properties.city.toLowerCase();
-		return cityA.localeCompare(cityB);
+    const dateA = new Date(a.properties.start_date); 
+    const dateB = new Date(b.properties.end_date);
+		// return cityA.localeCompare(cityB);
+    if (cityA !== cityB) {
+        return cityA.localeCompare(cityB);
+    }
+    return dateA - dateB;
 	});
 
 	for(value in jsonData){
 		var activity = jsonData[value]
+    console.log(activity)
 		currentLng = activity.geometry.coordinates[0]
 		currentLat = activity.geometry.coordinates[1]
 		if(currentLng != 0 && currentLat != 0){
@@ -952,14 +909,14 @@ function moveChips(jsonData){
 		}		
 	}
 
-  // console.log('new data =',jsonData)
+  console.log('setting new source data',jsonData)
   // console.log(map.getFilter('nsrc-info'))
 	// reset data layer to show shifted circles
 	map.getSource('nsrcInfo').setData({type: 'FeatureCollection', features: jsonData})
+  map.setLayoutProperty('nsrc-info', 'circle-sort-key', ['get', 'event_id'])
 }
 
 function filterData(data){
-  console.log(data)
 	let newData = data.features.filter(function (feature) {    
     var searchCondition = search ? (feature.properties.city.toLowerCase().includes(searchTerm) || feature.properties.country.toLowerCase().includes(searchTerm) || feature.properties.countrycode.toLowerCase().includes(searchTerm) || feature.properties.activity.toLowerCase().includes(searchTerm)) : true
     let typeFilterCondition = typeSelectionList.length > 0 ? typeSelectionList.includes(feature.properties.activity_group) : true
@@ -971,10 +928,6 @@ function filterData(data){
         endDate = calEndDate + '-12-31'
     }
 
-    // if(search){
-    //   // console.log('searcg', searchTerm)
-    // }
-
     return checkDate(calStartDate.toString(), startDate, endDate) && typeFilterCondition && regionFilterCondition && searchCondition
 
   });
@@ -982,9 +935,58 @@ function filterData(data){
   return newData
 }
 
+// function to update activity and region counts on runLayerQuery()
+function updateEventCounts(data){
+  console.log('updateEventCounts()', data)
+  activityCountList = {
+    "Workshop": 0,
+    "Assist with infrastructure": 0,
+    "Presentation or Tutorial": 0,
+    "Technical conference": 0
+  }
+  regionCountList = {
+		"Latin America/Caribbean islands": 0,
+		"Africa": 0,
+		"North America": 0,
+		"Asia/Australia/Pacific": 0,
+		"Europe": 0,
+		"Middle East" : 0,
+  }
+
+  // sort through data and update countList arrays
+  data.forEach(function(feature)  {
+    // updateRegionCounts
+    var region = feature.properties.region
+    if (region) {
+        if (regionCountList.hasOwnProperty(region)) {
+            regionCountList[region]++;
+        } 
+    }
+
+    // update activity counts
+    var activity = feature.properties.activity_group
+    if(activity){
+      if(activityCountList.hasOwnProperty(activity)){
+        activityCountList[activity]++
+      }
+    }
+
+  });
+
+  var sortedRegions = Object.entries(regionCountList).sort((a, b) => a[1] - b[1]);
+  var sortedRegionObject = Object.fromEntries(sortedRegions);
+  regionCountList = structuredClone(sortedRegionObject)
+
+  var sortedActivities = Object.entries(activityCountList).sort((a, b) => a[1] - b[1]);
+  var sortedActivitiesObject = Object.fromEntries(sortedActivities);
+  activityCountList = structuredClone(sortedActivitiesObject)
+
+}
+
+
 var searchTerm=[]
   function runLayerQuery(search=null) {
-    console.log('runLayerQuery()', search, map.getFilter('nsrc-info'))
+    console.log('runLayerQuery()', search)
     $('#keyword').val('')
     // NOTE: concatenations below produce arrays that are structured something like this: 
     // activityFilter=[
@@ -997,9 +999,6 @@ var searchTerm=[]
     // ['in', 'activity_group', 'Workshop'],
     // ['in', 'region', 'Africa']
     // ]
-
-    // an example with multiple activities selected looks like:
-    //['in', 'activity_group', 'Workshop', 'Assist with infrastructure']
  
     // BUILD MAPBOX FILTER //
     activityFilter=["all"]
@@ -1049,18 +1048,9 @@ var searchTerm=[]
     if(search != null){
       console.log('search is found for map.setFilter')
       searchTerm.push(search.toString().toLowerCase())
-      // captures events with exact search to json property matching
-      // search: seattle, washington -> seattle events but not those with "seattle, wa" name -- Issue?
-      // search: us -> captures only usa activities
-      // textFilter =    
-      // ['any',
-      //   ['==', ['downcase', ['get', 'city']], search.toLowerCase()],
-      //   ['==', ['downcase', ['get', 'country']], search.toLowerCase()],
-      //   ['==', ['downcase', ['get', 'countrycode']], search.toLowerCase()],
-      // ]
 
       // will capture all activities in the substring of search
-      // search: seattle -> pulls all seattle activities even though geoJSON city property is "Seattle, Washington"
+      // search: seattle -> pulls all seattle activities even though geoJSON city property is "Seattle, Washington" or "Seattle, WA"
       // search: us -> pulls all usa events, but also cities with us such as Austria -- Issue?
       textFilter =    
       ['any',
@@ -1077,10 +1067,22 @@ var searchTerm=[]
 
     let filteredFeatures = filterData(activityDataJSON)
     $("#activity-count-result").text(Math.floor(filteredFeatures.length));
-    // $('#keyword').val(''); //replace string in search box
 
+    // update event counts here
+    updateEventCounts(filteredFeatures)
+
+    // visualize the filtered chips on map
     let eventsCopy = structuredClone(filteredFeatures)
     moveChips(eventsCopy)
+
+    // update region and activity counts here
+    var regionArray = Object.entries(regionCountList).sort((a, b) => b[1] - a[1]);
+    console.log(regionArray)
+    refreshRegionsWidget(regionArray)
+
+    var activityArray = Object.entries(activityCountList).sort((a, b) => b[1] - a[1]);
+    console.log(activityArray)
+    refreshActivityTypesWidget(activityArray)
 
   }; // END OF RunLayerQuery()
 

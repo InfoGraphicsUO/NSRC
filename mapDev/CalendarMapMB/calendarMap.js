@@ -170,11 +170,11 @@ var currentHoverFeature = ""
 // home extent  
 var lat = 0;
 var lng = 0; // -40 for activity map
-var zoom = 2;
-if (L.Browser.mobile) {
-	var lng = 0;
-	zoom = 0;
-}
+var zoom = 0.6971;
+// if (L.Browser.mobile) {
+// 	var lng = 0;
+// 	zoom = 0;
+// }
 
 const mapNumRange = (num, inMin, inMax, outMin, outMax) =>
 ((num - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
@@ -220,6 +220,7 @@ var regionsChart = Highcharts.chart('regionsChart', {
 			point: {
 				events: {
 					click: function(e) {
+						console.log('click on regionsChart')
 						$('#keyword').val(''); //replace string in search box
 						if (e.shiftKey || e.ctrlKey) { //Shift-Click       
 							// check if it was already selected.
@@ -273,13 +274,16 @@ var regionsChart = Highcharts.chart('regionsChart', {
 						if (regionSelectionList.length > 0) {
 							console.log('HERE')
 							var series = this.series;
+							console.log(series.data)
 							for (var i = 0; i < series.data.length; i++) {
 								var point = series.data[i];
 								if (!regionSelectionList.includes(point.name)) { // if not selected
+									// console.log('Going grey on', point.name)
 									point.update({
 										color: '#CCCCCC'
 									}); // make grey
 								} else {
+									// console.log('Color time on', point.name, point, getRegionColor[point.name])
 									point.update({
 										color: getRegionColor[point.name]
 									}); // other get color
@@ -338,10 +342,10 @@ var map = new mapboxgl.Map({
     style: styleLink,
     // projection: "naturalEarth",
 	attributionControl: false,
-    zoom: 1, // starting zoom
+    zoom: zoom, // starting zoom (gloabls set earlier)
 	preserveDrawingBuffer: true
 });
-map.setMinZoom(1);
+map.setMinZoom(0.6);
 map.getCanvas().style.cursor = 'default'
 map.dragRotate.disable();
 
@@ -359,8 +363,6 @@ $.getJSON(dataLink, function(data){
 	eventDataJSON = data
 })
 
-
-
 // map initialization, set limits if NOT on mobile
 if (!L.Browser.mobile) {
 	map.setMaxBounds([
@@ -372,6 +374,8 @@ if (!L.Browser.mobile) {
 }
 
 map.on('load', () => {
+	// hide global text layer
+	map.setFilter('Region Labels', ['!=', ['get', 'name'], 'Global']);
 
     map.addControl(new mapboxgl.AttributionControl({
         customAttribution: '<a href="https://nsrc.org/" target="_blank">NSRC</a> | <a href="https://infographics.uoregon.edu/" target="_blank">UO InfoGraphics Lab</a> '            
@@ -412,43 +416,20 @@ map.on('load', () => {
 		}
 	})
 
-	// set the intial date on load to today
+	
+	// set the intial date on load to todayf
 	start_timepicker.setDate(moment().toDate())
-
-	var streamingData = []
-	var virtualData = []
 
 	// load region data onto highcharts
 	$.getJSON(dataLink, function(data){
-		console.log(data)
+		// console.log(data)
 		// storing data in this global variable
-		// eventDataJSON = data
-
-		// counters for region graph
-		var africaCount = 0, asiaCount = 0, naCount = 0, latinCount = 0, europeCount = 0, mideastCount = 0, globalCount = 0;
-
 
 		// loop for counters and other languages list
 		for(var eventData in data.features){
 
-			var regionValue = data.features[eventData].properties.region
 			var lang1 = data.features[eventData].properties.language1
 			// counters for region graph
-			if(regionValue === "Africa"){
-				africaCount+=1
-			} else if(regionValue === "Asia/Australia/Pacific"){
-				asiaCount+=1
-			} else if(regionValue === "North America"){
-				naCount+=1
-			} else if(regionValue === "Latin America/Caribbean islands"){
-				latinCount+=1
-			} else if(regionValue === "Europe"){
-				europeCount+=1
-			} else if(regionValue === "Middle East"){
-				mideastCount+=1
-			} else if(regionValue === "Global"){
-				globalCount += 1
-			}
 
 			// if language1 is an 'Other', add to otherLanguages list 
 			if(lang1 != "English" && lang1 != "Spanish" && lang1 != "French" && lang1 != "Chinese (Traditional)"){
@@ -459,15 +440,6 @@ map.on('load', () => {
 			}
 		} // end for loop
 
-		// Create regions array and data for regions graph
-		regionArray = [["Africa", africaCount], ["Asia/Australia/Pacific", asiaCount], ["North America", naCount], ["Latin America/Caribbean islands", latinCount], ["Europe", europeCount], ["Middle East", mideastCount], ["Global", globalCount]]
-		regionArray.sort(function(a, b) {
-		  return b[1] - a[1]
-		})
-		refreshRegionsWidget(regionArray)
-
-		// load number of events (upcoming on load)
-		// $("#activity-count-result").text(Math.floor(eventDataJSON.features.length)); // set count of data loaded in
 	}) // End getJSON function
 
 
@@ -492,6 +464,26 @@ map.on('load', () => {
 		'filter': worldview_filter
 		},
 		'admin-1-boundary-bg'
+	);
+
+	map.addLayer(
+		{
+		'id': 'countries-borders',
+		'type': 'line',
+		'source': 'countries',
+		'source-layer': 'country_boundaries',
+		// 'layout': {
+		// 	'visibility': 'none'
+		// },
+		'paint': {
+            'line-color': 'rgba(0,0,0,0)', 
+			// 'line-color': 'orchid', 
+
+            'line-width': 4
+        },
+		'filter': worldview_filter
+		},
+		'countries-join'
 	);
 
 })  // End map.on load
@@ -541,16 +533,6 @@ function setCircleLegend(){
 		circle.style.color  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
 	}
 } // end setCircleLegend
-
-function hideCircles(){
-	map.setPaintProperty('nsrc-info', 'circle-stroke-width', 0)
-	map.setPaintProperty('nsrc-info', 'circle-opacity', 0)
-}
-
-function showCircles(){
-	map.setPaintProperty('nsrc-info', 'circle-stroke-width', .5)
-	map.setPaintProperty('nsrc-info', 'circle-opacity', 1)
-}
 
 //change the details in the panel
 function activityDetails(featureEvent) {
@@ -620,9 +602,24 @@ function hideInfo(){
 }
 
 function refreshRegionsWidget(regionsVar) {
+	// console.log(regionsChart)
 	regionsChart.series[0].setData(regionsVar, true);
 	// console.log("here 3");
+	console.log(regionsChart.series[0])
+	var chartData = regionsChart.series[0].data
+	chartData.forEach(region => {
+		// console.log(region)
+		region.update({
+			color: getRegionColor[region.name]
+		}); // other get color
+	})
 };
+
+// setTimeout(() => {
+// 	const regionArray = Object.entries(regionCountList).sort((a, b) => b[1] - a[1]);	
+// 	refreshRegionsWidget(regionArray);
+
+// }, 1000)
 
 function resetLayerQueryR() {
 	$('#keyword').val(''); //replace string in search box
@@ -726,14 +723,23 @@ $('#showRegions').change(function(){
 });
 
 function showRegionsF() {
-	if (document.getElementById('showRegions').checked == true) 
-	{
-	  console.log("show regions")
-	  map.setLayoutProperty('Calendar Map Regions', 'visibility', 'visible')
-	} 
-	else {
-	  console.log("hide")
-	  map.setLayoutProperty('Calendar Map Regions', 'visibility', 'none')
+	if (document.getElementById('showRegions').checked == true) {
+		console.log("show regions")
+		map.setLayoutProperty('Calendar Map Regions', 'visibility', 'visible')
+		map.getStyle().layers.forEach(function(layer) {
+			if (layer.id.includes('Region Borders')) {
+				map.setLayoutProperty(layer.id, 'visibility', 'visible');
+			}
+		});
+
+	} else {
+		console.log("hide regions")
+		map.setLayoutProperty('Calendar Map Regions', 'visibility', 'none')
+		map.getStyle().layers.forEach(function(layer) {
+			if (layer.id.includes('Region Borders')) {
+				map.setLayoutProperty(layer.id, 'visibility', 'none');
+			}
+		});
 	}
 }
 
@@ -807,7 +813,6 @@ function updateEventCounts(data) {
 	countryCountList = structuredClone(sortedCountries);
 	
 
-
 	var sortedRegions = Object.entries(regionCountList).sort((a, b) => a[1] - b[1]);
 	var sortedRegionObject = Object.fromEntries(sortedRegions);
 	regionCountList=structuredClone(sortedRegionObject)
@@ -844,11 +849,15 @@ function showRegionLabels(){
 				'Asia/Australia/Pacific', regionCountList['Asia/Australia/Pacific'],
 				'Europe', regionCountList['Europe'],
 				'Middle East', regionCountList['Middle East'],
+				'Global', regionCountList['Global'],
 				0 // default value if no match
 			],
 		],
 		{'text-color': "black"}
 	]);
+
+	map.setFilter('Region Labels', null);
+
 }
 
 var baseLng = 10
@@ -864,6 +873,7 @@ function moveChips(jsonData){
 		const cityB = b.properties.city.toLowerCase();
 		return cityA.localeCompare(cityB);
 	});
+	console.log('data sorted', jsonData)
 
 	for(value in jsonData){
 		var activity = jsonData[value]
@@ -895,9 +905,13 @@ function filterData(data){
 		var searchCondition = search ? (feature.properties.city.toLowerCase().includes(searchTerm) || feature.properties.country.toLowerCase().includes(searchTerm) || feature.properties.location_label.toLowerCase().includes(searchTerm) || feature.properties.title.toLowerCase().includes(searchTerm)) : true
 		let regionCondition = regionSelectionList.length > 0 ? regionSelectionList.includes(feature.properties.region) : true;
 		let languageCondition = languageSelectionList.length > 0 ? languageSelectionList.includes(feature.properties.language1) : true;
-		let virtualCondition = virtualButton.checked == true ? remoteProperty=='1' : true
-		let streamingCondition = streamingBox.checked==true ? streamingProperty =='1' : true
+		let virtualCondition = virtualButton.checked == true ? remoteProperty==1 : true
+		let streamingCondition = streamingButton.checked == true ? streamingProperty ==1 : true
+		let inPersonCondition = inPersonButton.checked == true ? remoteProperty != 1: true
 
+		if(virtualButton.checked==true){
+			console.log('virtual in condition!')
+		}
 		var endDate = '2100-12-31'
 		if(calEndDate != null){
 			endDate = calEndDate
@@ -905,9 +919,9 @@ function filterData(data){
 		if(englishBox.checked == false && spanishBox.checked == false && frenchBox.checked == false && chineseBox.checked == false && otherBox.checked == false){
 			return 0
 		}
-		return checkDate(calStartDate, eventStartDate, endDate) && longitude!=0 && searchCondition && regionCondition && languageCondition && virtualCondition && streamingCondition 
+		return checkDate(calStartDate, eventStartDate, endDate) && longitude!=0 && searchCondition && regionCondition && languageCondition && virtualCondition && streamingCondition && inPersonCondition
 	});
-	// console.log('returning filtered newData', newData)
+	console.log('returning filtered newData', newData)
 	return newData
 }
 var searchTerm=[]
@@ -921,9 +935,9 @@ function runLayerQuery(search = null) {
 		disableEventHover()
 	}
 	
-	if(streamingBox.checked == true){
+	if(streamingButton.checked == true){
 		disableEventTypes()
-	} else if (streamingBox.checked == false){
+	} else if (streamingButton.checked == false){
 		enableEventTypes()
 	}
 
@@ -979,18 +993,18 @@ function runLayerQuery(search = null) {
 	// handler for virtual event type
 	if (virtualButton.checked == true){
 		// console.log('virtal events')
-		virtualFilter = ["==", 'remote', '1']
+		virtualFilter = ["==", 'remote', 1]
 
 		activityFilter.push(virtualFilter)
 	}
 	// handler for In person event type
 	if(inPersonButton.checked == true){
-		inPersonFilter = ["!=", 'remote', '1']
+		inPersonFilter = ["!=", 'remote', 1]
 		activityFilter.push(inPersonFilter)
 	}
 	// handler for streaming checkbox
-	if(streamingBox.checked == true){
-		streamingFilter = ['==', 'streaming', '1']
+	if(streamingButton.checked == true){
+		streamingFilter = ['==', 'streaming', 1]
 		activityFilter.push(streamingFilter)
 	}
 	// handler for location search
@@ -1037,12 +1051,9 @@ function runLayerQuery(search = null) {
 	let eventsCopy = structuredClone(filteredFeatures)
 	moveChips(eventsCopy)
 	
-	// Convert object to array and sort by value descending
-	// const regionArray = Object.entries(regionCountList).sort((a, b) => b[1] - a[1]);	
-	// // Call the function with the formatted array
-	// refreshRegionsWidget(regionArray);
+	var regionArray = Object.entries(regionCountList).sort((a, b) => b[1] - a[1]);	
+	refreshRegionsWidget(regionArray);
 };
-
 
 function runCountryQuery(search = null) {
 	console.log('runCountryQuery()')
@@ -1086,21 +1097,53 @@ function runCountryQuery(search = null) {
 					+ eventCount + " events in "+ countryName +" matching current filter<br>"
 	
 					document.getElementById("country_regionPane").innerHTML=content2;
+									// highlighting country on hover
+					// country boundaries (on land)
+					map.setPaintProperty('admin-0-boundary', 'line-color', [
+						'case',
+						['!=', ['index-of', countryISO, ['get', 'iso_3166_1']], -1],
+						'hsl(5, 37%, 50%)',
+						'white'
+					]);
+					map.setPaintProperty('admin-0-boundary', 'line-width', [
+						'case',
+						['!=', ['index-of', countryISO, ['get', 'iso_3166_1']], -1],
+						2,
+						1
+					]);
+
+					// disputed boundaries
+					map.setPaintProperty('admin-0-boundary-disputed', 'line-color', [
+						'case',
+						['!=', ['index-of', countryISO, ['get', 'iso_3166_1']], -1],
+						'hsl(5, 37%, 50%)',
+						'white'
+					]);
+					map.setPaintProperty('admin-0-boundary-disputed', 'line-width', [
+						'case',
+						['!=', ['index-of', countryISO, ['get', 'iso_3166_1']], -1],
+						2,
+						1
+					]);
+
+					// country borders (on ocean)
+					map.setPaintProperty('countries-borders', 'line-color', [
+						'case',
+						['==', ['get', 'iso_3166_1'], countryISO],
+						'hsl(5, 37%, 50%)', // Color when hovered
+						'rgba(0,0,0,0)' // Default color
+					]);
 				}
 
-				// highlight country border?
-				map.setPaintProperty('admin-0-boundary', 'line-color', [
-					'case',
-					['!=', ['index-of', countryISO, ['get', 'iso_3166_1']], -1],
-					'red',
-					'white'
-				  ]);			
 			});
 	
 			map.on('mouseout', 'countries-join', (data) => {
 				document.getElementById("country_regionPane").innerHTML=''
-				map.setPaintProperty('admin-0-boundary', 'line-color', 'white');			
-
+				map.setPaintProperty('countries-borders', 'line-color', 'rgba(0,0,0,0)');			
+                map.setPaintProperty('admin-0-boundary', 'line-color', 'white');
+				map.setPaintProperty('admin-0-boundary', 'line-width', 1)
+				map.setPaintProperty('admin-0-boundary-disputed', 'line-color', 'white');
+				map.setPaintProperty('admin-0-boundary-disputed', 'line-width', 1)            
 			});
 		}	
 	},100)
@@ -1125,7 +1168,10 @@ function runRegionQuery(search = null) {
 				const thisRed = (scaledCount/1.5) 
 				const thisGreen = (scaledCount) + 50
 				const thisBlue = (scaledCount/1.25 ) + 10
-				const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+				var rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+				if(region == 'Global'){
+					rgbColor = 'rgba(0,0,0,0)'
+				}
 				matchExpression.push(region, rgbColor)
 			}
 		}
@@ -1207,7 +1253,7 @@ var today = new Date()
 
 var virtualButton = document.getElementById('remoteCB')
 var inPersonButton = document.getElementById('inPersonCB')
-var streamingBox = document.getElementById('streamingCB')
+var streamingButton = document.getElementById('streamingCB')
 
 var cityButton = document.getElementById('cityButton')
 
@@ -1579,12 +1625,14 @@ function updateAgValue(){
 	// console.log(agType) // debugging
     $('#keyword').val(''); //replace string in search box
 	if(agType == "city" ){
+		map.setLayoutProperty('nsrcInfo', 'visibility', 'visible') // ensure points are visible
 		runLayerQuery(); // run the activity layer query 
 		document.getElementById("hoverInstruction").innerHTML = ("Hover over events for details")
 		document.getElementById("country_regionPane").style.display="none";//get rid of last hover
 		document.getElementById("country_regionPane").innerHTML="";
 		document.getElementById("aggregationlegend").style.display="none";//hide legend
 		map.setLayoutProperty('Region Labels', 'visibility', 'visible')
+		map.setFilter('Region Labels', ['!=', ['get', 'name'], 'Global']);
 		map.setLayoutProperty('countries-join', 'visibility', 'none')
 		map.setPaintProperty("Calendar Map Regions", 'fill-color', [
 			"match",
@@ -1621,8 +1669,6 @@ function updateAgValue(){
 		map.setLayoutProperty('Region Borders Top', 'visibility', 'visible')
 		map.setLayoutProperty('Region Borders Mid', 'visibility', 'visible')
 		map.setLayoutProperty('Region Borders Bottom', 'visibility', 'visible')
-
-		showCircles()
 		document.getElementById('showRegions').checked = true
 		showRegionsF()
 		enableLanguage()
@@ -1638,11 +1684,13 @@ function updateAgValue(){
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
 		document.getElementById("aggregationlegend").style.display="block";//show legend
 		map.setLayoutProperty('Region Labels', 'visibility', 'none')
+		map.setFilter('Region Labels', ['!=', ['get', 'name'], 'Global']);
 		map.setLayoutProperty('Region Borders Top', 'visibility', 'none')
 		map.setLayoutProperty('Region Borders Mid', 'visibility', 'none')
 		map.setLayoutProperty('Region Borders Bottom', 'visibility', 'none')
+		map.setLayoutProperty('Region Borders', 'visibility', 'none')
 		map.setLayoutProperty('countries-join', 'visibility', 'visible')
-		hideCircles()
+		map.setLayoutProperty('nsrc-info', 'visibility', 'none') // hide points so they don't show on hover
 		disableLanguage()
 		clearRegionLabels()
 		// disableEventHover()
@@ -1656,14 +1704,16 @@ function updateAgValue(){
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
 		document.getElementById("aggregationlegend").style.display="block";//show legend
 		// regionsLabelLayer.hide();
-		hideCircles()
+		map.setLayoutProperty('nsrc-info', 'visibility', 'none') // hide points so they don't show on hover
 	    disableLanguage()
-		map.setLayoutProperty('countries-join', 'visibility', 'none')
+		map.setLayoutProperty('countries-join', 'visibility', 'none')		
 		map.setLayoutProperty('Region Labels', 'visibility', 'visible')
 		map.setLayoutProperty('Region Borders Top', 'visibility', 'none')
 		map.setLayoutProperty('Region Borders Mid', 'visibility', 'none')
 		map.setLayoutProperty('Region Borders Bottom', 'visibility', 'none')
-		showRegionLabels()
+		map.setLayoutProperty('Region Borders', 'visibility', 'none')
+
+		// showRegionLabels()
 
 	}
 	// showCountry();
