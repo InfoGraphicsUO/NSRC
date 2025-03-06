@@ -1,81 +1,60 @@
-    //  get title of parent HTML to set specfic label positions
-    var docTitle = document.title;
-    var mapSpecificCSS = setPage(docTitle);
+//  get title of parent HTML to set specfic label positions
+var docTitle = document.title;
+// var mapSpecificCSS = setPage(docTitle);
 
-function pointerCursor(map){
-  //removes the grabby hand cursor, since there is no pan or zoom  
-    map.on('load', function () {
+function initializeMap(map){
+
+    map.on('load', function (){
         // Set the cursor to pointer when the map is loaded
         map.getCanvas().style.cursor = 'pointer';
-      });
-
-}
 
 
 
+        // setup for hover
+        var hoveredPolygonISO = null;
 
+        //handle a hover
+        map.on('mousemove', 'ne-10m-admin-0-countries_fill', (e) => {
+            if (e.features.length > 0) {
+                // console.log(hoveredPolygonISO)
+                // console.log(e.features[0].properties["ISO_A2"]);
 
-function hoverCountry(map) {
+                if (hoveredPolygonISO != e.features[0].properties["ISO_A2"]) {
+                    hoveredPolygonISO = e.features[0].properties["ISO_A2"];
+                
+                    console.log(e.features[0].properties["ISO_A2"]);
+                    // console.log(hoveredPolygonISO);
 
-    let hoveredPolygonId = null;
-
-    // map.on('mousemove', 'ne-10m-admin-0-countries_fill', (e) => {
-    map.on('mousemove', 'Calendar Map Regions', (e) => {
-        
-
-        if (e.features.length > 0) {
-
-            if (hoveredPolygonId !== null) {
-        //         map.setFeatureState(
-        //             { source: 'ne_10m_admin_0_countries_usa-8i7n6d', id: infographics.bsjiigkj },
-        //             { hover: false }
-        //         );
+                    map.setPaintProperty('ne-10m-admin-0-countries_fill', 'fill-color', [
+                        'match',
+                        ['get', "ISO_A2"],
+                        hoveredPolygonISO, 'rgba(66,66,66,0.5)',
+                        /* other */ 'transparent'
+                    ]);  
+                    // console.log(hoveredPolygonISO)
+                } 
+            }else {
+                console.log("empty")
             }
-            hoveredPolygonId = e.features[0].id;
-            console.log(e.features[0]);
-            console.log(hoveredPolygonId);
-        //     map.setFeatureState(
-        //         { source: 'ne_10m_admin_0_countries_usa-8i7n6d', id: infographics.bsjiigkj },
-        //         { hover: true }
-        //     );
+        });
 
+        // handle mousing away from the country layer
+        map.on('mouseout', 'ne-10m-admin-0-countries_fill', (e) => {
+           // RESET COLORS!!
+            map.setPaintProperty('ne-10m-admin-0-countries_fill', 'fill-color','transparent');  
+        });
 
-        map.setPaintProperty('Calendar Map Regions', 'fill-color', [
-            'match',
-            ['get', "id"],
-            hoveredPolygonId, 'red',
-            /* other */ 'green'
-            ]); 
+        // handle a click
+        map.on('click','ne-10m-admin-0-countries_fill', (e) => {
+            console.log('https://nsrc.org/db/lookup/country.php?ISO=' + e.features[0].properties["ISO_A2"]);  // example URL to use in the map.on('click...) function
 
-            console.log(hoveredPolygonId)
-        }
+            // USE JS to tigger opening a new tab with the target URL above
+            // See carto example.
+    
+        });
     });
-}
 
-    // map.on('load', () => {
-    //     map.addSource('ne_10m_admin_0_countries_usa-8i7n6d', {
-    //         'type': 'vector',
-    //         'url': 'https://console.mapbox.com/studio/tilesets/infographics.bsjiigkj'
-    //     })
 
-    //     map.addLayer({
-    //         'id': 'country-fills',
-    //         'type': 'fill',
-    //         'source': 'ne_10m_admin_0_countries_usa-8i7n6d',
-    //         'paint': {
-    //                 'fill-color': '#808080',
-    //                 'fill-opacity': [
-    //                     'case',
-    //                     ['boolean', ['feature-state', 'hover'], false],
-    //                     1,
-    //                     0.5
-    //                 ]
-    //             }
-    //     })
-    
 
-    
-//     })
+};
 
-   
-// }
