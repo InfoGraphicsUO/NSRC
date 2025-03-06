@@ -193,10 +193,7 @@ var eventType = "all"; // all events (no clause) by default
 var sqlActivities1 = $('#sql_template1').html();
 var sqlActivities2 = $('#sql_template2').html();
 var sqlActivities = sqlActivities1 + sqlActivities2;
-//** BOUNDS **// 
-// bounds example: https://bl.ocks.org/ivanmalagon/4c6607df493cca652624e094568593ec  from https://gis.stackexchange.com/questions/274352/fitting-bounds-with-carto-js
-var apiKey = '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9'// MASTER //'qRRh6WDQk5Rz6gFvHNuckA'; // key for layers "nsrc_activities_calendar_events_1" and "workshops1600"
-var apiKey2 = '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9';// MASTER //'Uz1nqPBWCQVSAD_NrX23Lw'; // key for layers NSRC Activities (base layers)
+
 var username = 'infographics';
 var previousPoint = null;
 var currentHoverFeature = ""
@@ -371,7 +368,7 @@ var map = new mapboxgl.Map({
     container: 'map',
     style: styleLink,
 	attributionControl: false,
-    zoom: zoom, // starting zoom (gloabls set earlier)
+    zoom: zoom, // starting zoom (globals set earlier)
 	preserveDrawingBuffer: true
 });
 map.setMinZoom(0.6);
@@ -1412,85 +1409,13 @@ function setKeyword() {
 		runRegionQuery(keyword); // run the region query
 	}
 };
-//  Second client that doesn't refresh, just for base layers
-// Add all the layers to the client in the desired order
-// client2.addLayers([stateBorderLayer, regionsLayer, oceanLayer, stateLayer, countryBoundLayer, countryBorderLayer, regionsLabelLayer]);//
-
-
 
 //    showCities(); // check if cities should be visible or not
 // showRegionsF(); // check if regions should be visible or not
 // showCountry(); // check if activities by county should be visible or not
 
-// Group all the layers on the client as tiles and add them to the map object. 
-//    var baseLayers = client2.getLeafletLayer(); // get it as a leaflet layer
-//       note:  noWrap requires Carto.js 4.0.9 (?)
-// var baseLayers = client2.getLeafletLayer({
-// 	noWrap: true, // no effect(?)
-// 	bounds: [
-// 		[-90, -160],
-// 		[90, 160]
-// 	]
-// }); // get it as a leaflet layer without wrap 
-// baseLayers.addTo(map); // add it to the map
-//console.log(actLayer); //look at the content.  
-// add the activity layer to the client and add to map
-// client.addLayers([activityLayer,countryFillLayer,regionFillLayer]);
-// //client.addLayer(activityLayer);
-// client.getLeafletLayer({
-// 	noWrap: true, // no effect(?)
-// 	bounds: [
-// 		[-90, -160],
-// 		[90, 160]
-// 	]
-// }).addTo(map);
-// for highlights. is empty at first.
-//    client3.addLayer(highlightLayer); 
-//    client3.getLeafletLayer().addTo(map);  
-
-// Add dataviews for highcharts queries to client
-// client.addDataview(activityTypesDataview); // for highcharts
-// client.addDataview(numberOfActivities); // for count label
-// //client.addDataview(activityBycountry);
-// client.addDataview(regionsDataview);  // for highcharts
-// client.addDataview(numberOfCountryActivities ); // for count label
-// client.addDataview(numberOfRegionActivities ); // for count label
-
-// var input = document.getElementById("keyword");
-// input.addEventListener("keyup", function(event) {
-// 	if (event.keyCode === 13) {
-// 		event.preventDefault();
-// 		document.getElementById("searchButton").onclick();
-// 	}
-// });
-// From BOX(-179.5 -89.9,179.3 82.3) to bounds object
 
 
-function parseExtent(extent) {
-	const floatRegex = /-?[0-9]\d*(\.\d+)?/g;
-	const matches = extent.match(floatRegex);
-	var w, s, e, n;
-	w = (Number.parseFloat(matches[0]) > 160) ? 160 : Number.parseFloat(matches[0])
-	w = (w < -140) ? -140 : w
-	e = (Number.parseFloat(matches[2]) > 160) ? 160 : Number.parseFloat(matches[2])
-	e = (e < -140) ? -140 : e
-	s = (Number.parseFloat(matches[1]) > 90) ? 90 : Number.parseFloat(matches[1])
-	s = (s < -60) ? -60 : s
-	n = (Number.parseFloat(matches[3]) > 90) ? 90 : Number.parseFloat(matches[3])
-	n = (n < -90) ? -90 : n
-	// return {
-	//   west: Number.parseFloat(matches[0]),
-	//   south: Number.parseFloat(matches[1]),
-	//   east: Number.parseFloat(matches[2]),
-	//   north: Number.parseFloat(matches[3])
-	// };
-	return {
-		west: w,
-		south: s,
-		east: e,
-		north: n
-	};
-}
 // report zoom changes for debugging
 map.on("zoomend", function(){
 	zoomLev = map.getZoom();
@@ -1633,7 +1558,7 @@ function updateAgValue(){
 	// console.log(agType) // debugging
     $('#keyword').val(''); //replace string in search box
 	if(agType == "city" ){
-		map.setLayoutProperty('nsrcInfo', 'visibility', 'visible') // ensure points are visible
+		map.setLayoutProperty('nsrc-info', 'visibility', 'visible') // ensure points are visible
 		runLayerQuery(); // run the activity layer query 
 		document.getElementById("hoverInstruction").innerHTML = ("Hover over events for details")
 		document.getElementById("country_regionPane").style.display="none";//get rid of last hover
@@ -1649,7 +1574,6 @@ function updateAgValue(){
 				map.setLayoutProperty(layer.id, 'visibility', 'visible');
 			}
 		});
-		showCircles()
 		document.getElementById('showRegions').checked = true
 		showRegionsF()
 		enableLanguage()
