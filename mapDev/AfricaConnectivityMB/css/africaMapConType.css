@@ -31,6 +31,10 @@
     
 }
 
+.mapboxgl-popup-content{
+  width: 265px;
+}
+
 
 
 .expandButton {

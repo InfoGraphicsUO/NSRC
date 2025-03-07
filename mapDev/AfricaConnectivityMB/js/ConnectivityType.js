@@ -26,21 +26,6 @@ var map = new mapboxgl.Map({
 	preserveDrawingBuffer: true
 });
 
-//   const map = L.map('map', {
-//       zoomControl: false,
-//       maxZoom: 6,
-//       minZoom: 3,
-//       maxBounds: ([
-//           [47.0, 85.0], // NE corner
-//           [-45, -55] // SW corner
-//       ])
-//       }).setView([2, 10.5], 3.5);
-//   map.scrollWheelZoom.disable();
-
-  // L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
-  //   maxZoom: 18
-  // }).addTo(map);
-
  //note, need to hide credentials
  var apiKey= '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9';//master //'Uz1nqPBWCQVSAD_NrX23Lw';
  var username= 'infographics';
@@ -65,7 +50,6 @@ var client4 = new carto.Client({
 });
 
 var sqlOcean = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator FROM ne_50m_ocean`
-
 
 
 // background ocean layer 
@@ -200,10 +184,6 @@ var connectivityLayer = new carto.layer.Layer(connectivityData, connectivityStyl
 // Hover/click functions
 var currentClickFeature = "";
 var currentClickCountryCode = ""
-const popup = L.popup({
-    closeButon: false
-});
-
 
 labelLayer.on('featureClicked', function(featureEvent) {
     populateinfoPanel(featureEvent);
@@ -218,84 +198,94 @@ connectivityLayer.on('featureClicked', function(featureEvent) {
 
 var currentHoverFeature = "";
 
+const popup = new mapboxgl.Popup({
+    closeButton: false,
+    closeOnClick: false
+});
 
-connectivityLayer.on('featureOver', function(featureEvent) {
-    console.log('connect layer')
+var currentLngLat
+
+map.on('mousemove', (e) => {
+    const lngLat = e.lngLat.wrap();
+    currentLngLat = lngLat
+});
+
+map.on('load', () => {
+    console.log(map.getStyle().layers, selectorData)
+    // selectTest = selectorData
+})
+
+// for the hover popup on countries
+map.on('mousemove', 'Country Fills', (data) => {
     document.getElementById('map').style.cursor = 'pointer !important'
 
-    popup.setLatLng(featureEvent.latLng);
-//        console.log(featureEvent.data)
-
-    var fido_str = (featureEvent.data.fido == null ? "N/A" : featureEvent.data.fido);
+    // console.log(data)
+    // console.log(currentLngLat)
+    var iso_a2 = data.features[0].properties.ISO_A2
+    // console.log(iso_a2)
+    var selection = selectorData[iso_a2]
+    var countryStr = selection.country
+    var fidoStr = selection.fido
     var fido_hover_style = (fido.checked ?  'style="background-color:'+FIDO_color +'"' :"");
-//        console.log(fido_hover_style)
-
-    var uucp_str = (featureEvent.data.uucp == null ? "N/A" : featureEvent.data.uucp);
+    var uucpStr = selection.uucp
     var uucp_hover_style = (uucp.checked ? 'style="background-color:'+UUCP_color +'"':"");
-//        console.log(uucp_hover_style)
-
-    var tcp_ip_str = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
+    var tcpStr = selection.tcp_ip
     var tcp_hover_style = (tcp.checked ? 'style="background-color:'+TCP_color +'"':"");
-//        console.log(tcp_hover_style)
-
-    var dns_sec_str = (featureEvent.data.dnssec);
-    var country_ISO = featureEvent.data.iso_a2.toUpperCase();
-
-    // update correct dns_sec_str
-    if(dns_sec_str === "TRUE"){
-        dns_sec_str = "Enabled"
-    }
-    else if(dns_sec_str === "FALSE"){
-        dns_sec_str = "Not enabled"
+    var dnssecStr = selection.dnssec
+    if(dnssecStr === "TRUE"){
+        dnssecStr = "Enabled"
+    } else if(dnssecStr === "FALSE"){
+        dnssecStr = "Not enabled"
     }
 
+    // set popup data here
+    var popupContent = "<h4>"+countryStr+" <img width='20' src='https://nsrc.org/nsrc_images/flags/"+iso_a2+".gif'></h4>"
+    popupContent +=
+    `
+    <table class="hiddenOnMobile">
+      <thead>
+        <tr>
+          <th colspan="2" style="text-align: center;"><span id="infoPanel"></span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><label>FIDO:<span class="colon" style="display: none">:</span> </label></td>
+            <td style="text-align: center; "><span id="fidoDate"`+fido_hover_style+`>`+fidoStr+`</span></td>
+        </tr>
+        <tr>
+          <td><label>UUCP:<span class="colon" style="display: none">:</span></label></td>
+         <td><span id="uucpDate"`+uucp_hover_style+`>`+uucpStr+`</span></td>
+        </tr>
+        <tr>
+          <td><label>TCP/IP:<span class="colon" style="display: none">:</span> </label></td>
+         <td><span id="tcpDate"`+tcp_hover_style+`>`+tcpStr+`</span></td>
+        </tr>  
+        <tr>
+          <td><label>DNSSEC:</label></td>
+         <td>`+dnssecStr+`</td>
+        </tr>
+      </tbody>
+    </table>
+    `
+    popupContent += "<br><span class='hiddenOnMobile'>Click to display first TCP/IP connectivity email<br> and set connectivity timeline in panel</span>";
 
+    // set popup location here
+    popup.setLngLat(currentLngLat).setHTML(popupContent).addTo(map);
 
-    if(currentHoverFeature != featureEvent.data.country){
-        currentHoverFeature = featureEvent.data.country;
-        currentcountry_ISO = featureEvent.data.iso_a2.toUpperCase(); 
-        // console.log(featureEvent.data.country);
-        var popupContent = "<h4>"+currentHoverFeature+" <img width='20' src='https://nsrc.org/nsrc_images/flags/"+currentcountry_ISO+".gif'></h4>"
-        popupContent +=`
-                    <table class="hiddenOnMobile">
-                      <thead>
-                        <tr>
-                          <th colspan="2" style="text-align: center;"><span id="infoPanel"></span></th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td><label>FIDO:<span class="colon" style="display: none">:</span> </label></td>
-                            <td style="text-align: center; "><span id="fidoDate"`+fido_hover_style+`>`+fido_str+`</span></td>
-                        </tr>
-                        <tr>
-                          <td><label>UUCP:<span class="colon" style="display: none">:</span></label></td>
-                         <td><span id="uucpDate"`+uucp_hover_style+`>`+uucp_str+`</span></td>
-                        </tr>
-                        <tr>
-                          <td><label>TCP/IP:<span class="colon" style="display: none">:</span> </label></td>
-                         <td><span id="tcpDate"`+tcp_hover_style+`>`+tcp_ip_str+`</span></td>
-                        </tr>  
-                        <tr>
-                          <td><label>DNSSEC:</label></td>
-                         <td>`+dns_sec_str+`</td>
-                        </tr>
-                      </tbody>
-                      </table>`
+})
 
-        popupContent += "<br><span class='hiddenOnMobile'>Click to display first TCP/IP connectivity email<br> and set connectivity timeline in panel</span>";
+map.on('mouseleave', 'Country Fills', (data) => {
+    popup.remove()
+})
 
-        popup.setContent(popupContent);
-        popup.setLatLng(featureEvent.latLng);
-        if (!popup.isOpen()){ 
-            popup.openOn(map);
-        } 
-    }
-});
+// for filling info panel
+map.on('click', 'Country Fills', (data) => {
+    console.log('clicked', data.features[0])
+    var iso_a2 = data.features[0].properties.ISO_A2
+    populateinfoPanel(iso_a2)
+})
 
-connectivityLayer.on('featureOut', function(featureEvent) {
-    map.closePopup(popup);
-});
 
 // add the new zoom control to the map
 // var zoomHome = new L.Control.zoomHome();
@@ -539,15 +529,28 @@ function clearSelection(){
 }
 
 // Trigger function by clicking on a country
-function populateinfoPanel(featureEvent){
-    console.log('populateinfoPanel(), featureEvent =', featureEvent)
+function populateinfoPanel(isoData){
+    console.log('populateinfoPanel()')
     // only set if entering a new country 
-    if (currentClickFeature != featureEvent.data.country){
+    // if (currentClickFeature != isoData.country){
         // // display correct "clear selection button"
         // document.getElementById('clearButton').classList.add("show")
         // document.getElementById('clearButton2').classList.add("show") // for mobile
         // document.getElementById('clearButton').classList.add("none")
         // document.getElementById('clearButton2').classList.add("none") // for mobile
+        var selection = selectorData[isoData]
+
+        // selection properties (selection.country == "Algeria")
+        // "DZ": {
+        //     "country": "Algeria",
+        //     "dns_name": ".dz",
+        //     "dnssec": "TRUE",
+        //     "iso_a2": "DZ",
+        //     "fido": "N/A",
+        //     "uucp": "1992-10-29",
+        //     "tcp_ip": "1994-10-24"
+        // }
+     
 
         // console.log($(window).width())
         
@@ -559,36 +562,35 @@ function populateinfoPanel(featureEvent){
             document.getElementById("clearButton").style.display = "none"
         }
         
-        // set click color to country on the map
-        var styleString = `
-            #layer::outline[iso_a2 != '`+featureEvent.data.iso_a2+`' ]{   
-                line-color: #888; line-width: 1.5;
-            }
-            #layer::outlineSelected[iso_a2 = '`+featureEvent.data.iso_a2+`' ]  {   
-                line-color: #111; line-width: 3;
-            }`;
-        borderStyle.setContent(styleString);
+        // set click color to country on the map 
+        // var styleString = `
+        //     #layer::outline[iso_a2 != '`+featureEvent.data.iso_a2+`' ]{   
+        //         line-color: #888; line-width: 1.5;
+        //     }
+        //     #layer::outlineSelected[iso_a2 = '`+featureEvent.data.iso_a2+`' ]  {   
+        //         line-color: #111; line-width: 3;
+        //     }`;
+        // borderStyle.setContent(styleString);
            
            
         // map.closePopup(popup); 
-        currentClickFeature = featureEvent.data.country; // get map data
-        currentClickCountryCode = featureEvent.data.iso_a2; // get map data
-        console.log(featureEvent.data); // debug
+        currentClickFeature = selection.country; // get map data
+        currentClickCountryCode = selection.iso_a2; // get map data
 
         
         // Set connectivity date values from map data
-        var fido = (featureEvent.data.fido == null ? "N/A" : featureEvent.data.fido);
-        var uucp = (featureEvent.data.uucp == null ? "N/A" : featureEvent.data.uucp);
-        var tcp_ip = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
+        var fido = (selection.fido == null ? "N/A" : selection.fido);
+        var uucp = (selection.uucp == null ? "N/A" : selection.uucp);
+        var tcp_ip = (selection.tcp_ip == null ? "N/A" : selection.tcp_ip);
         // testing for first email date from email JSON data
         var first = "TBD"
-        var tcp_ip = (featureEvent.data.tcp_ip == null ? "N/A" : featureEvent.data.tcp_ip);
+        var tcp_ip = (selection.tcp_ip == null ? "N/A" : selection.tcp_ip);
 
         // console.log(fido, uucp, tcp_ip)
         // Check there is data for this coutnry, if so, check for an email string
         //"first" is currently a long string that needs to be formatted:
-        if (firstEmailData[featureEvent.data.iso_a2] != undefined){
-            first = firstEmailData[featureEvent.data.iso_a2].Date;
+        if (firstEmailData[selection.iso_a2] != undefined){
+            first = firstEmailData[selection.iso_a2].Date;
 //            console.log(first);
             var firstDateObj = new Date(first);
 //            console.log(firstDateObj);
@@ -596,14 +598,14 @@ function populateinfoPanel(featureEvent){
         }
 
 
-        var dns_sec = (featureEvent.data.dnssec);
-        var country_ISO = featureEvent.data.iso_a2.toUpperCase();
+        var dns_sec = (selection.dnssec);
+        var country_ISO = selection.iso_a2.toUpperCase();
           
         $('.colon').css('display', "inline");
         $('#emailTableRow').css('display', "table-row");
         
         // set Country heading   
-        document.getElementById("infoPanel").innerHTML = "Connectivity timeline<br><a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+featureEvent.data.country + " ("+country_ISO+")</b> <img src='img/NewWindowIcon.png' class='expandButton'></a>"
+        document.getElementById("infoPanel").innerHTML = "Connectivity timeline<br><a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + country_ISO + ".gif'> <b>"+selection.country + " ("+country_ISO+")</b> <img src='img/NewWindowIcon.png' class='expandButton'></a>"
         
         // set Country details  
         if (document.getElementById("fido").checked) {
@@ -682,13 +684,14 @@ function populateinfoPanel(featureEvent){
         document.getElementById("countryCode").innerHTML = country_ISO
         document.getElementById("countryCode").style.display = "none"
 
-    }
+    // }
     // Once the infoPanel is populated, sort the rows
     sortTableByDate()
 }
 
 // Function to toggle email icon display
 function buttonToggle(country_ISO){
+        console.log('buttonToggle()')
         var firstIcon = document.getElementById("firstEmailButton");
         var tcpIcon = document.getElementById("tcpEmailButton");
         const fidoCheckbox = document.getElementById('fido');
@@ -696,7 +699,7 @@ function buttonToggle(country_ISO){
         const tcpCheckbox = document.getElementById('tcp');
         var emailPanel = document.getElementById("firstEmailText")
         // console.log("(first toggle) emailPanel =", emailPanel.innerHTML)
-        console.log("(first toggle) country iso = "+country_ISO)
+        console.log("(first toggle) "+country_ISO)
         // console.log("Button toggle PRE CONDITIONAL")
 
         // length of email panel is checked for chars so the email icon displays if there is an actual email, and does not display for the panal info of "no email" or "Click country for..."
@@ -704,10 +707,9 @@ function buttonToggle(country_ISO){
             // firstIcon.style.display = "inline";
             // tcpIcon.style.display = "inline";
             // console.log(emailPanel.innerHTML.trim());
-            console.log("BUTTON TIME (first toggle)")
+            // console.log("BUTTON TIME (first toggle)")
             // country has ONLY first email data
             if((emailPanel.innerHTML === "" || emailPanel.innerHTML === "Email body") && emailBodyData[country_ISO].text.length > 10){
-                console.log("hit")
                 tcpIcon.style.display = "none";
                 firstIcon.style.display = "inline"
             }
