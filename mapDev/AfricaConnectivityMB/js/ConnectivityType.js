@@ -14,17 +14,28 @@ const text_color = '#333'
 //const underseaConnectivity_color = '#98328c';
 //const newCable_color = '#e4b45e'
 
-        
-  const map = L.map('map', {
-      zoomControl: false,
-      maxZoom: 6,
-      minZoom: 3,
-      maxBounds: ([
-          [47.0, 85.0], // NE corner
-          [-45, -55] // SW corner
-      ])
-      }).setView([2, 10.5], 3.5);
-  map.scrollWheelZoom.disable();
+mapboxgl.accessToken = "pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzdmx0N3U2dWU5NW8ifQ.fVbTCmIrqILIzv5QGtVJ2Q"
+var styleLink = 'mapbox://styles/infographics/cm7xzaysh001a01sjh46m1xfs'
+
+var map = new mapboxgl.Map({
+    container: 'map',
+    style: styleLink,
+    center: [18.341, -0.812], 
+	attributionControl: false,
+    zoom: 2.5, // starting zoom (globals set earlier)
+	preserveDrawingBuffer: true
+});
+
+//   const map = L.map('map', {
+//       zoomControl: false,
+//       maxZoom: 6,
+//       minZoom: 3,
+//       maxBounds: ([
+//           [47.0, 85.0], // NE corner
+//           [-45, -55] // SW corner
+//       ])
+//       }).setView([2, 10.5], 3.5);
+//   map.scrollWheelZoom.disable();
 
   // L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png', {
   //   maxZoom: 18
@@ -287,102 +298,102 @@ connectivityLayer.on('featureOut', function(featureEvent) {
 });
 
 // add the new zoom control to the map
-var zoomHome = new L.Control.zoomHome();
-zoomHome.addTo(map);
+// var zoomHome = new L.Control.zoomHome();
+// zoomHome.addTo(map);
 
 // custom zoom bar control that includes a Zoom Home function
-L.Control.zoomHome = L.Control.extend({
-  options: {
-      position: 'topright',
-      zoomInText: '<i class="fa fa-plus" style="line-height:1.65;"></i>',
-      zoomInTitle: 'Zoom in',
-      zoomOutText: '<i class="fa fa-minus" style="line-height:1.65;"></i>',
-      zoomOutTitle: 'Zoom out',
-      zoomHomeText: '<i class="fa fa-home" style="line-height:1.65;"></i>',
-      zoomHomeTitle: 'Zoom home'
+// L.Control.zoomHome = L.Control.extend({
+//   options: {
+//       position: 'topright',
+//       zoomInText: '<i class="fa fa-plus" style="line-height:1.65;"></i>',
+//       zoomInTitle: 'Zoom in',
+//       zoomOutText: '<i class="fa fa-minus" style="line-height:1.65;"></i>',
+//       zoomOutTitle: 'Zoom out',
+//       zoomHomeText: '<i class="fa fa-home" style="line-height:1.65;"></i>',
+//       zoomHomeTitle: 'Zoom home'
       
-  },
+//   },
 
-  onAdd: function (map) {
-      var controlName = 'gin-control-zoom',
-          container = L.DomUtil.create('div', controlName + ' leaflet-bar'),
-          options = this.options;
+//   onAdd: function (map) {
+//       var controlName = 'gin-control-zoom',
+//           container = L.DomUtil.create('div', controlName + ' leaflet-bar'),
+//           options = this.options;
 
-      this._zoomInButton = this._createButton(options.zoomInText, options.zoomInTitle,
-      controlName + '-in', container, this._zoomIn);
-      this._zoomHomeButton = this._createButton(options.zoomHomeText, options.zoomHomeTitle,
-      controlName + '-home', container, this._zoomHome);
-      this._zoomOutButton = this._createButton(options.zoomOutText, options.zoomOutTitle,
-      controlName + '-out', container, this._zoomOut);
+//       this._zoomInButton = this._createButton(options.zoomInText, options.zoomInTitle,
+//       controlName + '-in', container, this._zoomIn);
+//       this._zoomHomeButton = this._createButton(options.zoomHomeText, options.zoomHomeTitle,
+//       controlName + '-home', container, this._zoomHome);
+//       this._zoomOutButton = this._createButton(options.zoomOutText, options.zoomOutTitle,
+//       controlName + '-out', container, this._zoomOut);
 
-      this._updateDisabled();
-      map.on('zoomend zoomlevelschange', this._updateDisabled, this);
+//       this._updateDisabled();
+//       map.on('zoomend zoomlevelschange', this._updateDisabled, this);
 
-      return container;
-  },
+//       return container;
+//   },
 
-  onRemove: function (map) {
-      map.off('zoomend zoomlevelschange', this._updateDisabled, this);
-  },
+//   onRemove: function (map) {
+//       map.off('zoomend zoomlevelschange', this._updateDisabled, this);
+//   },
 
-  _zoomIn: function (e) {
-      this._map.zoomIn(e.shiftKey ? 3 : 1);
-  },
+//   _zoomIn: function (e) {
+//       this._map.zoomIn(e.shiftKey ? 3 : 1);
+//   },
 
-  _zoomOut: function (e) {
-      this._map.zoomOut(e.shiftKey ? 3 : 1);
-  },
+//   _zoomOut: function (e) {
+//       this._map.zoomOut(e.shiftKey ? 3 : 1);
+//   },
 
-  _zoomHome: function (e) {
-      map.setView([lat, lng], zoom);
-  },
+//   _zoomHome: function (e) {
+//       map.setView([lat, lng], zoom);
+//   },
 
-  _createButton: function (html, title, className, container, fn) {
-      var link = L.DomUtil.create('a', 'className', container);
-      link.innerHTML = html;
-      link.href = '#';
-      link.title = title;
+//   _createButton: function (html, title, className, container, fn) {
+//       var link = L.DomUtil.create('a', 'className', container);
+//       link.innerHTML = html;
+//       link.href = '#';
+//       link.title = title;
 
-      L.DomEvent.on(link, 'mousedown dblclick', L.DomEvent.stopPropagation)
-          .on(link, 'click', L.DomEvent.stop)
-          .on(link, 'click', fn, this)
-          .on(link, 'click', this._refocusOnMap, this);
+//       L.DomEvent.on(link, 'mousedown dblclick', L.DomEvent.stopPropagation)
+//           .on(link, 'click', L.DomEvent.stop)
+//           .on(link, 'click', fn, this)
+//           .on(link, 'click', this._refocusOnMap, this);
 
-      return link;
-  },
+//       return link;
+//   },
 
-  _updateDisabled: function () {
-      var map = this._map,
-          className = 'leaflet-disabled';
+//   _updateDisabled: function () {
+//       var map = this._map,
+//           className = 'leaflet-disabled';
 
-      L.DomUtil.removeClass(this._zoomInButton, className);
-      L.DomUtil.removeClass(this._zoomOutButton, className);
+//       L.DomUtil.removeClass(this._zoomInButton, className);
+//       L.DomUtil.removeClass(this._zoomOutButton, className);
 
-      if (map._zoom === map.getMinZoom()) {
-          L.DomUtil.addClass(this._zoomOutButton, className);
-      }
-      if (map._zoom === map.getMaxZoom()) {
-          L.DomUtil.addClass(this._zoomInButton, className);
-      }
-  }
-});
+//       if (map._zoom === map.getMinZoom()) {
+//           L.DomUtil.addClass(this._zoomOutButton, className);
+//       }
+//       if (map._zoom === map.getMaxZoom()) {
+//           L.DomUtil.addClass(this._zoomInButton, className);
+//       }
+//   }
+// });
 
 // Set help window to open on load
 document.getElementById('helpWindow-HowTo').style.display = "block"
 
 
 // Add layers to map
-client.addLayers([regionsLayer, oceanLayer]);
-client.getLeafletLayer().addTo(map);
+// client.addLayers([regionsLayer, oceanLayer]);
+// client.getLeafletLayer().addTo(map);
 
-client2.addLayer(connectivityLayer);
-client2.getLeafletLayer().addTo(map);
+// client2.addLayer(connectivityLayer);
+// client2.getLeafletLayer().addTo(map);
 
-client3.addLayer(borderLayer);
-client3.getLeafletLayer().addTo(map);
+// client3.addLayer(borderLayer);
+// client3.getLeafletLayer().addTo(map);
 
-client4.addLayer(labelLayer);
-client4.getLeafletLayer().addTo(map);
+// client4.addLayer(labelLayer);
+// client4.getLeafletLayer().addTo(map);
 
 
 // ** INSERT LEGEND CHART SVG ** //
