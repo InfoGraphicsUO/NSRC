@@ -35,6 +35,10 @@
   width: 265px;
 }
 
+.mapboxgl-canvas-container.mapboxgl-interactive{
+  cursor: default;
+}
+
 
 
 .expandButton {

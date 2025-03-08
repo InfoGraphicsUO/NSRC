@@ -52,28 +52,6 @@ var client4 = new carto.Client({
 var sqlOcean = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator FROM ne_50m_ocean`
 
 
-// background ocean layer 
-var oceansData = new carto.source.SQL(sqlOcean);
-var oceanStyle = new  carto.style.CartoCSS(`
-   #layer {
-        polygon-fill: `+ ocean_color +`;
-        polygon-opacity:1;
-    }
-`);
-
-var oceanLayer = new carto.layer.Layer(oceansData, oceanStyle,{
-  featureClickColumns: ['the_geom_webmercator']
-}); // functioning click function requires returning something on the click
-
-
-oceanLayer.on('featureClicked', function() {
-    clearSelection();
-});
-oceanLayer.on('hover', function(){
-    document.getElementById('map').style.cursor = 'auto !important'
-})
-// end ocean layer
-
 //background regions
 
 var sqlRegions = `SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030 ) as the_geom_webmercator, region, url FROM regions_dissolved`
@@ -217,8 +195,8 @@ map.on('load', () => {
 
 // for the hover popup on countries
 map.on('mousemove', 'Country Fills', (data) => {
-    document.getElementById('map').style.cursor = 'pointer !important'
-
+    // document.getElementById('map').style.cursor = 'pointer !important'
+    $(".mapboxgl-canvas-container.mapboxgl-interactive").css('cursor', 'pointer')
     // console.log(data)
     // console.log(currentLngLat)
     var iso_a2 = data.features[0].properties.ISO_A2
@@ -277,6 +255,7 @@ map.on('mousemove', 'Country Fills', (data) => {
 
 map.on('mouseleave', 'Country Fills', (data) => {
     popup.remove()
+    $(".mapboxgl-canvas-container.mapboxgl-interactive").css('cursor', 'default')
 })
 
 // for filling info panel
@@ -285,6 +264,24 @@ map.on('click', 'Country Fills', (data) => {
     var iso_a2 = data.features[0].properties.ISO_A2
     populateinfoPanel(iso_a2)
 })
+
+map.on('click', 'water', (data) => {
+    // console.log('clicked water')
+    clearSelection()
+})
+
+map.on('click', 'Worldwide Region Fill', (data) => {
+    // console.log('clicked water')
+    clearSelection()
+})
+
+
+// map.on('mouseenter', 'water' ,(){
+//     document.getElementById('map').style.cursor = 'auto !important'
+// })
+
+
+
 
 
 // add the new zoom control to the map
@@ -475,6 +472,7 @@ function clearEmailPanel(){
 }
     
 function clearSelection(){
+    console.log('clearSelection')
    // clear context buttons
    document.getElementById('clearButton').classList.add("none")
    document.getElementById('clearButton2').classList.add("none")
@@ -488,13 +486,16 @@ function clearSelection(){
     currentClickCountryCode = "";
     
     // reset map border colors
-    var styleString = 
-        `#layer::outline {
-            line-width: 1.5;
-            line-color: #888;
-            line-opacity: 0.75;
-        }`;
-    borderStyle.setContent(styleString);
+    // var styleString = 
+    //     `#layer::outline {
+    //         line-width: 1.5;
+    //         line-color: #888;
+    //         line-opacity: 0.75;
+    //     }`;
+    // borderStyle.setContent(styleString);
+
+    map.setPaintProperty('Country Borders', 'line-color', 'rgb(153, 153, 153)')
+    map.setPaintProperty('Country Borders', 'line-width', 1)
     
     // reset Country details 
     document.getElementById("infoPanel").innerHTML = "<br><br>"
@@ -550,9 +551,19 @@ function populateinfoPanel(isoData){
         //     "uucp": "1992-10-29",
         //     "tcp_ip": "1994-10-24"
         // }
-     
+        map.setPaintProperty('Country Borders', 'line-color', [
+            'case',
+            ['!=', ['index-of', isoData, ['get', 'ISO_A2']], -1],
+            'rgb(0, 0, 0)',
+            'rgb(153, 153, 153)'
+        ]);
+        map.setPaintProperty('Country Borders', 'line-width', [
+            'case',
+            ['!=', ['index-of', isoData, ['get', 'ISO_A2']], -1],
+            2,
+            1
+        ]);
 
-        // console.log($(window).width())
         
         if($(window).width()>= 851){
             document.getElementById("clearButton").style.display = "inline"
@@ -721,6 +732,26 @@ function buttonToggle(country_ISO){
         }
 };
 
+const tableBody = document.getElementById('connectivityTableBody');
+
+tableBody.addEventListener('change', function(event) {
+    console.log(   document.querySelectorAll('input[name="source"]:checked'))
+//   if (event.target.type === 'checkbox') {
+//     // Checkbox change logic here
+//     console.log('Checkbox changed:', event.target.id, 'Status:', event.target.checked);
+//   }
+});
+
+const legendImage = document.getElementById('legendImage');
+legendImage.addEventListener('click', function(event) {
+    console.log(document.querySelectorAll('input[name="source"]:checked'))
+//   if (event.target.type === 'checkbox') {
+//     // Checkbox change logic here
+//     console.log('Checkbox changed:', event.target.id, 'Status:', event.target.checked);
+//   }
+});
+
+
 // Function specifically for html button toggle
 function secondButtonToggle(){
     var firstIcon = document.getElementById("firstEmailButton");
@@ -751,9 +782,6 @@ function setEmailPanel(country_ISO){
         $('#emailInner').css('display', "block");
         $('#noEmail').css('display', "none");
         updateEmailHeaderText("First known TCP/IP ping");
-
-        // console.log('setEmailPanal off')
-        // buttonToggle(country_ISO);
 
         // get senders name and email
         var emailFrom = emailContact[pingData[country_ISO].From_code].Name;
@@ -910,23 +938,12 @@ for(var data in selectorData){
     selectPanel.appendChild(option);
 }
 
-// function off of selector
-// populateinfoPanel({data:{
-//     "country": "Algeria",
-//     "dns_name": ".dz",
-//     "dnssec": "TRUE",
-//     "fido": null,
-//     "iso_a2": "DZ",
-//     "tcp_ip": "1994-10-24",
-//     "uucp": "1992-10-29"
-// }}) 
-
 function selectorInfo(){
     console.log('selectorInfo()', selectPanel.value)
     var countryISO = selectPanel.value
-    // console.log(countryISO.toString())
-    var array = selectorData[countryISO.toString()]
-    console.log(array)
+    // // console.log(countryISO.toString())
+    // var array = selectorData[countryISO.toString()]
+    // console.log(array)
 
     // populateinfoPanel({
     //     "data": {
@@ -939,7 +956,7 @@ function selectorInfo(){
     //         "uucp": "1989-02-21"
     //     }
     // })
-    populateinfoPanel({'data':array})
+    populateinfoPanel(countryISO)
 }
 
 // Toggle DNSSEC label colors on map
@@ -980,6 +997,8 @@ function setDNSSec(){
 
 // update map colors based on check boxes
 function setConnectivity(){
+    console.log('setConnectivity()')
+    var matchExpression = ['match', ['get', 'ISO_A2']]
     var connectivityString = ''
 
     // set label colors  (depends if each box is checked or not)
@@ -991,14 +1010,12 @@ function setConnectivity(){
             $('#fidoDate').css('background-color', "transparent");
 
         };
-
         if (document.getElementById("tcp").checked) {
             $('#tcpDate').css('color', "white");
             $('#tcpDate').css('background-color', TCP_color);
         } else {
             $('#tcpDate').css('color', "#5d6468");
             $('#tcpDate').css('background-color', "transparent");
-
         };
         if (document.getElementById("uucp").checked) {
             $('#uucpDate').css('color', "white");
@@ -1023,6 +1040,18 @@ function setConnectivity(){
             d3.select("#FT-area").style("fill", "transparent"); 
             d3.select("#ALL-area").style("fill", "transparent");
             d3.select("#ALL-text").style("fill", text_color);
+
+            let filteredData = Object.values(selectorData).filter(function (feature) {
+                return feature.fido != 'N/A'
+            })
+
+            for(feature of filteredData){
+                // console.log(feature)
+                matchExpression.push(feature.iso_a2, FIDO_color)
+            }
+            matchExpression.push("rgb(238, 238, 238)")
+            // console.log(filteredData)
+            
 
             connectivityString = `#fido[fido != null ]  {   
               polygon-fill:  ` + FIDO_color + `;
@@ -1247,7 +1276,9 @@ function setConnectivity(){
             d3.select("#ALL-area").style("fill", all_color);
 
     }
-connectivityStyle.setContent(connectivityString);  
+    console.log('here', matchExpression)
+    map.setPaintProperty('Country Fills', 'fill-color', matchExpression)
+// connectivityStyle.setContent(connectivityString);  
 }
             
  // legend SVG
@@ -1257,6 +1288,7 @@ connectivityStyle.setContent(connectivityString);
 
 // add legend SVG interaction
 function setClickFunctions(){
+    console.log("setClickFunctions()")
     //"[id*='FIDO']" is wild card selection for all IDs with 'FIDO' selects "#FIDO-area" and "#FIDO-text"
     d3.selectAll("[id*='FIDO']").on("click", function() {
         document.getElementById("fido").checked = true;
