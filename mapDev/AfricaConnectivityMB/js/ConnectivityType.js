@@ -23,6 +23,7 @@ var map = new mapboxgl.Map({
     center: [18.341, -0.812], 
 	attributionControl: false,
     zoom: 2.5, // starting zoom (globals set earlier)
+    minZoom: 1.5,
 	preserveDrawingBuffer: true
 });
 
@@ -315,7 +316,9 @@ function populateinfoPanel(isoData){
         // document.getElementById('clearButton2').classList.add("show") // for mobile
         // document.getElementById('clearButton').classList.add("none")
         // document.getElementById('clearButton2').classList.add("none") // for mobile
+        try{
         var selection = selectorData[isoData]
+        console.log(selection)
 
         // selection properties (selection.country == "Algeria")
         // "DZ": {
@@ -351,6 +354,7 @@ function populateinfoPanel(isoData){
                    
            
         // map.closePopup(popup); 
+
         currentClickFeature = selection.country; // get map data
         currentClickCountryCode = selection.iso_a2; // get map data
 
@@ -460,7 +464,23 @@ function populateinfoPanel(isoData){
         // Hidden html element of country code
         document.getElementById("countryCode").innerHTML = country_ISO
         document.getElementById("countryCode").style.display = "none"
+    } catch (error){
+        console.log('big time error down here')
+        clearEmailPanel()
+        clearSelection()
+        document.getElementById("firstEmailFrom").innerHTML = "";
+        document.getElementById("firstEmailTo").innerHTML = "";
+        document.getElementById("firstEmailCC").innerHTML = "";
+        document.getElementById("firstEmailDate").innerHTML ="";
+        document.getElementById("firstEmailSubject").innerHTML ="";
+        document.getElementById("firstEmailText").innerHTML = "";
+        
+        //hide inner email 
+        document.getElementById('noEmail').innerHTML = "No connectivity email to display";
+        $('#noEmail').css('display', "block");
+        $('#emailInner').css('display', "none");
 
+    }
     // Once the infoPanel is populated, sort the rows
     sortTableByDate()
 }
@@ -720,18 +740,19 @@ for(country of dnssecCountriesCP){
 function setDNSSec(){
     if(document.getElementById("DNS").checked == true){
         // set map
-        map.setPaintProperty('country-label','text-color', [
+        console.log('hereher')
+        map.setPaintProperty('Africa Country Labels','text-color', [
             'match',
-            ['get', 'iso_3166_1'],
+            ['get', 'ISO_A2'],
             dnssecList, 
             '#fff',          
-            '#000'             
+            '#000000'             
         ])
-        map.setPaintProperty('country-label','text-halo-width', [
+        map.setPaintProperty('Africa Country Labels','text-halo-width', [
             'match',
-            ['get', 'iso_3166_1'],
+            ['get', 'ISO_A2'],
             dnssecList, 
-            1.5,          
+            1.3,          
             0             
         ])
 
@@ -742,8 +763,8 @@ function setDNSSec(){
         document.getElementById('dnsValueF').style.display = "inline"
 
     } else {
-        map.setPaintProperty('country-label','text-halo-width', 0)
-        map.setPaintProperty('country-label','text-color','#000')
+        map.setPaintProperty('Africa Country Labels','text-halo-width', 0)
+        map.setPaintProperty('Africa Country Labels','text-color','#000000')
         // remove legend values
         document.getElementById('dns_colon').innerHTML = "&nbsp;"
         document.getElementById('dnsValueT').style.display = "none"
