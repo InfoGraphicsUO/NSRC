@@ -954,6 +954,7 @@ var tcpBodyData = {
    }
 };
 
+// this is the first message/email body text
 var emailBodyData = {
    "ZA":{
       "text": "<p>Hi!! This is an attempt to fire off a message to you from <br />our embryo Fido(tm). We're not really 490/99, that's just <br />for getting proof that we can go - so you can't reply there <br />yet, but perhaps you could acknowledge on your BBS. I hope <br />we'll get a node number soon. There's still a lot to learn <br />(we had the usual beginners' lack of luck with wrong modems, <br />mismatching files, etc, etc.) The documentation takes some <br />time to find one's way through, but it's nearly all there.<br /> We have Fido11w with OMMM, ConfMail, Binkley 1.5.</p> <p>(a) where do we get Fido12, and Binkley 2.0 (as you seem to <br />have) - is this worth doing? <br />(b) We tested by setting up two bogus local nodes, and found <br />that our set-up required the person logging onto the BBS <br />(from a third phone dial-up) to hit space-bar a few times to <br />wake it up - why (I can guess)? Does Fido 12/BT 2 fix this?<br />(c) Then we also found that if one got into the BBS through <br />BT, it got into Fido, and when one hung up, the host stayed <br />in Fido, and would not cycle back to BT (ie, Fido didn't <br />exit) until the next Fido \"event\" as set in the Fido <br />SCHED.BBS. We had to set the modem to autoanswer as well, <br />which was a nuisance. There must be a better way - ideas? <br />(d) We have X25 access from here. I got through to a site <br />in Portland, from which I could dial you at 1200baud and we <br />know of another in PDX for 300 baud. Phone calls from here <br />are rather expensive - any leads on how one can get a <br />contact at 2400b would be useful (or is this sort of access <br />frowned on)? <br />(e) Finally, the big interest for me is to get out into e.g. <br />UseNet - any leads as to where I look for ways/documentation <br />on how to do this would be helpful.</p> <p>I perused your Modula-2 conference area the other day - <br />thanks for the plug of my book! On another tack - I sent a <br />package air-mail about two weeks ago with some diskettes and <br />a marked up copy of part of OreSoft's M-2 manual with <br />some comments - hope it arrives safely. Many thanks again <br />for all your help. Regards to Joanie.</p>"
@@ -2022,7 +2023,7 @@ var selectorData = {
        "country": "Niger",
        "dns_name": ".ne",
        "dnssec": "FALSE",
-       "iso_a2": "NG",
+       "iso_a2": "NE",
        "fido": "N/A",
        "tcp_ip": "1996-05-16",
        "uucp": "1993-04-21"
