@@ -2162,5 +2162,15 @@ var selectorData = {
        "fido": "1992-08-21",
        "tcp_ip": "1995-02-17",
        "uucp": "1990-10-28"
-   }
+   },
+   "MU": {
+      "country": "Mauritius",
+      "dns_name": ".mu",
+      "dnssec": "FALSE",
+      "iso_a2": "MU",
+      "fido": "N/A",
+      "tcp_ip": "1996-01-26",
+      "uucp": "1992-09-17"
+  }
+
 }

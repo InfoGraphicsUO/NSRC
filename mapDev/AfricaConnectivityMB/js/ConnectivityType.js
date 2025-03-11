@@ -146,13 +146,91 @@ map.on('click', 'Country Fills', (data) => {
     populateinfoPanel(iso_a2)
 })
 
-map.on('click', 'water', (data) => {
-    // console.log('clicked water')
-    clearSelection()
+
+// Island Polygon handlers for larger hover areas
+map.on('mousemove', 'Island Polygons', (data) => {
+    // document.getElementById('map').style.cursor = 'pointer !important'
+    $(".mapboxgl-canvas-container.mapboxgl-interactive").css('cursor', 'pointer')
+    // console.log(data)
+    // console.log(currentLngLat)
+    var iso_a2 = data.features[0].properties.ISO_A2
+
+    try{
+        var selection = selectorData[iso_a2]
+        var countryStr = selection.country
+        var fidoStr = selection.fido
+        var fido_hover_style = (fido.checked ?  'style="background-color:'+FIDO_color +'"' :"");
+        var uucpStr = selection.uucp
+        var uucp_hover_style = (uucp.checked ? 'style="background-color:'+UUCP_color +'"':"");
+        var tcpStr = selection.tcp_ip
+        var tcp_hover_style = (tcp.checked ? 'style="background-color:'+TCP_color +'"':"");
+        var dnssecStr = selection.dnssec
+        if(dnssecStr === "TRUE"){
+            dnssecStr = "Enabled"
+        } else if(dnssecStr === "FALSE"){
+            dnssecStr = "Not enabled"
+        }
+
+        // set popup data here
+        var popupContent = "<h4>"+countryStr+" <img width='20' src='https://nsrc.org/nsrc_images/flags/"+iso_a2+".gif'></h4>"
+        popupContent +=
+        `
+        <table class="hiddenOnMobile">
+        <thead>
+            <tr>
+            <th colspan="2" style="text-align: center;"><span id="infoPanel"></span></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+            <td><label>FIDO:<span class="colon" style="display: none">:</span> </label></td>
+                <td style="text-align: center; "><span id="fidoDate"`+fido_hover_style+`>`+fidoStr+`</span></td>
+            </tr>
+            <tr>
+            <td><label>UUCP:<span class="colon" style="display: none">:</span></label></td>
+            <td><span id="uucpDate"`+uucp_hover_style+`>`+uucpStr+`</span></td>
+            </tr>
+            <tr>
+            <td><label>TCP/IP:<span class="colon" style="display: none">:</span> </label></td>
+            <td><span id="tcpDate"`+tcp_hover_style+`>`+tcpStr+`</span></td>
+            </tr>  
+            <tr>
+            <td><label>DNSSEC:</label></td>
+            <td>`+dnssecStr+`</td>
+            </tr>
+        </tbody>
+        </table>
+        `
+        popupContent += "<br><span class='hiddenOnMobile'>Click to display first TCP/IP connectivity email<br> and set connectivity timeline in panel</span>";
+
+        // set popup location here
+        popup.setLngLat(currentLngLat).setHTML(popupContent).addTo(map);
+    } catch(error) {
+        console.log('No data found for:', iso_a2)
+    }
+
+})
+map.on('mouseleave', 'Island Polygons', (data) => {
+    popup.remove()
+    $(".mapboxgl-canvas-container.mapboxgl-interactive").css('cursor', 'default')
+})
+map.on('click', 'Island Polygons', (data) => {
+    console.log('clicked', data.features[0])
+    var iso_a2 = data.features[0].properties.ISO_A2
+    populateinfoPanel(iso_a2)
+})
+
+map.on('click', 'water', (e) => {
+    const features = map.queryRenderedFeatures(e.point, { layers: ['Island Polygons'] });
+    // Only clear if we didn't click on a polygon
+    if (features.length === 0) {
+        console.log('clicked water, reset');
+        clearSelection();
+    }
 })
 
 map.on('click', 'Worldwide Region Fill', (data) => {
-    // console.log('clicked water')
+    console.log('clicked other land, reset')
     clearSelection()
 })
 
@@ -316,7 +394,7 @@ function populateinfoPanel(isoData){
         // document.getElementById('clearButton2').classList.add("show") // for mobile
         // document.getElementById('clearButton').classList.add("none")
         // document.getElementById('clearButton2').classList.add("none") // for mobile
-        try{
+    try{
         var selection = selectorData[isoData]
         console.log(selection)
 
