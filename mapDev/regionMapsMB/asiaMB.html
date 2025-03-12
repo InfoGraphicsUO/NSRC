@@ -60,15 +60,18 @@
 </style>
 
 <body>
-<div id="map"></div>
+<div id="map">
+  <div class="legend">
+    <h4>Asia Region Map</h4> 
+    <span class="dot asia"></span> <a >Asia </a> <br>
+    <span class="dot europe"></span> <a >Europe</a> <br> 
+    <span class="dot africa"></span> <a> Africa </a> <br>
+    <span class="dot middle_east"></span> <a >Middle East</a> <br>
+  </div>
+  
 
-<div class="legend">
-  <h4>Asia Region Map</h4> 
-  <span class="dot asia"></span> <a >Asia </a> <br>
-  <span class="dot europe"></span> <a >Europe</a> <br> 
-  <span class="dot africa"></span> <a> Africa </a> <br>
-  <span class="dot middle_east"></span> <a >Middle East</a> <br>
 </div>
+
 
   <script>
 
@@ -89,7 +92,7 @@
     maxZoom: 4,
     attributionControl: false,
     projection: 'mercator',
-
+    logoPosition: 'top-right',
     maxBounds: bounds,
     
   });

@@ -60,13 +60,17 @@
 </style>
 
 <body>
-<div id="map"></div>
+<div id="map">
 
-<div class="legend">
-  <h4>Central America Region Map</h4> 
-  <span class="dot ca"></span> <a >Latin America/Caribbean Islands</a> <br> 
-  <span class="dot na"></span> <a> North America </a> <br>
+  <div class="legend">
+    <h4>Central America Region Map</h4> 
+    <span class="dot ca"></span> <a >Latin America/Caribbean Islands</a> <br> 
+    <span class="dot na"></span> <a> North America </a> <br>
+  </div>
+
 </div>
+
+
 
   <script>
 
@@ -78,6 +82,7 @@
     center: [-76.17337, 13.36923], // ocean near panama
     zoom: 3.3,
     attributionControl: false,
+    logoPosition: 'top-right',
     //projection: 'Mercator'
     
   });

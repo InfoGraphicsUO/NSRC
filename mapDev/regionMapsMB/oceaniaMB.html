@@ -60,12 +60,16 @@
 </style>
 
 <body>
-<div id="map"></div>
+<div id="map">
 
-<div class="legend">
-  <h4>Oceania Region Map</h4> 
-  <span class="dot asia"></span> <a >Asia/Australia/Pacific </a>
+  <div class="legend">
+    <h4>Oceania Region Map</h4> 
+    <span class="dot asia"></span> <a >Asia/Australia/Pacific </a>
+  </div>
+
 </div>
+
+
 
   <script>
 
@@ -85,7 +89,8 @@
     maxZoom: 4,
     maxBounds: bounds,
     attributionControl: false,
-    projection: 'mercator'
+    projection: 'mercator',
+    logoPosition: 'top-right',
     
   });
 

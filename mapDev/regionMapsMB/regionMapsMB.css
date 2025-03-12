@@ -72,10 +72,11 @@ h6 {
     margin-left: 25px;
     border: 1px solid #ddd;
     position: absolute;
-    top:650px;
+    bottom: 50px;
     border-radius: 8px;
     word-spacing: 1px;
     max-width: 250px;
+    z-index: 99999;
 }
 .legend i {
     width: 12px;
