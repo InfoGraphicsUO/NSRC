@@ -8,7 +8,9 @@ function initializeMap(map){
         // Set the cursor to pointer when the map is loaded
         map.getCanvas().style.cursor = 'pointer';
 
-
+        map.addControl(new mapboxgl.AttributionControl({
+            customAttribution: '<a href="https://nsrc.org/" target="_blank">NSRC</a> | <a href="https://infographics.uoregon.edu/" target="_blank">UO InfoGraphics Lab</a> '            
+        }));
 
         // setup for hover
         var hoveredPolygonISO = null;
@@ -28,7 +30,7 @@ function initializeMap(map){
                     map.setPaintProperty('ne-10m-admin-0-countries_fill', 'fill-color', [
                         'match',
                         ['get', "ISO_A2"],
-                        hoveredPolygonISO, 'rgba(66,66,66,0.5)',
+                        hoveredPolygonISO, 'rgba(223, 223, 223, 0.5)',
                         /* other */ 'transparent'
                     ]);  
                     // console.log(hoveredPolygonISO)
@@ -46,8 +48,9 @@ function initializeMap(map){
 
         // handle a click
         map.on('click','ne-10m-admin-0-countries_fill', (e) => {
-            console.log('https://nsrc.org/db/lookup/country.php?ISO=' + e.features[0].properties["ISO_A2"]);  // example URL to use in the map.on('click...) function
-
+           //console.log('https://nsrc.org/db/lookup/country.php?ISO=' + e.features[0].properties["ISO_A2"]);  // example URL to use in the map.on('click...) function
+            const url = 'https://nsrc.org/db/lookup/country.php?ISO=' + e.features[0].properties["ISO_A2"];
+            window.open(url, '_blank');
             // USE JS to tigger opening a new tab with the target URL above
             // See carto example.
     

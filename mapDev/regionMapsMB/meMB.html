@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <link rel="shortcut icon" href="https://nsrc.org/sites/default/files/favicon_2.ico" type="image/vnd.microsoft.icon"/>
+  <title>Middle East Region</title>
+ 
+    <!--  Include Mapbox Library --> 
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.css" rel="stylesheet">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.js"></script>
+
+  <!--   Include Leaflet 1.3.4 Library --> 
+   <!-- <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
+   integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
+   crossorigin=""/> -->
+   <!-- <script src="https://unpkg.com/leaflet@1.3.4/dist/leaflet.js"
+   integrity="sha512-nMMmRyTVoLYqjP9hrbed9S+FzjZHW5gY1TWCHA5ckwXZBadntCNs8kEqAWdrb9O7rxbCaA4lKTIWjDXZxflOcA=="
+   crossorigin=""></script> -->
+
+  <!-- Include cartodb.js Library -->
+  <!-- <script src="https://libs.cartocdn.com/carto.js/v4.1.5/carto.min.js"></script> -->
+  <!-- <script src="src/carto.js"></script> -->
+
+  <!-- Fonts -->
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+  <link href="https://fonts.googleapis.com/css?family=Lato:400,700,900" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css?family=Oswald:400,500,600,700" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="regionMapsMB.css">
+
+  <script src="regionMapsMB.js"></script>
+  <!-- <link href='regionMapsMB.css' rel='stylesheet' type='text/css'> -->
+
+</head>
+<style>
+
+  #map {
+    width: 800px;
+    height: 850px;
+  }
+
+/*   #legend {
+    width: 100px;
+    background-color: white;
+    position: absolute;
+    left: 10px;
+    padding: 10px;
+  }
+
+  #legend h3 {
+  margin: 0;
+  font-size: 8px;
+  font-weight: bold;
+  text-align: center;
+}
+ */
+
+</style>
+
+<body>
+<div id="map"></div>
+
+<div class="legend">
+  <h4>Europe Region Map</h4> 
+  <span class="dot middle_east"></span> <a >Middle East</a> <br>
+  <span class="dot europe"></span> <a >Europe</a> <br> 
+  <span class="dot africa"></span> <a> Africa </a> <br>
+  <span class="dot asia"></span> <a >Asia </a>
+</div>
+
+  <script>
+
+  mapboxgl.accessToken = 'pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzdmx0N3U2dWU5NW8ifQ.fVbTCmIrqILIzv5QGtVJ2Q';
+
+  var map = new mapboxgl.Map({
+    container: 'map',
+    style: 'mapbox://styles/infographics/cm7maxf67007j01sm2sqi13nw', 
+    center: [44.82553, 29.68743], // middle east
+    zoom: 3.3,
+    attributionControl: false,
+    //projection: 'Mercator'
+    
+  });
+
+
+    map.scrollZoom.disable();
+    map.dragPan.disable();
+
+    initializeMap(map)
+
+     
+  </script>
+</body>
+</html>

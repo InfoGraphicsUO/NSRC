@@ -27,21 +27,25 @@
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
   <link href="https://fonts.googleapis.com/css?family=Oswald:400,500,600,700" rel="stylesheet">
 
+  <!-- CSS -->
+  <link rel="stylesheet" href="regionMapsMB.css">
+
   <script src="regionMapsMB.js"></script>
   <!-- <link href='regionMapsMB.css' rel='stylesheet' type='text/css'> -->
 
 </head>
 <style>
+
   #map {
     width: 800px;
     height: 850px;
   }
 
-  #legend {
+/*   #legend {
     width: 100px;
     background-color: white;
     position: absolute;
-    left: 850px;
+    left: 10px;
     padding: 10px;
   }
 
@@ -51,17 +55,19 @@
   font-weight: bold;
   text-align: center;
 }
-
+ */
 
 </style>
 
 <body>
 <div id="map"></div>
 
-<div id="legend">
-  <h3>Legend</h3>
+<div class="legend">
+  <h4>Africa Region Map</h4> 
+  <span class="dot africa"></span> <a> Africa </a> <br>
+  <span class="dot europe"></span> <a >Europe</a> <br> 
+  <span class="dot middle_east"></span> <a >Middle East</a>
 </div>
-
 
   <script>
 
@@ -73,7 +79,7 @@
     center: [12.7, -0.4], // Africa
     zoom: 2.8,
     //projection: 'Mercator'
-    
+    attributionControl: false,
   });
 
 

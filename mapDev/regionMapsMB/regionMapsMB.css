@@ -23,7 +23,7 @@ body {
 h4 {
   color: #222;
   /*font-family: Lato;*/
-  font-size: 1.2em;
+  font-size: 1em;
   font-weight: 700;
   margin-bottom: .5em;
 }
@@ -71,9 +71,11 @@ h6 {
     margin-bottom: 5px;
     margin-left: 25px;
     border: 1px solid #ddd;
-    position: relative;
+    position: absolute;
+    top:650px;
     border-radius: 8px;
     word-spacing: 1px;
+    max-width: 250px;
 }
 .legend i {
     width: 12px;
@@ -91,4 +93,39 @@ a {
     color: #555 !important;
     text-decoration: none !important;
     
+}
+
+.dot {
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.africa {
+  background-color: #c1aab8
+}
+
+.dot.europe {
+  background-color: #f7c399
+}
+
+.dot.middle_east {
+  background-color: #f0a491;
+}
+
+.dot.asia {
+  background-color: #bbb794;
+}
+
+.dot.ant {
+  background-color: #c7c5c5;
+}
+
+.dot.ca {
+  background-color: #efd492;
+}
+
+.dot.na {
+  background-color: #8ac9c1;
 }
