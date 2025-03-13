@@ -116,7 +116,6 @@ const getRegionColor = {
 // Regions colors for HighChart Order from highest to lowest values. TO DO: load these on the fly
 var regionsColors = [getRegionColor["ARIN"], getRegionColor["APNIC"], getRegionColor["LACNIC"],  getRegionColor["RIPE NCC"], getRegionColor["AFRINIC"]];
 
-
 // Highcharts code
 var typeSelectionList = [];
 var regionSelectionList = [];
@@ -295,10 +294,6 @@ var activityTypesChart = new Highcharts.chart({
 
 // end high charts
 
-
-
-
-
 // home extent  
 var lat = 0;
 var lng = 0; // -40 for activity map
@@ -391,6 +386,33 @@ map.on('load', () => {
 		}
 	})
 
+	// adding routeviews data
+	map.addSource('routeviewsInfo', {
+		type: 'geojson',
+		data: collectorsData
+	})
+	map.addLayer({
+		'id': 'routeviews-info',
+		'type': 'circle',
+		'source': 'routeviewsInfo',
+		'paint': {
+			'circle-radius': [
+				'interpolate', ['linear'], ['zoom'],
+					1, 4, 
+					8, 10
+			],
+			'circle-stroke-width': .5,
+			'circle-stroke-color': 'white',
+			'circle-color': [
+				'match',
+				['get', 'type'],
+				"Cisco", '#194B91',
+				"FRR", '#3A9F1D',
+				"Quagga", '#F1A400',
+				'#000000'
+			]
+		}
+	})
 })
 
 
@@ -705,20 +727,41 @@ function showRegionsF() {
 	}
 }
 
-const popup = L.popup({
-	closeButon: false
+const popup = new mapboxgl.Popup({
+	closeButton: false,
+	closeOnClick: false
+  });
+
+// handling the cursors
+map.getCanvas().style.cursor = 'default';
+map.on('mousedown', () => {
+	map.getCanvas().style.cursor = 'grabbing';
 });
+map.on('mouseup', () => {
+	map.getCanvas().style.cursor = 'default';
+});
+
+// hover features on 
+map.on('mouseenter', 'routeviews-info', (e) => {
+	console.log(e)
+	map.getCanvas().style.cursor = 'pointer';
+	activityDetails(e)
+})
+
+map.on('mouseleave', 'routeviews-info', (data) => {
+	map.getCanvas().style.cursor = 'default';
+	// if(!popup.isOpen()){
+		popup.remove();
+	// }
+})
+
+
    
 //open popup - note featureover is a carto.js function, not a leaflet function.
-function activityDetails(featureEvent) {
-	popup.setLatLng(featureEvent.latLng);
-	const thisColor = getTypeColor[featureEvent.data.type];
-    var data = featureEvent.data;
-    
-//    console.log(data.installed.format('YYYY-MM-DD'));
-//    console.log(data.installed.toString())
-      console.log(data.installed)
-
+function activityDetails(e) {
+	const coordinates = e.features[0].geometry.coordinates.slice();
+	const thisColor = getTypeColor[e.features[0].properties.type];
+    var data = e.features[0].properties;
     var BGPlink = "<a href='http://archive.routeviews.org/" + data.name + "/bgpdata/' target='_blank' title='Open BGPdata page'>"+ data.name +"</a>";
 	// set up email content
     var installedFormatted = new Date(data.installed_string).toLocaleDateString()
@@ -726,8 +769,8 @@ function activityDetails(featureEvent) {
 	var emailSub = 'RouteViews Peering Request';
 	var emailBod = 'Hello RouteViews,%0A%0AWe would like to peer with you at ' + data.name + '%0A%0A---Peering Information---' + '%0AOrganization Name: '+ '%0AEmail address: ' + '%0AAS%23: ' + '%0AIPv4: ' + '%0AIPv6: ' +'%0A%0A---RouteViews Collector Information---' + '%0ARouteViews AS%23: 6447 ' + '%0APeeringDB Entry: https://www.peeringdb.com/net/3367' + '%0ACollector IPv4: ' + data.ipv4 + '%0ACollector IPv6: ' + data.ipv6;
 
-	popup.setContent("<h4>Host: " + BGPlink + "</span></h4>" +"<h5>Installed: "+ installedFormatted + "<br> Type: <span style='color:" + thisColor + ";'>"+ data.type + "</span></h5>" + "<h5>Region: " + data.rir_region + " <br>Country: " + data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif' height='10px'" + "</h5>" + "<h5>Collector:<div style='padding-left:20px; text-indent:-10px;'>IPV4: "+ data.ipv4.replaceAll(",", ', ') + "</div><div style='padding-left:20px; text-indent:-10px;'>IPV6: " + data.ipv6.replaceAll(",", ', ') + "</div></h5> <h5>BMP: " + Boolean(data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(data.rpki).toString().toUpperCase() + "<BR>Scamper: " + Boolean(data.scamper).toString().toUpperCase()+ "<BR>Multihop: " + Boolean(data.multihop).toString().toUpperCase()+ "<BR>IX Speed: " + data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org?subject=" + emailSub + '&body=' + emailBod + "' target='_blank'>Send custom peer request</a></h5>");
-	popup.openOn(map);
+	popupContent = "<h4>Host: " + BGPlink + "</span></h4>" +"<h5>Installed: "+ installedFormatted + "<br> Type: <span style='color:" + thisColor + ";'>"+ data.type + "</span></h5>" + "<h5>Region: " + data.rir_region + " <br>Country: " + data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif' height='10px'" + "</h5>" + "<h5>Collector:<div style='padding-left:20px; text-indent:-10px;'>IPV4: "+ data.ipv4.replaceAll(",", ', ') + "</div><div style='padding-left:20px; text-indent:-10px;'>IPV6: " + data.ipv6.replaceAll(",", ', ') + "</div></h5> <h5>BMP: " + Boolean(data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(data.rpki).toString().toUpperCase() + "<BR>Scamper: " + Boolean(data.scamper).toString().toUpperCase()+ "<BR>Multihop: " + Boolean(data.multihop).toString().toUpperCase()+ "<BR>IX Speed: " + data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org?subject=" + emailSub + '&body=' + emailBod + "' target='_blank'>Send custom peer request</a></h5>";
+	popup.setLngLat(coordinates).setHTML(popupContent).addTo(map);
 }
 
 var tooltipSpan = document.getElementById('tooltip-span');
