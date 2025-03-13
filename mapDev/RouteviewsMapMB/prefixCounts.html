@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!--    Adapted from  https://www.highcharts.com/stock/demo/compare -->
+	<meta charset='utf-8' />
+	<script src="https://code.highcharts.com/stock/highstock.js"></script>
+	<script src="https://code.highcharts.com/stock/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/stock/modules/data.js"></script>
+	<script src="https://code.highcharts.com/stock/modules/export-data.js"></script>
+    <script src="https://code.highcharts.com/stock/modules/boost.js"></script>
+        <!-- fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat&display=swap" rel="stylesheet"> 
+        <!-- boostrap css -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+
+    <!-- NSRC custom CSS -->
+    <link rel="stylesheet" href="css/nsrc.css">
+
+
+</head>
+
+<body>
+  <div id='buttonGroup'>
+    <select id="collectorList"> 
+        <!-- note VALUE matches the ID numbers in the NSRC provided datasets -->
+            <option VALUE="0">All collectors</option>
+            <option VALUE="1">flix </option>
+            <option VALUE="2">chile </option>
+            <option VALUE="3">route-views2 </option>
+            <option VALUE="4">route-views3 </option>
+            <option VALUE="5">route-views4 </option>
+            <option VALUE="38">route-views5 </option>
+            <option VALUE="6">route-views6 </option>
+            <option VALUE="7">saopaulo </option>
+            <option VALUE="8">saopaulo2 </option>
+            <option VALUE="9">rio </option>
+            <option VALUE="10">fortaleza </option>
+            <option VALUE="11">amsix </option>
+            <option VALUE="12">chicago </option>
+            <option VALUE="13">eqix </option>
+            <option VALUE="14">isc </option>
+            <option VALUE="15">jinx </option>
+            <option VALUE="16">kixp </option>
+            <option VALUE="17">linx </option>
+            <option VALUE="18">napafrica</option>
+            <option VALUE="19">nwax </option>
+            <option VALUE="20">mwix </option>
+            <option VALUE="21">perth </option>
+            <option VALUE="22">sfmix </option>
+            <option VALUE="23">sg </option>
+            <option VALUE="24">soxrs </option>
+            <option VALUE="25">sydney </option>
+            <option VALUE="26">telxatl </option>
+            <option VALUE="27">wide </option>
+            <option VALUE="28">phoix </option>
+            <option VALUE="29">gixa </option>
+            <option VALUE="30">route-views </option>
+            <option VALUE="32">gorex </option>
+            <option VALUE="33">bdix </option>
+            <option VALUE="34">bknix </option>
+            <option VALUE="35">peru </option>
+            <option VALUE="36">siex </option>
+    </select>
+    
+    <button id="BGPInfoButton" type="button" class="btn btn-default btn-sm" title="Get query string for BGPstream.com" onclick="selectInfo()">Get BGP Stream Query</button> 
+  </div>
+    
+	<div id="container" style="height: 100vh; min-width: 310px"></div>
+    <!--  jquery  for button to change data --> 
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script> 
+	<!-- <script src="HighStockEx.js"></script> -->
+	<script src="prefixCounts.js"></script>
+</body>
+</html>

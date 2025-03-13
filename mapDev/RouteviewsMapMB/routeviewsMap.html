@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <link rel="shortcut icon" href="https://nsrc.org/sites/default/files/favicon_2.ico" type="image/vnd.microsoft.icon"/>
+  <title>Routeviews Map</title>
+
+  <!--   Include Leaflet 1.3.4 Library --> 
+   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
+   integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
+   crossorigin=""/>
+   <script src="https://unpkg.com/leaflet@1.3.4/dist/leaflet.js"
+   integrity="sha512-nMMmRyTVoLYqjP9hrbed9S+FzjZHW5gY1TWCHA5ckwXZBadntCNs8kEqAWdrb9O7rxbCaA4lKTIWjDXZxflOcA=="
+   crossorigin=""></script>
+
+    <!-- Include cartodb.js Library -->
+    <!--   <script src="src/carto.js"></script>   preivously using  4.0.0-alpha.28 works  -->
+    <script src="https://libs.cartocdn.com/carto.js/v4.1.1/carto.js"></script>
+    <!-- Include MapBox Libraries -->
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.css" rel="stylesheet">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.js"></script>
+
+    <script src="data/routeviewsRegionLabels.geojson"></script>
+    <script src="data/collectorsData.geojson"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat&display=swap" rel="stylesheet"> 
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,900" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
+    <!-- <link href="https://fonts.googleapis.com/css?family=Oswald:400,500,600,700" rel="stylesheet"> -->
+
+
+    <!--  jquery   --> 
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script> 
+   
+    <!--  Pickaday   --> 
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/pikaday/css/pikaday.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.5.1/moment.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pikaday/pikaday.js"></script>
+
+   
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <!-- boostrap css + js -->
+  <script src="https://npmcdn.com/tether@1.2.4/dist/js/tether.min.js"></script> <!-- added teather to remove teather error. see https://stackoverflow.com/questions/34567939/how-to-fix-the-error-error-bootstrap-tooltips-require-tether-http-github-h -->
+ 
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+ 
+  <!-- High Charts for graphs -->
+  <script src="src/highcharts/highcharts.js"></script>
+  <script src="src/highcharts/modules/exporting.js"></script>
+<!--
+  <script src="https://code.highcharts.com/10.3/highcharts.js"></script>
+  <script src="https://code.highcharts.com/10.3/modules/exporting.js"></script>
+-->
+
+
+  <!-- screen capture -->
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.5.0-beta4/html2canvas.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.3/jspdf.min.js"></script>
+
+  <!-- NSRC custom CSS -->
+  <link rel="stylesheet" href="css/nsrc.css">
+
+
+<!--      <div  class="tooltip"><span id="tooltip-span">TEST</span></div>-->
+</head>
+
+<body>
+    <div class="container-fluid" >
+        <div class="col-sm-8"> <!-- info button -->
+          <div  id="infoWidget" style="max-width: 200px">
+                        <span class="mobileHide">
+                            <h6><button class="infoButton" onclick="openInfo();" tabindex="0"><span class="mobileHide"><i class="fa fa-info-circle"></i></span></button> <span onclick="openInfo();" id="infotext">Map info and instructions</span>
+                            </h6>
+                        </span>
+            </div>
+           <!-- OLD TITLE <h1 style="margin-left: 19px">Upcoming Events</h1> --> 
+        </div>
+        <div class="col-sm-12 mobileShow">
+            <h6><i class="fa fa-exclamation-circle" style="color:#7F1919; font-size:110%;"></i> Hint:<br> 
+                On mobile, use <u>two</u> fingers to pan/zoom map.<br>
+                Open the menu &nbsp;<small><i class="fas fa-bars"></i></small>&nbsp; for interactive graphs.<br>
+                Filter the map by clicking on the graphs.<br>
+            </h6>
+            
+        </div>
+    </div> <!-- container-fluid -->
+
+    <div id="map">
+    </div>
+    
+    
+    
+<div id="tools"><!-- Start TOOLS -->
+    <div class="container">
+
+        <div id="search" class="pull-right" style="float: right; margin-right: 5px">
+            <button id="expandToolsButton" type="button" class="btn btn-default btn-sm pull-right" onclick="expandTools()" title="Expand lower panel"><i class="fas fa-expand-arrows-alt"></i></button>
+<!--            fontAwesome "expand-alt" not working at the moment-->
+<!--
+            <div class="dropdown pull-right">
+                <button class="btn btn-default btn-sm" >Save Map</button>
+                <div class="dropdown-content">
+                    <a onclick="takeScreenShot('png')">PNG</a>
+                    <a onclick="takeScreenShot('pdf')">PDF</a>
+                </div> &nbsp;
+
+            </div>
+-->
+           
+            <a href="javascript:resetLayerQueryS();">
+                <button type="button" class="btn btn-default btn-sm pull-right" title="Reset all filters"style="color:'white';">Reset</button>
+            </a>
+
+            <span class="pull-right" id="search-toggle-text"> Maintain filters<br>during search </span>
+            <input type="checkbox" id="resetWidgets" class="pull-right">
+
+            <button id="searchButton" type="button" class="btn btn-default btn-sm pull-right" title="Click or use 'return' to search" onclick="setKeyword()"><i class="fas fa-search"></i></button>
+
+            
+            <input id="keyword" class="js-keyword pull-right" type="keyword" placeholder="Search collectors by name or IP">&nbsp;
+            
+            <a href="" id='download'></a> <!-- for printing -->
+
+        </div>
+
+
+        <!-- Nav tabs (counted from left-right) -->
+        <ul class="nav nav-tabs" role="tablist">
+            <li class="active">
+                <a href="#tab1" role="tab" data-toggle="tab">
+                    Map filter
+                </a>
+            </li>
+            <li><a id="regionCountTab" href="#tab2" role="tab" data-toggle="tab">
+                    Peers by region
+                 </a>
+            </li>
+            <li>
+                <a id="peerCountTab" href="#tab3" role="tab" data-toggle="tab">
+                    Peer count
+
+                </a>
+            <li>
+            <a href="#tab4" role="tab" data-toggle="tab">
+                RIB count
+                </a>
+            </li>
+        </ul>
+
+        <!-- Tab panes -->
+        <div class="tab-content">
+            <div class="tab-pane fade active in" id="tab1">
+                <div class="row">
+                <div class="widget" id="this">
+                    <div class="container-fluid ">
+                        
+                        <div id="widgets" class="col-xs-2 col-sm-2 col-md-2">
+                           <div class="widget col-md-12" id="activity-count-widget">
+                                <h1><span class="activity-count" id="activity-count-result">X</span><br> of <span class="js-activity-count" id="activity-count-total"></span>&nbsp;<span class="js-activity-count" id="activity-count-tense">collectors</span> visible 
+                                </h1>
+                            </div>
+                            <div class="widget col-md-12" id="TimeSeriesWidget">
+                                <h1>Installed date</h1>
+                                <!--Pikaday startDatepicker starts here -->
+                                <div class="widget" id="Pikaday" style="border-style: none">
+                                        <label for="startdatetimepicker" class="dateLabel">From:</label>
+                                        <input type="text" id="startdatetimepicker"> 
+                                </div>
+                                <!--Pikaday startDatepicker ends here -->
+
+                                <!--Pikaday endDatepicker starts here -->
+                                <div class="widget" id="Pikaday" style="border-style: none">
+                                    
+                                    <label for="enddatetimepicker" style="margin-right: 18px">To:</label>
+                                    <input type="text" id="enddatetimepicker">
+                                </div>
+                                <!--Pikaday endDatepicker end here -->
+                            </div> <!-- End Time Series Widget -->
+
+
+                        </div>
+
+
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                            <div class=" widget col-md-12" id="ActivityTypeWidget">
+                                <h1>Type of collector</h1>
+                                <div id="activityTypesChart">
+                                    <!-- chart goes here -->
+                                </div>
+                                <div class="buttonDiv">
+                                    <a href="javascript:resetLayerQueryA();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" title="Reset collector filters" type="button">Reset</button></a>
+                                </div><!-- end button div -->
+                           <!--      <div class="container-fluid"> -->
+                                <div class="row text-left" style="padding-top:15px">
+                                  <div class="col-sm-6 col-md-6" id='leftCol'>
+
+                                    <!-- IP switch, the values for v4 and v6 are 4 and 6 to represent the values. -->
+                                    <form id="IP_switch" title="Available IP Version">
+                                        <b>IP</b>
+                                        <label><input type="radio" name="IP_switch" value="-1" checked onclick="updateIPValue()"> all</label>
+                                        <label><input type="radio" name="IP_switch" value="4" onclick="updateIPValue()"> v4 only</label>
+                                        <label><input type="radio" name="IP_switch" value="6" onclick="updateIPValue()"> v6 avail</label>
+                                    </form>
+
+                                    <!-- Scamper toggles -->
+                                    <form id="Scamper_switch" title='Scalable and Extensive Packet Prober for Active Measurement of the Internet'>
+                                        <b>Scamper</b>&nbsp;
+                                        <label><input type="radio" name="Scamper_switch" value="-1" checked onclick="updateScamperValue()"> all</label>
+                                        <label><input type="radio" name="Scamper_switch" value="0" onclick="updateScamperValue()" > false</label>
+                                        <label><input type="radio" name="Scamper_switch" value="1" onclick="updateScamperValue()" > true</label>
+                                    </form>
+                                    <!-- Miltihop toggles -->
+                                    <form id="Multihop_switch" title='Scalable and Extensive Packet Prober for Active Measurement of the Internet'>
+                                        <b>Multihop</b>&nbsp;
+                                        <label><input type="radio" name="Multihop_switch" value="-1" checked onclick="updateMultihopValue()"> all</label>
+                                        <label><input type="radio" name="Multihop_switch" value="0" onclick="updateMultihopValue()" > false</label>
+                                        <label><input type="radio" name="Multihop_switch" value="1" onclick="updateMultihopValue()" > true</label>
+                                    </form>  
+                                  </div> <!-- end leftCol -->
+                                  <div class="col-sm-6 col-md-6" id='rightCol'>
+
+                                    <!-- RPKI toggles -->
+                                    <form id="RPKI_switch" title='Resource Public Key Infrastructure'>
+                                        <b>RPKI</b>&nbsp;
+                                        <label><input type="radio" name="RPKI_switch" value="-1" checked onclick="updateRPKIValue()"> all</label>
+                                        <label><input type="radio" name="RPKI_switch" value="0" onclick="updateRPKIValue()"> false</label>
+                                        <label><input type="radio" name="RPKI_switch" value="1" onclick="updateRPKIValue()"> true</label>
+                                    </form>
+
+                                    <!-- BMP toggles -->
+                                      
+                                    <form id="BMP_switch" title='BGP Monitoring Protocol'>
+                                        <span class="toggleName"><b>BMP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b></span>
+                                        <label><input type="radio" name="BMP_switch" value="-1" checked onclick="updateBMPValue()"> all</label>
+                                        <label><input type="radio" name="BMP_switch" value="0" onclick="updateBMPValue()"> false</label>
+                                        <label><input type="radio" name="BMP_switch" value="1" onclick="updateBMPValue()"> true</label>
+                                    </form>      
+                                          
+                                    
+                                </div> <!-- right col -->
+                              </div> <!-- row -->
+                            <!-- </div> -->
+                            </div> <!-- End inner widget --> <!-- end ActivityTypeWidget -->
+                        </div> <!-- end left column -->
+
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class=" widget col-md-12" id="RegionsWidget">
+                                <h1>Collectors by RIR region</h1>
+                                <div id="regionsChart">
+                                    <!-- chart goes here -->
+                                </div>
+                                <div class="buttonDiv">
+                                    <a href="javascript:resetLayerQueryR();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" title="Reset region filters" type="button">Reset</button></a>
+                                </div>
+                                <div class="bottomleft" id="regions_c">
+                                    <input checked="true" id="showRegions" name="showRegions" onclick="showRegionsF();" type="checkbox"> Toggle regions
+                                </div>
+                                                        
+                            </div> <!-- End RegionsWidget -->
+                            <div id="attribution">Interactive map created by <a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab</a> <br>Powered by <a href="https://carto.com/developers/carto-js/v3/">CARTO</a> | <a href="https://www.highcharts.com/">HighCharts</a> | <a href="https://leafletjs.com/">Leaflet</a>
+                            </div>
+
+                        </div><!-- End right column -->
+                                                    
+                    </div><!-- End Widgets -->
+
+                </div> <!-- container fluid -->
+</div> <!-- end row-->
+            </div> <!-- end tab 1 -->
+                                        
+
+            <div class="tab-pane fade" id="tab2">
+                <!-- <iframe src="regionalCounts.html" frameborder='0'></iframe> -->
+            </div>
+
+            <div class="tab-pane fade" id="tab3">
+                <!-- <iframe src="CollectorCounts.html" frameborder='0'></iframe> -->
+            </div>
+            <div class="tab-pane fade" id="tab4">
+                <iframe src="RIBCounts.html" frameborder='0'></iframe>
+            </div>
+    </div> <!-- End Tab content -->
+
+    </div> <!-- End Container -->
+
+</div> <!-- End Tools -->
+  
+  <script type="sql/html" id="sql_template1">
+    WITH 
+     data as (
+       SELECT 
+        cartodb_id, 
+        ST_SnapToGrid(the_geom,.5) as the_geom
+       FROM collector
+  </script>
+  <script type="sql/html" id="sql_template2">
+      ),
+      m AS (
+        SELECT array_agg(cartodb_id) id_list, the_geom, ST_Y(the_geom) y
+        FROM data 
+        GROUP BY the_geom
+        ORDER BY y DESC
+      ),
+      f AS (
+        SELECT generate_series(1, array_length(id_list,1)) p, unnest(id_list) cartodb_id, the_geom 
+        FROM m
+      )
+    SELECT    
+      ST_Transform(ST_Translate(
+          f.the_geom,
+          0,
+          f.p*.3
+        ),54030) the_geom_webmercator, 
+        f.cartodb_id,
+      n.name,
+      n.installed,
+      TO_char(n.installed, 'YYYY-MM-DD') as installed_string,
+      n.type,
+      n.rir_region,
+      n.country,
+      n.ipv4,
+      n.ipv6,
+      n.bmp,
+      n.rpki,
+      n.ix_speed,
+      n.label,
+      n.scamper,
+      n.multihop
+    FROM f, collector n
+    WHERE f.cartodb_id = n.cartodb_id 
+  </script>
+  
+  
+  <script src="routeviewsMap.js"></script>  
+
+</body>
+
+</html>
