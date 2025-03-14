@@ -413,9 +413,10 @@ map.on('load', () => {
 			]
 		}
 	})
+
+	console.log('runLayerQ() on load')
+	runLayerQuery()
 })
-
-
 
 var customOptions = {
 	autoClose: false,
@@ -423,19 +424,13 @@ var customOptions = {
 	pane: 'welcome'
 }
 
-// TODO MARCH 2025: transfer this html help info into a new div inside map container.
-// if (thisBRowser > 0 && ver == 64) {
-// 	circle.bindPopup("<h4>It looks like your Firefox is out of date. The map filter tools may not work correctly.<br>Please restart Firefox to update to the latest version.</h4>").openPopup();
-// } else {
-// 	circle.bindPopup("<h3>Map info and instructions</h3><h4><p>This map is interactive. Zoom using a mouse or the zoom buttons.</p><p><b>Click</b> individual collectors for details.</p><p><b>Filter</b> collectors shown on the map by clicking the graphs or selecting toggles on the <b>Map filter</b> tab. To select multiple graph values, hold down <small><b>SHIFT</b></small> then click multiple bars.</p><p><b>Search</b> for collectors by IP or name (such as <i>gixa</i>).</p> <p>Interact with the historical timelines in the <b>Peers by region</b>, <b>Peer count</b>, and <b>RIB count</b> tabs. Customize the extent at the bottom of the graph or filter the zoom and dates presented manually.</p> <p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>", customOptions)
-// }
-
 function openInfo() {
-	map.setView([lat, lng], zoom); // recenter
-	circle.openPopup();
+	document.getElementById("helpPanel").style.display = "block"
 }
 function closeInfo(){
 	// CLOSE IT UP !
+	document.getElementById("helpPanel").style.display = "none"
+	
 }
 
 var regionsChart = new Highcharts.chart({
@@ -592,25 +587,31 @@ var regionsChart = new Highcharts.chart({
     }
 });
 
-// March 2025: may need to keep to help transfer to MB JS
-// var regionsDataview = new carto.dataview.Category(regionsDatasetForWidget, 'rir_region', {
-// 	limit: 100
-// });
-// regionsDataview.on('dataChanged', function(newData) {
-// 	// console.log("here 7");
-// 	var regionsVar = newData.categories.map(function(category) {
-// 		return [category.name, category.value];
-// 	}).sort(function(a, b) {
-// 		return b[1] - a[1]
-// 	});
-// 	refreshRegionsWidget(regionsVar);
-// 	// console.log("here 6");
-// });
-
 function refreshRegionsWidget(regionsVar) {
 	regionsChart.series[0].setData(regionsVar, true);
 	 // console.log("here 3");
+	 var chartData = regionsChart.series[0].data
+	 chartData.forEach(region => {
+	   // console.log(region)
+	   region.update({
+		 color: getRegionColor[region.name]
+	   }); // other get color
+	 })
 };
+
+function refreshActivityTypesWidget(activityTypes) {
+	//console.log(activityTypes);
+	activityTypesChart.series[0].setData(activityTypes, true);
+	
+	var chartData = activityTypesChart.series[0].data
+	chartData.forEach(type => {
+	  // console.log(region)
+	  type.update({
+		color: getActivityColor[type.name]
+	  }); // other get color
+	})
+};
+
 
 function resetLayerQueryR() {
 	$('#keyword').val(''); //replace string in search box
@@ -728,8 +729,8 @@ function showRegionsF() {
 }
 
 const popup = new mapboxgl.Popup({
-	closeButton: false,
-	closeOnClick: false
+	closeButton: true,
+	closeOnClick: true
   });
 
 // handling the cursors
@@ -740,21 +741,18 @@ map.on('mousedown', () => {
 map.on('mouseup', () => {
 	map.getCanvas().style.cursor = 'default';
 });
-
-// hover features on 
 map.on('mouseenter', 'routeviews-info', (e) => {
-	console.log(e)
 	map.getCanvas().style.cursor = 'pointer';
-	activityDetails(e)
 })
-
 map.on('mouseleave', 'routeviews-info', (data) => {
 	map.getCanvas().style.cursor = 'default';
-	// if(!popup.isOpen()){
-		popup.remove();
-	// }
 })
 
+// popup info on click
+map.on('click', 'routeviews-info', (e) => {
+	console.log(e)
+	activityDetails(e)
+})
 
    
 //open popup - note featureover is a carto.js function, not a leaflet function.
@@ -764,7 +762,7 @@ function activityDetails(e) {
     var data = e.features[0].properties;
     var BGPlink = "<a href='http://archive.routeviews.org/" + data.name + "/bgpdata/' target='_blank' title='Open BGPdata page'>"+ data.name +"</a>";
 	// set up email content
-    var installedFormatted = new Date(data.installed_string).toLocaleDateString()
+    var installedFormatted = new Date(data.installed).toLocaleDateString()
 	var emailTo = "help@routeviewer.com";
 	var emailSub = 'RouteViews Peering Request';
 	var emailBod = 'Hello RouteViews,%0A%0AWe would like to peer with you at ' + data.name + '%0A%0A---Peering Information---' + '%0AOrganization Name: '+ '%0AEmail address: ' + '%0AAS%23: ' + '%0AIPv4: ' + '%0AIPv6: ' +'%0A%0A---RouteViews Collector Information---' + '%0ARouteViews AS%23: 6447 ' + '%0APeeringDB Entry: https://www.peeringdb.com/net/3367' + '%0ACollector IPv4: ' + data.ipv4 + '%0ACollector IPv6: ' + data.ipv6;
@@ -775,40 +773,7 @@ function activityDetails(e) {
 
 var tooltipSpan = document.getElementById('tooltip-span');
 
-// March 2025 - HUGE KEEP HERE
-// activityLayer.bind('featureOver', function(layer) {
-// 	$('#map').css('cursor', 'pointer', '!important');
-// })
-// activityLayer.on('featureClicked', function(featureEvent) {
-// 	activityDetails(featureEvent);
-// });
-// activityLayer.on('featureClicked', function(featureEvent) {
-// 	activityDetails(featureEvent);
-// });
-
-
-
-// Activity listeners  // 
-// activityTypesDataview.on('dataChanged', function(newData) {
-// 	var activityTypes = newData.categories.map(function(category) {
-// 		return [category.name, category.value];
-// 	}).sort(function(a, b) {
-// 		return b[1] - a[1]
-// 	});
-// 	//console.log(activityTypes);
-// 	refreshActivityTypesWidget(activityTypes);
-// });
-
 var setInitialCount = true;
-
-// numberOfActivities.on('dataChanged', function(newData) {
-// 	refreshNumberOfActivitiesWidget(newData.result);
-//     if (setInitialCount == true) {
-//         $("#activity-count-total").text(Math.floor(newData.result))
-//         setInitialCount = false
-//     }
-// });
-// End Activity listeners //  
 
 //// Widget functions   
 
@@ -834,132 +799,178 @@ function expandTools(){
 
 }
 
-var refreshNumberOfActivitiesWidget = function(numActivities) {
-	var widget = document.querySelector('#numActivityWidget');
-	$("#activity-count-result").text(Math.floor(numActivities));
-//	console.log("Number = " + numActivities);
-    numActivities == 1 ? $("#activity-count-tense").text("collector") : $("#activity-count-tense").text("collectors"); 
-};
+// properties in data
+// {
+//     "id": 1,
+//     "name": "route-views.flix",
+//     "label": "flix",
+//     "type": "FRR",
+//     "country": "US",
+//     "rir_region": "ARIN",
+//     "ipv4": "206.41.108.119",
+//     "ipv6": "2001:504:40:108::1:119",
+//     "bmp": "1",
+//     "rpki": "1",
+//     "ix_speed": 1000,
+//     "multihop": "0",
+//     "installed": "2018-01-19 16:00:00",
+//     "removed": "0000-00-00 00:00:00",
+//     "scamper": "1"
+// }
 
-function refreshActivityTypesWidget(activityTypes) {
-	//console.log(activityTypes);
-	activityTypesChart.series[0].setData(activityTypes, true);
-};
+// update collector types and regions array
+function updateEventCounts(data){
+	console.log('updateEventCounts()')
+	typeCountList = {
+		"FRR": 0,
+		"Quagga": 0,
+		"Cisco": 0
+	}
+	regionCountList = {
+		"ARIN": 0,
+		"LACNIC": 0,
+		"AFRINIC": 0,
+		"RIPE NCC": 0,
+		"APNIC": 0
+	}
+	filteredDataIDs = []
 
+	// sort through data and update arrays
+	data.forEach(function(feature)  {
+		// update region counts
+		var region = feature.properties.rir_region
+		if (region) {
+			if (regionCountList.hasOwnProperty(region)) {
+				regionCountList[region]++;
+			} 
+		}
+
+		// update type counts
+		var type = feature.properties.type
+		if(type){
+			if(typeCountList.hasOwnProperty(type)){
+				typeCountList[type]++
+			}
+		}
+
+		filteredDataIDs.push(feature.properties.id)
+	});
+
+	// console.log(typeCountList)
+	// console.log(regionCountList)	
+}
+
+function checkDate(fromDate, currentDate, toDate){
+	fromDate = new Date(fromDate).getTime()
+	toDate = new Date(toDate).getTime()
+	currentDate = new Date(currentDate).getTime()
+	// console.log("vars =", fromDate, '<=', currentDate, '<=', toDate)
+	return (fromDate <= currentDate && currentDate <= toDate)
+}
+
+function filterData(data){
+	console.log('filterData()', data)
+	// console.log(ScamperVal, RPKIval, BMPval, MultihopVal, IPval)
+	// console.log(typeSelectionList)
+	console.log(calStartDate, calEndDate)
+	if(calStartDate == null){
+		calStartDate == '1997-01-01'
+	}
+	if(calEndDate == null){
+		let yourDate = new Date()
+		calEndDate = yourDate.toISOString().split('T')[0]
+	}
+	
+	let newData = data.features.filter(function (feature) {
+		let scamperCondition = (ScamperVal != -1) ? feature.properties.scamper == ScamperVal : true
+		let rpkiCondition = (RPKIval != -1) ? feature.properties.rpki == RPKIval : true
+		let bmpCondition = (BMPval != -1) ? feature.properties.bmp == BMPval : true
+		let multihopCondition = (MultihopVal != -1) ? feature.properties.multihop == MultihopVal : true
+		let ip4Condition = (IPval == 4) ? feature.properties.ipv6 == "" : true
+		let ip6Condition = (IPval == 6) ? feature.properties.ipv6 != "" : true
+		let regionCondition = regionSelectionList.length > 0 ? regionSelectionList.includes(feature.properties.rir_region) : true;
+		let typeCondition = typeSelectionList.length > 0 ? typeSelectionList.includes(feature.properties.type) : true
+		var searchCondition = searchTerm != "" ? (feature.properties.name.toLowerCase().includes(searchTerm) || feature.properties.ipv4.toLowerCase().includes(searchTerm) || feature.properties.ipv6.toLowerCase().includes(searchTerm)) : true
+		
+		// checkDate(calStartDate.toString(), installDate, calEndDate) &&
+		let installDate = feature.properties.installed
+
+		return checkDate(calStartDate, installDate, calEndDate) && searchCondition && regionCondition && typeCondition && scamperCondition && rpkiCondition && bmpCondition && multihopCondition && ip4Condition && ip6Condition
+	});
+
+	// console.log(newData)
+	return newData
+}
+
+var baseLng = 10
+var baseLat = 10
+const shiftFactor = 0.3 // increase total lat shift value with each successive event in a city
+var shiftValue = 0.3 // latitude increase for each successive event in a city (.3, .6, .9, etc with a shiftFactor of .3)
+const baseShift = 0.3
+function moveChips(jsonData){
+	console.log('moveChips()')
+	jsonData.sort((a, b) => {
+		const cityA = a.properties.label.toLowerCase();
+		const cityB = b.properties.label.toLowerCase();
+		return cityA.localeCompare(cityB);
+	});
+	console.log('data sorted', jsonData)
+
+	for(value in jsonData){
+		var activity = jsonData[value]
+		currentLng = activity.geometry.coordinates[0]
+		currentLat = activity.geometry.coordinates[1]
+		if(currentLng != 0 && currentLat != 0){
+			if((currentLng == baseLng) && (currentLat == baseLat)){
+				// console.log('Matching lng and lat! shift here', activity.properties.city)
+				activity.geometry.coordinates[1] = (currentLat + shiftValue)
+				shiftValue += shiftFactor
+			} else {
+				// console.log('Change base lng/lat!', activity.properties.city)
+				baseLng = currentLng
+				baseLat = currentLat
+				shiftValue = baseShift
+			}
+		}		
+	}
+	map.getSource('routeviewsInfo').setData({type: 'FeatureCollection', features: jsonData})
+}
+
+
+var searchTerm=[]
 function runLayerQuery(search = null) {
-    //console.log(sqlActivities);
-    activityDataset.setQuery(sqlActivities);
-    
+    console.log('runLayerQuery()');
 	$('#keyword').val(''); //replace string in search box
-	// build the various SQL statements joined by "AND"s
-	if (regionSelectionList.length == 0 && typeSelectionList.length == 0) {
-		var sql = sqlActivities1;
-		// RPKI 
-		if (RPKIval > -1) {
-			if (sql.includes("WHERE")) {
-				sql = sql + " AND rpki = " + RPKIval; // if there is a where already, add an AND
-			} else {
-	            sql = sql + " WHERE rpki = " + RPKIval; // If there are only date filters add a WHERE
-			}
-		}
-
-		if (BMPval > -1) {
-			if (sql.includes("WHERE")) {
-				sql = sql + " AND bmp = " + BMPval; // if there is a where already, add an AND
-			} else {
-	            sql = sql + " WHERE bmp = " + BMPval; // If there are only date filters add a WHERE
-			}
-		}
-
-		if (IPval > -1) {
-			if(IPval == 4){
-				if (sql.includes("WHERE")) {
-					sql = sql + " AND NOT ipv6 LIKE '%:%'"; // if there is a where already, add an AND
-				} else {
-		            sql = sql + " WHERE NOT ipv6 LIKE '%:%'"; // If there are only date filters add a WHERE
-				}
-			}else if(IPval == 6){
-				if (sql.includes("WHERE")) {
-					sql = sql + " AND ipv6 LIKE '%:%'"; // if there is a where already, add an AND
-				} else {
-		            sql = sql + " WHERE ipv6 LIKE '%:%'"; // If there are only date filters add a WHERE
-				}
-			}
-			
-		} 
-
-		// scamper
-		if (ScamperVal > -1) {
-			if (sql.includes("WHERE")) {
-				sql = sql + " AND scamper = " + ScamperVal; // if there is a where already, add an AND
-			} else {
-	            sql = sql + " WHERE scamper = " + ScamperVal; // If there are only date filters add a WHERE
-			}
-		}
-        // multihop
-		if (MultihopVal > -1) {
-			if (sql.includes("WHERE")) {
-				sql = sql + " AND multihop = " + MultihopVal; // if there is a where already, add an AND
-			} else {
-	            sql = sql + " WHERE multihop = " + MultihopVal; // If there are only date filters add a WHERE
-			}
-		}
-
-
-        
-	} else {
-		var sql = sqlActivities1 + " WHERE ";
-		if (regionSelectionList.length > 0 && typeSelectionList.length == 0) {
-			sql = sql + buildRegionQuery();
-			sql = sql;
-		} else if (regionSelectionList.length == 0 && typeSelectionList.length > 0) {
-			sql = sql + buildTypeQuery();
-			sql = sql;
-		} else if (regionSelectionList.length > 0 && typeSelectionList.length > 0) {
-			sql = sql + buildRegionQuery() + " AND " + buildTypeQuery();
-		}
-        // checking all of the radio buttons
-        if (RPKIval > -1 ) sql = sql + " AND rpki = " + RPKIval; 
-        if (BMPval > -1 ) sql = sql + " AND bmp = " + BMPval;
-        if (IPval == 6) sql = sql + " AND ipv6 LIKE '%:%'";
-        if (IPval == 4) sql = sql + " AND NOT ipv6 LIKE '%:%'";
+	searchTerm.pop()
+	if(search != null){
+		searchTerm.push(search.toString().toLowerCase())
 	}
-    
+
+	let filteredFeatures = filterData(collectorsData)
+	$("#activity-count-result").text(Math.floor(filteredFeatures.length));
+
+	// update type, region, and filteredDataIDs array
+	updateEventCounts(filteredFeatures)
+	// chip stacking
+	let eventsCopy = structuredClone(filteredFeatures)
+	moveChips(eventsCopy)
+
+	// filter data from filteredDataIDs created in updateEventCounts()
+	map.setFilter('routeviews-info', [
+		'match',
+		['get', 'id'],
+		filteredDataIDs, 
+		true,
+		false
+	]);
+
+	// refresh highcharts 
+	var regionArray = Object.entries(regionCountList).sort((a, b) => b[1] - a[1]);	
+	refreshRegionsWidget(regionArray);
+	var typeArray = Object.entries(typeCountList).sort((a, b) => b[1] - a[1]);	
+	refreshActivityTypesWidget(typeArray)
 
 
-	// if there are start and end dates to date into account:
-	if (calStartDate != null || calEndDate != null) {
-		if (sql.includes("WHERE")) {
-			sql = sql + " AND " + buildTimeQuery(); // if there is a where already, add an AND
-		} else {
-			
-            sql = sql + " WHERE " + buildTimeQuery(); // If there are only date filters add a WHERE
-		}
-		// console.log(sql);
-	}
-	if (search != null) {
-		keyword = search;
-		if ((calStartDate == null || calEndDate == null) && (regionSelectionList.length == 0 && typeSelectionList.length == 0)) {
-			var sql = sql + " WHERE upper(name) LIKE '%" + keyword.toUpperCase() +"%' OR ipv4 LIKE '%" + keyword +"%' OR ipv6 LIKE '%" + keyword +"%'"; // search uses wild card on a single field
-		} else {
-			var sql = sql + " AND (name LIKE '%" + keyword +"%' OR ipv4 LIKE '%" + keyword +"%' OR ipv6 LIKE '%" + keyword +"%')"; // search uses wild card on a single field
-		}
-//		console.log(sql);
-
-		var queryStart = "SELECT ST_Extent(the_geom) FROM  nsrc_activities_calendar_events";
-		var queryEnd = sql.substring(sql.indexOf("WHERE")); // cut everything up to where from the query
-		var queryExtent = ") SELECT ST_Extent(the_geom) FROM x"
-		var query = queryStart + queryEnd //+ queryExtent;
-		var input = document.getElementById("keyword");
-		input.addEventListener("keyup", function(event) {
-			if (event.keyCode === 13) {
-				event.preventDefault();
-				document.getElementById("searchButton").onclick();
-			}
-		});
-	}
-	console.log(sql);
-	activityDataset.setQuery(sql + sqlActivities2);
 };
 
 function buildRegionQuery() {
@@ -985,30 +996,6 @@ function buildTypeQuery() {
 }
 var calStartDate = null;
 var calEndDate = null;
-
-
-// TIME handlers //
-function buildTimeQuery() {
-	var sql = "";
-	if (calStartDate != null && calEndDate != null) {
-		var thisStartDate = "DATE'" + calStartDate + "'"; // calendar picker start date
-		console.log(thisStartDate);
-		var thisEndDate = "DATE'" + calEndDate + "'"; // calendar picker end date
-//		var sql = " TO_DATE(installed,'YYYY-MM-DD') >" + thisStartDate + " AND TO_DATE(installed,'YYYY-MM-DD') < " + thisEndDate; // if carto is reading date as a string
-		var sql = " installed >" + thisStartDate + " AND installed < " + thisEndDate; // if carto is reading date as a "date"
-		activityDataset.setQuery(sqlActivities);
-	} else if (calStartDate != null) {
-		var thisStartDate = "DATE'" + calStartDate + "'";
-//		var sql = " TO_DATE(installed,'YYYY-MM-DD') >" + thisStartDate; // if carto is reading date as a string
-		var sql = " installed >" + thisStartDate;  // if carto is reading date as a "date"
-	} else if (calEndDate != null) {
-		var thisEndDate = "DATE'" + calEndDate + "'";
-//		var sql = " TO_DATE(installed,'YYYY-MM-DD') <" + thisEndDate; // if carto is reading date as a string
-		var sql = " installed <" + thisEndDate;  // if carto is reading date as a "date"
-	}
-	// run the query
-	return sql;
-};
 
 
 //End time handlers //
@@ -1062,7 +1049,7 @@ function updateScamperValue(){
 }
 
 function updateMultihopValue(){
-    ScamperVal = document.getElementById("Multihop_switch").elements["Multihop_switch"].value;
+    MultihopVal = document.getElementById("Multihop_switch").elements["Multihop_switch"].value;
     console.log(document.getElementById("Multihop_switch").elements["Multihop_switch"].value);
     runLayerQuery();
 }
@@ -1161,10 +1148,3 @@ var end_timepicker = new Pikaday({
 		runLayerQuery(); // run the layer query (no time involved)
 	}
 });
-
-//// TO DO: set max count earlier
-////$("#activity-count-total").text(Math.floor(numberOfActivities.result))
-//numberOfActivities.on('Load', function(newData) {
-//	refreshNumberOfActivitiesWidget(newData.result);
-//});
-//console.log("on load" + numberOfActivities)

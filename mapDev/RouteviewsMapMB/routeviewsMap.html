@@ -89,8 +89,14 @@
         </div>
     </div> <!-- container-fluid -->
 
-    <div id="map">
+    <div id="map">    
     </div>
+
+    <div id="helpPanel">
+        <img id="helpExit" src="img/exitIcon.png" onclick="closeInfo()">
+        <h3 class="helpText">Map info and instructions</h3><h4 class="helpText"><p>This map is interactive. Zoom using a mouse or the zoom buttons.</p><p><b>Click</b> individual collectors for details.</p><p><b>Filter</b> collectors shown on the map by clicking the graphs or selecting toggles on the <b>Map filter</b> tab. To select multiple graph values, hold down <small><b>SHIFT</b></small> then click multiple bars.</p><p><b>Search</b> for collectors by IP or name (such as <i>gixa</i>).</p> <p>Interact with the historical timelines in the <b>Peers by region</b>, <b>Peer count</b>, and <b>RIB count</b> tabs. Customize the extent at the bottom of the graph or filter the zoom and dates presented manually.</p> <p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>    
+    </div>
+  
     
     
     
@@ -261,8 +267,6 @@
                                 </div>
                                                         
                             </div> <!-- End RegionsWidget -->
-                            <div id="attribution">Interactive map created by <a href="https://infographics.uoregon.edu/">UO InfoGraphics Lab</a> <br>Powered by <a href="https://carto.com/developers/carto-js/v3/">CARTO</a> | <a href="https://www.highcharts.com/">HighCharts</a> | <a href="https://leafletjs.com/">Leaflet</a>
-                            </div>
 
                         </div><!-- End right column -->
                                                     
