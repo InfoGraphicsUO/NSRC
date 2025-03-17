@@ -424,7 +424,10 @@ map.on('load', () => {
 		'layout': {
 			'text-field': ['get', 'name'],
 			'text-size': 12,
-			'text-anchor': 'left',
+			'text-variable-anchor': ['left', 'right'],
+			'text-justify': 'auto',
+			'text-radial-offset': 0.75,
+			'text-max-width': 15
 		},
 		'paint': {
 			'text-color': [
@@ -437,9 +440,6 @@ map.on('load', () => {
 			],
 			'text-halo-color': '#ffffff',
 			'text-halo-width': 1,
-			'text-translate': [10, 0]
-
-			// 'text-halo-blur': 0.1
 		}
 
 	})
@@ -994,14 +994,6 @@ function moveChips(jsonData){
 }
 
 var searchTerm=[]
-function addCollectorLabels(data){
-	console.log('addCollectorLabels()')
-	// need to delete/refresh here?
-	console.log(data)
-	// for(value in jsonData){
-	// }
-
-}
 
 function runLayerQuery(search = null) {
     console.log('runLayerQuery()');
@@ -1029,10 +1021,6 @@ function runLayerQuery(search = null) {
 		false
 	]);
 
-
-	console.log(map.getSource('routeviewsInfo')._data.features)
-
-	addCollectorLabels(map.getSource('routeviewsInfo')._data.features)
 
 	// refresh highcharts 
 	var regionArray = Object.entries(regionCountList).sort((a, b) => b[1] - a[1]);	
