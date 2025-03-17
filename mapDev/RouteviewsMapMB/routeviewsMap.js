@@ -306,6 +306,35 @@ if (L.Browser.mobile) {
 mapboxgl.accessToken = "pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzdmx0N3U2dWU5NW8ifQ.fVbTCmIrqILIzv5QGtVJ2Q"
 var styleLink = 'mapbox://styles/infographics/cm84wbpp1004901rgd5z44uje'
 
+var datapathNSRC = 'https://archive.routeviews.org/mapdata'
+var collectorsData
+// !! loading in data !!
+$.ajax({
+	url: datapathNSRC + '/collector.csv',
+	type: "GET",
+	dataType: "text",
+	success: function (data) {
+		// console.log(data)		
+		// console.log("csv2geojson Object:", csv2geojson);
+		csv2geojson.csv2geojson(data, {
+            latfield: "lat",  
+            lonfield: "lng",
+            delimiter: ","
+        }, function (err, geojson) {
+            if (err) {
+                console.error("Error converting CSV to GeoJSON:", err);
+            } else {
+				collectorsData = geojson
+				console.log('collectors data =', collectorsData)
+            }
+        });
+	},
+	error:function(error){
+		console.log(error)
+	},
+	cache: false
+});
+
 // initialize map  
 var map = new mapboxgl.Map({
 	container: 'map',
@@ -314,31 +343,6 @@ var map = new mapboxgl.Map({
 	zoom: 1,
 	maxZoom: 6
 })
-
-console.log(collectorsData)
-
-// refreshRegionsWidget([
-//     [
-//         "ARIN",
-//         19
-//     ],
-//     [
-//         "APNIC",
-//         9
-//     ],
-//     [
-//         "LACNIC",
-//         8
-//     ],
-//     [
-//         "RIPE NCC",
-//         8
-//     ],
-//     [
-//         "AFRINIC",
-//         4
-//     ]
-// ])
 
 map.on('load', () => {
 	console.log('here at load')
@@ -385,7 +389,7 @@ map.on('load', () => {
 			'text-halo-blur': 2
 		}
 	})
-
+	
 	// adding routeviews data
 	map.addSource('routeviewsInfo', {
 		type: 'geojson',
@@ -413,6 +417,32 @@ map.on('load', () => {
 			]
 		}
 	})
+	map.addLayer({
+		'id': 'collectorLabels',
+		'type': 'symbol',
+		'source': 'routeviewsInfo',
+		'layout': {
+			'text-field': ['get', 'name'],
+			'text-size': 12,
+			'text-anchor': 'left',
+		},
+		'paint': {
+			'text-color': [
+				'match',
+				['get', 'type'],
+				"Cisco", '#194B91',
+				"FRR", '#3A9F1D',
+				"Quagga", '#F1A400',
+				'#000000'
+			],
+			'text-halo-color': '#ffffff',
+			'text-halo-width': 1,
+			'text-translate': [10, 0]
+
+			// 'text-halo-blur': 0.1
+		}
+
+	})
 
 	console.log('runLayerQ() on load')
 	runLayerQuery()
@@ -430,7 +460,6 @@ function openInfo() {
 function closeInfo(){
 	// CLOSE IT UP !
 	document.getElementById("helpPanel").style.display = "none"
-	
 }
 
 var regionsChart = new Highcharts.chart({
@@ -587,6 +616,29 @@ var regionsChart = new Highcharts.chart({
     }
 });
 
+// example of refreshRegionsWidget call
+// refreshRegionsWidget([
+//     [
+//         "ARIN",
+//         19
+//     ],
+//     [
+//         "APNIC",
+//         9
+//     ],
+//     [
+//         "LACNIC",
+//         8
+//     ],
+//     [
+//         "RIPE NCC",
+//         8
+//     ],
+//     [
+//         "AFRINIC",
+//         4
+//     ]
+// ])
 function refreshRegionsWidget(regionsVar) {
 	regionsChart.series[0].setData(regionsVar, true);
 	 // console.log("here 3");
@@ -602,7 +654,6 @@ function refreshRegionsWidget(regionsVar) {
 function refreshActivityTypesWidget(activityTypes) {
 	//console.log(activityTypes);
 	activityTypesChart.series[0].setData(activityTypes, true);
-	
 	var chartData = activityTypesChart.series[0].data
 	chartData.forEach(type => {
 	  // console.log(region)
@@ -611,7 +662,6 @@ function refreshActivityTypesWidget(activityTypes) {
 	  }); // other get color
 	})
 };
-
 
 function resetLayerQueryR() {
 	$('#keyword').val(''); //replace string in search box
@@ -638,7 +688,6 @@ function resetLayerQueryR() {
 // Set the collector counts iframe to go off on click 
 peerTab = document.getElementById('peerCountTab')
 peerTab.addEventListener('click', function(){
-	// console.log('peer tab clicked')
 	graphContainer = document.getElementById('tab3')
 	if (!graphContainer.querySelector('iframe')) {
 		var iframe = document.createElement('iframe')
@@ -720,11 +769,19 @@ function resetLayerQueryS() { // use the top reset button to reset everything
 
 function showRegionsF() {
 	if (document.getElementById('showRegions').checked == true) {
-		regionsLayer.show();
-		countryBorderLayer.hide();
+		map.getStyle().layers.forEach(function(layer) {
+			if (layer.id.includes('Borders') || layer.id.includes('Routeviews')) {
+				map.setLayoutProperty(layer.id, 'visibility', 'visible');
+			}
+		});
+
 	} else {
-		regionsLayer.hide();
-		countryBorderLayer.show();
+		map.getStyle().layers.forEach(function(layer) {
+			if (layer.id.includes('Borders') || layer.id.includes('Routeviews')) {
+				map.setLayoutProperty(layer.id, 'visibility', 'none');
+			}
+		});
+
 	}
 }
 
@@ -936,8 +993,16 @@ function moveChips(jsonData){
 	map.getSource('routeviewsInfo').setData({type: 'FeatureCollection', features: jsonData})
 }
 
-
 var searchTerm=[]
+function addCollectorLabels(data){
+	console.log('addCollectorLabels()')
+	// need to delete/refresh here?
+	console.log(data)
+	// for(value in jsonData){
+	// }
+
+}
+
 function runLayerQuery(search = null) {
     console.log('runLayerQuery()');
 	$('#keyword').val(''); //replace string in search box
@@ -963,6 +1028,11 @@ function runLayerQuery(search = null) {
 		true,
 		false
 	]);
+
+
+	console.log(map.getSource('routeviewsInfo')._data.features)
+
+	addCollectorLabels(map.getSource('routeviewsInfo')._data.features)
 
 	// refresh highcharts 
 	var regionArray = Object.entries(regionCountList).sort((a, b) => b[1] - a[1]);	
