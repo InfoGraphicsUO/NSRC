@@ -139,8 +139,8 @@ function createChart() {
 
 function success(thisCall, key, ipv, data) {
   console.log("loaded")
-  console.log('data:', data)
-  console.log(key + " ipv: " + ipv)
+  // console.log('data:', data)
+  // console.log(key + " ipv: " + ipv)
 
   var region =  collectorList[key]['rir_region']
   // console.log('region:', region)
@@ -177,7 +177,7 @@ if ( chartCreated === false  && (currentCollectorCount >= (expectedCollectorCoun
   chartCreated = true;
 
   for(var i=0; i < 11; i++){
-    console.log(i)
+    // console.log(i)
 
     seriesOptions[i] = {
       name: names[i],

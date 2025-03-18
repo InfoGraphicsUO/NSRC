@@ -422,11 +422,23 @@ map.on('load', () => {
 		'type': 'symbol',
 		'source': 'routeviewsInfo',
 		'layout': {
-			'text-field': ['get', 'name'],
-			'text-size': 12,
-			'text-variable-anchor': ['left', 'right'],
+			'text-field': ['get', 'label'],
+			'text-size': [
+				'interpolate', 
+				['linear'], 
+				['zoom'],
+				1, 14, 
+				6, 16
+			],
+			'text-variable-anchor': ['bottom-right', 'bottom-left'],
 			'text-justify': 'auto',
-			'text-radial-offset': 0.75,
+			'text-radial-offset': [
+				'interpolate', 
+				['linear'], 
+				['zoom'],
+				1, .5, 
+				6, .75
+			],
 			'text-max-width': 15
 		},
 		'paint': {
@@ -441,7 +453,6 @@ map.on('load', () => {
 			'text-halo-color': '#ffffff',
 			'text-halo-width': 1,
 		}
-
 	})
 
 	console.log('runLayerQ() on load')
