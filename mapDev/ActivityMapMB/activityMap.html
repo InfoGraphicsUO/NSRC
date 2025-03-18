@@ -607,7 +607,7 @@ var takeScreenShot = function(fileType) {
     preserveDrawingBuffer: true,
 });
 
-
+map.getCanvas().style.cursor = 'default';
   // initiate the help panel
   // const circle = new mapboxgl.Popup({closeOnClick: false})
   //   .setLngLat([0, 55])
@@ -725,9 +725,17 @@ var takeScreenShot = function(fileType) {
     });
 
     map.on('mouseleave', 'nsrc-info', () => {
-        map.getCanvas().style.cursor = '';
+        map.getCanvas().style.cursor = 'default';
         popup.remove();
     });
+
+    map.on('mousedown', () => {
+      map.getCanvas().style.cursor = 'grabbing';
+    });
+    map.on('mouseup', () => {
+      map.getCanvas().style.cursor = 'default';
+    });
+
 }); // END map.load()
 
 
