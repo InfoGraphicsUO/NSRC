@@ -520,7 +520,7 @@ function populateinfoPanel(isoData){
 
         // set first email data if it exists
         clearEmailPanel();
-        setEmailPanel(country_ISO);
+        setEmailPanel(country_ISO, 'tcp');
         //updateEmailHeaderText("Email: First TCP/IP ping");
         // set email icons if data exists
         buttonToggle(country_ISO);
@@ -530,12 +530,12 @@ function populateinfoPanel(isoData){
       
         // email button functionality
         document.getElementById('tcpEmailButton').addEventListener('click', function() {
-            setEmailPanel(country_ISO);
+            setEmailPanel(country_ISO, 'tcp');
             updateEmailHeaderText("First known TCP/IP ping");
         });
 
         document.getElementById('firstEmailButton').addEventListener('click', function() {
-            setFirstEmailPanel(country_ISO);
+            setEmailPanel(country_ISO , 'first');
             updateEmailHeaderText("First known message");
         });
 
@@ -557,7 +557,6 @@ function populateinfoPanel(isoData){
         document.getElementById('noEmail').innerHTML = "No connectivity email to display";
         $('#noEmail').css('display', "block");
         $('#emailInner').css('display', "none");
-
     }
     // Once the infoPanel is populated, sort the rows
     sortTableByDate()
@@ -565,95 +564,79 @@ function populateinfoPanel(isoData){
 
 // Function to toggle email icon display
 function buttonToggle(country_ISO){
-        console.log('buttonToggle()')
-        var firstIcon = document.getElementById("firstEmailButton");
-        var tcpIcon = document.getElementById("tcpEmailButton");
-        const fidoCheckbox = document.getElementById('fido');
-        const uucpCheckbox = document.getElementById('uucp');
-        const tcpCheckbox = document.getElementById('tcp');
-        var emailPanel = document.getElementById("firstEmailText")
-        // console.log("(first toggle) emailPanel =", emailPanel.innerHTML)
-        console.log("(first toggle) "+country_ISO)
-        // console.log("Button toggle PRE CONDITIONAL")
-
-        // length of email panel is checked for chars so the email icon displays if there is an actual email, and does not display for the panal info of "no email" or "Click country for..."
-        if (( fidoCheckbox.checked || uucpCheckbox.checked || tcpCheckbox.checked) ){
-            // firstIcon.style.display = "inline";
-            // tcpIcon.style.display = "inline";
-            // console.log(emailPanel.innerHTML.trim());
-            // console.log("BUTTON TIME (first toggle)")
-            // country has ONLY first email data
-            if((emailPanel.innerHTML === "" || emailPanel.innerHTML === "Email body") && emailBodyData[country_ISO].text.length > 10){
-                tcpIcon.style.display = "none";
-                firstIcon.style.display = "inline"
-            }
-            // country has both tcp and first email data
-            else{
-                tcpIcon.style.display = "inline"
-                firstIcon.style.display = "inline"
-            }
-        }
-};
-
-const tableBody = document.getElementById('connectivityTableBody');
-
-tableBody.addEventListener('change', function(event) {
-    console.log(   document.querySelectorAll('input[name="source"]:checked'))
-//   if (event.target.type === 'checkbox') {
-//     // Checkbox change logic here
-//     console.log('Checkbox changed:', event.target.id, 'Status:', event.target.checked);
-//   }
-});
-
-const legendImage = document.getElementById('legendImage');
-legendImage.addEventListener('click', function(event) {
-    console.log(document.querySelectorAll('input[name="source"]:checked'))
-//   if (event.target.type === 'checkbox') {
-//     // Checkbox change logic here
-//     console.log('Checkbox changed:', event.target.id, 'Status:', event.target.checked);
-//   }
-});
-
-
-// Function specifically for html button toggle
-function secondButtonToggle(){
+    console.log('buttonToggle()')
     var firstIcon = document.getElementById("firstEmailButton");
     var tcpIcon = document.getElementById("tcpEmailButton");
     const fidoCheckbox = document.getElementById('fido');
     const uucpCheckbox = document.getElementById('uucp');
     const tcpCheckbox = document.getElementById('tcp');
-    const country_ISO = document.getElementById("countryCode").innerHTML
-    console.log("(secondButtonToggle) country code =", country_ISO)
-    
-    if (fidoCheckbox.checked || uucpCheckbox.checked || tcpCheckbox.checked){
-        buttonToggle(country_ISO)
+    var emailPanel = document.getElementById("firstEmailText")
+    // console.log("(first toggle) emailPanel =", emailPanel.innerHTML)
+    console.log("(first toggle) "+country_ISO)
+    // console.log("Button toggle PRE CONDITIONAL")
+
+    // length of email panel is checked for chars so the email icon displays if there is an actual email, and does not display for the panal info of "no email" or "Click country for..."
+    if (( fidoCheckbox.checked || uucpCheckbox.checked || tcpCheckbox.checked) ){
+        if((emailPanel.innerHTML === "" || emailPanel.innerHTML === "Email body") && emailBodyData[country_ISO].text.length > 10){
+            tcpIcon.style.display = "none";
+            firstIcon.style.display = "inline"
+        }
+        // country has both tcp and first email data
+        else{
+            tcpIcon.style.display = "inline"
+            firstIcon.style.display = "inline"
+        }
     }
-    else{
-        console.log("(second toggle) clear icons")
-        firstIcon.style.display = "none";
-        tcpIcon.style.display = "none";
-    };
-}
+};
+
+// clear up email icons when no filters activated?
+// const tableBody = document.getElementById('connectivityTableBody');
+// tableBody.addEventListener('change', function(event) {
+//     console.log('filter clicked')
+//     // var filterList = document.querySelectorAll('input[name="source"]:checked')
+//     // if(filterList.length == 0){
+//     //     document.getElementById("tcpEmailButton").style.display = 'none'
+//     //     document.getElementById("firstEmailButton").style.display = 'none'
+//     // } 
+// });
+
+// const legendImage = document.getElementById('legendImage');
+// legendImage.addEventListener('click', function(event) {
+//     console.log(document.querySelectorAll('input[name="source"]:checked'))
+// });
+
 
 // Function to update the email header text
 function updateEmailHeaderText(newText) {
     document.getElementById("emailDataHeader").textContent = newText;
 }
+ 
+// type == 'tcp' or 'first' for email data
+function setEmailPanel(country_ISO, type){
+    console.log('setEmailPanel()')
+    if(type == 'tcp'){
+        var emailDetails = pingData
+        var bodyData = tcpBodyData
+        var modalTitleContent = 'Initial TCP/IP connectivity email from '
+    } else if(type == 'first'){
+        var emailDetails = firstEmailData
+        var bodyData = emailBodyData
+        var modalTitleContent = 'First known message from '
+    }
 
-function setEmailPanel(country_ISO){
-    if (pingData[country_ISO] != undefined){
+    if (emailDetails[country_ISO] != undefined){
         $('#emailInner').css('display', "block");
         $('#noEmail').css('display', "none");
         updateEmailHeaderText("First known TCP/IP ping");
 
         // get senders name and email
-        var emailFrom = emailContact[pingData[country_ISO].From_code].Name;
-        emailFrom += " &lt;" + emailContact[pingData[country_ISO].From_code].Email +"&gt;"
+        var emailFrom = emailContact[emailDetails[country_ISO].From_code].Name;
+        emailFrom += " &lt;" + emailContact[emailDetails[country_ISO].From_code].Email +"&gt;"
     
 
         // get emailTo list, if not empty, and get contact name and email
-        if (pingData[country_ISO].To_code != ""){
-            var emailToList = pingData[country_ISO].To_code.split(",");
+        if (emailDetails[country_ISO].To_code != ""){
+            var emailToList = emailDetails[country_ISO].To_code.split(",");
             emailToList = emailToList.map(val => " "+ emailContact[val.trim()].Name + " &lt;" + emailContact[val.trim()].Email + "&gt;");
         }else{
             emailToList = ""
@@ -661,8 +644,8 @@ function setEmailPanel(country_ISO){
 
 
         // get email CC list, if not empty, and get contact name and email
-        if (pingData[country_ISO].CC != ""){
-            var emailCCList = pingData[country_ISO].CC.split(",");
+        if (emailDetails[country_ISO].CC != ""){
+            var emailCCList = emailDetails[country_ISO].CC.split(",");
             emailCCList = emailCCList.map(val => " "+ emailContact[val.trim()].Name + " &lt;" + emailContact[val.trim()].Email + "&gt;");
         }else{
             emailCCList = ""
@@ -670,10 +653,10 @@ function setEmailPanel(country_ISO){
         
 
         // get email body text if it exists
-        var emailBody = (typeof tcpBodyData[country_ISO] === "undefined" ? "Email body": tcpBodyData[country_ISO].text);
+        var emailBody = (typeof bodyData[country_ISO] === "undefined" ? "Email body": bodyData[country_ISO].text);
 
         // set email related spans 
-        document.getElementById('firstEmailLink').href = 'https://nsrc.org/db/lookup/report.php?' + pingData[country_ISO].URL
+        document.getElementById('firstEmailLink').href = 'https://nsrc.org/db/lookup/report.php?' + emailDetails[country_ISO].URL
        
         $('#expandEmailButton').css('display', "inline");
         $('#firstEmailLinkButton').css('display', "inline");
@@ -682,17 +665,17 @@ function setEmailPanel(country_ISO){
         document.getElementById("firstEmailFrom").innerHTML = emailFrom;
         document.getElementById("firstEmailCC").innerHTML = emailCCList;
         document.getElementById("firstEmailTo").innerHTML = emailToList;
-        document.getElementById("firstEmailDate").innerHTML = pingData[country_ISO].Date;
-        document.getElementById("firstEmailSubject").innerHTML = pingData[country_ISO].Subject;
+        document.getElementById("firstEmailDate").innerHTML = emailDetails[country_ISO].Date;
+        document.getElementById("firstEmailSubject").innerHTML = emailDetails[country_ISO].Subject;
         document.getElementById("firstEmailText").innerHTML = emailBody;
 
         // set ModalEmail related spans 
-        document.getElementById("ModalTitleInner").innerHTML = "Initial TCP/IP connectivity email from " + currentClickFeature;
+        document.getElementById("ModalTitleInner").innerHTML = modalTitleContent + currentClickFeature;
         document.getElementById("ModalfirstEmailFrom").innerHTML = emailFrom;
         document.getElementById("ModalfirstEmailCC").innerHTML = emailCCList;
         document.getElementById("ModalfirstEmailTo").innerHTML = emailToList;
-        document.getElementById("ModalfirstEmailDate").innerHTML = pingData[country_ISO].Date;
-        document.getElementById("ModalfirstEmailSubject").innerHTML = pingData[country_ISO].Subject;
+        document.getElementById("ModalfirstEmailDate").innerHTML = emailDetails[country_ISO].Date;
+        document.getElementById("ModalfirstEmailSubject").innerHTML = emailDetails[country_ISO].Subject;
         document.getElementById("ModalfirstEmailText").innerHTML = emailBody;
 
     } else {
@@ -712,78 +695,7 @@ function setEmailPanel(country_ISO){
         $('#emailInner').css('display', "none");
     }
 }
-function setFirstEmailPanel(country_ISO){
-    if (firstEmailData[country_ISO] != undefined){
-        $('#emailInner').css('display', "block");
-        $('#noEmail').css('display', "none");
 
-    
-        // get senders name and email
-        var emailFrom = emailContact[firstEmailData[country_ISO].From_code].Name;
-        emailFrom += " &lt;" + emailContact[firstEmailData[country_ISO].From_code].Email +"&gt;"
-        
-
-        // get emailTo list, if not empty, and get contact name and email
-        if (firstEmailData[country_ISO].To_code != ""){
-            var emailToList = firstEmailData[country_ISO].To_code.split(",");
-            emailToList = emailToList.map(val => " "+ emailContact[val.trim()].Name + " &lt;" + emailContact[val.trim()].Email + "&gt;");
-        }else{
-            emailToList = ""
-        }
-
-
-        // get email CC list, if not empty, and get contact name and email
-        if (firstEmailData[country_ISO].CC != ""){
-            var emailCCList = firstEmailData[country_ISO].CC.split(",");
-            emailCCList = emailCCList.map(val => " "+ emailContact[val.trim()].Name + " &lt;" + emailContact[val.trim()].Email + "&gt;");
-        }else{
-            emailCCList = ""
-        }
-        
-
-        // get email body text if it exists
-        var emailBody = (typeof emailBodyData[country_ISO] === "undefined" ? "Email body": emailBodyData[country_ISO].text);
-
-        // set email related spans 
-        document.getElementById('firstEmailLink').href = 'https://nsrc.org/db/lookup/report.php?' + firstEmailData[country_ISO].URL
-       
-        $('#expandEmailButton').css('display', "inline");
-        $('#firstEmailLinkButton').css('display', "inline");
-        
-        
-        document.getElementById("firstEmailFrom").innerHTML = emailFrom;
-        document.getElementById("firstEmailCC").innerHTML = emailCCList;
-        document.getElementById("firstEmailTo").innerHTML = emailToList;
-        document.getElementById("firstEmailDate").innerHTML = firstEmailData[country_ISO].Date;
-        document.getElementById("firstEmailSubject").innerHTML = firstEmailData[country_ISO].Subject;
-        document.getElementById("firstEmailText").innerHTML = emailBody;
-
-        // set ModalEmail related spans 
-        document.getElementById("ModalTitleInner").innerHTML = "First known message from " + currentClickFeature;
-        document.getElementById("ModalfirstEmailFrom").innerHTML = emailFrom;
-        document.getElementById("ModalfirstEmailCC").innerHTML = emailCCList;
-        document.getElementById("ModalfirstEmailTo").innerHTML = emailToList;
-        document.getElementById("ModalfirstEmailDate").innerHTML = firstEmailData[country_ISO].Date;
-        document.getElementById("ModalfirstEmailSubject").innerHTML = firstEmailData[country_ISO].Subject;
-        document.getElementById("ModalfirstEmailText").innerHTML = emailBody;
-
-    } else {
-        console.log("No email")
-
-        // set email related spans
-        document.getElementById("firstEmailFrom").innerHTML = "";
-        document.getElementById("firstEmailTo").innerHTML = "";
-        document.getElementById("firstEmailCC").innerHTML = "";
-        document.getElementById("firstEmailDate").innerHTML ="";
-        document.getElementById("firstEmailSubject").innerHTML ="";
-        document.getElementById("firstEmailText").innerHTML = "";
-        
-        //hide inner email 
-        document.getElementById('noEmail').innerHTML = "No connectivity email to display";
-        $('#noEmail').css('display', "block");
-        $('#emailInner').css('display', "none");
-    }
-}
 
 var selectPanel = document.getElementById("countrySelect");
 // this will stop the oceanlayer.click of clearSelection() going off, if the mouse is on the selector

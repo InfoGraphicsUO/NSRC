@@ -53,19 +53,21 @@
 
                         <!-- help icon -->
                         
-                          <table class="hiddenOnMobile" style="width:100%" >  
-                            <tr id="helpButton" onclick="document.getElementById('helpWindow-HowTo').style.display='block'">
-                                <td>
-                                        <img  src="img/icons8-filled-circle-50.png" width="17"> 
-                                 </td>
-                                <td>How to use <br> this map</td>
-                              </tr>
-                              <tr id="clearButton" style="padding-top: 5px; display: none;" onclick="clearSelection()">
-                                <td>
-                                  <img  src="img/clearIcon.png" width="17" style="margin-top: 9px;"> 
-                                </td>
-                                    <td style="padding-top: 9px;">Clear selection</td>
-                            </tr>  
+                          <table class="hiddenOnMobile" style="width:100%;display: flex;flex-direction: column;" >
+                            <tbody style="display: flex;justify-content: space-between;align-items: center;">  
+                              <tr id="helpButton" onclick="document.getElementById('helpWindow-HowTo').style.display='block'">
+                                  <td>
+                                          <img  src="img/icons8-filled-circle-50.png" width="17"> 
+                                  </td>
+                                  <td>How to use <br> this map</td>
+                                </tr>
+                                <tr id="clearButton" style="display: none;" onclick="clearSelection()">
+                                  <td>
+                                    <img  src="img/clearIcon.png" width="17"> 
+                                  </td>
+                                      <td>Clear selection</td>
+                              </tr>  
+                            </tbody>  
                           </table>
 
                       <!-- Country and connectivity type info -->
@@ -85,17 +87,17 @@
                           </thead>
                           <tbody id="connectivityTableBody">
                             <tr>
-                              <td><input type="checkbox" name="source" class="interactive" id="fido" onclick="setConnectivity();secondButtonToggle()"></td>
+                              <td><input type="checkbox" name="source" class="interactive" id="fido" onclick="setConnectivity()"></td>
                               <td><label>FIDO<span class="colon" style="display: none">:</span> </label></td>
                                 <td><span id="fidoDate" class="conDate"></span></td>
                             </tr>
                             <tr>
-                              <td><input type="checkbox" name="source" class="interactive" id="uucp" onclick="setConnectivity();secondButtonToggle()"></td>
+                              <td><input type="checkbox" name="source" class="interactive" id="uucp" onclick="setConnectivity();"></td>
                               <td><label>UUCP<span class="colon" style="display: none">:</span></label></td>
                               <td><span id="uucpDate" class="conDate"> </span></td>
                             </tr>
                             <tr>
-                              <td> <input type="checkbox" name="source" class="interactive" id="tcp" onclick="setConnectivity();secondButtonToggle()" checked></td>
+                              <td> <input type="checkbox" name="source" class="interactive" id="tcp" onclick="setConnectivity();" checked></td>
                               <td><label>TCP/IP<span class="colon" style="display: none">:</span> </label></td>
                               <td><span id="tcpDate" class="conDate"> </span> <img id="tcpEmailButton" src="img/icons8-email-50.png" title="Display TCP/IP email content" style="display: none"></td>
                             </tr>
