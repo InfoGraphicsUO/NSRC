@@ -460,6 +460,13 @@ map.on('load', () => {
 		type: 'vector',
 		url: 'mapbox://mapbox.country-boundaries-v1'
 	})
+	map.on('mousedown', () => {
+		map.getCanvas().style.cursor = 'grabbing';
+	});
+	map.on('mouseup', () => {
+		map.getCanvas().style.cursor = 'default';
+	});
+	
 
 	const WORLDVIEW = 'US'
 	const worldview_filter = [ "all", [ "==", ["get", "disputed"], "false" ], [ "any", [ "==", "all", ["get", "worldview"] ], [ "in", WORLDVIEW, ["get", "worldview"] ] ] ];
