@@ -747,6 +747,8 @@ function resetLayerQueryA() {
     document.getElementById("Scamper_switch")[0].checked=true;
     MultihopVal = '-1';
     document.getElementById("Multihop_switch")[0].checked=true;
+	removedVal = '0';
+	document.getElementById("Status_switch")[1].checked=true;
     
     
 	runLayerQuery(); // rerun the query with this list cleared
@@ -834,8 +836,15 @@ function activityDetails(e) {
 	var emailTo = "help@routeviewer.com";
 	var emailSub = 'RouteViews Peering Request';
 	var emailBod = 'Hello RouteViews,%0A%0AWe would like to peer with you at ' + data.name + '%0A%0A---Peering Information---' + '%0AOrganization Name: '+ '%0AEmail address: ' + '%0AAS%23: ' + '%0AIPv4: ' + '%0AIPv6: ' +'%0A%0A---RouteViews Collector Information---' + '%0ARouteViews AS%23: 6447 ' + '%0APeeringDB Entry: https://www.peeringdb.com/net/3367' + '%0ACollector IPv4: ' + data.ipv4 + '%0ACollector IPv6: ' + data.ipv6;
+	var removedDate = new Date(data.removed).toLocaleDateString()
+	console.log('removedDate', removedDate)
+	var removedText = ""
+	if(removedDate != 'Invalid Date'){
+		console.log('Collector was removed on', removedDate)
+		var removedText = `<br> Removed: ${removedDate}`
+	}
 
-	popupContent = "<h4>Host: " + BGPlink + "</span></h4>" +"<h5>Installed: "+ installedFormatted + "<br> Type: <span style='color:" + thisColor + ";'>"+ data.type + "</span></h5>" + "<h5>Region: " + data.rir_region + " <br>Country: " + data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif' height='10px'" + "</h5>" + "<h5>Collector:<div style='padding-left:20px; text-indent:-10px;'>IPV4: "+ data.ipv4.replaceAll(",", ', ') + "</div><div style='padding-left:20px; text-indent:-10px;'>IPV6: " + data.ipv6.replaceAll(",", ', ') + "</div></h5> <h5>BMP: " + Boolean(data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(data.rpki).toString().toUpperCase() + "<BR>Scamper: " + Boolean(data.scamper).toString().toUpperCase()+ "<BR>Multihop: " + Boolean(data.multihop).toString().toUpperCase()+ "<BR>IX Speed: " + data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org?subject=" + emailSub + '&body=' + emailBod + "' target='_blank'>Send custom peer request</a></h5>";
+	popupContent = "<h4>Host: " + BGPlink + "</span></h4>" +"<h5>Installed: "+ installedFormatted + removedText + "<br> Type: <span style='color:" + thisColor + ";'>"+ data.type + "</span></h5>" + "<h5>Region: " + data.rir_region + " <br>Country: " + data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif' height='10px'" + "</h5>" + "<h5>Collector:<div style='padding-left:20px; text-indent:-10px;'>IPV4: "+ data.ipv4.replaceAll(",", ', ') + "</div><div style='padding-left:20px; text-indent:-10px;'>IPV6: " + data.ipv6.replaceAll(",", ', ') + "</div></h5> <h5>BMP: " + Boolean(data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(data.rpki).toString().toUpperCase() + "<BR>Scamper: " + Boolean(data.scamper).toString().toUpperCase()+ "<BR>Multihop: " + Boolean(data.multihop).toString().toUpperCase()+ "<BR>IX Speed: " + data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org?subject=" + emailSub + '&body=' + emailBod + "' target='_blank'>Send custom peer request</a></h5>";
 	popup.setLngLat(coordinates).setHTML(popupContent).addTo(map);
 }
 
@@ -886,7 +895,7 @@ function expandTools(){
 //     "scamper": "1"
 // }
 
-// update collector types and regions array
+// update collector types and regions arrays, also ID array for map.setFilter in rLQ()
 function updateEventCounts(data){
 	console.log('updateEventCounts()')
 	typeCountList = {
@@ -950,9 +959,8 @@ function filterData(data){
 	}
 	
 	let newData = data.features.filter(function (feature) {
-		let scamperCondition = (ScamperVal != -1) ? feature.properties.scamper == ScamperVal : true
-		let rpkiCondition = (RPKIval != -1) ? feature.properties.rpki == RPKIval : true
-		let bmpCondition = (BMPval != -1) ? feature.properties.bmp == BMPval : true
+		let removedCondition = (removedVal == 1) ? feature.properties.removed != '0000-00-00 00:00:00' : true
+		let activeCondition = (removedVal == 0) ? feature.properties.removed == '0000-00-00 00:00:00' : true
 		let multihopCondition = (MultihopVal != -1) ? feature.properties.multihop == MultihopVal : true
 		let ip4Condition = (IPval == 4) ? feature.properties.ipv6 == "" : true
 		let ip6Condition = (IPval == 6) ? feature.properties.ipv6 != "" : true
@@ -963,7 +971,7 @@ function filterData(data){
 		// checkDate(calStartDate.toString(), installDate, calEndDate) &&
 		let installDate = feature.properties.installed
 
-		return checkDate(calStartDate, installDate, calEndDate) && searchCondition && regionCondition && typeCondition && scamperCondition && rpkiCondition && bmpCondition && multihopCondition && ip4Condition && ip6Condition
+		return checkDate(calStartDate, installDate, calEndDate) && searchCondition && regionCondition && typeCondition && removedCondition && activeCondition && multihopCondition && ip4Condition && ip6Condition
 	});
 
 	// console.log(newData)
@@ -1088,32 +1096,13 @@ function setKeyword() {
 
 
 // Collector type HANDLERS//
-RPKIval = '-1';
-BMPval = '-1';
 IPval = '-1';
-ScamperVal = '-1';
 MultihopVal = '-1';
-function updateRPKIValue(){
-    RPKIval = document.getElementById("RPKI_switch").elements["RPKI_switch"].value;
-    console.log(document.getElementById("RPKI_switch").elements["RPKI_switch"].value);
-    runLayerQuery();
-}
-
-function updateBMPValue(){
-    BMPval = document.getElementById("BMP_switch").elements["BMP_switch"].value;
-    console.log(document.getElementById("BMP_switch").elements["BMP_switch"].value);
-    runLayerQuery();
-}
+removedVal = '0'
 
 function updateIPValue(){
     IPval = document.getElementById("IP_switch").elements["IP_switch"].value;
     console.log(document.getElementById("IP_switch").elements["IP_switch"].value);
-    runLayerQuery();
-}
-
-function updateScamperValue(){
-    ScamperVal = document.getElementById("Scamper_switch").elements["Scamper_switch"].value;
-    console.log(document.getElementById("Scamper_switch").elements["Scamper_switch"].value);
     runLayerQuery();
 }
 
@@ -1123,6 +1112,10 @@ function updateMultihopValue(){
     runLayerQuery();
 }
 
+function updateRemovedValue(){
+	removedVal = document.getElementById("Status_switch").elements["Status_switch"].value
+	runLayerQuery();
+}
 
 // END Collector type HANDLERS
 

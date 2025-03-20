@@ -191,8 +191,6 @@
                                 </div>
                                 <!--Pikaday endDatepicker end here -->
                             </div> <!-- End Time Series Widget -->
-
-
                         </div>
 
 
@@ -217,41 +215,21 @@
                                         <label><input type="radio" name="IP_switch" value="6" onclick="updateIPValue()"> v6 avail</label>
                                     </form>
 
-                                    <!-- Scamper toggles -->
-                                    <form id="Scamper_switch" title='Scalable and Extensive Packet Prober for Active Measurement of the Internet'>
-                                        <b>Scamper</b>&nbsp;
-                                        <label><input type="radio" name="Scamper_switch" value="-1" checked onclick="updateScamperValue()"> all</label>
-                                        <label><input type="radio" name="Scamper_switch" value="0" onclick="updateScamperValue()" > false</label>
-                                        <label><input type="radio" name="Scamper_switch" value="1" onclick="updateScamperValue()" > true</label>
+                                    <form id="Status_switch" title="Active Collectors">
+                                        <b>Status</b>
+                                        <label><input type="radio" name="Status_switch" value="-1" onclick="updateRemovedValue()"> all</label>
+                                        <label><input type="radio" name="Status_switch" value="0" checked onclick="updateRemovedValue()"> active</label>
+                                        <label><input type="radio" name="Status_switch" value="1" onclick="updateRemovedValue()"> removed</label>
                                     </form>
-                                    <!-- Miltihop toggles -->
+
+                                  </div> <!-- end leftCol -->
+                                  <div class="col-sm-6 col-md-6" id='rightCol'>
                                     <form id="Multihop_switch" title='Scalable and Extensive Packet Prober for Active Measurement of the Internet'>
                                         <b>Multihop</b>&nbsp;
                                         <label><input type="radio" name="Multihop_switch" value="-1" checked onclick="updateMultihopValue()"> all</label>
                                         <label><input type="radio" name="Multihop_switch" value="0" onclick="updateMultihopValue()" > false</label>
                                         <label><input type="radio" name="Multihop_switch" value="1" onclick="updateMultihopValue()" > true</label>
-                                    </form>  
-                                  </div> <!-- end leftCol -->
-                                  <div class="col-sm-6 col-md-6" id='rightCol'>
-
-                                    <!-- RPKI toggles -->
-                                    <form id="RPKI_switch" title='Resource Public Key Infrastructure'>
-                                        <b>RPKI</b>&nbsp;
-                                        <label><input type="radio" name="RPKI_switch" value="-1" checked onclick="updateRPKIValue()"> all</label>
-                                        <label><input type="radio" name="RPKI_switch" value="0" onclick="updateRPKIValue()"> false</label>
-                                        <label><input type="radio" name="RPKI_switch" value="1" onclick="updateRPKIValue()"> true</label>
-                                    </form>
-
-                                    <!-- BMP toggles -->
-                                      
-                                    <form id="BMP_switch" title='BGP Monitoring Protocol'>
-                                        <span class="toggleName"><b>BMP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b></span>
-                                        <label><input type="radio" name="BMP_switch" value="-1" checked onclick="updateBMPValue()"> all</label>
-                                        <label><input type="radio" name="BMP_switch" value="0" onclick="updateBMPValue()"> false</label>
-                                        <label><input type="radio" name="BMP_switch" value="1" onclick="updateBMPValue()"> true</label>
-                                    </form>      
-                                          
-                                    
+                                    </form>                                      
                                 </div> <!-- right col -->
                               </div> <!-- row -->
                             <!-- </div> -->
