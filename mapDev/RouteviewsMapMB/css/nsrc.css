@@ -458,7 +458,8 @@ roatate pointer
   flex: 1;
   position:absolute;
   top: 55vh;
-  width: 100%;
+  /* width: 100%; */
+  width: 965px;
 /*   width: 965px; simulating drupal site */
   z-index: 1;
   border-radius: 8px;

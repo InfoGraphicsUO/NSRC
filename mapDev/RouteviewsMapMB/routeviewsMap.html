@@ -275,53 +275,7 @@
     </div> <!-- End Container -->
 
 </div> <!-- End Tools -->
-  
-  <script type="sql/html" id="sql_template1">
-    WITH 
-     data as (
-       SELECT 
-        cartodb_id, 
-        ST_SnapToGrid(the_geom,.5) as the_geom
-       FROM collector
-  </script>
-  <script type="sql/html" id="sql_template2">
-      ),
-      m AS (
-        SELECT array_agg(cartodb_id) id_list, the_geom, ST_Y(the_geom) y
-        FROM data 
-        GROUP BY the_geom
-        ORDER BY y DESC
-      ),
-      f AS (
-        SELECT generate_series(1, array_length(id_list,1)) p, unnest(id_list) cartodb_id, the_geom 
-        FROM m
-      )
-    SELECT    
-      ST_Transform(ST_Translate(
-          f.the_geom,
-          0,
-          f.p*.3
-        ),54030) the_geom_webmercator, 
-        f.cartodb_id,
-      n.name,
-      n.installed,
-      TO_char(n.installed, 'YYYY-MM-DD') as installed_string,
-      n.type,
-      n.rir_region,
-      n.country,
-      n.ipv4,
-      n.ipv6,
-      n.bmp,
-      n.rpki,
-      n.ix_speed,
-      n.label,
-      n.scamper,
-      n.multihop
-    FROM f, collector n
-    WHERE f.cartodb_id = n.cartodb_id 
-  </script>
-  
-  
+      
   <script src="routeviewsMap.js"></script>  
 
 </body>

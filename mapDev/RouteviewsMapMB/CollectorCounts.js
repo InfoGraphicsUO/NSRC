@@ -205,19 +205,19 @@ function createChart() {
     },
     legend: {
         enabled: true,
-        // floating:true,
-        align: 'center',
+        floating:true,
+        align: 'middle',
         backgroundColor: 'rgba(245,245,245,0.8)',
 //        backgroundColor: '#FF0',
 //        borderColor: 'black',
 //        borderWidth: 2,
        // layout: 'proximal',
-       // verticalAlign: 'top',
-       reversed: true,
-       itemStyle: {
+        verticalAlign: 'top',
+        reversed: true,
+        itemStyle: {
             fontFamily: 'Montserrat'
-        }
-//        y: 100,
+        },
+    //    y: -500
 //        shadow: true
     },
 

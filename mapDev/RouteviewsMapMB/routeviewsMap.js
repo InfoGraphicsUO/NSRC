@@ -121,13 +121,6 @@ var typeSelectionList = [];
 var regionSelectionList = [];
 //var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, name,installed,type,ipv4,ipv6,bmp,rpki,ix_speed FROM collectors_1';
 
-var sqlActivities1 = $('#sql_template1').html();
-var sqlActivities2 = $('#sql_template2').html();
-var sqlActivities = sqlActivities1 + sqlActivities2;
-var activityDataset = new carto.source.SQL(sqlActivities);
-var activityDataset2 = new carto.source.SQL(sqlActivities);
-var activitiesDatasetForWidget = new carto.source.SQL(sqlActivities);
-
 //** BOUNDS **// 
 // bounds example: https://bl.ocks.org/ivanmalagon/4c6607df493cca652624e094568593ec  from https://gis.stackexchange.com/questions/274352/fitting-bounds-with-carto-js
 var apiKey = '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9'; //MASTER FOR DEV 'Kh6_wqgbj-uRyasn1tqvUQ'; // RouteviewsKey
@@ -335,13 +328,15 @@ $.ajax({
 	cache: false
 });
 
-// initialize map  
+// map components
+var zoom = 0.6971;
+
 var map = new mapboxgl.Map({
 	container: 'map',
 	style: styleLink,
 	attributionControl: false,
-	zoom: 1,
-	maxZoom: 6
+	zoom: zoom,
+	minZoom: .6
 })
 
 map.on('load', () => {
@@ -454,6 +449,8 @@ map.on('load', () => {
 			'text-halo-width': 1,
 		}
 	})
+
+	$("#activity-count-total").text(Math.floor(collectorsData.features.length));
 
 	console.log('runLayerQ() on load')
 	runLayerQuery()
