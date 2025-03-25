@@ -178,14 +178,15 @@ if ( chartCreated === false  && (currentCollectorCount >= (expectedCollectorCoun
 
   for(var i=0; i < 11; i++){
     // console.log(i)
-
+    var regionData = regionArray[names[i]].slice(1,)
+  
     seriesOptions[i] = {
       name: names[i],
-      data: regionArray[names[i]]
+      data: regionData,
+      // data: regionArray[names[i]]
     };  
 
   }
-
   // check if all values have been loaded and total calculated
   createChart(); // draw chart if everything has now returned
 }

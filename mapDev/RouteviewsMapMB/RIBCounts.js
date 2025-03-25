@@ -11,6 +11,7 @@ var skipList = [31]
 var seriesOptions =  [...Array(inputList.length)].map(e => Array(2)), // empty array 3x2. Need one pair per input.
   seriesCounter = [],
   names = [...Array(inputList.length)].map(e => Array(2)); // empty array 3x2. Need one pair per input.
+var datapathNSRC = 'https://archive.routeviews.org/mapdata'
 
 var collcterChart;
 
@@ -91,9 +92,13 @@ Highcharts.setOptions({
 
 
 function loadInitialData(){
-    console.log(GDriveIDs[1])
-    var ipv4StrT = 'https://drive.google.com/uc?export=download&id='+GDriveIDs[1]["GDriveID_IPV4_RIBCount"];
-    var ipv6StrT = 'https://drive.google.com/uc?export=download&id='+GDriveIDs[1]["GDriveID_IPV6_RIBCount"];
+    console.log('loadInititalData()')
+    // var ipv4StrT = 'https://drive.google.com/uc?export=download&id='+GDriveIDs[1]["GDriveID_IPV4_RIBCount"];
+    // var ipv6StrT = 'https://drive.google.com/uc?export=download&id='+GDriveIDs[1]["GDriveID_IPV6_RIBCount"];
+    var ipv4StrT = datapathNSRC+'/collector_1_ipv4_rib_count-c.json';
+    var ipv6StrT = datapathNSRC+'/collector_1_ipv6_rib_count-c.json';
+    console.log(ipv4StrT, ipv6StrT)
+
     //manually get initial data
     Highcharts.getJSON(ipv6StrT,sucessInitialIPV6);
     Highcharts.getJSON(ipv4StrT,sucessInitialIPV4);
@@ -181,22 +186,35 @@ function createChart() {
       split: true
     },
 
-    series: seriesOptions[1]
+    series: seriesOptions[0]
   });
 }
 
+var expectedCollectorCount = seriesCounter.length * 2;
+var currentCollectorCount = 0;
+var allCollectorData = [
+  {
+    name: 'allIPV6',
+    data: []
+  },
+  {
+    name: 'allIPV4',
+    data: []
+  }
+]
+
+
 function success(data) {
-//  console.log("loaded")
-    
+//  console.log("loaded", currentCollectorCount)
+    currentCollectorCount++
     // check each series
     for (var i = 0; i < urls.length; i++) {
         if (skipList.includes(i)) continue; // skip values in the skiplist (e.g. no collector 31)
 //         console.log("this url is " + this.url);
-         //console.log(urls[i]);
+        //  console.log(urls[i]);
         
           thisRegEx = new RegExp(urls[i])
-//          console.log(thisRegEx);
-
+        //  console.log(thisRegEx);
 //          var name = this.url.match(/(collector\_all\_ipv6\_peer\_count|collector\_all\_ipv4\_peer\_count)/)[0].toUpperCase();
           var match = this.url.match(thisRegEx)
 //          console.log(match);
@@ -204,27 +222,47 @@ function success(data) {
           if (match == null) continue; // no match move on
         
           var name = match[0].toUpperCase();
-//          console.log("name: " + name);
+        //  console.log("name: " + name);
           var j = names[i].indexOf(name);
-//          console.log(j);
+        //  console.log(j);
         
           var label =  name.replace(/\_/g, ' ') // remove the underscores from the series name  (g for global to replace all) 
           label =  label.replace(/\PEER COUNT/g, '') // shorten the label (remove "PEER COUNT")
           label =  label.replace(/\COLLECTOR ALL/g, 'ALL COLLECTORS') // shorten the label (remove "PEER COUNT")
-//          console.log(label);
-
+        //  console.log(label);
+        //   console.log(data)
           seriesOptions[i][j] = {
             name: label, 
             data: data
+          }
 
+          // console.log(name)
+          if(name.includes('IPV6')){
+            allCollectorData[0].data = sumData(allCollectorData[0].data, seriesOptions[i][j].data)
+          } else if (name.includes('IPV4')){
+            allCollectorData[1].data = sumData(allCollectorData[1].data, seriesOptions[i][j].data)
           }
 
           // As we're loading the data asynchronously, we don't know what order it
           // will arrive. So we keep a counter and create the chart when all the data is loaded.
           seriesCounter[i] += 1;
-//          console.log(seriesCounter[i])
+          // console.log(seriesCounter.length)
+          // console.log(expectedCollectorCount)
+          if (currentCollectorCount == 58 && chartCreated === false) {
+              // console.log('creating chart')
+              console.log(allCollectorData)
+              allCollectorData[0].data =  allCollectorData[0].data.slice(1,)
+              allCollectorData[1].data =  allCollectorData[1].data.slice(1,)
 
-          if (seriesCounter[0] === names[i].length && chartCreated === false) {
+              seriesOptions[0][0] = {
+                name: 'ALL COLLECTORS IPV6',
+                data: allCollectorData[0].data
+              }
+              seriesOptions[0][1] = {
+                name: 'ALL COLLECTORS IPV4',
+                data: allCollectorData[1].data
+              }
+
               createChart();
               chartCreated = true;
           }
@@ -235,79 +273,91 @@ function success(data) {
 
 function sucessInitialIPV4(data){
     seriesOptions[1][0] = {
-            name: "flix", 
-            data: data
-
-          }
+      name: "flix", 
+      data: data
+    }
     
     seriesCounter[1] += 1;
     if (seriesCounter[1] ==2) createChart();
 }
 
 function sucessInitialIPV6(data){
-        seriesOptions[1][1] = {
-            name: "flix", 
-            data: data
+  console.log(data)
+    seriesOptions[1][1] = {
+        name: "flix", 
+        data: data
 
-          }
+      }
     seriesCounter[1] += 1;
     if (seriesCounter[1] ==2) createChart();
 }
 
-function successGDrive(data) {
-  console.log("data loaded")
-    
-    // check each series
-    for (var i = 0; i < names.length; i++) { // load 2 series of data
-        if (skipList.includes(i)) continue; // skip values in the skiplist (e.g. no collector 31)
-//         console.log("this url is " + this.url);
-         //console.log(urls[i]);
-        //console.log(this)
-        var match, name;
-        
-//          thisRegEx = new RegExp(urls[i])
-//          console.log(thisRegEx);
+// merges two arrays by summing identical keys
+function sumData(a, b){
+  // this below code is taken from: https://leetcode.com/problems/merge-two-2d-arrays-by-summing-values/solutions/3205601/javascript-2570-merge-two-2d-arrays-by-summing-values/
 
-//          var name = this.url.match(/(collector\_all\_ipv6\_peer\_count|collector\_all\_ipv4\_peer\_count)/)[0].toUpperCase();
-         if (GDriveIDs[i]!= undefined){
-             if( GDriveIDs[i].GDriveID_IPV4_RIBCount == this.url  ){     
-                 match = "GDriveID_IPV4_RIBCount"
-                 name = "IPV4 RIB Count"
-             }else if(GDriveIDs[i] && GDriveIDs[i].GDriveID_IPV6_RIBCount == this.url  ){
-                 match = "GDriveID_IPV6_RIBCount"
-                 name = "IPV6 RIB Count"
-             } 
-         }else continue; // no match move on
-        
-//          var name = 
-////          console.log("name: " + name);
-//          var j = names[i].indexOf(name);
-////          console.log(j);
-//        
-//          var label =  name.replace(/\_/g, ' ') // remove the underscores from the series name  (g for global to replace all) 
-//          label =  label.replace(/\PEER COUNT/g, '') // shorten the label (remove "PEER COUNT")
-//          label =  label.replace(/\COLLECTOR ALL/g, 'ALL COLLECTORS') // shorten the label (remove "PEER COUNT")
-////          console.log(label);
-
-          seriesOptions[i][j] = {
-            name: name, 
-            data: data
-
-          }
-             
-          // As we're loading the data asynchronously, we don't know what order it
-          // will arrive. So we keep a counter and create the chart when all the data is loaded.
-          seriesCounter[i] += 1;
-//          console.log(seriesCounter[i])
-
-          if (seriesCounter[0] === names[i].length && chartCreated === false) {
-              createChart();
-              chartCreated = true;
-          }
-
-//          if (name) break; // if we found a match, stop looking
-        }
+  let o = new Map(a);
+  for (let [i, v] of b) {
+      o.set(i, (o.get(i) || 0) + v);
+  }
+  return [...o].sort((a, b) => a[0] - b[0]);
 }
+
+
+// function successGDrive(data) {
+//   console.log("data loaded")
+    
+//     // check each series
+//     for (var i = 0; i < names.length; i++) { // load 2 series of data
+//         if (skipList.includes(i)) continue; // skip values in the skiplist (e.g. no collector 31)
+// //         console.log("this url is " + this.url);
+//          //console.log(urls[i]);
+//         //console.log(this)
+//         var match, name;
+        
+// //          thisRegEx = new RegExp(urls[i])
+// //          console.log(thisRegEx);
+
+// //          var name = this.url.match(/(collector\_all\_ipv6\_peer\_count|collector\_all\_ipv4\_peer\_count)/)[0].toUpperCase();
+//          if (GDriveIDs[i]!= undefined){
+//              if( GDriveIDs[i].GDriveID_IPV4_RIBCount == this.url  ){     
+//                  match = "GDriveID_IPV4_RIBCount"
+//                  name = "IPV4 RIB Count"
+//              }else if(GDriveIDs[i] && GDriveIDs[i].GDriveID_IPV6_RIBCount == this.url  ){
+//                  match = "GDriveID_IPV6_RIBCount"
+//                  name = "IPV6 RIB Count"
+//              } 
+//          }else continue; // no match move on
+        
+// //          var name = 
+// ////          console.log("name: " + name);
+// //          var j = names[i].indexOf(name);
+// ////          console.log(j);
+// //        
+// //          var label =  name.replace(/\_/g, ' ') // remove the underscores from the series name  (g for global to replace all) 
+// //          label =  label.replace(/\PEER COUNT/g, '') // shorten the label (remove "PEER COUNT")
+// //          label =  label.replace(/\COLLECTOR ALL/g, 'ALL COLLECTORS') // shorten the label (remove "PEER COUNT")
+// ////          console.log(label);
+
+//           seriesOptions[i][j] = {
+//             name: name, 
+//             data: data
+
+//           }
+             
+//           // As we're loading the data asynchronously, we don't know what order it
+//           // will arrive. So we keep a counter and create the chart when all the data is loaded.
+//           seriesCounter[i] += 1;
+// //          console.log(seriesCounter[i])
+
+//           if (seriesCounter[0] === names[i].length && chartCreated === false) {
+//               createChart();
+//               chartCreated = true;
+//           }
+
+// //          if (name) break; // if we found a match, stop looking
+//         }
+// }
 
 function success1(data) {
 //  console.log("loaded")
@@ -332,8 +382,7 @@ function success1(data) {
 //  }
 }
 
-loadInitialData();
-
+// loadInitialData();
 
 // the list action
 $("#collectorList").on('change', function(){
@@ -373,15 +422,17 @@ $("#collectorList").on('change', function(){
 });
 
 // ** Load data ** //  suggest don't load in advance
-    // for (var i = 0; i < inputList.length; i++) {
-    //     if (skipList.includes(i)) continue; // skip values in the skiplist (e.g. no collector 31)
-    //     var ipv4Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv4_rib_count-c.json';
-    //     var ipv6Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv6_rib_count-c.json';
+    for (var i = 0; i < inputList.length; i++) {
+        if (skipList.includes(i)) continue; // skip values in the skiplist (e.g. no collector 31)
+        // var ipv4Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv4_rib_count-c.json';
+        // var ipv6Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv6_rib_count-c.json';
+        var ipv4Str = datapathNSRC+'/collector_'+inputList[i].toLowerCase()+'_ipv4_rib_count-c.json';
+        var ipv6Str = datapathNSRC+'/collector_'+inputList[i].toLowerCase()+'_ipv6_rib_count-c.json';
+
+        Highcharts.getJSON(ipv6Str,success);
+        Highcharts.getJSON(ipv4Str,success);
         
-    //     Highcharts.getJSON(ipv6Str,success);
-    //     Highcharts.getJSON(ipv4Str,success);
-        
-    // }
+    }
 
 // ** Load gdrive data ** //  suggest don't load in advance
 //

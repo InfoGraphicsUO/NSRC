@@ -25,12 +25,12 @@ var currentCollectorCount = 0;
 // get collector data
 var collectorList={}
 collectorList[0] = {
-        "id":0,
-        "name": "All collectors",
-        "label": "All collectors",
-        'data_IPV6': [],
-        'data_IPV4': []
-  }
+    "id":0,
+    "name": "All collectors",
+    "label": "All collectors",
+    'data_IPV6': [],
+    'data_IPV4': []
+}
 
 function successCollectorList(data){
     // add downloaded data to list
@@ -48,8 +48,6 @@ function successCollectorList(data){
 
     expectedCollectorCount = data.length -1; // how many collectors were listed in the CSV
     console.log(data)
-
-
     $.each(data, function(key, value){
 //      console.log(value.id) 
 //      console.log(value.name) 
@@ -74,10 +72,8 @@ function successCollectorList(data){
     $("#collectorListSelect").val(selected);
     $('#collectorListSelect').val(0); // set to first value
     
-    $('#loaderText').html((data.length -1)*2); // set to first value
-
+    $('#loaderText').html((data.length -1)*2); // set to first valu
     // end sort
-    
     loadData();
     // sumData();
 }
@@ -220,7 +216,6 @@ function createChart() {
     //    y: -500
 //        shadow: true
     },
-
     tooltip: {
       pointFormat: '<span style="color:{series.color}">{series.name}</span>: <b>{point.y}</b><br/>',
       valueDecimals: 0,
@@ -265,21 +260,21 @@ function success(thisCall, key, ipv, data) {
     }
 
     if ( chartCreated === false  && (currentCollectorCount >= (expectedCollectorCount*2))) { 
-            console.log("Time to draw the chart")
-            // delete the no value data on all collectors
-            collectorList[0]['data_IPV6'] = collectorList[0]['data_IPV6'].slice(1,)
-            collectorList[0]['data_IPV4'] = collectorList[0]['data_IPV4'].slice(1,)
-        
-            //TO DO: store initial data differently so the seriesOptionsPeerCount[] is not needed.
-            // This is where the values are set for the graph that's on load.
-            seriesOptionsPeerCount[0][0] = {
-                name:  collectorList[0].label, 
-                data:  collectorList[0]["data_IPV6"]
-                }
-            seriesOptionsPeerCount[0][1] = {
-                name:  collectorList[0].label, 
-                data:  collectorList[0]["data_IPV4"]
-                }
+        console.log("Time to draw the chart")
+        // delete the no value data on all collectors
+        collectorList[0]['data_IPV6'] = collectorList[0]['data_IPV6'].slice(1,)
+        collectorList[0]['data_IPV4'] = collectorList[0]['data_IPV4'].slice(1,)
+    
+        //TO DO: store initial data differently so the seriesOptionsPeerCount[] is not needed.
+        // This is where the values are set for the graph that's on load.
+        seriesOptionsPeerCount[0][0] = {
+            name:  collectorList[0].label, 
+            data:  collectorList[0]["data_IPV6"]
+            }
+        seriesOptionsPeerCount[0][1] = {
+            name:  collectorList[0].label, 
+            data:  collectorList[0]["data_IPV4"]
+            }
         chartCreated = true;
 
         // check if all values have been loaded and total calculated

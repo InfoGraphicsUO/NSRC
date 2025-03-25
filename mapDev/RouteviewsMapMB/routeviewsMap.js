@@ -647,6 +647,7 @@ var regionsChart = new Highcharts.chart({
 //         4
 //     ]
 // ])
+
 function refreshRegionsWidget(regionsVar) {
 	regionsChart.series[0].setData(regionsVar, true);
 	 // console.log("here 3");
@@ -713,6 +714,19 @@ regionTab.addEventListener('click', function(){
 	if (!graphContainer.querySelector('iframe')) {
 		var iframe = document.createElement('iframe')
 		iframe.src = 'regionalCounts.html';
+		iframe.frameborder = '0';
+		graphContainer.appendChild(iframe)
+	}
+})
+
+// Set the RIBCounts frame!! March 2025
+ribTab = document.getElementById('ribCountTab')
+ribTab.addEventListener('click', function(){
+	// console.log('region tab clicked')
+	graphContainer = document.getElementById('tab4')
+	if (!graphContainer.querySelector('iframe')) {
+		var iframe = document.createElement('iframe')
+		iframe.src = 'RIBCounts.html';
 		iframe.frameborder = '0';
 		graphContainer.appendChild(iframe)
 	}
