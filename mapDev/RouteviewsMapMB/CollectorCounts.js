@@ -256,13 +256,13 @@ function success(thisCall, key, ipv, data) {
             collectorList[0]['data_IPV6'] = sumData(collectorList[0]['data_IPV6'], collectorList[key]['data_IPV6'])
             regionArray[region+'V6'] = sumData(regionArray[region+'V6'], collectorList[key]['data_IPV6'] ) 
         }
-
         if(ipv == 4){
             // console.log('merging on ipv 4')
             collectorList[0]['data_IPV4'] = sumData(collectorList[0]['data_IPV4'], collectorList[key]['data_IPV4'])
             regionArray[region+'V4'] = sumData(regionArray[region+'V4'], collectorList[key]['data_IPV4'] ) 
         }
-        if (chartCreated === false  && (currentCollectorCount == expectedCollectorCount*2)) { 
+
+        if (chartCreated === false  && (currentCollectorCount >= expectedCollectorCount*2)) { 
             console.log("Time to draw the chart")
             // delete the no value data on all collectors
             collectorList[0]['data_IPV6'] = collectorList[0]['data_IPV6'].slice(1,)
@@ -372,7 +372,7 @@ function loadData(){
                     //data : {username : "demo"},
                     success: function (data) {
                            currentCollectorCount++; // URL worked
-                           console.log(currentCollectorCount)
+                        //    console.log(currentCollectorCount)
                            $('#loaderText').html((expectedCollectorCount*2) - currentCollectorCount); // set loading expectation
                            success(this,key,6,data); //this request details, JSON data key, IPV, ajax response data
                         //    var name = 'array'+key+'_ipv6'
@@ -380,7 +380,7 @@ function loadData(){
                        },
                     error:function(error){
                         currentCollectorCount++; // URL didn't work, but we tired. 
-                        console.log(currentCollectorCount)
+                        // console.log(currentCollectorCount)
 
                         $('#loaderText').html((expectedCollectorCount*2) - currentCollectorCount); // set loading expectation
                         console.log("Data for collector " + key +" IPV6 not available.")
@@ -399,7 +399,7 @@ function loadData(){
                     //data : {username : "demo"},
                     success: function (data) {
                            currentCollectorCount++; // URL worked
-                           console.log(currentCollectorCount)
+                        //    console.log(currentCollectorCount)
                            $('#loaderText').html((expectedCollectorCount*2) - currentCollectorCount); // set loading expectation
                            $('#loaderText').html((expectedCollectorCount*2)- currentCollectorCount); // set loading expectation
                            success(this,key,4,data); //this request details, JSON data key, IPV, ajax response data
@@ -408,7 +408,7 @@ function loadData(){
                        },
                     error:function(error){
                         currentCollectorCount++; // URL didn't work, but we tired. 
-                        console.log(currentCollectorCount)
+                        // console.log(currentCollectorCount)
                         console.log("Data for collector " + key +" IPV4 not available.")
     //                    console.error(error);
                     },

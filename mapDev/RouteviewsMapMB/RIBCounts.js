@@ -167,13 +167,14 @@ function createChart() {
     },
     legend: {
         enabled: true,
-         align: 'center',
+        floating:true,
+        verticalAlign: 'top',
+        align: 'center',
         backgroundColor: 'rgba(245,245,245,1)',
 //        backgroundColor: '#FF0',
 //        borderColor: 'black',
 //        borderWidth: 2,
        // layout: 'vertical',
-       // verticalAlign: 'middle',
        reversed: true,
        itemStyle: {
             fontFamily: 'Montserrat'
@@ -207,9 +208,9 @@ var allCollectorData = [
 
 
 function success(data) {
-//  console.log("loaded", currentCollectorCount)
+    console.log("success()")
     currentCollectorCount++
-
+    $('#loaderText').html((expectedCollectorCount) - currentCollectorCount); 
     // check each series
     for (var i = 0; i < urls.length; i++) {
 
@@ -474,7 +475,6 @@ $("#collectorList").on('change', function(){
 // ** Load data ** //  suggest don't load in advance
     for (var i = 0; i < inputList.length; i++) {
       // console.log(i)
-      // $('#loaderText').html((expectedCollectorCount*2) - currentCollectorCount); // set loading expectation
 
         if (skipList.includes(i)) continue; // skip values in the skiplist (e.g. no collector 31)
         // var ipv4Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv4_rib_count-c.json';
