@@ -91,19 +91,19 @@ Highcharts.setOptions({
 });
 
 
-function loadInitialData(){
-    console.log('loadInititalData()')
-    // var ipv4StrT = 'https://drive.google.com/uc?export=download&id='+GDriveIDs[1]["GDriveID_IPV4_RIBCount"];
-    // var ipv6StrT = 'https://drive.google.com/uc?export=download&id='+GDriveIDs[1]["GDriveID_IPV6_RIBCount"];
-    var ipv4StrT = datapathNSRC+'/collector_1_ipv4_rib_count-c.json';
-    var ipv6StrT = datapathNSRC+'/collector_1_ipv6_rib_count-c.json';
-    console.log(ipv4StrT, ipv6StrT)
+// function loadInitialData(){
+//     console.log('loadInititalData()')
+//     // var ipv4StrT = 'https://drive.google.com/uc?export=download&id='+GDriveIDs[1]["GDriveID_IPV4_RIBCount"];
+//     // var ipv6StrT = 'https://drive.google.com/uc?export=download&id='+GDriveIDs[1]["GDriveID_IPV6_RIBCount"];
+//     var ipv4StrT = datapathNSRC+'/collector_1_ipv4_rib_count-c.json';
+//     var ipv6StrT = datapathNSRC+'/collector_1_ipv6_rib_count-c.json';
+//     console.log(ipv4StrT, ipv6StrT)
 
-    //manually get initial data
-    Highcharts.getJSON(ipv6StrT,sucessInitialIPV6);
-    Highcharts.getJSON(ipv4StrT,sucessInitialIPV4);
+//     //manually get initial data
+//     Highcharts.getJSON(ipv6StrT,sucessInitialIPV6);
+//     Highcharts.getJSON(ipv4StrT,sucessInitialIPV4);
     
-}
+// }
 
 
 /**
@@ -112,6 +112,8 @@ function loadInitialData(){
  */
 function createChart() {
   console.log("creating RIB Count chart");
+  $('#loaderText').html(''); // set loading expectation
+
   collcterChart = new Highcharts.stockChart('container', {
 
     rangeSelector: {
@@ -207,11 +209,14 @@ var allCollectorData = [
 function success(data) {
 //  console.log("loaded", currentCollectorCount)
     currentCollectorCount++
+
     // check each series
     for (var i = 0; i < urls.length; i++) {
+
         if (skipList.includes(i)) continue; // skip values in the skiplist (e.g. no collector 31)
 //         console.log("this url is " + this.url);
         //  console.log(urls[i]);
+        // console.log(i)
         
           thisRegEx = new RegExp(urls[i])
         //  console.log(thisRegEx);
@@ -381,8 +386,53 @@ function success1(data) {
 //    createChart();
 //  }
 }
+var listitems = '<option value=0>ALL COLLECTORS</option>';
+
+function successCollectorList(data){
+  // add downloaded data to list
+ console.log(data)
+   collectorList = data;
+    
+//   $("#collectorList").append(listitems);    
+  // Generate the options list using map
+  let listitems = '<option value="0">ALL COLLECTORS</option>' + 
+  Object.values(data).map(value => 
+      `<option value="${value.id}">${value.label}</option>`
+  ).join('');
+    // Append options to the select element
+  $("#collectorList").html(listitems);
+
+
+  // sort the select options (for efficiency, could/should sort during the initial loop)
+  var my_options = $("#collectorList option");
+  var selected = $("collectorList").text();
+
+  my_options.sort(function(a,b) {
+      if (a.text > b.text) return 1;
+      if (a.text < b.text) return -1;
+      return 0
+  })
+
+  $("#collectorList").empty().append( my_options );
+  $("#collectorList").val(selected);
+  $('#collectorList').val(0); // set to first value
+  
+  $('#loaderText').html((data.length -1)*2); // set to first valu
+  // end sort
+  // sumData();
+}
 
 // loadInitialData();
+Papa.parse('https://archive.routeviews.org/mapdata/collector.csv', {
+	download: true,
+    header: true,
+    dynamicTyping: true,
+	complete: function(results) {
+        successCollectorList(results.data)
+	}
+    
+});
+
 
 // the list action
 $("#collectorList").on('change', function(){
@@ -423,6 +473,9 @@ $("#collectorList").on('change', function(){
 
 // ** Load data ** //  suggest don't load in advance
     for (var i = 0; i < inputList.length; i++) {
+      // console.log(i)
+      // $('#loaderText').html((expectedCollectorCount*2) - currentCollectorCount); // set loading expectation
+
         if (skipList.includes(i)) continue; // skip values in the skiplist (e.g. no collector 31)
         // var ipv4Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv4_rib_count-c.json';
         // var ipv6Str = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collectors/collector_'+inputList[i].toLowerCase()+'_ipv6_rib_count-c.json';

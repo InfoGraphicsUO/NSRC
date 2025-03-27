@@ -34,7 +34,7 @@ collectorList[0] = {
 
 function successCollectorList(data){
     // add downloaded data to list
-//    console.log(data)
+   console.log(data)
 //    collectorList = data;
     
 //    // add 0's to list
@@ -47,9 +47,8 @@ function successCollectorList(data){
     // data = data.slice(0,5) // for debug, just use first 5 collectors
 
     expectedCollectorCount = data.length -1; // how many collectors were listed in the CSV
-    console.log(data)
     $.each(data, function(key, value){
-//      console.log(value.id) 
+     console.log(value.id) 
 //      console.log(value.name) 
       collectorList[value.id] = value     
       listitems += '<option value=' + value.id + '>' + value.label + '</option>';
@@ -83,12 +82,13 @@ function successCollectorList(data){
 // to do - replace with file that will be written to NSRC server
 // note: to enable CORS access from pages.uoregon.edu added .htaccess file to the directory 
 // see https://www.w3.org/wiki/CORS_Enabled
-Papa.parse('https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collector.csv', {
+// https://archive.routeviews.org/mapdata/collector.csv
+// https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data/collector.csv
+Papa.parse('https://archive.routeviews.org/mapdata/collector.csv', {
 	download: true,
     header: true,
     dynamicTyping: true,
 	complete: function(results) {
-//		console.log(results);
         successCollectorList(results.data)
 	}
     
@@ -225,61 +225,64 @@ function createChart() {
     series: seriesOptionsPeerCount[0]
   });
 }
-
+var previousKey = 1
 function success(thisCall, key, ipv, data) {
-   console.log("loaded")
-   console.log('data:', data)
-   console.log(key + " ipv: " + ipv)
+//    console.log("loaded")
+//    console.log('data:', data)
+//    console.log(key + " ipv: " + ipv)
 //    console.log("thisCall.url: " + thisCall.url)
+
+   // done so in the loadData() ajax calls for error, the currentCollectorCount++ is delayed and doesnt register in time for the conditional to create the chart. this makes currentCollectorCount be +4 (March 2025) over the actual count of collectors
+   if(key == previousKey + 2){
+    currentCollectorCount++
+    previousKey = key
+   }
  
- //   colNumber = ipv ==6 ? 0 : 1; // load data for ipv6 into col 0, otherwise ipv4 into col 1
-//    console.log(colNumber);
     
 //    seriesOptionsPeerCount[key][colNumber] = {
 //                name: collectorList[key].label, 
 //                data: data
 //              }
-    var region =  collectorList[key]['rir_region']
-    // console.log('region:', region)
-    collectorList[key]["data_IPV"+ipv] = data;
-    
-    if(region == 'RIPE NCC'){
-        region = 'RIPE'
-    }
+        var region =  collectorList[key]['rir_region']
+        // console.log('region:', region)
+        collectorList[key]["data_IPV"+ipv] = data;
+        
+        if(region == 'RIPE NCC'){
+            region = 'RIPE'
+        }
 
-    if(ipv == 6){
-        // console.log('merging on ipv 6')
-        collectorList[0]['data_IPV6'] = sumData(collectorList[0]['data_IPV6'], collectorList[key]['data_IPV6'])
-        regionArray[region+'V6'] = sumData(regionArray[region+'V6'], collectorList[key]['data_IPV6'] ) 
-    }
+        if(ipv == 6){
+            // console.log('merging on ipv 6')
+            collectorList[0]['data_IPV6'] = sumData(collectorList[0]['data_IPV6'], collectorList[key]['data_IPV6'])
+            regionArray[region+'V6'] = sumData(regionArray[region+'V6'], collectorList[key]['data_IPV6'] ) 
+        }
 
-    if(ipv == 4){
-        // console.log('merging on ipv 4')
-        collectorList[0]['data_IPV4'] = sumData(collectorList[0]['data_IPV4'], collectorList[key]['data_IPV4'])
-        regionArray[region+'V4'] = sumData(regionArray[region+'V4'], collectorList[key]['data_IPV4'] ) 
-    }
+        if(ipv == 4){
+            // console.log('merging on ipv 4')
+            collectorList[0]['data_IPV4'] = sumData(collectorList[0]['data_IPV4'], collectorList[key]['data_IPV4'])
+            regionArray[region+'V4'] = sumData(regionArray[region+'V4'], collectorList[key]['data_IPV4'] ) 
+        }
+        if (chartCreated === false  && (currentCollectorCount == expectedCollectorCount*2)) { 
+            console.log("Time to draw the chart")
+            // delete the no value data on all collectors
+            collectorList[0]['data_IPV6'] = collectorList[0]['data_IPV6'].slice(1,)
+            collectorList[0]['data_IPV4'] = collectorList[0]['data_IPV4'].slice(1,)
+        
+            //TO DO: store initial data differently so the seriesOptionsPeerCount[] is not needed.
+            // This is where the values are set for the graph that's on load.
+            seriesOptionsPeerCount[0][0] = {
+                name:  collectorList[0].label, 
+                data:  collectorList[0]["data_IPV6"]
+                }
+            seriesOptionsPeerCount[0][1] = {
+                name:  collectorList[0].label, 
+                data:  collectorList[0]["data_IPV4"]
+                }
+            chartCreated = true;
 
-    if ( chartCreated === false  && (currentCollectorCount >= (expectedCollectorCount*2))) { 
-        console.log("Time to draw the chart")
-        // delete the no value data on all collectors
-        collectorList[0]['data_IPV6'] = collectorList[0]['data_IPV6'].slice(1,)
-        collectorList[0]['data_IPV4'] = collectorList[0]['data_IPV4'].slice(1,)
-    
-        //TO DO: store initial data differently so the seriesOptionsPeerCount[] is not needed.
-        // This is where the values are set for the graph that's on load.
-        seriesOptionsPeerCount[0][0] = {
-            name:  collectorList[0].label, 
-            data:  collectorList[0]["data_IPV6"]
-            }
-        seriesOptionsPeerCount[0][1] = {
-            name:  collectorList[0].label, 
-            data:  collectorList[0]["data_IPV4"]
-            }
-        chartCreated = true;
-
-        // check if all values have been loaded and total calculated
-        createChart(); // draw chart if everything has now returned
-    }
+            // check if all values have been loaded and total calculated
+            createChart(); // draw chart if everything has now returned
+        }
 }
 
 // the list action
@@ -353,7 +356,7 @@ function loadData(){
             } else {     
                 var ipv4Str = datapathNSRC + '/collector_'+key+'_ipv4_peer_count-c.json';
                 var ipv6Str = datapathNSRC + '/collector_'+key+'_ipv6_peer_count-c.json';
-                // console.log(this)
+                console.log(ipv4Str, ipv6Str)
 //                var ipv4Str = datapathIGL + '/collectors/collector_'+key+'_ipv4_peer_count-c.json';
 //                var ipv6Str = datapathIGL + '/collectors/collector_'+key+'_ipv6_peer_count-c.json';
             }
@@ -369,6 +372,7 @@ function loadData(){
                     //data : {username : "demo"},
                     success: function (data) {
                            currentCollectorCount++; // URL worked
+                           console.log(currentCollectorCount)
                            $('#loaderText').html((expectedCollectorCount*2) - currentCollectorCount); // set loading expectation
                            success(this,key,6,data); //this request details, JSON data key, IPV, ajax response data
                         //    var name = 'array'+key+'_ipv6'
@@ -376,12 +380,15 @@ function loadData(){
                        },
                     error:function(error){
                         currentCollectorCount++; // URL didn't work, but we tired. 
+                        console.log(currentCollectorCount)
+
                         $('#loaderText').html((expectedCollectorCount*2) - currentCollectorCount); // set loading expectation
                         console.log("Data for collector " + key +" IPV6 not available.")
     //                    console.error(error);
                     },
                     cache: false
                 });
+                
 
                 // Highcharts.getJSON(ipv4Str,success); // note" replace getJSON with ajax to allow error handling
                  $.ajax({
@@ -392,6 +399,7 @@ function loadData(){
                     //data : {username : "demo"},
                     success: function (data) {
                            currentCollectorCount++; // URL worked
+                           console.log(currentCollectorCount)
                            $('#loaderText').html((expectedCollectorCount*2) - currentCollectorCount); // set loading expectation
                            $('#loaderText').html((expectedCollectorCount*2)- currentCollectorCount); // set loading expectation
                            success(this,key,4,data); //this request details, JSON data key, IPV, ajax response data
@@ -400,6 +408,7 @@ function loadData(){
                        },
                     error:function(error){
                         currentCollectorCount++; // URL didn't work, but we tired. 
+                        console.log(currentCollectorCount)
                         console.log("Data for collector " + key +" IPV4 not available.")
     //                    console.error(error);
                     },
@@ -407,7 +416,7 @@ function loadData(){
                 });
         });
 
-//        console.log('here')
+    //    console.log(currentCollectorCount)
 }
 
 //Script info select button
