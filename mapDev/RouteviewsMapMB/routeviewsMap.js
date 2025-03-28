@@ -452,6 +452,9 @@ map.on('load', () => {
 
 	$("#activity-count-total").text(Math.floor(collectorsData.features.length));
 
+	// make sure region labels are shown and not blocked by collector labels
+	map.moveLayer('collectorLabels', 'mapLabels')
+
 	console.log('runLayerQ() on load')
 	runLayerQuery()
 })

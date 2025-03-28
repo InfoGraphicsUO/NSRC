@@ -1,7 +1,6 @@
 // **  Adapted from  https://www.highcharts.com/stock/demo/compare **//
 var chartCreated = false;
 var listitems = '<option value=0>ALL COLLECTORS</option>';
-var datapathIGL = 'https://pages.uoregon.edu/infographics/dev/NSRC/RouteviewsMap/data'
 var datapathNSRC = 'https://archive.routeviews.org/mapdata'
 var arrayContainerIPV6=[]
 var arrayContainerIPV4=[]
@@ -48,11 +47,15 @@ function successCollectorList(data){
 
     expectedCollectorCount = data.length -1; // how many collectors were listed in the CSV
     $.each(data, function(key, value){
-     console.log(value.id) 
+        // console.log(key)
+        console.log(value)
+        // console.log(Object.keys(value));
+        // console.log(value.data_IPV6)
+    //  console.log(value.id) 
 //      console.log(value.name) 
       collectorList[value.id] = value     
       listitems += '<option value=' + value.id + '>' + value.label + '</option>';
-    //console.log(value.name )
+    //console.log(value.name )g
 
     });
     
@@ -333,22 +336,6 @@ function loadData(){
     //    listitems += '<option value=' + key + '>' + value.label + '</option>';
     //    console.log(value.name )
     //});
-
-
-    // If pulling in all from a different location than the rest
-//             // build URL strings
-//             if (key == "0"){
-//                 // note: "ALL" is not currently written to NSRC server, so we are using an old file that IGL is hosting
-//                 var ipv4Str = datapathIGL + '/collectors/collector_all_ipv4_peer_count-c.json';
-//                 var ipv6Str = datapathIGL + '/collectors/collector_all_ipv6_peer_count-c.json';
-//             } else {     
-//                 var ipv4Str = datapathNSRC + '/collector_'+key+'_ipv4_peer_count-c.json';
-//                 var ipv6Str = datapathNSRC + '/collector_'+key+'_ipv6_peer_count-c.json';
-// //                var ipv4Str = datapathIGL + '/collectors/collector_'+key+'_ipv4_peer_count-c.json';
-// //                var ipv6Str = datapathIGL + '/collectors/collector_'+key+'_ipv6_peer_count-c.json';
-//             }
-
-
         // just pull in URLs> 0
             // build URL strings
             if (key == "0"){
@@ -356,9 +343,7 @@ function loadData(){
             } else {     
                 var ipv4Str = datapathNSRC + '/collector_'+key+'_ipv4_peer_count-c.json';
                 var ipv6Str = datapathNSRC + '/collector_'+key+'_ipv6_peer_count-c.json';
-                console.log(ipv4Str, ipv6Str)
-//                var ipv4Str = datapathIGL + '/collectors/collector_'+key+'_ipv4_peer_count-c.json';
-//                var ipv6Str = datapathIGL + '/collectors/collector_'+key+'_ipv6_peer_count-c.json';
+                // console.log(ipv4Str, ipv6Str)
             }
 
             // gets data from URL strings:
@@ -381,10 +366,12 @@ function loadData(){
                     error:function(error){
                         currentCollectorCount++; // URL didn't work, but we tired. 
                         // console.log(currentCollectorCount)
-
                         $('#loaderText').html((expectedCollectorCount*2) - currentCollectorCount); // set loading expectation
                         console.log("Data for collector " + key +" IPV6 not available.")
-    //                    console.error(error);
+                        // console.log(document.getElementById('collectorListSelect'))
+                        
+                        // remote the collector with no data from the selector
+                        $(`#collectorListSelect option[value="${key}"]`).remove();
                     },
                     cache: false
                 });
@@ -410,7 +397,9 @@ function loadData(){
                         currentCollectorCount++; // URL didn't work, but we tired. 
                         // console.log(currentCollectorCount)
                         console.log("Data for collector " + key +" IPV4 not available.")
-    //                    console.error(error);
+                        // console.log(document.getElementById('collectorListSelect'))
+                        // remote the collector with no data from the selector
+                        $(`#collectorListSelect option[value="${key}"]`).remove();
                     },
                     cache: false
                 });
