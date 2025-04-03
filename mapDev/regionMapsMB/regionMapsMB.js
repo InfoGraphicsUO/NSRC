@@ -2,22 +2,63 @@
 var docTitle = document.title;
 // var mapSpecificCSS = setPage(docTitle);
 
+
 // colors
 const regionColors = {
-    "North America": "#8ac9c1",
-    "Latin America/Caribbean islands": "#efd492",
-    "Middle East": "#f2b1a0",
-    "Eastern Europe": "#f9cca8",
-    "Northern Europe": "#f9cca8",
+    "North America": "#6c9993",
+    "Latin America/Caribbean islands": "#dbaf3d",
+    "Middle East": "#bb6d5a",
+    "Western Asia": "#bb6d5a",
+    "Eastern Europe": "#d87e35",
+    "Northern Europe": "#d87e35",
+    "Western Europe": "#d87e35",
+    "Southern Europe": "#d87e35",
     "Asia/Australia/Pacific": "#bbb794",
-    "Northern Africa":"#c3acba",
-    "Fallback": "#808080"
+    "Central Asia": "#bbb794",
+    "Southern Asia": "#bbb794",
+    "Northern Africa":"#946b84",
+    "Fallback": "#000000"
     // Add more regions here if needed
 };
 
+const darkRegionColors = {
+    "North America": "#6c9993",
 
-// Function to get the continent by country name
+    "Latin America/Caribbean islands": "#dbaf3d",
+
+    "Middle East":"rgb(236, 190, 179)",
+    "Western Asia":"rgb(236, 190, 179)",
+
+
+    "Asia/Australia/Pacific": "rgb(214, 211, 175)",
+    "Central Asia": "rgb(214, 211, 175)",
+    "Southern Asia": "rgb(214, 211, 175)",
+
+    "Eastern Europe":"rgb(247, 207, 175)",
+    "Northern Europe": "rgb(247, 207, 175)",
+    "Western Europe": "rgb(247, 207, 175)",
+    "Southern Europe": "rgb(247, 207, 175)",
+
+   
+    "Northern Africa":"rgb(224, 202, 213)",
+
+    "Fallback": "#000000"
+}
+
 function getContinentByCountryName(countryName) {
+    // Special case for Turkey to override its continent
+    if (countryName === "Turkey") {
+        return "Eastern Europe"; 
+    }
+
+    if (countryName === "Iran") {
+        return "Middle East"; 
+    }
+
+    if (countryName === "Georgia") {
+        return "Eastern Europe"; 
+    }
+
     // Query features in the "ne-10m-admin-0-countries_fill" layer
     const features = map.queryRenderedFeatures({
         layers: ["ne-10m-admin-0-countries_fill"]
@@ -66,13 +107,42 @@ function initializeMap(map){
                     "type": "Feature",
                     "geometry": {
                         "type": "Point",
-                        "coordinates": [37.06, 58.66]  // Example: New York City
+                        "coordinates": [37.06, 58.66]  
                     },
                     "properties": {
                         "label": "Russia"
                     }
                 },
-                
+                {
+                    "type": "Feature",
+                    "geometry": {
+                        "type": "Point",
+                        "coordinates": [35.2433, 39.9208] // Turkey (Ankara coordinates)
+                    },
+                    "properties": {
+                        "label": "Turkey"
+                    }
+                },
+                {
+                    "type": "Feature",
+                    "geometry": {
+                        "type": "Point",
+                        "coordinates": [17.6791, 43.9159] // Bosnia and Herzegovina (Sarajevo coordinates)
+                    },
+                    "properties": {
+                        "label": "Bosnia and Herzegovina"
+                    }
+                },
+                {
+                    "type": "Feature",
+                    "geometry": {
+                        "type": "Point",
+                        "coordinates": [15.6333, 78.2232] // Svalbard (Longyearbyen coordinates)
+                    },
+                    "properties": {
+                        "label": "Svalbard"
+                    }
+                }
             ]
         };
 
@@ -106,6 +176,8 @@ function initializeMap(map){
       
         }); 
 
+        map.setPaintProperty('points-layer', 'text-color', '#d87e35');
+
 
 
 
@@ -124,38 +196,41 @@ map.setPaintProperty('Country Labels', 'text-color', [
 ]);
 
 
+map.setLayoutProperty('admin-1-boundary', 'visibility', 'none');
+map.setLayoutProperty('US States Top', 'visibility', 'none');
+map.setLayoutProperty('US States Mid', 'visibility', 'none');
+map.setLayoutProperty('US States Bottom', 'visibility', 'none');
 
-        // setup for hover
-        var hoveredPolygonISO = null;
+ // Setup for hover
+let hoveredPolygonISO = null;
 
+map.on('mousemove', 'Country Labels', (e) => {
+    console.log(e.features[0].properties);
+});
 
-        map.on('mousemove', 'Country Labels', (e) => {
-            console.log(e.features[0].properties);
-        })
+// Handle hover
+map.on('mousemove', 'ne-10m-admin-0-countries_fill', (e) => {
+    if (e.features.length > 0) {
+        const countryName = e.features[0].properties["NAME"];
+        const continent = getContinentByCountryName(countryName); // Get continent by country name
+        const darkerColor = darkRegionColors[continent] || darkRegionColors["Fallback"]; // Use fallback color if not found
 
+        // Check if the hovered country is different from the previously hovered country
+        if (hoveredPolygonISO !== e.features[0].properties["ISO_A2"]) {
+            hoveredPolygonISO = e.features[0].properties["ISO_A2"]; // Update the hovered country ISO
 
-        //handle a hover
-        map.on('mousemove', 'ne-10m-admin-0-countries_fill', (e) => {
-            if (e.features.length > 0) {
-                console.log(hoveredPolygonISO)
-                console.log(e.features[0].properties);
-
-                if (hoveredPolygonISO != e.features[0].properties["ISO_A2"]) {
-                    hoveredPolygonISO = e.features[0].properties["ISO_A2"];
-        
-
-                    map.setPaintProperty('ne-10m-admin-0-countries_fill', 'fill-color', [
-                        'match',
-                        ['get', "ISO_A2"],
-                        hoveredPolygonISO, 'rgba(223, 223, 223, 0.5)',
-                        /* other */ 'transparent'
-                    ]);  
-                    // console.log(hoveredPolygonISO)
-                } 
-            }else {
-                console.log("empty")
-            }
-        });
+            // Set the fill color for the hovered country to the darker version of its region color
+            map.setPaintProperty('ne-10m-admin-0-countries_fill', 'fill-color', [
+                'match',
+                ['get', "ISO_A2"], // Match by country ISO code
+                hoveredPolygonISO, darkerColor, // Apply the darker color to the hovered country
+                'transparent' // Default to transparent for other countries
+            ]);
+        }
+    } else {
+        console.log("No features found");
+    }
+});
 
         // handle mousing away from the country layer
         map.on('mouseout', 'ne-10m-admin-0-countries_fill', (e) => {
