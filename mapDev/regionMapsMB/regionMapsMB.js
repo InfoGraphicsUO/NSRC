@@ -6,17 +6,34 @@ var docTitle = document.title;
 // colors
 const regionColors = {
     "North America": "#6c9993",
+
     "Latin America/Caribbean islands": "#dbaf3d",
+
     "Middle East": "#bb6d5a",
     "Western Asia": "#bb6d5a",
+
     "Eastern Europe": "#d87e35",
     "Northern Europe": "#d87e35",
     "Western Europe": "#d87e35",
     "Southern Europe": "#d87e35",
-    "Asia/Australia/Pacific": "#bbb794",
-    "Central Asia": "#bbb794",
-    "Southern Asia": "#bbb794",
+
+    "Asia/Australia/Pacific":"rgb(161, 157, 118)",
+    "Central Asia": "rgb(161, 157, 118)",
+    "Southern Asia": "rgb(161, 157, 118)",
+    "Western Asia": "rgb(161, 157, 118)",
+    "Eastern Asia": "rgb(161, 157, 118)",
+    "Micronesia": "rgb(161, 157, 118)",
+    "South-Eastern Asia": "rgb(161, 157, 118)",
+    "Seven Seas (open ocean)": "rgb(161, 157, 118)",
+    "Melanesia": "rgb(161, 157, 118)",
+    "Asutralia and New Zealand": "rgb(161, 157, 118)",
+
     "Northern Africa":"#946b84",
+    "Middle Africa":"#946b84",
+    "Eastern Africa":"#946b84",
+    "Southern Africa":"#946b84",
+    "Western Africa":"#946b84",
+
     "Fallback": "#000000"
     // Add more regions here if needed
 };
@@ -33,6 +50,13 @@ const darkRegionColors = {
     "Asia/Australia/Pacific": "rgb(214, 211, 175)",
     "Central Asia": "rgb(214, 211, 175)",
     "Southern Asia": "rgb(214, 211, 175)",
+    "Western Asia": "rgb(214, 211, 175)",
+    "Eastern Asia": "rgb(214, 211, 175)",
+    "Micronesia": "rgb(214, 211, 175)",
+    "South-Eastern Asia": "rgb(214, 211, 175)",
+    "Seven Seas (open ocean)": "rgb(214, 211, 175)",
+    "Melanesia": "rgb(214, 211, 175)",
+    "Asutralia and New Zealand": "rgb(214, 211, 175)",
 
     "Eastern Europe":"rgb(247, 207, 175)",
     "Northern Europe": "rgb(247, 207, 175)",
@@ -41,22 +65,40 @@ const darkRegionColors = {
 
    
     "Northern Africa":"rgb(224, 202, 213)",
+    "Middle Africa":"rgb(224, 202, 213)",
+    "Eastern Africa":"rgb(224, 202, 213)",
+    "Southern Africa":"rgb(224, 202, 213)",
+    "Western Africa":"rgb(224, 202, 213)",
 
     "Fallback": "#000000"
 }
 
 function getContinentByCountryName(countryName) {
     // Special case for Turkey to override its continent
-    if (countryName === "Turkey") {
+    if (countryName === "Turkey" || countryName === "Georgia" ) {
         return "Eastern Europe"; 
     }
 
-    if (countryName === "Iran") {
+    if (countryName === "Iran" || countryName === "Saudi Arabia" || countryName === "Yemen" || countryName === "Oman"
+        || countryName === "Syria" || countryName === "Lebanon" || countryName === "Israel" || countryName === "Jordan"
+        || countryName === "Iraq" || countryName === "Armenia" || countryName === "Azerbaijan" || countryName === "Qatar"
+        || countryName === "United Arab Emirates"
+    ) {
         return "Middle East"; 
     }
 
-    if (countryName === "Georgia") {
-        return "Eastern Europe"; 
+
+    if (countryName === "South Sudan" || countryName === "Central African Republic" || countryName === "Ivory Coast"
+        || countryName === "Western Sahara"
+    ) {
+        return "Middle Africa"; 
+    }
+
+
+    if (countryName === "Australia" || countryName === "Myanmar (Burma)" || countryName === "Hong Kong" 
+        || countryName === "Cambodia" || countryName === "Singapore" || countryName === "Timor-Leste"
+    ) {
+        return "Asia/Australia/Pacific"; 
     }
 
     // Query features in the "ne-10m-admin-0-countries_fill" layer
