@@ -83,6 +83,9 @@ const darkRegionColors = {
 }
 
 function getContinentByCountryName(countryName) {
+    // Query features in the "ne-10m-admin-0-countries_fill" layer by name ("NAME") to find the regions ("SUBREGION")
+
+
     // Special case for Turkey to override its continent
     if (countryName === "Turkey" || countryName === "Georgia" || countryName == "Abkhazia") {
         return "Eastern Europe"; 
@@ -107,16 +110,21 @@ function getContinentByCountryName(countryName) {
     if (countryName === "Australia" || countryName === "Myanmar (Burma)" || countryName === "Hong Kong" 
         || countryName === "Cambodia" || countryName === "Singapore" || countryName === "Timor-Leste"
     ) {
-        return "Eastern Asia"; 
+        return "Asia/Asutralia/Pacific"; 
     }
 
-    // Query features in the "ne-10m-admin-0-countries_fill" layer
+    if (countryName == "Dominican Rep." || countryName == "Dominican Republic"|| countryName == "Guadeloupe" || countryName == "Martinique" ) {
+        console.log("Dominican Rep. found")
+        return "Caribbean";
+    }
+
+    // Query features in the "ne-10m-admin-0-countries_fill" layer to find the regions  (look up )
     const features = map.queryRenderedFeatures({
         layers: ["ne-10m-admin-0-countries_fill"]
     });
 
     // Find the feature with the matching country name
-    const matchingFeature = features.find(feature => feature.properties.NAME === countryName);
+    const matchingFeature = features.find(feature => feature.properties.NAME === countryName); 
 
     return matchingFeature ? matchingFeature.properties.SUBREGION : null; // EDIT REGION HERE
 
@@ -228,76 +236,79 @@ function initializeMap(map){
       
         }); 
 
-        map.setPaintProperty('points-layer', 'text-color', '#d87e35');
+        map.setPaintProperty('points-layer', 'text-color', '#d87e35'); // colors Russia (to confirm)
 
 
 
 
-// Set the paint property for the 'Country Labels' layer
-map.setPaintProperty('Country Labels', 'text-color', [
-    'match',
-    ['get', 'name_en'], // Get the 'name_en' field dynamically
-    ...map.queryRenderedFeatures({
-        layers: ["Country Labels"] // Query 'Country Labels' layer
-    }).flatMap(feature => {
-        const countryName = feature.properties.name_en;
-        const continent = getContinentByCountryName(countryName);
-        return [countryName, regionColors[continent] || regionColors["Fallback"]];
-    }),
-    regionColors["Fallback"] // Default color
-]);
+        // Set the paint property for the 'Country Labels' layer
+        map.setPaintProperty('Country Labels', 'text-color', [
+            'match',
+            ['get', 'name_en'], // Get the 'name_en' field dynamically
+            ...map.queryRenderedFeatures({
+                layers: ["Country Labels"] // Query 'Country Labels' layer
+            }).flatMap(feature => {
+                const countryName = feature.properties.name_en;
+                const continent = getContinentByCountryName(countryName);
+                console.log("Continent for country:", countryName, "is", continent);
+                return [countryName, regionColors[continent] || regionColors["Fallback"]];
+            }),
+            regionColors["Fallback"] // Default color
+        ]);
 
 
-map.setLayoutProperty('admin-1-boundary', 'visibility', 'none');
-map.setLayoutProperty('US States Top', 'visibility', 'none');
-map.setLayoutProperty('US States Mid', 'visibility', 'none');
-map.setLayoutProperty('US States Bottom', 'visibility', 'none');
+        map.setLayoutProperty('admin-1-boundary', 'visibility', 'none');
+        map.setLayoutProperty('US States Top', 'visibility', 'none');
+        map.setLayoutProperty('US States Mid', 'visibility', 'none');
+        map.setLayoutProperty('US States Bottom', 'visibility', 'none');
 
- // Setup for hover
-let hoveredPolygonISO = null;
+        // Setup for hover
+        let hoveredPolygonISO = null;
 
-map.on('mousemove', 'Country Labels', (e) => {
-    console.log(e.features[0].properties);
-});
+        map.on('mousemove', 'Country Labels', (e) => {
+            console.log(e.features[0].properties);
+        });
 
-// Handle hover
-map.on('mousemove', 'ne-10m-admin-0-countries_fill', (e) => {
-    if (e.features.length > 0) {
-        const countryName = e.features[0].properties["NAME"];
-        let isoCode = e.features[0].properties["ISO_A2"];
+        // Handle hover
+        map.on('mousemove', 'ne-10m-admin-0-countries_fill', (e) => {
+            if (e.features.length > 0) {
+                const countryName = e.features[0].properties["NAME"];
+                let isoCode = e.features[0].properties["ISO_A2"];
 
-        // Use ISO_A2_EH as a fallback if ISO_A2 equals -99
-        if (isoCode == "-99") {
-            isoCode = e.features[0].properties["ISO_A2_EH"];
-            console.warn(`Using ISO_A2_EH for ${countryName}: ${isoCode}`);
-        }
+                // Use ISO_A2_EH as a fallback if ISO_A2 equals -99
+                if (isoCode == "-99") {
+                    isoCode = e.features[0].properties["ISO_A2_EH"];
+                    console.warn(`Using ISO_A2_EH for ${countryName}: ${isoCode}`);
+                }
 
-        console.log("Hovered Country:", countryName, "ISO Code:", isoCode);
+                console.log("Hovered Country:", countryName, "ISO Code:", isoCode);
 
-        const continent = getContinentByCountryName(countryName);
-        const darkerColor = darkRegionColors[continent] || darkRegionColors["Fallback"];
+                const continent = getContinentByCountryName(countryName);
+                const darkerColor = darkRegionColors[continent] || darkRegionColors["Fallback"];
 
-        if (hoveredPolygonISO !== isoCode) {
-            hoveredPolygonISO = isoCode;
-        
-            map.setPaintProperty('ne-10m-admin-0-countries_fill', 'fill-color', [
-                'match',
-                ['coalesce', 
-                    ['case', ['==', ['get', 'ISO_A2'], '-99'], ['get', 'ISO_A2_EH'], ['get', 'ISO_A2']], // Fallback if ISO_A2 is -99
-                    'transparent'
-                ],
-                hoveredPolygonISO, darkerColor,
-                'transparent'
-            ]);
-        }
-        
-    }
-});
+                console.log("Continent for country:", countryName, "is", continent);
+
+                if (hoveredPolygonISO !== isoCode) {
+                    hoveredPolygonISO = isoCode;
+                
+                    map.setPaintProperty('ne-10m-admin-0-countries_fill', 'fill-color', [
+                        'match',
+                        ['coalesce', 
+                            ['case', ['==', ['get', 'ISO_A2'], '-99'], ['get', 'ISO_A2_EH'], ['get', 'ISO_A2']], // Fallback if ISO_A2 is -99
+                            'transparent'
+                        ],
+                        hoveredPolygonISO, darkerColor,
+                        'transparent'
+                    ]);
+                }
+                
+            }
+        });
 
         // handle mousing away from the country layer
         map.on('mouseout', 'ne-10m-admin-0-countries_fill', (e) => {
-           // RESET COLORS!!
-           hoveredPolygonISO = null; // Reset the hovered country
+            // RESET COLORS!!
+            hoveredPolygonISO = null; // Reset the hovered country
             map.setPaintProperty('ne-10m-admin-0-countries_fill', 'fill-color','transparent');  
         });
 
@@ -315,8 +326,5 @@ map.on('mousemove', 'ne-10m-admin-0-countries_fill', (e) => {
             window.open(url, '_blank');
         });
     });
-
-
-
 };
 
