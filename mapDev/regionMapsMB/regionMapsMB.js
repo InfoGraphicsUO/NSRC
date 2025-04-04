@@ -6,8 +6,12 @@ var docTitle = document.title;
 // colors
 const regionColors = {
     "North America": "#6c9993",
+    "Northern America": "#6c9993",
 
-    "Latin America/Caribbean islands": "#dbaf3d",
+    "Latin America/Caribbean islands": "rgb(179, 138, 37)",
+    "Central America":"rgb(179, 138, 37)",
+    "Caribbean":"rgb(179, 138, 37)",
+    "South America":"rgb(179, 138, 37)",
 
     "Middle East": "#bb6d5a",
     "Western Asia": "#bb6d5a",
@@ -34,14 +38,19 @@ const regionColors = {
     "Southern Africa":"#946b84",
     "Western Africa":"#946b84",
 
-    "Fallback": "#000000"
+    "Fallback":"rgb(0, 0, 0)"
     // Add more regions here if needed
 };
 
 const darkRegionColors = {
-    "North America": "#6c9993",
+    "North America": "rgb(165, 209, 203)",
+    "Northern America": "rgb(165, 209, 203)",
 
-    "Latin America/Caribbean islands": "#dbaf3d",
+
+    "Latin America/Caribbean islands":"rgb(255, 230, 167)",
+    "Central America":"rgb(255, 230, 167)",
+    "South America":"rgb(255, 230, 167)",
+    "Caribbean":"rgb(255, 230, 167)",
 
     "Middle East":"rgb(236, 190, 179)",
     "Western Asia":"rgb(236, 190, 179)",
@@ -64,18 +73,18 @@ const darkRegionColors = {
     "Southern Europe": "rgb(247, 207, 175)",
 
    
-    "Northern Africa":"rgb(224, 202, 213)",
-    "Middle Africa":"rgb(224, 202, 213)",
-    "Eastern Africa":"rgb(224, 202, 213)",
-    "Southern Africa":"rgb(224, 202, 213)",
-    "Western Africa":"rgb(224, 202, 213)",
+    "Northern Africa":"rgb(218, 202, 224)",
+    "Middle Africa":"rgb(218, 202, 224)",
+    "Eastern Africa":"rgb(218, 202, 224)",
+    "Southern Africa":"rgb(218, 202, 224)",
+    "Western Africa":"rgb(218, 202, 224)",
 
-    "Fallback": "#000000"
+    "Fallback":"rgb(223, 223, 223)"
 }
 
 function getContinentByCountryName(countryName) {
     // Special case for Turkey to override its continent
-    if (countryName === "Turkey" || countryName === "Georgia" ) {
+    if (countryName === "Turkey" || countryName === "Georgia" || countryName == "Abkhazia") {
         return "Eastern Europe"; 
     }
 
@@ -98,7 +107,7 @@ function getContinentByCountryName(countryName) {
     if (countryName === "Australia" || countryName === "Myanmar (Burma)" || countryName === "Hong Kong" 
         || countryName === "Cambodia" || countryName === "Singapore" || countryName === "Timor-Leste"
     ) {
-        return "Asia/Australia/Pacific"; 
+        return "Eastern Asia"; 
     }
 
     // Query features in the "ne-10m-admin-0-countries_fill" layer
@@ -110,6 +119,7 @@ function getContinentByCountryName(countryName) {
     const matchingFeature = features.find(feature => feature.properties.NAME === countryName);
 
     return matchingFeature ? matchingFeature.properties.SUBREGION : null; // EDIT REGION HERE
+
 }
 
 
@@ -254,40 +264,55 @@ map.on('mousemove', 'Country Labels', (e) => {
 map.on('mousemove', 'ne-10m-admin-0-countries_fill', (e) => {
     if (e.features.length > 0) {
         const countryName = e.features[0].properties["NAME"];
-        const continent = getContinentByCountryName(countryName); // Get continent by country name
-        const darkerColor = darkRegionColors[continent] || darkRegionColors["Fallback"]; // Use fallback color if not found
+        let isoCode = e.features[0].properties["ISO_A2"];
 
-        // Check if the hovered country is different from the previously hovered country
-        if (hoveredPolygonISO !== e.features[0].properties["ISO_A2"]) {
-            hoveredPolygonISO = e.features[0].properties["ISO_A2"]; // Update the hovered country ISO
+        // Use ISO_A2_EH as a fallback if ISO_A2 equals -99
+        if (isoCode == "-99") {
+            isoCode = e.features[0].properties["ISO_A2_EH"];
+            console.warn(`Using ISO_A2_EH for ${countryName}: ${isoCode}`);
+        }
 
-            // Set the fill color for the hovered country to the darker version of its region color
+        console.log("Hovered Country:", countryName, "ISO Code:", isoCode);
+
+        const continent = getContinentByCountryName(countryName);
+        const darkerColor = darkRegionColors[continent] || darkRegionColors["Fallback"];
+
+        if (hoveredPolygonISO !== isoCode) {
+            hoveredPolygonISO = isoCode;
+        
             map.setPaintProperty('ne-10m-admin-0-countries_fill', 'fill-color', [
                 'match',
-                ['get', "ISO_A2"], // Match by country ISO code
-                hoveredPolygonISO, darkerColor, // Apply the darker color to the hovered country
-                'transparent' // Default to transparent for other countries
+                ['coalesce', 
+                    ['case', ['==', ['get', 'ISO_A2'], '-99'], ['get', 'ISO_A2_EH'], ['get', 'ISO_A2']], // Fallback if ISO_A2 is -99
+                    'transparent'
+                ],
+                hoveredPolygonISO, darkerColor,
+                'transparent'
             ]);
         }
-    } else {
-        console.log("No features found");
+        
     }
 });
 
         // handle mousing away from the country layer
         map.on('mouseout', 'ne-10m-admin-0-countries_fill', (e) => {
            // RESET COLORS!!
+           hoveredPolygonISO = null; // Reset the hovered country
             map.setPaintProperty('ne-10m-admin-0-countries_fill', 'fill-color','transparent');  
         });
 
         // handle a click
-        map.on('click','ne-10m-admin-0-countries_fill', (e) => {
-           //console.log('https://nsrc.org/db/lookup/country.php?ISO=' + e.features[0].properties["ISO_A2"]);  // example URL to use in the map.on('click...) function
-            const url = 'https://nsrc.org/db/lookup/country.php?ISO=' + e.features[0].properties["ISO_A2"];
+        map.on('click', 'ne-10m-admin-0-countries_fill', (e) => {
+            let isoCode = e.features[0].properties["ISO_A2"];
+
+            // Use ISO_A2_EH as a fallback if ISO_A2 equals -99
+            if (isoCode === "-99") {
+                isoCode = e.features[0].properties["ISO_A2_EH"];
+                console.warn(`Using ISO_A2_EH for click event: ${isoCode}`);
+            }
+
+            const url = 'https://nsrc.org/db/lookup/country.php?ISO=' + isoCode;
             window.open(url, '_blank');
-            // USE JS to tigger opening a new tab with the target URL above
-            // See carto example.
-    
         });
     });
 
