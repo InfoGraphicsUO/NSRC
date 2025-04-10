@@ -85,6 +85,8 @@
     style: 'mapbox://styles/infographics/cm7maxf67007j01sm2sqi13nw', 
     center: [-76.17337, 13.36923], // ocean near panama
     zoom: 3.3,
+    minZoom: 3.3,
+    maxZoom: 6,
     attributionControl: false,
     logoPosition: 'top-right',
     //projection: 'Mercator'
@@ -92,7 +94,7 @@
   });
 
 
-    map.scrollZoom.disable();
+   // map.scrollZoom.disable();
     map.dragPan.disable();
 
     initializeMap(map)

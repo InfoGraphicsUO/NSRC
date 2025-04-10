@@ -107,13 +107,15 @@ function getContinentByCountryName(countryName) {
     }
 
 
-    if (countryName === "Australia" || countryName === "Myanmar (Burma)" || countryName === "Hong Kong" 
-        || countryName === "Cambodia" || countryName === "Singapore" || countryName === "Timor-Leste"
+    if (countryName === "Australia" || countryName === "Myanmar (Burma)" || countryName === "Myanmar" || countryName === "Burma" || countryName === "Hong Kong" 
+        || countryName === "Cambodia" || countryName === "Singapore" || countryName === "Timor-Leste" || countryName === "Micronesia" || countryName === "Guam" 
     ) {
-        return "Asia/Asutralia/Pacific"; 
+        return "Central Asia"; 
     }
 
-    if (countryName == "Dominican Rep." || countryName == "Dominican Republic"|| countryName == "Guadeloupe" || countryName == "Martinique" ) {
+    if (countryName == "Dominican Rep." || countryName == "Dominican Republic"|| countryName == "Guadeloupe" || countryName == "Martinique"
+        || countryName == "French Guiana" || countryName == "P.R." || countryName == "Puerto Rico"
+     ) {
         console.log("Dominican Rep. found")
         return "Caribbean";
     }
@@ -250,7 +252,7 @@ function initializeMap(map){
             }).flatMap(feature => {
                 const countryName = feature.properties.name_en;
                 const continent = getContinentByCountryName(countryName);
-                console.log("Continent for country:", countryName, "is", continent);
+                console.log("Continent for country (getContinentByCountryName):", countryName, "is", continent);
                 return [countryName, regionColors[continent] || regionColors["Fallback"]];
             }),
             regionColors["Fallback"] // Default color
@@ -275,7 +277,7 @@ function initializeMap(map){
                 const countryName = e.features[0].properties["NAME"];
                 let isoCode = e.features[0].properties["ISO_A2"];
 
-                // Use ISO_A2_EH as a fallback if ISO_A2 equals -99
+                // Use ISO_A2_EH as a fallback if ISO_A2 equals -99; fixes a known bug with the Natural Earth dataset
                 if (isoCode == "-99") {
                     isoCode = e.features[0].properties["ISO_A2_EH"];
                     console.warn(`Using ISO_A2_EH for ${countryName}: ${isoCode}`);
@@ -284,9 +286,14 @@ function initializeMap(map){
                 console.log("Hovered Country:", countryName, "ISO Code:", isoCode);
 
                 const continent = getContinentByCountryName(countryName);
+                console.log("Country:", countryName, "Continent:", continent);
+
+                const textColor = regionColors[continent] || regionColors["Fallback"];
+                console.log("Text Color for", countryName, ":", textColor);
+
                 const darkerColor = darkRegionColors[continent] || darkRegionColors["Fallback"];
 
-                console.log("Continent for country:", countryName, "is", continent);
+                console.log("Continent for country (hover function):", countryName, "is", continent);
 
                 if (hoveredPolygonISO !== isoCode) {
                     hoveredPolygonISO = isoCode;
