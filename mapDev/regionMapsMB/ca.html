@@ -68,6 +68,7 @@
   <div class="legend">
     <h4>Central America Region Map</h4> 
     <span class="dot ca"></span> <a >Latin America/Caribbean Islands</a> <br> 
+    <span class="dot ca"></span> <a href = "https://nsrc.org/STHAM" target = "_blank" >South America</a> <a href="https://nsrc.org/STHAM" target="_blank"> <span class="material-symbols-outlined" style="font-size:18px; ">link </span> <br>
     <span class="dot na"></span> <a href = "https://nsrc.org/NORTHAM" target = "_blank"> North America </a> <a href="https://nsrc.org/NORTHAM" target="_blank">
       <span class="material-symbols-outlined" style="font-size:18px; ">link </span> <br>
   </div>
@@ -80,22 +81,28 @@
 
   mapboxgl.accessToken = 'pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzdmx0N3U2dWU5NW8ifQ.fVbTCmIrqILIzv5QGtVJ2Q';
 
+  const bounds = [
+    [-132.79854, -23.52759],
+    [-22.41964, 42.22619]
+]
+
   var map = new mapboxgl.Map({
     container: 'map',
     style: 'mapbox://styles/infographics/cm7maxf67007j01sm2sqi13nw', 
     center: [-76.17337, 13.36923], // ocean near panama
     zoom: 3.3,
     minZoom: 3.3,
-    maxZoom: 6,
+    maxZoom: 7,
     attributionControl: false,
     logoPosition: 'top-right',
+    maxBounds: bounds,
     //projection: 'Mercator'
     
   });
 
 
    // map.scrollZoom.disable();
-    map.dragPan.disable();
+   // map.dragPan.disable();
 
     initializeMap(map)
 

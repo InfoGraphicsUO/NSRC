@@ -38,7 +38,7 @@ const regionColors = {
     "Southern Africa":"#946b84",
     "Western Africa":"#946b84",
 
-    "Fallback":"rgb(0, 0, 0)"
+    "Fallback":"rgb(170, 170, 170)"
     // Add more regions here if needed
 };
 
@@ -73,11 +73,11 @@ const darkRegionColors = {
     "Southern Europe": "rgb(247, 207, 175)",
 
    
-    "Northern Africa":"rgb(218, 202, 224)",
-    "Middle Africa":"rgb(218, 202, 224)",
-    "Eastern Africa":"rgb(218, 202, 224)",
-    "Southern Africa":"rgb(218, 202, 224)",
-    "Western Africa":"rgb(218, 202, 224)",
+    "Northern Africa":"rgb(206, 192, 212)",
+    "Middle Africa":"rgb(206, 192, 212)",
+    "Eastern Africa":"rgb(206, 192, 212)",
+    "Southern Africa":"rgb(206, 192, 212)",
+    "Western Africa":"rgb(206, 192, 212)",
 
     "Fallback":"rgb(223, 223, 223)"
 }
@@ -85,6 +85,14 @@ const darkRegionColors = {
 function getContinentByCountryName(countryName) {
     // Query features in the "ne-10m-admin-0-countries_fill" layer by name ("NAME") to find the regions ("SUBREGION")
 
+
+       // Check if the current page is ca.html
+       if (document.title === "Central America Map" || window.location.pathname.includes("ca.html") || window.location.pathname.includes("sa.html")) {
+        // Override for French Guiana in the Central America map
+        if (countryName === "French Guiana" || countryName === "France") {
+            return "Caribbean"; // Assign French Guiana to the Caribbean region
+        }
+    }
 
     // Special case for Turkey to override its continent
     if (countryName === "Turkey" || countryName === "Georgia" || countryName == "Abkhazia") {
@@ -114,7 +122,9 @@ function getContinentByCountryName(countryName) {
     }
 
     if (countryName == "Dominican Rep." || countryName == "Dominican Republic"|| countryName == "Guadeloupe" || countryName == "Martinique"
-        || countryName == "French Guiana" || countryName == "P.R." || countryName == "Puerto Rico"
+        || countryName == "French Guiana" || countryName == "P.R." || countryName == "Puerto Rico" || countryName == "Falkland Islands (Islas Malvinas)"
+        || countryName == "British Virgin Islands" || countryName == "Virgin Islands" || countryName == "Antigua and Barbuda" || countryName == "Saint Vincent and the Grenadines"
+        || countryName == "South Georgia and South Sandwich Islands"
      ) {
         console.log("Dominican Rep. found")
         return "Caribbean";
@@ -132,6 +142,22 @@ function getContinentByCountryName(countryName) {
 
 }
 
+function recolor(map){
+    //do all the recolor work
+    map.setPaintProperty('Country Labels', 'text-color', [
+        'match',
+        ['get', 'name_en'], // Get the 'name_en' field dynamically
+        ...map.queryRenderedFeatures({
+            layers: ["Country Labels"] // Query 'Country Labels' layer
+        }).flatMap(feature => {
+            const countryName = feature.properties.name_en;
+            const continent = getContinentByCountryName(countryName);
+            console.log("Continent for country (getContinentByCountryName):", countryName, "is", continent);
+            return [countryName, regionColors[continent] || regionColors["Fallback"]];
+        }),
+        regionColors["Fallback"] // Default color
+    ]);
+}
 
 function initializeMap(map){
 
@@ -270,6 +296,15 @@ function initializeMap(map){
         map.on('mousemove', 'Country Labels', (e) => {
             console.log(e.features[0].properties);
         });
+
+        map.on('zoomend', 'ne-10m-admin-0-countries_fill', (e) => { 
+            recolor(map); // Call the recolor function on zoom end
+        });
+
+        map.on('dragend', 'ne-10m-admin-0-countries_fill', (e) => { 
+            recolor(map); // Call the recolor function on zoom end
+        });
+
 
         // Handle hover
         map.on('mousemove', 'ne-10m-admin-0-countries_fill', (e) => {
