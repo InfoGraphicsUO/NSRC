@@ -95,7 +95,7 @@ function getContinentByCountryName(countryName) {
     }
 
     // Special case for Turkey to override its continent
-    if (countryName === "Turkey" || countryName === "Georgia" || countryName == "Abkhazia") {
+    if (countryName === "Turkey" || countryName === "Georgia" || countryName == "Abkhazia" || countryName == "Cyprus") {
         return "Eastern Europe"; 
     }
 
@@ -117,14 +117,16 @@ function getContinentByCountryName(countryName) {
 
     if (countryName === "Australia" || countryName === "Myanmar (Burma)" || countryName === "Myanmar" || countryName === "Burma" || countryName === "Hong Kong" 
         || countryName === "Cambodia" || countryName === "Singapore" || countryName === "Timor-Leste" || countryName === "Micronesia" || countryName === "Guam" 
-    ) {
+        || countryName === "Federated States of Micronesia" || countryName === "Marshall Islands"  || countryName === "Solomon Islands"  
+        || countryName === "Solomon Islands"  || countryName === "North Korea" || countryName === "South Korea"   || countryName === "Tuvalu"  || countryName === "New Zealand"  
+        || countryName === "Wallis and Futana" || countryName === "Fiji" || countryName === "Tonga" || countryName === "Cook Islands" || countryName === "Samoa") {
         return "Central Asia"; 
     }
 
     if (countryName == "Dominican Rep." || countryName == "Dominican Republic"|| countryName == "Guadeloupe" || countryName == "Martinique"
         || countryName == "French Guiana" || countryName == "P.R." || countryName == "Puerto Rico" || countryName == "Falkland Islands (Islas Malvinas)"
         || countryName == "British Virgin Islands" || countryName == "Virgin Islands" || countryName == "Antigua and Barbuda" || countryName == "Saint Vincent and the Grenadines"
-        || countryName == "South Georgia and South Sandwich Islands"
+        || countryName == "South Georgia and South Sandwich Islands" || countryName == "Turks and Caicos Islands"
      ) {
         console.log("Dominican Rep. found")
         return "Caribbean";
