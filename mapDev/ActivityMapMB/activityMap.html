@@ -120,7 +120,7 @@
 				<!--        <button class="btn btn-default btn-sm close-side" ><strong>&#x25AF;&nbsp;</strong><i class="fas fa-arrow-left" ></i></button>--><button class="btn btn-default btn-sm close-side"><i class="fas fa-bars"></i>&nbsp;<i class="fas fa-arrow-left"></i></button>
 				<div id="widgets">
 					<div class="widget widget-formula" id="numActivityWidget">
-                        <h1><span class="js-activity-count" id="activity-count-result">xxx</span> visible activities</h1>
+                        <h1><span class="js-activity-count" id="activity-count-result">xxx</span> of <span class="js-activity-count" id="activity-count-total">xxx</span> visible activities</h1>
                         <span class="mobileHide">
                             <h6><button class="infoButton" onclick="openInfo();" tabindex="0"><span class="mobileHide"><i class="fa fa-info-circle"></i></span></button><span id="infotext" onclick="openInfo()">Map info and instructions</span>
                             </h6>
@@ -183,9 +183,6 @@ var takeScreenShot = function(fileType) {
           regions += '-' + regionSelectionList[regionSpace] + '-'
         }
       }
-
-      // L.innerHTML='<i style="color:red;" class="fas fa-circle fa-sm"></i> tutorials ';
-      // L.innerHTML='<i style="color:' + getActivityColor["Workshop"] + '" class="fas fa-circle fa-sm"></i> ' + "Workshop"+'<br>'
 
       if(calEndDate == null){
         L.innerHTML = "<center><h4>NSRC Internet Development and Deployment</h4></center>" + "After " + calStartDate +"<br><h6><b>Region Filters:</b></h6>"+ regions +"<h6><b>Activity Filters:</b></h6>" 
@@ -328,17 +325,25 @@ var takeScreenShot = function(fileType) {
           type: 'category',
           title: {
             text: null
+          },
+          labels: {
+            "overflow": "justify",
           }
         },
         yAxis: {
           min: 0,
           title: {
-            text: 'Number of Activities'
-          }
+            text: null
+          },
         },
         tooltip: {
-          enabled: false,
-          valueSuffix: ' millions'
+          enabled: true,
+          formatter: function () {
+            return 'Click to filter. Use SHIFT to select multiple.'
+          },
+          borderWidth: 0,// removes outline
+          shadow: false, // removes shadow
+          padding: 2     // reduce padding inside tooltip
         },
         plotOptions: {
           bar: {
@@ -466,17 +471,27 @@ var takeScreenShot = function(fileType) {
         type: "category",
         title: {
           text: null
+        },
+        labels: {
+          style: {
+            textOverflow: 'none'
+          }
         }
       },
       yAxis: {
         min: 0,
         title: {
-          text: 'Number of Activities'
+          text: null
         }
       },
       tooltip: {
-        enabled: false,
-        valueSuffix: ' millions'
+        enabled: true,
+        formatter: function () {
+          return 'Click to filter. Use SHIFT to select multiple.'
+        },
+        borderWidth: 0,// removes outline
+        shadow: false, // removes shadow
+        padding: 2     // reduce padding inside tooltip
       },
       plotOptions: { 
         bar: {
@@ -1063,6 +1078,10 @@ var searchTerm=[]
 
     let filteredFeatures = filterData(activityDataJSON)
     $("#activity-count-result").text(Math.floor(filteredFeatures.length));
+    // only reselt total on 1st load
+    if (document.getElementById("activity-count-total").innerHTML == 'xxx'){
+      $("#activity-count-total").text(Math.floor(filteredFeatures.length));
+    }
 
     // update event counts here
     updateEventCounts(filteredFeatures)
