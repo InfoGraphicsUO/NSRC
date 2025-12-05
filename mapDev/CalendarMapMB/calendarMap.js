@@ -375,9 +375,9 @@ map.setMinZoom(0.6);
 map.getCanvas().style.cursor = 'default'
 map.dragRotate.disable();
 
-var dataLink = 'https://pages.uoregon.edu/infographics/dev/NSRC/CalendarMapMB/data/workshops.geojson'
-// initilizer for JSON data
-var eventDataJSON;
+
+// // initilizer for JSON data
+// var eventDataJSON;
 // // list of OTHER languages (not part of main 4)
 var otherLanguages = []
 // array of country codes and count of events
@@ -385,9 +385,11 @@ var countryCountList
 // var for array of region count, built up as {'North America':15, 'Africa': 23, etc}
 var regionCountList
 
-// make copy of data in eventDataJSON, create otherLanguages list
-$.getJSON(dataLink, function(data){
+// initilizer for JSON data  create otherLanguages list
+var dataSourceLink = 'https://nsrc.org/mapdata/nsrc_activities.json'     
+$.getJSON(dataSourceLink, function(data){
 	eventDataJSON = data
+
 	for(var eventData in data.features){
 		var lang1 = data.features[eventData].properties.language1
 		// if language1 is an 'Other', add to otherLanguages list 
@@ -398,6 +400,20 @@ $.getJSON(dataLink, function(data){
 		}
 	}
 })
+
+// make copy of data in eventDataJSON, create otherLanguages list
+// $.getJSON(dataLink, function(data){
+// 	eventDataJSON = data
+// 	for(var eventData in data.features){
+// 		var lang1 = data.features[eventData].properties.language1
+// 		// if language1 is an 'Other', add to otherLanguages list 
+// 		if(lang1 != "English" && lang1 != "Spanish" && lang1 != "French" && lang1 != "Chinese (Traditional)"){
+// 			if( !(otherLanguages.includes(lang1)) ){
+// 				otherLanguages.push(lang1)
+// 			}
+// 		}
+// 	}
+// })
 
 // map initialization, set limits if NOT on mobile
 if (!L.Browser.mobile) {
