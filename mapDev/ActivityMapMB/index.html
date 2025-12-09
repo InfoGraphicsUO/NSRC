@@ -165,6 +165,7 @@
 
   <script>
     var activityDataJSON;
+    var mapLoaded = false;
 
 
 var takeScreenShot = function(fileType) {
@@ -420,7 +421,7 @@ var takeScreenShot = function(fileType) {
           }
 //          }
             //console.log(typeSelectionList); // print the full list
-            runLayerQuery();
+            if (mapLoaded) runLayerQuery();
 
           }
         }
@@ -567,7 +568,7 @@ var takeScreenShot = function(fileType) {
         }
 //        }
         //console.log(typeSelectionList);
-        runLayerQuery();
+        if (mapLoaded) runLayerQuery();
         }
         }
       },
@@ -610,7 +611,7 @@ var takeScreenShot = function(fileType) {
         }
 
 	mapboxgl.accessToken = 'pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzdmx0N3U2dWU5NW8ifQ.fVbTCmIrqILIzv5QGtVJ2Q';
-  var styleLink = 'mapbox://styles/infographics/cm7jn5ugd006g01t2gywg8h46'
+  var styleLink = 'mapbox://styles/infographics/cm7jn5ugd006g01t2gywg8h46' // AKA NSRC Activity Map
 
   var map = new mapboxgl.Map({
     container: 'map', // container ID aka "div = "map"
@@ -623,19 +624,7 @@ var takeScreenShot = function(fileType) {
 });
 
 
-  // initiate the help panel
-  // const circle = new mapboxgl.Popup({closeOnClick: false})
-  //   .setLngLat([0, 55])
-  //   .setHTML('<h3>Map info and instructions</h3><h4 style="font-weight: 1;"><p><b>Hover</b> over points for individual activity details.</p><p><b>Click</b> on a country to view the connectivity providers by country or a list of countries in the region.</p><p><b>Filter</b> activities shown on the map by dragging the <b>year</b> slider and by clicking on the <b>type</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
-  //   .addTo(map);
-  
-  // reworked info panel button function
-    // function openInfo(){
-    //     map.setView([lat, lng], zoom); // recenter
-    //     circle.openPopup();
-    // }
-
-  
+ 
   function openInfo(){
     var infoPanel = document.getElementById("helpPanel")
     if (infoPanel.style.display == "block"){
@@ -661,14 +650,7 @@ var takeScreenShot = function(fileType) {
 
   console.log('maps')
   // load the data points using its geoJSON
-  map.on('load', () => {
-
-    // // initiate the help panel
-    // const circle = new mapboxgl.Popup({closeOnClick: false})
-    //   .setLngLat([-20, 0])
-    //   .setHTML('<h3>Map info and instructions</h3><h4><p><b>Hover</b> over points for individual activity details.</p><p><b>Click</b> on a country to view the connectivity providers by country or a list of countries in the region.</p><p><b>Filter</b> activities shown on the map by dragging the <b>year</b> slider and by clicking on the <b>type</b> and <b>region</b> graph bars.</p><p>To filter based on multiple attributes, hold down <small><b>SHIFT</b></small> then click multiple bars from the graphs.</p><p>Return to these instructions by clicking <i class="fa fa-info-circle infoButton"></i>.</p></h4>', customOptions)
-    //   .addTo(map);
-    
+  map.on('load', () => { 
 
     map.addControl(new mapboxgl.AttributionControl({
         customAttribution: '<a href="https://nsrc.org/" target="_blank">NSRC</a> | <a href="https://infographics.uoregon.edu/" target="_blank">UO InfoGraphics Lab</a> '            
@@ -743,6 +725,7 @@ var takeScreenShot = function(fileType) {
         map.getCanvas().style.cursor = '';
         popup.remove();
     });
+    mapLoaded = true;
     runLayerQuery();
 }); // END map.load()
 
@@ -1104,8 +1087,8 @@ var searchTerm=[]
 
   // runLayerQuery after load, to stack chips
   setTimeout(() => {
-    console.log('sheesh')
-    runLayerQuery()
+    //console.log('sheesh')
+    if (mapLoaded) runLayerQuery();
   }, 1500)
 
     
