@@ -1,0 +1,959 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.47441,
+          39.02978
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.eqix",
+        "name": "Equinix Ashburn",
+        "name_long": "Equinix Internet Exchange Ashburn",
+        "rir_region": "ARIN",
+        "website": "https://ix.equinix.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.62442,
+          41.87556
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.chicago",
+        "name": "Equinix Chicago",
+        "name_long": "Equinix Internet Exchange Chicago",
+        "rir_region": "ARIN",
+        "website": "https://ix.equinix.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.15985,
+          37.44433
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.isc",
+        "name": "Equinix Palo Alto",
+        "name_long": "Equinix Internet Exchange Palo Alto",
+        "rir_region": "ARIN",
+        "website": "https://ix.equinix.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.14406,
+          51.48933
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.linx",
+        "name": "LINX LON1",
+        "name_long": "London Internet Exchange Ltd.",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.linx.net/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.86058,
+          -31.9559
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.perth",
+        "name": "WA-IX",
+        "name_long": "West Australian Internet Exchange",
+        "rir_region": "APNIC",
+        "website": "https://internet.asn.au"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.18492,
+          22.35063
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "hkix.hkg",
+        "name": "HKIX",
+        "name_long": "Hong Kong Internet Exchange",
+        "rir_region": "APNIC",
+        "website": "https://www.hkix.net/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.97829,
+          37.56668
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "kinx.icn",
+        "name": "KINX",
+        "name_long": "Korean Internet Neutral Exchange",
+        "rir_region": "APNIC",
+        "website": "https://www.kinx.net/?lang=en"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.40511,
+          34.02223
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "pacwave.lax",
+        "name": "Pacific Wave",
+        "name_long": "Pacific Wave Exchange in LA, Sunnyvale and Seattle",
+        "rir_region": "ARIN",
+        "website": "http://www.pacificwave.net/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.76389,
+          35.67686
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.wide",
+        "name": "DIX-IE",
+        "name_long": "Distributed IX in EDO (former NSPIXP2)",
+        "rir_region": "APNIC",
+        "website": "http://nspixp.wide.ad.jp/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          151.20828,
+          -33.86984
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.sydney",
+        "name": "Equinix Sydney",
+        "name_long": "Equinix Internet Exchange Sydney",
+        "rir_region": "APNIC",
+        "website": "https://www.equinix.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.48293,
+          41.89332
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "namex.fco",
+        "name": "Namex Rome",
+        "name_long": "Nautilus Mediterranean Exchange Point",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.namex.it"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.41933,
+          37.779266
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.sfmix",
+        "name": "SFMIX",
+        "name_long": "San Francisco Metropolitan Internet Exchange",
+        "rir_region": "ARIN",
+        "website": "https://sfmix.org/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8195,
+          1.35711
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.sg",
+        "name": "Equinix Singapore",
+        "name_long": "Equinix Internet Exchange Singapore",
+        "rir_region": "APNIC",
+        "website": "https://www.equinix.com/data-centers/asia-pacific-colocation/singapore-colocation/singapore-data-center"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.67419,
+          45.52025
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.nwax",
+        "name": "NWAX",
+        "name_long": "Northwest Access Exchange, Inc.",
+        "rir_region": "ARIN",
+        "website": "http://www.nwax.net"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.63338,
+          -23.55065
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "ix-br.gru,ix-br2.gru",
+        "name": "IX.br (PTT.br) São Paulo",
+        "name_long": "IX.br (PTT.br) São Paulo",
+        "rir_region": "LACNIC",
+        "website": "http://ix.br"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.20937,
+          -22.91101
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.rio",
+        "name": "IX.br (PTT.br) Rio de Janeiro",
+        "name_long": "IX.br (PTT.br) Rio de Janeiro",
+        "rir_region": "LACNIC",
+        "website": "http://ix.br/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.81728,
+          -1.289
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.kixp",
+        "name": "KIXP - Nairobi",
+        "name_long": "Kenya Internet Exchange Point - Nairobi",
+        "rir_region": "AFRINIC",
+        "website": "https://portal.kixp.or.ke/public-content/policy"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -157.85568,
+          21.30455
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.gorex",
+        "name": "DRF IX",
+        "name_long": "DRFortress Exchange",
+        "rir_region": "ARIN",
+        "website": "http://www.drfortress.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10272,
+          44.43614
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "interlan.otp",
+        "name": "InterLAN-IX",
+        "name_long": "InterLAN Internet Exchange Romania",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.interlan.ro/en/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.14406,
+          51.48933
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.linx",
+        "name": "LINX LON2",
+        "name_long": "London Internet Exchange Ltd.",
+        "rir_region": "RIPE NCC",
+        "website": "http://www.linx.net/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.4569,
+          44.81781
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.soxrs",
+        "name": "SOX Serbia",
+        "name_long": "Serbian Open eXchange",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.sox.rs"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.96317,
+          -37.81425
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.perth",
+        "name": "VIC-IX",
+        "name_long": "Victorian Internet Exchange",
+        "rir_region": "APNIC",
+        "website": "https://internet.asn.au"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          153.0235,
+          -27.46896
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.perth",
+        "name": "QLD-IX",
+        "name_long": "Queensland Internet Exchange",
+        "rir_region": "APNIC",
+        "website": "https://internet.asn.au"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.18854,
+          25.07428
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.uaeix",
+        "name": "UAE-IX",
+        "name_long": "UAE-IX powered by DE-CIX",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.uae-ix.net/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.04972,
+          -26.205
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.napafrica",
+        "name": "NAPAfrica IX Johannesburg",
+        "name_long": "NAPAfrica IX Johannesburg",
+        "rir_region": "AFRINIC",
+        "website": "https://www.napafrica.net"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.59993,
+          -34.92818
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.perth",
+        "name": "SA-IX",
+        "name_long": "South Australian Internet Exchange",
+        "rir_region": "APNIC",
+        "website": "https://internet.asn.au"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.20124,
+          5.55711
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.gixa",
+        "name": "GIXA",
+        "name_long": "Ghana Internet Exchange Association",
+        "rir_region": "AFRINIC",
+        "website": "http://www.gixa.org.gh"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          151.20828,
+          -33.86984
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.perth",
+        "name": "NSW-IX",
+        "name_long": "New South Wales Internet Exchange",
+        "rir_region": "APNIC",
+        "website": "https://internet.asn.au"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.00602,
+          40.71273
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.ny",
+        "name": "DE-CIX New York",
+        "name_long": "",
+        "rir_region": "ARIN",
+        "website": "https://www.de-cix.net/locations/new-york"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.1936,
+          25.77416
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.flix",
+        "name": "FL-IX",
+        "name_long": "FL-IX - The Florida Internet Exchange / Community IX - Florida",
+        "rir_region": "ARIN",
+        "website": "http://www.communityix.org/index.php/about-fl-ix/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          149.10127,
+          -35.29759
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.perth",
+        "name": "ACT-IX",
+        "name_long": "Australian Capital Territory Internet Exchange",
+        "rir_region": "APNIC",
+        "website": "https://internet.asn.au"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.15835,
+          39.76833
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.mwix",
+        "name": "FD-IX - Indianapolis",
+        "name_long": "MidWest-IX / FD-IX Indianapolis",
+        "rir_region": "ARIN",
+        "website": "http://www.fd-ix.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.49351,
+          13.75249
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.bknix",
+        "name": "BKNIX (Thailand)",
+        "name_long": "Bangkok Neutral Internet Exchange",
+        "rir_region": "APNIC",
+        "website": "https://bknix.co.th"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.65045,
+          -33.43778
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "pit.scl",
+        "name": "PIT Santiago - PIT Chile",
+        "name_long": "PIT Chile Santiago/ IXP Chile Santiago",
+        "rir_region": "LACNIC",
+        "website": "http://www.pitchile.cl"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.98036,
+          14.59045
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.phoix",
+        "name": "PhOpenIX-Manila",
+        "name_long": "Philippine Open Internet Exchange (Manila)",
+        "rir_region": "APNIC",
+        "website": "http://www.phopenix.net"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.38982,
+          33.75447
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "cix.atl",
+        "name": "CIX-ATL",
+        "name_long": "Community IX - Atlanta",
+        "rir_region": "ARIN",
+        "website": "http://www.communityix.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.682095,
+          50.11064
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.amsix",
+        "name": "LOCIX FRANKFURT",
+        "name_long": "LOCIX EXCHANGE FRANKFURT",
+        "rir_region": "RIPE NCC",
+        "website": "https://locix.online"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.69635,
+          13.46473
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.gorex",
+        "name": "GOREX",
+        "name_long": "Guam Open Research & Education Exchange",
+        "rir_region": "APNIC",
+        "website": "https://www.hawaii.edu/piren/dashboard/gorex/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.80505,
+          13.44399
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.gorex",
+        "name": "MARIIX",
+        "name_long": "Mariana Islands Internet Exchange",
+        "rir_region": "APNIC",
+        "website": "https://mariix.net"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.98036,
+          14.59045
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "getafix.mnl",
+        "name": "GetaFIX Manila",
+        "name_long": "GetaFIX Manila - Philippines",
+        "rir_region": "APNIC",
+        "website": "https://getafix.ph/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38901,
+          23.76439
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.bdix",
+        "name": "BDIX",
+        "name_long": "Bangladesh Internet Exchange Trust",
+        "rir_region": "APNIC",
+        "website": "http://www.bdix.net"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.03059,
+          -12.04598
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.peru",
+        "name": "PIT - Peru - Lima",
+        "name_long": "PIT Lima",
+        "rir_region": "LACNIC",
+        "website": "http://www.pit.net"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8195,
+          1.35711
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "decix.jhb",
+        "name": "DE-CIX ASEAN",
+        "name_long": "DE-CIX ASEAN (Singapore, Malaysia, Brunei, Manila, Indonesia)",
+        "rir_region": "APNIC",
+        "website": "https://www.de-cix.asia/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.70222,
+          3.15266
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "decix.jhb",
+        "name": "DE-CIX Kuala Lumpur",
+        "name_long": "",
+        "rir_region": "APNIC",
+        "website": "https://www.de-cix.net/en/locations/kuala-lumpur"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.64556,
+          2.93389
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "decix.jhb",
+        "name": "DE-CIX Malaysia",
+        "name_long": "",
+        "rir_region": "APNIC",
+        "website": "https://www.de-cix.net/de/locations/malaysia"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          123.83,
+          10.47
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "getafix.mnl",
+        "name": "GetaFIX Cebu",
+        "name_long": "GetaFIX Cebu - Philippines",
+        "rir_region": "APNIC",
+        "website": "https://getafix.ph"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.675,
+          2.82153
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.fortaleza",
+        "name": "IX.br (PTT.br) Boa Vista",
+        "name_long": "IX.br (PTT.br) Boa Vista",
+        "rir_region": "LACNIC",
+        "website": "http://ix.br"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.88374,
+          20.80522
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "pitmx.qro",
+        "name": "PIT MX",
+        "name_long": "",
+        "rir_region": "LACNIC",
+        "website": "http://www.pit.mx/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.38722,
+          33.30617
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "iraq-ixp.bgw",
+        "name": "IRAQ-IXP",
+        "name_long": "",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.iraqixp.com/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.60806,
+          7.06483
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "getafix.mnl",
+        "name": "GetaFIX Davao",
+        "name_long": "GetaFIX Davao - Philippines",
+        "rir_region": "APNIC",
+        "website": "https://getafix.ph"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.816666,
+          -6.200000
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "iix.cgk",
+        "name": "IIX-Jakarta",
+        "name_long": "Indonesia Internet Exchange",
+        "rir_region": "APNIC",
+        "website": "https://iix.net.id/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.054062,
+          9.909580
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "crix.sjo",
+        "name": "CRIX",
+        "name_long": "Costa Rica Internet Exchange",
+        "rir_region": "LACNIC",
+        "website": "https://crix.cr/"
+      }
+    },
+     {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.09505,
+          44.05051
+        ]
+      },
+      "properties": {
+        "type": "multihop",
+        "collector": "route-views,route-views2,route-views3,route-views4,route-views5,route-views6,route-views7,route-views8",
+        "name": "RouteViews UO-LAN",
+        "name_long": "University of Oregon",
+        "rir_region": "ARIN",
+        "website": "https://www.routeviews.org/"
+      }
+    }
+  ]
+}

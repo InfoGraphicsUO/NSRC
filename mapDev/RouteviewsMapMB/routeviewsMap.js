@@ -12,22 +12,7 @@ var takeScreenShot = function(fileType) {
 	if (regions.length == 0) {
 		regions = 'All regions'
 	}
-	// Lengend for save/print map functionality
-	var legend = L.control({
-		position: 'bottomleft'
-	});
-	legend.onAdd = function(map) {
-		var div = L.DomUtil.create('div', 'info legend');
-		// loop through our density intervals and generate a label with a colored square for each interval
-		div.innerHTML = "<center><h4>Routeview Collectors</h4></center><br>" + calStartDate + " to " + calEndDate + "<br><h6><b>Region Filters:</b></h6>" + regions + "<h6><b>Collector type:</b></h6>"
-		for (a in getTypeColor) {
-			if (typeSelectionList.includes(a) || typeSelectionList.length == 0) {
-				div.innerHTML += '<i style="color:' + getTypeColor[a] + ';" class="fas fa-circle fa-sm"></i> ' + a + '<br>';
-			}
-		}
-		return div;
-	};
-	legend.addTo(map);
+
 	map.removeControl(zoomHome);
 	html2canvas(document.getElementById("map"), {
 		useCORS: true,
@@ -54,7 +39,6 @@ var takeScreenShot = function(fileType) {
 			}
 		}
 	});
-	map.removeControl(legend);
 	zoomHome.addTo(map);
 }
 $(function() {
@@ -84,22 +68,21 @@ $(window).on('resize', function() {
 });
 // activity colors lookup function used for the popups
 const getActivityColor = {
-	"Cisco": '#194B91',
-	"FRR": '#3A9F1D',
-	"Quagga": '#F1A400'
+	"exchange": '#194B91',
+	"multihop": '#3A9F1D',
 }; //#3e393b grey
 
 
 const getTypeColor = {
-	"Cisco": '#194B91',
-	"FRR": '#3A9F1D',
-	"Quagga": '#F1A400'
+	"exchange": '#194B91',
+	"multihop": '#3A9F1D',
+	// "muiltihop", '#F1A400',
 };
 
 //activity colors array. used by both the chart and the map.
 var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Presentation or Tutorial"], getActivityColor["Technical conference"]];
 
-var typeColors = [getTypeColor["FRR"], getTypeColor["Quagga"], getTypeColor["Cisco"], '#000000'];
+var typeColors = [getTypeColor["exchange"], getTypeColor["multihop"], '#000000'];
 //region/country colors used for map labels (darker shades) 
 var countryLabelColors = ['#C3ACBA', '#f8c398', '#edce83', '#a09c57', '#8AC9C1', 'transparent'];
 
@@ -151,7 +134,7 @@ var activityTypesChart = new Highcharts.chart({
 		//max: 600,
 		min: 0,
 		title: {
-			text: 'Number of collectors'
+			text: 'Number of exchanges'
 
 		},
 		 labels: {
@@ -299,34 +282,108 @@ if (L.Browser.mobile) {
 mapboxgl.accessToken = "pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzdmx0N3U2dWU5NW8ifQ.fVbTCmIrqILIzv5QGtVJ2Q"
 var styleLink = 'mapbox://styles/infographics/cm84wbpp1004901rgd5z44uje'
 
-var datapathNSRC = 'https://archive.routeviews.org/mapdata'
-var collectorsData
+var datapathNSRC = 'https://archive.routeviews.org/mapdata'  // used previously for collectors.csv
+var datapathGeofiles = 'https://archive2.routeviews.org/geojson'  // + '/collectors.geojson' or + '/exchanges.geojson'
+var datapathLocal = 'data'
+var collectorsData;
+var exchangesData;
+var mergedExchangesData;  // exchanges data with collector properties merged in
+
 // !! loading in data !!
 $.ajax({
-	url: datapathNSRC + '/collector.csv',
+	url: datapathLocal + '/collectors.geojson',
 	type: "GET",
-	dataType: "text",
+	dataType: "json",
 	success: function (data) {
-		// console.log(data)		
-		// console.log("csv2geojson Object:", csv2geojson);
-		csv2geojson.csv2geojson(data, {
-            latfield: "lat",  
-            lonfield: "lng",
-            delimiter: ","
-        }, function (err, geojson) {
-            if (err) {
-                console.error("Error converting CSV to GeoJSON:", err);
-            } else {
-				collectorsData = geojson
-				console.log('collectors data =', collectorsData)
-            }
-        });
+		collectorsData = data;
+		console.log('collectors data =', collectorsData);
+		if (exchangesData) {
+			mergedExchangesData = mergeData(exchangesData, collectorsData);
+			if (map.loaded() && map.getSource('routeviewsInfo')) {
+				map.getSource('routeviewsInfo').setData(mergedExchangesData);
+				$("#activity-count-total").text(Math.floor(mergedExchangesData.features.length));
+				runLayerQuery();
+			}
+		}
 	},
 	error:function(error){
 		console.log(error)
 	},
 	cache: false
 });
+
+$.ajax({
+	url: datapathLocal + '/exchanges.geojson',
+	type: "GET",
+	dataType: "json",
+	success: function (data) {
+		exchangesData = data;
+		console.log('exchanges data =', exchangesData);
+		if (collectorsData) {
+			mergedExchangesData = mergeData(exchangesData, collectorsData);
+			if (map.loaded() && map.getSource('routeviewsInfo')) {
+				map.getSource('routeviewsInfo').setData(mergedExchangesData);
+				$("#activity-count-total").text(Math.floor(mergedExchangesData.features.length));
+				runLayerQuery();
+			}
+		}
+	},
+	error:function(error){
+		console.log(error)
+	},
+	cache: false
+});
+
+function mergeData(exchangesData, collectorsData) {
+	const collectorMap = {};
+	collectorsData.features.forEach(collector => {
+		collectorMap[collector.properties.name] = collector;
+	});
+
+	exchangesData.features.forEach(exchange => {
+		const collectorName = exchange.properties.collector;
+		const firstCollectorName = collectorName ? collectorName.split(',')[0].trim() : '';
+		if (firstCollectorName && collectorMap[firstCollectorName]) {
+			const collector = collectorMap[firstCollectorName];
+			Object.assign(exchange.properties, {
+				collector_name: collector.properties.name,
+				collector_label: collector.properties.label,
+				collector_country: collector.properties.country,
+				collector_rir_region: collector.properties.rir_region,
+				collector_ipv4: collector.properties.ipv4,
+				collector_ipv6: collector.properties.ipv6,
+				collector_installed: collector.properties.installed,
+				collector_removed: collector.properties.removed,
+				exchanges: collector.properties.exchanges,
+				id: collector.properties.name,
+			});
+		} else {
+			console.warn(`Collector not found for exchange: "${exchange.properties.name}", expected: "${collectorName}"`);
+			exchange.properties.id = exchange.properties.name;
+		}
+	});
+	return exchangesData;
+}
+
+// Custom Legend Control for Mapbox GL JS
+class LegendControl {
+	onAdd(map) {
+		this._map = map;
+		this._container = document.createElement('div');
+		this._container.className = 'mapboxgl-ctrl mapboxgl-ctrl-group legend';
+		var legendHTML = '<h6 style="margin: 0;"><b>Exchange type:</b></h6>';
+		for (var a in getTypeColor) {
+			legendHTML += '<div><i style="color:' + getTypeColor[a] + ';" class="fas fa-circle fa-sm"></i> ' + a + '</div>';
+		}
+		this._container.innerHTML = legendHTML;
+		return this._container;
+	}
+
+	onRemove() {
+		this._container.parentNode.removeChild(this._container);
+		this._map = undefined;
+	}
+}
 
 // map components
 var zoom = 0.6971;
@@ -347,6 +404,7 @@ map.on('load', () => {
 	map.addControl(new mapboxgl.NavigationControl({
 		showCompass: false
 	}), 'top-right')
+	map.addControl(new LegendControl(), 'bottom-left')
 
 	// !add labels here! data is stored in data folder under routeviewsRegionLabels.geojson Could upload the geojson to mapbox as a tileset to get in there with MB Studio, but added here to avoid another tileset upload getting close to monthly upload limit (I've been going crazy with the uploads - March 2025) 
 	map.addSource('regionLabels', {
@@ -385,10 +443,11 @@ map.on('load', () => {
 		}
 	})
 	
+	var mergedData = mergedExchangesData || {features: []};
 	// adding routeviews data
 	map.addSource('routeviewsInfo', {
 		type: 'geojson',
-		data: collectorsData
+		data: mergedData
 	})
 	map.addLayer({
 		'id': 'routeviews-info',
@@ -405,9 +464,9 @@ map.on('load', () => {
 			'circle-color': [
 				'match',
 				['get', 'type'],
-				"Cisco", '#194B91',
-				"FRR", '#3A9F1D',
-				"Quagga", '#F1A400',
+				"exchange", '#194B91',
+				"multihop", '#3A9F1D',
+				// "muiltihop", '#F1A400',
 				'#000000'
 			]
 		}
@@ -417,7 +476,7 @@ map.on('load', () => {
 		'type': 'symbol',
 		'source': 'routeviewsInfo',
 		'layout': {
-			'text-field': ['get', 'label'],
+			'text-field': ['get', 'name'],
 			'text-size': [
 				'interpolate', 
 				['linear'], 
@@ -440,9 +499,9 @@ map.on('load', () => {
 			'text-color': [
 				'match',
 				['get', 'type'],
-				"Cisco", '#194B91',
-				"FRR", '#3A9F1D',
-				"Quagga", '#F1A400',
+				"exchange", '#194B91',
+				"multihop", '#3A9F1D',
+				// "muiltihop", '#F1A400',
 				'#000000'
 			],
 			'text-halo-color': '#ffffff',
@@ -450,13 +509,19 @@ map.on('load', () => {
 		}
 	})
 
-	$("#activity-count-total").text(Math.floor(collectorsData.features.length));
+	if (mergedExchangesData) {
+		$("#activity-count-total").text(Math.floor(mergedExchangesData.features.length));
+	} else {
+		$("#activity-count-total").text(0);
+	}
 
 	// make sure region labels are shown and not blocked by collector labels
 	map.moveLayer('collectorLabels', 'mapLabels')
 
 	console.log('runLayerQ() on load')
-	runLayerQuery()
+	if (mergedExchangesData) {
+		runLayerQuery();
+	}
 })
 
 var customOptions = {
@@ -497,7 +562,7 @@ var regionsChart = new Highcharts.chart({
 	yAxis: {
 		min: 0,
 		title: {
-			text: 'Number of collectors'
+			text: 'Number of exchanges'
 		},
 		labels: {
             enabled: false
@@ -696,46 +761,6 @@ function resetLayerQueryR() {
 	regionsChart.redraw(); // redraw the chart now that is has no selection
 };
 
-
-// Set the collector counts iframe to go off on click 
-peerTab = document.getElementById('peerCountTab')
-peerTab.addEventListener('click', function(){
-	graphContainer = document.getElementById('tab3')
-	if (!graphContainer.querySelector('iframe')) {
-		var iframe = document.createElement('iframe')
-		iframe.src = 'CollectorCounts.html';
-		iframe.frameborder = '0';
-		graphContainer.appendChild(iframe)
-	}
-})
-
-// Set the regional counts iframe to show on click of region tab
-regionTab = document.getElementById('regionCountTab')
-regionTab.addEventListener('click', function(){
-	// console.log('region tab clicked')
-	graphContainer = document.getElementById('tab2')
-	if (!graphContainer.querySelector('iframe')) {
-		var iframe = document.createElement('iframe')
-		iframe.src = 'regionalCounts.html';
-		iframe.frameborder = '0';
-		graphContainer.appendChild(iframe)
-	}
-})
-
-// Set the RIBCounts frame!! March 2025
-ribTab = document.getElementById('ribCountTab')
-ribTab.addEventListener('click', function(){
-	// console.log('region tab clicked')
-	graphContainer = document.getElementById('tab4')
-	if (!graphContainer.querySelector('iframe')) {
-		var iframe = document.createElement('iframe')
-		iframe.src = 'RIBCounts.html';
-		iframe.frameborder = '0';
-		graphContainer.appendChild(iframe)
-	}
-})
-
-
 function resetLayerQueryT() {
 	//console.log("resetting");
 //	$('#keyword').val(''); //replace string in search box
@@ -751,19 +776,18 @@ function resetLayerQueryA() {
 	//console.log("resetting");
 	typeSelectionList = []; //clear selected list 
     // reset filters
-    RPKIval = '-1';
-    document.getElementById("RPKI_switch")[0].checked=true;
-    BMPval = '-1';
-    document.getElementById("BMP_switch")[0].checked=true;
-    IPval = '-1';
-    document.getElementById("IP_switch")[0].checked=true;
-    ScamperVal = '-1';
-    document.getElementById("Scamper_switch")[0].checked=true;
-    MultihopVal = '-1';
-    document.getElementById("Multihop_switch")[0].checked=true;
-	removedVal = '0';
-	document.getElementById("Status_switch")[1].checked=true;
-    
+	if (document.getElementById("IP_switch")) {
+		IPval = '-1';
+		document.getElementById("IP_switch").elements["IP_switch"][0].checked = true;
+	}
+	if (document.getElementById("Multihop_switch")) {
+		MultihopVal = '-1';
+		document.getElementById("Multihop_switch").elements["Multihop_switch"][0].checked = true;
+	}
+	if (document.getElementById("Status_switch")) {
+		removedVal = '0';
+		document.getElementById("Status_switch").elements["Status_switch"][1].checked = true;
+	}
     
 	runLayerQuery(); // rerun the query with this list cleared
 	var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
@@ -842,23 +866,69 @@ map.on('click', 'routeviews-info', (e) => {
 //open popup - note featureover is a carto.js function, not a leaflet function.
 function activityDetails(e) {
 	const coordinates = e.features[0].geometry.coordinates.slice();
-	const thisColor = getTypeColor[e.features[0].properties.type];
     var data = e.features[0].properties;
-    var BGPlink = "<a href='http://archive.routeviews.org/" + data.name + "/bgpdata/' target='_blank' title='Open BGPdata page'>"+ data.name +"</a>";
-	// set up email content
-    var installedFormatted = new Date(data.installed).toLocaleDateString()
-	var emailTo = "help@routeviewer.com";
-	var emailSub = 'RouteViews Peering Request';
-	var emailBod = 'Hello RouteViews,%0A%0AWe would like to peer with you at ' + data.name + '%0A%0A---Peering Information---' + '%0AOrganization Name: '+ '%0AEmail address: ' + '%0AAS%23: ' + '%0AIPv4: ' + '%0AIPv6: ' +'%0A%0A---RouteViews Collector Information---' + '%0ARouteViews AS%23: 6447 ' + '%0APeeringDB Entry: https://www.peeringdb.com/net/3367' + '%0ACollector IPv4: ' + data.ipv4 + '%0ACollector IPv6: ' + data.ipv6;
-	var removedDate = new Date(data.removed).toLocaleDateString()
-	console.log('removedDate', removedDate)
-	var removedText = ""
-	if(removedDate != 'Invalid Date'){
-		console.log('Collector was removed on', removedDate)
-		var removedText = `<br> Removed: ${removedDate}`
+    
+    // exchange name and link
+    var exchangeName = data.name_long || data.name ||'N/A';
+    var exchangeLink = "<a href='" + data.website + "' target='_blank' title='Open exchange page'>"+ exchangeName +"</a>";
+    
+		// handle dates
+    var installedFormatted = '';
+    if (data.collector_installed) {
+        var installedDate = new Date(data.collector_installed);
+        if (installedDate != 'Invalid Date') {
+            installedFormatted = installedDate.toLocaleDateString();
+        }
+    }
+    
+	var removedText = "";
+	if (data.collector_removed) {
+		var removedDate = new Date(data.collector_removed);
+		if (removedDate != 'Invalid Date') {
+			removedText = `<br> Removed: ${removedDate.toLocaleDateString()}`;
+		}
 	}
 
-	popupContent = "<h4>Host: " + BGPlink + "</span></h4>" +"<h5>Installed: "+ installedFormatted + removedText + "<br> Type: <span style='color:" + thisColor + ";'>"+ data.type + "</span></h5>" + "<h5>Region: " + data.rir_region + " <br>Country: " + data.country + " </span>" +  "<img src='https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif' height='10px'" + "</h5>" + "<h5>Collector:<div style='padding-left:20px; text-indent:-10px;'>IPV4: "+ data.ipv4.replaceAll(",", ', ') + "</div><div style='padding-left:20px; text-indent:-10px;'>IPV6: " + data.ipv6.replaceAll(",", ', ') + "</div></h5> <h5>BMP: " + Boolean(data.bmp).toString().toUpperCase() + "<BR>RPKI: " + Boolean(data.rpki).toString().toUpperCase() + "<BR>Scamper: " + Boolean(data.scamper).toString().toUpperCase()+ "<BR>Multihop: " + Boolean(data.multihop).toString().toUpperCase()+ "<BR>IX Speed: " + data.ix_speed + " Mbps </h5>" + "<h5> <a href='mailto:help@routeviews.org?subject=" + emailSub + '&body=' + emailBod + "' target='_blank'>Send custom peer request</a></h5>";
+	// Build collectors section handling multiple collectors
+	var collectorsHtml = ""
+	if (data.collector && collectorsData) {
+		var collectorNames = data.collector.split(',').map(name => name.trim());
+		collectorNames.forEach(function(collectorName) {
+			// Find the collector in collectorsData
+			var collector = collectorsData.features.find(function(feature) {
+				return feature.properties.name === collectorName;
+			});
+
+			if (collector) {
+				var collectorProps = collector.properties;
+				var collectorLink = "<a href='http://archive.routeviews.org/" + collectorName + "/bgpdata/' target='_blank' title='Open BGPdata page'>" + collectorName + "</a>";
+				var ipv4Html = collectorProps.ipv4 ? "<div style='padding-left:20px; text-indent:-10px;'>IPv4: " + collectorProps.ipv4.replaceAll(",", ', ') + "</div>" : "";
+				var ipv6Html = collectorProps.ipv6 ? "<div style='padding-left:20px; text-indent:-10px;'>IPv6: " + collectorProps.ipv6.replaceAll(",", ', ') + "</div>" : "";
+				collectorsHtml += "<h5>Collector: " + collectorLink + ipv4Html + ipv6Html + "</h5>";
+			} else {
+				// If collector not found in data, still show the name
+				collectorsHtml += "<h5>Collector: " + collector + "</h5>";
+			}
+		});
+	}
+
+	// If still no collectors, show a message or empty section
+	if (!collectorsHtml) {
+		collectorsHtml = "<h5>Collector: No collector information available</h5>";
+	}
+
+	// region and country
+	var region = data.rir_region || data.collector_rir_region || 'N/A';
+	var country = data.collector_country || 'N/A';
+	var countryFlag = '';
+	if (country && country !== 'N/A') {
+		countryFlag = "<img src='https://nsrc.org/nsrc_images/flags/" + country.toUpperCase() + ".gif' height='10px'";
+	}
+
+	popupContent = "<h4>Host: " + exchangeLink + "</span></h4>" +
+		(installedFormatted ? "<h5>Installed: "+ installedFormatted + removedText + "</h5>" : "") +
+		"<h5>Region: " + region + " <br>Country: " + country + " " + countryFlag + "</h5>" +
+		collectorsHtml;
 	popup.setLngLat(coordinates).setHTML(popupContent).addTo(map);
 }
 
@@ -886,36 +956,37 @@ function expandTools(){
         $('#infoWidget').css('z-index', '0');
         $('iframe').css('height', '100vh');
     }
-    
+
 
 }
 
 // properties in data
 // {
-//     "id": 1,
-//     "name": "route-views.flix",
-//     "label": "flix",
-//     "type": "FRR",
-//     "country": "US",
-//     "rir_region": "ARIN",
-//     "ipv4": "206.41.108.119",
-//     "ipv6": "2001:504:40:108::1:119",
-//     "bmp": "1",
-//     "rpki": "1",
-//     "ix_speed": 1000,
-//     "multihop": "0",
-//     "installed": "2018-01-19 16:00:00",
-//     "removed": "0000-00-00 00:00:00",
-//     "scamper": "1"
+//     collector: "getafix.mnl",
+//     collector_country: "PH",
+//     collector_id: undefined,
+//     collector_installed: "2025-07-09T12:00:00Z",
+//     collector_ipv4: "103.104.19.143,116.89.244.14,103.125.245.11",
+//     collector_ipv6: "2401:fdc0::6447:1,2401:fdc0:0:1::6447:1,2401:fdc0:0:2::6447:1",
+//     collector_label: "getafix.mnl",
+//     collector_name: "getafix.mnl",
+//     collector_removed: null,
+//     collector_rir_region: "APNIC",
+//     exchanges: "GetaFIX Manila,GetaFIX Cebu,GetaFIX Davao",
+//     id: undefined,
+//     name: "GetaFIX Cebu",
+//     name_long: "GetaFIX Cebu - Philippines",
+//     rir_region: "APNIC",
+//     type: "exchange",
+//     website: "https://getafix.ph"
 // }
 
 // update collector types and regions arrays, also ID array for map.setFilter in rLQ()
 function updateEventCounts(data){
 	console.log('updateEventCounts()')
 	typeCountList = {
-		"FRR": 0,
-		"Quagga": 0,
-		"Cisco": 0
+		"exchange": 0,
+		"multihop": 0
 	}
 	regionCountList = {
 		"ARIN": 0,
@@ -944,7 +1015,9 @@ function updateEventCounts(data){
 			}
 		}
 
-		filteredDataIDs.push(feature.properties.id)
+		if (feature.properties.id != null && feature.properties.id !== undefined) {
+			filteredDataIDs.push(String(feature.properties.id));
+		}
 	});
 
 	// console.log(typeCountList)
@@ -952,9 +1025,15 @@ function updateEventCounts(data){
 }
 
 function checkDate(fromDate, currentDate, toDate){
+	if (!fromDate || !currentDate || !toDate) {
+		return true; // if any of the dates are null, return true
+	}
 	fromDate = new Date(fromDate).getTime()
 	toDate = new Date(toDate).getTime()
 	currentDate = new Date(currentDate).getTime()
+	if (isNaN(fromDate) || isNaN(currentDate) || isNaN(toDate)) {
+		return true; // if any of the dates are not a number, return true
+	}
 	// console.log("vars =", fromDate, '<=', currentDate, '<=', toDate)
 	return (fromDate <= currentDate && currentDate <= toDate)
 }
@@ -973,19 +1052,23 @@ function filterData(data){
 	}
 	
 	let newData = data.features.filter(function (feature) {
-		let removedCondition = (removedVal == 1) ? feature.properties.removed != '0000-00-00 00:00:00' : true
-		let activeCondition = (removedVal == 0) ? feature.properties.removed == '0000-00-00 00:00:00' : true
-		let multihopCondition = (MultihopVal != -1) ? feature.properties.multihop == MultihopVal : true
-		let ip4Condition = (IPval == 4) ? feature.properties.ipv6 == "" : true
-		let ip6Condition = (IPval == 6) ? feature.properties.ipv6 != "" : true
+		let removedCondition = (removedVal == 1) ? (feature.properties.collector_removed && feature.properties.collector_removed != '0000-00-00 00:00:00') : true
+		let activeCondition = (removedVal == 0) ? (!feature.properties.collector_removed || feature.properties.collector_removed == '0000-00-00 00:00:00') : true
+		let multihopCondition = (MultihopVal != -1) ? ((MultihopVal == 1 && feature.properties.type === 'multihop') || (MultihopVal == 0 && feature.properties.type !== 'multihop')) : true
+		let ip4Condition = (IPval == 4) ? (!feature.properties.collector_ipv6 || feature.properties.collector_ipv6 == "") : true
+		let ip6Condition = (IPval == 6) ? (feature.properties.collector_ipv6 && feature.properties.collector_ipv6 != "") : true
 		let regionCondition = regionSelectionList.length > 0 ? regionSelectionList.includes(feature.properties.rir_region) : true;
-		let typeCondition = typeSelectionList.length > 0 ? typeSelectionList.includes(feature.properties.type) : true
-		var searchCondition = searchTerm != "" ? (feature.properties.name.toLowerCase().includes(searchTerm) || feature.properties.ipv4.toLowerCase().includes(searchTerm) || feature.properties.ipv6.toLowerCase().includes(searchTerm)) : true
+		let typeCondition = typeSelectionList.length > 0 ? (feature.properties.type && typeSelectionList.includes(feature.properties.type)) : true
+		var searchCondition = searchTerm.length > 0 ? (feature.properties.name.toLowerCase().includes(searchTerm[0]) || 
+			(feature.properties.collector_ipv4 && feature.properties.collector_ipv4.toLowerCase().includes(searchTerm[0])) || 
+			(feature.properties.collector_ipv6 && feature.properties.collector_ipv6.toLowerCase().includes(searchTerm[0]))
+		) : true
 		
 		// checkDate(calStartDate.toString(), installDate, calEndDate) &&
-		let installDate = feature.properties.installed
+		let installDate = feature.properties.collector_installed || null
+		let dateCondition = installDate ? checkDate(calStartDate, installDate, calEndDate) : true
 
-		return checkDate(calStartDate, installDate, calEndDate) && searchCondition && regionCondition && typeCondition && removedCondition && activeCondition && multihopCondition && ip4Condition && ip6Condition
+		return dateCondition && searchCondition && regionCondition && typeCondition && removedCondition && activeCondition && multihopCondition && ip4Condition && ip6Condition
 	});
 
 	// console.log(newData)
@@ -1000,8 +1083,8 @@ const baseShift = 0.3
 function moveChips(jsonData){
 	console.log('moveChips()')
 	jsonData.sort((a, b) => {
-		const cityA = a.properties.label.toLowerCase();
-		const cityB = b.properties.label.toLowerCase();
+		const cityA = a.properties.name.toLowerCase();
+		const cityB = b.properties.name.toLowerCase();
 		return cityA.localeCompare(cityB);
 	});
 	console.log('data sorted', jsonData)
@@ -1036,7 +1119,7 @@ function runLayerQuery(search = null) {
 		searchTerm.push(search.toString().toLowerCase())
 	}
 
-	let filteredFeatures = filterData(collectorsData)
+	let filteredFeatures = filterData(mergedExchangesData || {features: []})
 	$("#activity-count-result").text(Math.floor(filteredFeatures.length));
 
 	// update type, region, and filteredDataIDs array
@@ -1046,13 +1129,15 @@ function runLayerQuery(search = null) {
 	moveChips(eventsCopy)
 
 	// filter data from filteredDataIDs created in updateEventCounts()
-	map.setFilter('routeviews-info', [
-		'match',
-		['get', 'id'],
-		filteredDataIDs, 
-		true,
-		false
-	]);
+	if (filteredDataIDs.length > 0) {
+		map.setFilter('routeviews-info', [
+			'in',
+			['to-string', ['get', 'id']],
+			['literal', filteredDataIDs]
+		]);
+	} else {
+		map.setFilter('routeviews-info', null);
+	}
 
 
 	// refresh highcharts 
@@ -1096,7 +1181,7 @@ function setKeyword() {
 	if (keyword == "") {
 		return;
 	}
-	//"maintain filters" not ckecked, reset the selection graphs
+	//"maintain filters" not checked, reset the selection graphs
 	if (!document.getElementById("resetWidgets").checked) {
 		resetLayerQueryR();
 		resetLayerQueryA();

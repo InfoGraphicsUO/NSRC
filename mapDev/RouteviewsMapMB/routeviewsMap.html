@@ -99,7 +99,7 @@
 
     <div id="helpPanel">
         <img id="helpExit" src="img/exitIcon.png" onclick="closeInfo()">
-        <h3 class="helpText">Map info and instructions</h3><h4 class="helpText"><p>This map is interactive. Zoom using a mouse or the zoom buttons.</p><p><b>Click</b> individual collectors for details.</p><p><b>Filter</b> collectors shown on the map by clicking the graphs or selecting toggles on the <b>Map filter</b> tab. To select multiple graph values, hold down <small><b>SHIFT</b></small> then click multiple bars.</p><p><b>Search</b> for collectors by IP or name (such as <i>gixa</i>).</p> <p>Interact with the historical timelines in the <b>Peers by region</b>, <b>Peer count</b>, and <b>RIB count</b> tabs. Customize the extent at the bottom of the graph or filter the zoom and dates presented manually.</p> <p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>    
+        <h3 class="helpText">Map info and instructions</h3><h4 class="helpText"><p>This map is interactive. Zoom using a mouse or the zoom buttons.</p><p><b>Click</b> individual exchanges for details.</p><p><b>Filter</b> exchanges shown on the map by clicking the graphs or selecting toggles. To select multiple graph values, hold down <small><b>SHIFT</b></small> then click multiple bars.</p><p><b>Search</b> for exchanges by IP or name (such as <i>gixa</i>).</p> <p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>
     </div>
   
     
@@ -123,7 +123,7 @@
 -->
            
             <a href="javascript:resetLayerQueryS();">
-                <button type="button" class="btn btn-default btn-sm pull-right" title="Reset all filters"style="color:'white';">Reset</button>
+                <button type="button" class="btn btn-default btn-sm pull-right" title="Reset all filters">Reset</button>
             </a>
 
             <span class="pull-right" id="search-toggle-text"> Maintain filters<br>during search </span>
@@ -132,7 +132,7 @@
             <button id="searchButton" type="button" class="btn btn-default btn-sm pull-right" title="Click or use 'return' to search" onclick="setKeyword()"><i class="fas fa-search"></i></button>
 
             
-            <input id="keyword" class="js-keyword pull-right" type="keyword" placeholder="Search collectors by name or IP">&nbsp;
+            <input id="keyword" class="js-keyword pull-right" type="keyword" placeholder="Search exchanges by name or IP">&nbsp;
             
             <a href="" id='download'></a> <!-- for printing -->
 
@@ -141,25 +141,6 @@
 
         <!-- Nav tabs (counted from left-right) -->
         <ul class="nav nav-tabs" role="tablist">
-            <li class="active">
-                <a href="#tab1" role="tab" data-toggle="tab">
-                    Map filter
-                </a>
-            </li>
-            <li><a id="regionCountTab" href="#tab2" role="tab" data-toggle="tab">
-                    Peers by region
-                 </a>
-            </li>
-            <li>
-                <a id="peerCountTab" href="#tab3" role="tab" data-toggle="tab">
-                    Peer count
-
-                </a>
-            <li>
-            <a id="ribCountTab" href="#tab4" role="tab" data-toggle="tab">
-                RIB count
-                </a>
-            </li>
         </ul>
 
         <!-- Tab panes -->
@@ -171,7 +152,7 @@
                         
                         <div id="widgets" class="col-xs-2 col-sm-2 col-md-2">
                            <div class="widget col-md-12" id="activity-count-widget">
-                                <h1><span class="activity-count" id="activity-count-result">X</span><br> of <span class="js-activity-count" id="activity-count-total"></span>&nbsp;<span class="js-activity-count" id="activity-count-tense">collectors</span> visible 
+                                <h1><span class="activity-count" id="activity-count-result">X</span><br> of <span class="js-activity-count" id="activity-count-total"></span>&nbsp;<span class="js-activity-count" id="activity-count-tense">exchanges</span> visible 
                                 </h1>
                             </div>
                             <div class="widget col-md-12" id="TimeSeriesWidget">
@@ -196,12 +177,12 @@
 
                         <div class="col-xs-6 col-sm-6 col-md-6">
                             <div class=" widget col-md-12" id="ActivityTypeWidget">
-                                <h1>Type of collector</h1>
+                                <h1>Type of exchange</h1>
                                 <div id="activityTypesChart">
                                     <!-- chart goes here -->
                                 </div>
                                 <div class="buttonDiv">
-                                    <a href="javascript:resetLayerQueryA();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" title="Reset collector filters" type="button">Reset</button></a>
+                                    <a href="javascript:resetLayerQueryA();"><button class="btn btn-default btn-sm topright2" style="font-size: .75em;" title="Reset exchange filters" type="button">Reset</button></a>
                                 </div><!-- end button div -->
                            <!--      <div class="container-fluid"> -->
                                 <div class="row text-left" style="padding-top:15px">
@@ -215,7 +196,7 @@
                                         <label><input type="radio" name="IP_switch" value="6" onclick="updateIPValue()"> v6 avail</label>
                                     </form>
 
-                                    <form id="Status_switch" title="Active Collectors">
+                                    <form id="Status_switch" title="Active Exchanges">
                                         <b>Status</b>
                                         <label><input type="radio" name="Status_switch" value="-1" onclick="updateRemovedValue()"> all</label>
                                         <label><input type="radio" name="Status_switch" value="0" checked onclick="updateRemovedValue()"> active</label>
@@ -238,7 +219,7 @@
 
                         <div class="col-xs-4 col-sm-4 col-md-4">
                             <div class=" widget col-md-12" id="RegionsWidget">
-                                <h1>Collectors by RIR region</h1>
+                                <h1>Exchanges by RIR region</h1>
                                 <div id="regionsChart">
                                     <!-- chart goes here -->
                                 </div>
@@ -256,24 +237,9 @@
                     </div><!-- End Widgets -->
 
                 </div> <!-- container fluid -->
-</div> <!-- end row-->
-            </div> <!-- end tab 1 -->
-                                        
-
-            <div class="tab-pane fade" id="tab2">
-                <!-- <iframe src="regionalCounts.html" frameborder='0'></iframe> -->
-            </div>
-
-            <div class="tab-pane fade" id="tab3">
-                <!-- <iframe src="CollectorCounts.html" frameborder='0'></iframe> -->
-            </div>
-            <div class="tab-pane fade" id="tab4">
-                <!-- <iframe src="RIBCounts.html" frameborder='0'></iframe> -->
-            </div>
+            </div> <!-- end row-->
+        </div> <!-- end tab 1 -->
     </div> <!-- End Tab content -->
-
-    </div> <!-- End Container -->
-
 </div> <!-- End Tools -->
       
   <script src="routeviewsMap.js"></script>  
