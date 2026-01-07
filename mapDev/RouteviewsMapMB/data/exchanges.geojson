@@ -937,7 +937,25 @@
         "website": "https://crix.cr/"
       }
     },
-     {
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.054062,
+          9.909580
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "ixpn.los",
+        "name": "IXPN Lagos",
+        "name_long": "IXPN Lagos",
+        "rir_region": "AFRINIC",
+        "website": "http://www.ixp.net.ng/"
+      }
+    },
+    {
       "type": "Feature",
       "geometry": {
         "type": "Point",

@@ -1128,16 +1128,22 @@ function runLayerQuery(search = null) {
 	let eventsCopy = structuredClone(filteredFeatures)
 	moveChips(eventsCopy)
 
-	// filter data from filteredDataIDs created in updateEventCounts()
+	// Build the filter expression useing the same filter for both markers and labels
+	var layerFilter;
 	if (filteredDataIDs.length > 0) {
-		map.setFilter('routeviews-info', [
+		layerFilter = [
 			'in',
 			['to-string', ['get', 'id']],
 			['literal', filteredDataIDs]
-		]);
+		];
 	} else {
-		map.setFilter('routeviews-info', null);
+		// When no results, use a filter that matches nothing instead of null
+		layerFilter = ['==', ['get', 'id'], '___NO_MATCH___'];
 	}
+
+	// apply filter to both markers and labels
+	map.setFilter('routeviews-info', layerFilter);
+	map.setFilter('collectorLabels', layerFilter);
 
 
 	// refresh highcharts 

@@ -1164,7 +1164,7 @@
         "ipv6": "2001:7f8:d:fe::32,2001:7f8:d:fb::32,2001:7f8:d:ff::32,2001:7f8:d:fc::32,2001:7f8:d:202::5,2001:7f8:d:203::5",
         "installed": "2025-11-05T00:00:00Z",
         "removed": null,
-        "exchanges": ""
+        "exchanges": "Netnod"
       }
     },
     {
@@ -1186,7 +1186,7 @@
         "ipv6": "2001:7fa:2:5::40a",
         "installed": "2025-11-10T12:00:00Z",
         "removed": null,
-        "exchanges": ""
+        "exchanges": "IIX-Jakarta"
       }
     },
     {
@@ -1208,7 +1208,29 @@
         "ipv6": "2801:1D:A000:1::1206",
         "installed": "2025-11-26T16:00:00Z",
         "removed": null,
-        "exchanges": ""
+        "exchanges": "CRIX"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.588328,
+          6.449602
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "ixpn.los",
+        "label": "ixpn.los",
+        "country": "NG",
+        "rir_region": "AFRINIC",
+        "ipv4": "196.216.148.212",
+        "ipv6": "2001:43f8:bb1::212",
+        "installed": "2025-12-18T20:00:00Z",
+        "removed": null,
+        "exchanges": "IXPN Lagos"
       }
     }
   ]
