@@ -393,7 +393,8 @@ var map = new mapboxgl.Map({
 	style: styleLink,
 	attributionControl: false,
 	zoom: zoom,
-	minZoom: .6
+	minZoom: .6,
+	maxZoom: 8
 })
 
 map.on('load', () => {
@@ -493,7 +494,7 @@ map.on('load', () => {
 				1, .5, 
 				6, .75
 			],
-			'text-max-width': 15
+			'text-max-width': 7
 		},
 		'paint': {
 			'text-color': [
