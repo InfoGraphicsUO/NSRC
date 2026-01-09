@@ -1078,15 +1078,15 @@ function filterData(data){
 
 var baseLng = 10
 var baseLat = 10
-const shiftFactor = 0.3 // increase total lat shift value with each successive event in a city
-var shiftValue = 0.3 // latitude increase for each successive event in a city (.3, .6, .9, etc with a shiftFactor of .3)
-const baseShift = 0.3
+const shiftFactor = 0.1 // increase total lat shift value with each successive event in a city
+var shiftValue = 0.1 // latitude increase for each successive event in a city (.3, .6, .9, etc with a shiftFactor of .3)
+const baseShift = 0.1
 function moveChips(jsonData){
 	console.log('moveChips()')
 	jsonData.sort((a, b) => {
-		const cityA = a.properties.name.toLowerCase();
-		const cityB = b.properties.name.toLowerCase();
-		return cityA.localeCompare(cityB);
+		const lngDiff = a.geometry.coordinates[0] - b.geometry.coordinates[0];
+		if (lngDiff !== 0) return lngDiff;
+		return a.geometry.coordinates[1] - b.geometry.coordinates[1];
 	});
 	console.log('data sorted', jsonData)
 
