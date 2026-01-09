@@ -473,7 +473,7 @@ map.on('load', () => {
 		}
 	})
 	map.addLayer({
-		'id': 'collectorLabels',
+		'id': 'exchangeLabels',
 		'type': 'symbol',
 		'source': 'routeviewsInfo',
 		'layout': {
@@ -516,8 +516,8 @@ map.on('load', () => {
 		$("#activity-count-total").text(0);
 	}
 
-	// make sure region labels are shown and not blocked by collector labels
-	map.moveLayer('collectorLabels', 'mapLabels')
+	// make sure region labels are shown and not blocked by exchange labels
+	map.moveLayer('exchangeLabels', 'mapLabels')
 
 	console.log('runLayerQ() on load')
 	if (mergedExchangesData) {
@@ -982,7 +982,7 @@ function expandTools(){
 //     website: "https://getafix.ph"
 // }
 
-// update collector types and regions arrays, also ID array for map.setFilter in rLQ()
+// update exchange types and regions arrays, also ID array for map.setFilter in rLQ()
 function updateEventCounts(data){
 	console.log('updateEventCounts()')
 	typeCountList = {
@@ -1131,11 +1131,11 @@ function runLayerQuery(search = null) {
 
 	// Build the filter expressions useing the same filter for both markers and labels
 	let activeColorExpression;
-	let activeLabelOpacityExpression;
+	let activeLabelVisibilityExpression;
 	let activeOpacityExpression;
 
 	const inactiveFillColor = '#AAA';
-	const inactiveLabelOpacity = 0;
+	const inactiveLabelVisibility = 'none';
 	const inactiveOpacity = 0.8;
 
 	if (filteredDataIDs.length > 0) {
@@ -1145,12 +1145,11 @@ function runLayerQuery(search = null) {
 			['match', ['get', 'type'], 'exchange', '#194B91', 'multihop', '#3A9F1D', '#000000'],
 			inactiveFillColor
 		];
-		activeLabelOpacityExpression = [
-			'case',
-			['in', ['to-string', ['get', 'id']], ['literal', filteredDataIDs]],
-			1,
-			inactiveLabelOpacity
-		];
+		map.setFilter('exchangeLabels', [
+			'in',
+			['to-string', ['get', 'id']],
+			['literal', filteredDataIDs]
+		]);
 		activeOpacityExpression = [
 			'case',
 			['in', ['to-string', ['get', 'id']], ['literal', filteredDataIDs]],
@@ -1160,14 +1159,13 @@ function runLayerQuery(search = null) {
 	} else {
 		// No matches: all points grey
 		activeColorExpression = inactiveFillColor;
-		activeLabelOpacityExpression = inactiveLabelOpacity;
+		map.setFilter('exchangeLabels', false);
 		activeOpacityExpression = inactiveOpacity;
 	}
 
 	// Apply paint properties to grey out filtered points
 	map.setPaintProperty('routeviews-info', 'circle-color', activeColorExpression);
 	map.setPaintProperty('routeviews-info', 'circle-opacity', activeOpacityExpression);
-	map.setPaintProperty('collectorLabels', 'text-opacity', activeLabelOpacityExpression);
 
 	// refresh highcharts 
 	var regionArray = Object.entries(regionCountList).sort((a, b) => b[1] - a[1]);	
@@ -1223,7 +1221,7 @@ function setKeyword() {
 
 
 
-// Collector type HANDLERS//
+// Exchange type HANDLERS//
 IPval = '-1';
 MultihopVal = '-1';
 removedVal = '0'
@@ -1245,7 +1243,7 @@ function updateRemovedValue(){
 	runLayerQuery();
 }
 
-// END Collector type HANDLERS
+// END Exchange type HANDLERS
 
 
 var input = document.getElementById("keyword");
