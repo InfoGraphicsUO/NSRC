@@ -348,14 +348,14 @@ function mergeData(exchangesData, collectorsData) {
 			Object.assign(exchange.properties, {
 				collector_name: collector.properties.name,
 				collector_label: collector.properties.label,
-				collector_country: collector.properties.country,
+				collector_country: exchange.properties.country || collector.properties.country,
 				collector_rir_region: collector.properties.rir_region,
 				collector_ipv4: collector.properties.ipv4,
 				collector_ipv6: collector.properties.ipv6,
 				collector_installed: collector.properties.installed,
 				collector_removed: collector.properties.removed,
 				exchanges: collector.properties.exchanges,
-				id: collector.properties.name,
+				id: exchange.properties.name,
 			});
 		} else {
 			console.warn(`Collector not found for exchange: "${exchange.properties.name}", expected: "${collectorName}"`);
@@ -1126,26 +1126,48 @@ function runLayerQuery(search = null) {
 	// update type, region, and filteredDataIDs array
 	updateEventCounts(filteredFeatures)
 	// chip stacking
-	let eventsCopy = structuredClone(filteredFeatures)
+	let eventsCopy = structuredClone(mergedExchangesData?.features || [])
 	moveChips(eventsCopy)
 
-	// Build the filter expression useing the same filter for both markers and labels
-	var layerFilter;
+	// Build the filter expressions useing the same filter for both markers and labels
+	let activeColorExpression;
+	let activeLabelOpacityExpression;
+	let activeOpacityExpression;
+
+	const inactiveFillColor = '#AAA';
+	const inactiveLabelOpacity = 0;
+	const inactiveOpacity = 0.8;
+
 	if (filteredDataIDs.length > 0) {
-		layerFilter = [
-			'in',
-			['to-string', ['get', 'id']],
-			['literal', filteredDataIDs]
+		activeColorExpression = [
+			'case',
+			['in', ['to-string', ['get', 'id']], ['literal', filteredDataIDs]],
+			['match', ['get', 'type'], 'exchange', '#194B91', 'multihop', '#3A9F1D', '#000000'],
+			inactiveFillColor
+		];
+		activeLabelOpacityExpression = [
+			'case',
+			['in', ['to-string', ['get', 'id']], ['literal', filteredDataIDs]],
+			1,
+			inactiveLabelOpacity
+		];
+		activeOpacityExpression = [
+			'case',
+			['in', ['to-string', ['get', 'id']], ['literal', filteredDataIDs]],
+			1,
+			inactiveOpacity
 		];
 	} else {
-		// When no results, use a filter that matches nothing instead of null
-		layerFilter = ['==', ['get', 'id'], '___NO_MATCH___'];
+		// No matches: all points grey
+		activeColorExpression = inactiveFillColor;
+		activeLabelOpacityExpression = inactiveLabelOpacity;
+		activeOpacityExpression = inactiveOpacity;
 	}
 
-	// apply filter to both markers and labels
-	map.setFilter('routeviews-info', layerFilter);
-	map.setFilter('collectorLabels', layerFilter);
-
+	// Apply paint properties to grey out filtered points
+	map.setPaintProperty('routeviews-info', 'circle-color', activeColorExpression);
+	map.setPaintProperty('routeviews-info', 'circle-opacity', activeOpacityExpression);
+	map.setPaintProperty('collectorLabels', 'text-opacity', activeLabelOpacityExpression);
 
 	// refresh highcharts 
 	var regionArray = Object.entries(regionCountList).sort((a, b) => b[1] - a[1]);	

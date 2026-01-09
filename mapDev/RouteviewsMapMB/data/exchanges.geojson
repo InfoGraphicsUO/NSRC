@@ -771,6 +771,7 @@
         "collector": "decix.jhb",
         "name": "DE-CIX ASEAN",
         "name_long": "DE-CIX ASEAN (Singapore, Malaysia, Brunei, Manila, Indonesia)",
+        "country": "SG",
         "rir_region": "APNIC",
         "website": "https://www.de-cix.asia/"
       }
@@ -942,8 +943,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -84.054062,
-          9.909580
+          3.588328,
+          6.449602
         ]
       },
       "properties": {
