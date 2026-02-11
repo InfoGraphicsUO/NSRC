@@ -40,8 +40,10 @@
 <style>
 
   #map {
-    width: 800px;
-    height: 850px;
+    width: 100%;
+    height: 100%;
+    max-width: 800px;
+    max-height: 850px;
   }
 
 /*   #legend {
@@ -97,11 +99,17 @@
 
   mapboxgl.accessToken = 'pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzdmx0N3U2dWU5NW8ifQ.fVbTCmIrqILIzv5QGtVJ2Q';
 
+  const bounds = [
+    [30, 27], // southwest [lng, lat]
+    [63.0181, 26.916178]  // northeast [lng, lat]
+  ];  
+
   var map = new mapboxgl.Map({
     container: 'map',
     style: 'mapbox://styles/infographics/cm7maxf67007j01sm2sqi13nw', 
-    center: [44.82553, 29.68743], // middle east
-    zoom: 3.8,
+    // center: [44.82553, 29.68743], // middle east
+    // zoom: 3.8,
+    bounds: bounds,
     attributionControl: false,
     logoPosition: 'top-right',
     //projection: 'Mercator'
@@ -111,6 +119,7 @@
 
     map.scrollZoom.disable();
     map.dragPan.disable();
+    map.doubleClickZoom.disable();
 
     initializeMap(map)
 

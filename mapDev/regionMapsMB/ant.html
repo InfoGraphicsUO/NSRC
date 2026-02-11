@@ -28,8 +28,10 @@
 <style>
 
   #map {
-    width: 800px;
-    height: 850px;
+    width: 100%;
+    height: 100%;
+    max-width: 800px;
+    max-width: 850px;
   }
 
 </style>
@@ -49,21 +51,27 @@
 
   mapboxgl.accessToken = 'pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzdmx0N3U2dWU5NW8ifQ.fVbTCmIrqILIzv5QGtVJ2Q';
 
+  // added bounds
+  const bounds = [
+    [-160, -85], // southwest [lng, lat]
+    [160, -50]  // northeast [lng, lat]
+  ];
+
   var map = new mapboxgl.Map({
     container: 'map',
     style: 'mapbox://styles/infographics/cm7maxf67007j01sm2sqi13nw', 
-    center: [66.05067, -85.05113], // Antarctica
-    zoom: 3,
+    // center: [66.05067, -85.05113], // Antarctica
+    // zoom: 3,
+    bounds: bounds,
     attributionControl: false,
     projection: 'globe',
     logoPosition: 'top-right',
-    
-    
   });
 
 
     map.scrollZoom.disable();
     map.dragPan.disable();
+    map.doubleClickZoom.disable();
 
     
     initializeMap(map)

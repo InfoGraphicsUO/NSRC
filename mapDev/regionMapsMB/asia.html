@@ -28,8 +28,10 @@
 <style>
 
   #map {
-    width: 800px;
-    height: 850px;
+    width: 100%;
+    height: 100%;
+    max-width: 800px;
+    max-width: 850px;
   }
 
 </style>
@@ -56,16 +58,16 @@
   mapboxgl.accessToken = 'pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzdmx0N3U2dWU5NW8ifQ.fVbTCmIrqILIzv5QGtVJ2Q';
 
   const bounds = [
-  [27.01083, -53.24238],
-  [178.45982, 51.13174]
-    ];
+    [45.01083, -53.24238],
+    [179.45982, 56.13174]
+  ];
     
 
   var map = new mapboxgl.Map({
     container: 'map',
     style: 'mapbox://styles/infographics/cm7maxf67007j01sm2sqi13nw', 
-    center: [104, 22], // Asia/Australia
-    zoom: 3,
+    // center: [104, 22], // Asia/Australia
+    // zoom: 3,
     minZoom: 2,
     //maxZoom: 6,
     attributionControl: false,

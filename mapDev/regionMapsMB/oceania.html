@@ -40,8 +40,10 @@
 <style>
 
   #map {
-    width: 800px;
-    height: 850px;
+    width: 100%;
+    height: 100%;
+    max-width: 800px;
+    max-height: 850px;
   }
 
 /*   #legend {
@@ -79,17 +81,17 @@
   mapboxgl.accessToken = 'pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzdmx0N3U2dWU5NW8ifQ.fVbTCmIrqILIzv5QGtVJ2Q';
 
   bounds = [
-    [111.38049, -50.94304],
-    [261.75824, 5.13258]
-]
+    [90.38049, -50.94304],
+    [221.75824, 5.13258]
+  ]
 
   var map = new mapboxgl.Map({
     container: 'map',
     style: 'mapbox://styles/infographics/cm7maxf67007j01sm2sqi13nw', 
-    center: [156.43562, -24.27254], // Africa
-    zoom: 3,
-    minZoom: 2.5,
-    maxZoom: 4,
+    center: [70.43562, -14.27254], // Austraila
+    // zoom: 3,
+    // minZoom: 2.5,
+    // maxZoom: 4,
     maxBounds: bounds,
     attributionControl: false,
     projection: 'mercator',
@@ -97,7 +99,9 @@
     
   });
 
-
+    // map.scrollZoom.disable();
+    // map.dragPan.disable();
+    // map.doubleClickZoom.disable();
 
     initializeMap(map)
 
