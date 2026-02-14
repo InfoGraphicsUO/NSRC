@@ -7,15 +7,9 @@
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700|Open+Sans:400,600" rel="stylesheet">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
-    <!-- Include Leaflet -->
-    <script src="https://unpkg.com/leaflet@1.5.1/dist/leaflet.js"></script>
-    <link href="https://unpkg.com/leaflet@1.5.1/dist/leaflet.css" rel="stylesheet">
-    <!-- Include leaflet.zoomhome.js -->
-    <link rel="stylesheet" href="css/leaflet.zoomhome.css"/> 
-    <script src="js/leaflet.zoomhome.min.js"></script>
-    <!-- Include CARTO.js -->
-    <script src="https://libs.cartocdn.com/carto.js/v4.2.1/carto.min.js"></script>
-    <link href="https://carto.com/developers/carto-js/examples/maps/public/style.css" rel="stylesheet">
+    <!-- Include Mapbox GL JS -->
+    <script src='https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.js'></script>
+    <link href='https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.css' rel='stylesheet' />
 
 
     <!-- D3 -->
@@ -49,20 +43,16 @@
 
                         <!-- help icon -->
                         
-                          <table class="hiddenOnMobile" style="width:100%" >  
-                            <tr id="helpButton" onclick="document.getElementById('helpWindow-HowTo').style.display='block'">
-                                <td>
-                                        <img  src="img/icons8-filled-circle-50.png" width="17"> 
-                                 </td>
-                                <td>How to use <br> this map</td>
-                              </tr>
-                              <tr id="clearButton" style="padding-top: 5px; display: none;" onclick="clearSelection()">
-                                <td>
-                                  <img  src="img/clearIcon.png" width="17" style="margin-top: 9px;"> 
-                                </td>
-                                    <td style="padding-top: 9px;">Clear selection</td>
-                            </tr>  
-                          </table>
+                          <div class="hiddenOnMobile toolButtons">
+                            <button id="helpButton" class="toolButton" type="button" onclick="document.getElementById('helpWindow-HowTo').style.display='block'">
+                                <img src="img/icons8-filled-circle-50.png" width="17" alt="">
+                                <span>How to use this map</span>
+                            </button>
+                            <button id="clearButton" class="toolButton" type="button" style="display: none;" onclick="clearSelection()">
+                                <img src="img/clearIcon.png" width="17" alt="">
+                                <span>Clear selection</span>
+                            </button>
+                          </div>
 
                       <!-- Country and connectivity type info -->
                       <section id="countryAndConnectivityPopup" style="clear: both;">
@@ -70,40 +60,41 @@
                       
                         <div id="legendImage" title="Responsive legend displays colors in currently selected connectivity types."><!--legend SVG inserted here via JS --></div>
                         
+                        <div id="dnsStatusLabels">
+                          <span id="dnsValueT">Enabled</span><br><span id="dnsValueF">Not enabled</span>
+                        </div>
 
                         <div id="countryAndConnectivity">
                           <table>
                           <thead>
                             <tr>
-                              <th><img src="img/clearIcon.png" width="17" style="display: none;" class="displayOnMobile clearButton none" onclick="clearSelection()" title="Clear selection" id="clearButton2" ></th> <!-- empty first heading-->
-                              <th colspan="2" style="text-align: center; padding-bottom: 15px;"><span id="infoPanel"><br><br></span></th>
+                              <th colspan="3" style="text-align: center; padding-bottom: 1px;"><span id="infoPanel"></span></th>
                             </tr>
                           </thead>
                           <tbody id="connectivityTableBody">
                             <tr>
                               <td><input type="checkbox" name="source" class="interactive" id="fido" onclick="setConnectivity();secondButtonToggle()"></td>
-                              <td><label>FIDO<span class="colon" style="display: none">:</span> </label></td>
-                                <td><span id="fidoDate" class="conDate"></span></td>
+                              <td><label for="fido">FIDO<span class="colon">:</span></label></td>
+                              <td><span id="fidoDate" class="conDate"></span></td>
                             </tr>
                             <tr>
                               <td><input type="checkbox" name="source" class="interactive" id="uucp" onclick="setConnectivity();secondButtonToggle()"></td>
-                              <td><label>UUCP<span class="colon" style="display: none">:</span></label></td>
-                              <td><span id="uucpDate" class="conDate"> </span></td>
+                              <td><label for="uucp">UUCP<span class="colon">:</span></label></td>
+                              <td><span id="uucpDate" class="conDate"></span></td>
                             </tr>
                             <tr>
-                              <td> <input type="checkbox" name="source" class="interactive" id="tcp" onclick="setConnectivity();secondButtonToggle()" checked></td>
-                              <td><label>TCP/IP<span class="colon" style="display: none">:</span> </label></td>
-                              <td><span id="tcpDate" class="conDate"> </span> <img id="tcpEmailButton" src="img/icons8-email-50.png" title="Display TCP/IP email content" style="display: none"></td>
+                              <td><input type="checkbox" name="source" class="interactive" id="tcp" onclick="setConnectivity();secondButtonToggle()" checked></td>
+                              <td><label for="tcp">TCP/IP<span class="colon">:</span></label></td>
+                              <td><span id="tcpDate" class="conDate"></span> <img id="tcpEmailButton" class="is-hidden" src="img/icons8-email-50.png" title="Display TCP/IP email content"></td>
                             </tr>
-                            <tr id="emailTableRow" style="display: none">
+                            <tr id="emailTableRow" class="is-hidden">
                               <td></td> <!-- empty checkbox column-->
                               <td><label>First Email:</label></td>
-                              <td><span id="firstDate" class="conDate"> </span> <img id= "firstEmailButton" src="img/icons8-email-50.png" title="Display first known email content" style="display: none"></td>
+                              <td><span id="firstDate" class="conDate"></span> <img id="firstEmailButton" class="is-hidden" src="img/icons8-email-50.png" title="Display first known email content"></td>
                             </tr>
                             <tr id="dnsTableRow">
-                              <td><input style="display: flex; min-height: 2.2rem;" type="checkbox" name="DNS" class="interactive" id="DNS" onclick="setDNSSec()"></td>
-                              <td><label>DNSSEC<span id="dns_colon" style="display: inline">&nbsp;</span></label></td>
-                              <td class="fullWidth"><span id="dnsValueT" style="display: none">Enabled</span><br><span id="dnsValueF" style="display: none">Not enabled</span></td>
+                              <td><input type="checkbox" name="DNS" class="interactive" id="DNS" onclick="setDNSSec()"></td>
+                              <td colspan="2"><label for="DNS">DNSSEC</label></td>
                             </tr>
                           </tbody>
                           </table>
@@ -184,13 +175,11 @@
         </div>
         
         <!--  helpWindow-HowTo window -->
-        <div id="helpWindow-HowTo" class="w3-modal">
+        <div id="helpWindow-HowTo" class="w3-modal" onclick="if (event.target === this) { this.style.display='none'; }">
            <div class="w3-modal-content">
                   <div style="position: relative;" class="w3-container">
                     
                     <span onclick="document.getElementById('helpWindow-HowTo').style.display='none'" class="w3-button w3-display-topright">&times;</span>
-
-                    <span onclick="document.getElementById('helpWindow-HowTo').style.display='none'" class="w3-button w3-display-bottomright w3-text-extra-bold">Close</span>
 
                     <div class="main_div">
                   

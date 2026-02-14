@@ -1,0 +1,329 @@
+﻿{
+    "rows":  [
+                 {
+                     "cartodb_id":  2,
+                     "the_geom":  "0106000020E6100000010000000103000000010000004E00000098999999B98D3E4060666666663303C000000000A0883E4000000000006903C06866666626713E408066666666E804C098999999996C3E40E0FFFFFFFF2105C038333333336F3E4080666666664505C0D0CCCCCC2C793E4000000000008E05C03833333353733E4080999999990606C098999999F9703E4020000000002706C0D0CCCCCC8C6C3E40A0999999999706C0A0999999F96E3E400000000000FF06C0F8FFFFFF9F743E4020333333332507C0A0999999D9833E4040333333335707C038333333B39A3E40C0666666667B07C000000000A0B53E408066666666D107C0F8FFFFFFBFC73E404000000000E107C0F8FFFFFFFFCB3E40C0FFFFFFFF1E08C06866666626CB3E4000000000008E08C068666666A6CF3E408066666666EE08C098999999B9CF3E40E0CCCCCCCC9A09C0D0CCCCCC4CCA3E408066666666320AC0D0CCCCCC8CAE3E40A099999999790AC06866666646A03E408066666666C70AC068666666669C3E408066666666EE0AC068666666E69F3E4000000000001C0BC068666666C6A13E408066666666590BC068666666A6873E40A099999999F00BC0D0CCCCCCCC6C3E400000000000B60CC06866666666663E4040333333333B0DC0D0CCCCCC0C613E40A099999999D80DC03833333333593E4000000000003D0EC0F8FFFFFFBF443E40A0CCCCCCCCCD0EC068666666E62F3E40C066666666F10FC0D0CCCCCCAC253E4070666666665710C0F8FFFFFF7FF23D4010333333B33A11C00000000000C53D40A099999919AC11C0F8FFFFFFBFB73D40F0CCCCCCCCD211C09899999939673D40C099999919CC11C03833333313613D4070666666E63211C038333333D3543D4040333333B36110C06866666626393D408066666666490FC0A099999939363D40A099999999AB0EC00000000080373D40E0CCCCCCCC7A0DC0A099999999373D404033333333CE0BC068666666C6353D400000000000E80AC0A099999959363D400000000000400AC000000000E0393D4000000000001C09C03833333373393D40A0999999996D08C0A099999939273D408066666666A407C03833333393103D408066666666CE06C00000000040043D40A0999999996506C000000000A0033D4000000000001106C0D0CCCCCCAC033D400000000000C305C03833333353073D4000000000005105C0D0CCCCCC2C103D400000000000D204C000000000201A3D400000000000C404C03833333393323D408066666666F604C0D0CCCCCC0C4C3D4080666666666205C0D0CCCCCC8C593D4000000000005506C068666666E6633D4000000000007806C038333333B3763D40A0999999997706C000000000C0A63D40A0999999995706C038333333B3B23D40A0999999995B06C0D0CCCCCC8CC83D40A0999999992106C00000000040DE3D404033333333BB05C00000000080E43D4040333333335105C03833333393E93D40A0999999996304C00000000020EE3D408066666666B702C03833333333F93D408066666666B202C06866666686173E40E0CCCCCCCC4A03C068666666061E3E4040333333335503C0D0CCCCCC6C243E40E0CCCCCCCC4F03C0D0CCCCCCEC2E3E4040333333330403C0A0999999D93B3E40E0CCCCCCCCC602C00000000060453E408066666666C802C03833333393683E4000000000008102C038333333737B3E4040333333330203C06866666666873E4040333333332A03C098999999B98D3E4060666666663303C0",
+                     "the_geom_webmercator":  "0106000020110F0000010000000103000000010000004E00000090001056FEF249412D97CB48DF4F10C196695C7DA9EE4941EB7E43636F7D10C1127AD688B9DA4941350234465FC311C1EB09FF44DCD64941A2A6BEE557F411C12893559011D9494199EC79D6701212C16D6B4B568AE1494133EC67D52A5012C1B6B6C86C92DC4941AF552C73B5B612C10BE2617C93DA49410237001342D212C1364C0266D1D64941B6A93DDB003213C1733DE4A4E0D849410DA7B800EE8913C146FB7312ADDD49416BC910036AAA13C1C0A3134E9BEA4941703C2F0CEFD413C1D44F425F03FE49415EE9F6F5B7F313C1B661E76DE1144A41CD59D312DB3C14C19C05CA2E46244A41D2956E6F1F4A14C17603B538E2274A414C858507DA7E14C1516AEC6929274A4176BADDCE41DD14C1BD1CC7CEFB2A4A412B5274C13F2F15C14F39421D0C2B4A4161052125E4C115C12BD1239B70264A41E77A69D8D94216C1F584342DDF0E4A4161B4A5CC6B7F16C11BF1567EBF024A415F30B1B99BC116C12582D3FC74FF49411547C5B6C9E216C13D62EFF56D024A4186EA7F5B950917C1952CF59F05044A417357EC96D23D17C11EF61B81D5ED494131AC0D8278BE17C1CF00F2C007D7494112248B79716618C12D25934298D14941B6C386E1CBD718C19BD9EF0E0DCD49418808521DC15D19C14080EF4D62C649417119422435B319C18066240C04B54941237A1A9C752E1AC1165F73D24EA3494180722E5BB2261BC139D28DB19F9A4941FF7B6B69F4C71BC12C54152E296F4941D37F3AB1154B1DC1E8F2AA87844849419D06D70C440C1EC135900AB4433D4941ADEB1103334E1EC11C0F0BE3DFF848417983A8C0C8421EC119E89BBFA6F348419BC22756CC3D1DC1C157BA573FE94841354643B87ED91BC11C284638BED14841CC18CB96AC971AC1C1CD844342CF4841C165D31059111AC179B3B17957D04841E7D28B41EC0D19C1EE2EAB376DD04841991E5C6133A117C14B22A26CE0CE4841480839D157DD16C107A8FC705DCF48417E2E739D6B4E16C1FCE696D95BD24841C286D1EF085615C1699A3272FFD148410677BF4DB3C114C1087B56F384C24841B09EEF01961614C1D2C51A5E48AF48417C5649259A6013C1E218BEA7D0A44841E05B4FB57C0713C171D566C448A44841F48AB83E8DBF12C12B9363A353A44841A7EE1D043B7D12C16CAC75396DA74841CFA7DAA44D1C12C116D83466F1AE48413B662DFF53B011C18451ACBC64B74841B6D649F86CA411C180B472AD28CC4841A6291D5846CF11C1A3487679CBE148411B9CFFDF182B12C1E25F06A842ED484178C6A6385FF912C105C763F60CF648410EB05C0C221713C1236C9A790406494178B0B0F9CA1613C1EA985E8CD32E494109CFFE2F95FB12C1FCB653BAF9384941693AE8E7FBFE12C1BA90C35F884B49412CDE5BA1AACD12C156313D68F65D4941DEC60939997612C1CED3A54945634941B12ADA2C791C12C1F70BDBB2946749419FE55175785211C1127CB2F6716B4941E4416208F0CC0FC11BA260E6D9744941AF03140370C40FC1AB1828309B8E49411C89D96BC36310C1B66F806C20944941A58F629B9A6C10C1574BDFEA8F994941AC8C827D036810C19EEB32D67AA2494143843F18C02710C1287D680075AD4941DE8A4D331EE70FC1F6A97BEF8BB54941913E1588D6E90FC1D861852671D34941270C492175700FC1812337F878E349414125EDE00C2610C18C412C269FED4941E14C60420D4810C190001056FEF249412D97CB48DF4F10C1",
+                     "country":  "Burundi",
+                     "iso":  "BI",
+                     "countryaff":  "Burundi",
+                     "aff_iso":  "BI",
+                     "continent":  "Africa",
+                     "dns_name":  ".bi",
+                     "fido":  null,
+                     "uucp":  null,
+                     "tcp_ip":  "2002-08-18T00:00:00Z",
+                     "cctld_date":  "1996-10-21T00:00:00Z",
+                     "iso_a2":  "BI",
+                     "iso_a3":  "BDI",
+                     "join_name":  "Burundi",
+                     "dnssec":  "FALSE",
+                     "cctld":  "http://www.nic.bi/",
+                     "q1_2001":  null,
+                     "q2_2003":  null,
+                     "q4_2005":  null,
+                     "q2_2009":  null,
+                     "q3_2009":  null,
+                     "q4_2009":  null,
+                     "q3_2010":  null,
+                     "q4_2010":  null,
+                     "q1_2011":  null,
+                     "q2_2012":  null,
+                     "q4_2013":  null,
+                     "q1_2016":  null,
+                     "q1_2017":  null,
+                     "q2_2017":  null,
+                     "q3_2018":  null,
+                     "q4_2018":  null,
+                     "q4_2019":  null,
+                     "q2_2020":  null,
+                     "q3_2020":  null,
+                     "q4_2020":  null,
+                     "hascable":  null,
+                     "name":  "Burundi",
+                     "iso_1":  "BI",
+                     "shape_leng":  7.71475020277,
+                     "shape_area":  2.21238705008,
+                     "q1_2001_t":  null,
+                     "q2_2003_t":  null,
+                     "q4_2005_t":  null,
+                     "q2_2009_t":  null,
+                     "q3_2009_t":  null,
+                     "q4_2009_t":  null,
+                     "q3_2010_t":  null,
+                     "q4_2010_t":  null,
+                     "q1_2011_t":  null,
+                     "q2_2012_t":  null,
+                     "q4_2013_t":  null,
+                     "q1_2016_t":  null,
+                     "q1_2017_t":  null,
+                     "q2_2017_t":  null,
+                     "q3_2018_t":  null,
+                     "q4_2018_t":  null,
+                     "q4_2019_t":  null,
+                     "q2_2020_t":  null,
+                     "q3_2020_t":  null,
+                     "q4_2020_t":  null
+                 }
+             ],
+    "time":  0.001,
+    "fields":  {
+                   "cartodb_id":  {
+                                      "type":  "number",
+                                      "pgtype":  "int4"
+                                  },
+                   "the_geom":  {
+                                    "type":  "geometry",
+                                    "wkbtype":  "Unknown",
+                                    "dims":  2,
+                                    "srid":  4326
+                                },
+                   "the_geom_webmercator":  {
+                                                "type":  "geometry",
+                                                "wkbtype":  "Unknown",
+                                                "dims":  2,
+                                                "srid":  3857
+                                            },
+                   "country":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "iso":  {
+                               "type":  "string",
+                               "pgtype":  "text"
+                           },
+                   "countryaff":  {
+                                      "type":  "string",
+                                      "pgtype":  "text"
+                                  },
+                   "aff_iso":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "continent":  {
+                                     "type":  "string",
+                                     "pgtype":  "text"
+                                 },
+                   "dns_name":  {
+                                    "type":  "string",
+                                    "pgtype":  "text"
+                                },
+                   "fido":  {
+                                "type":  "date",
+                                "pgtype":  "date"
+                            },
+                   "uucp":  {
+                                "type":  "date",
+                                "pgtype":  "date"
+                            },
+                   "tcp_ip":  {
+                                  "type":  "date",
+                                  "pgtype":  "date"
+                              },
+                   "cctld_date":  {
+                                      "type":  "date",
+                                      "pgtype":  "date"
+                                  },
+                   "iso_a2":  {
+                                  "type":  "string",
+                                  "pgtype":  "text"
+                              },
+                   "iso_a3":  {
+                                  "type":  "string",
+                                  "pgtype":  "text"
+                              },
+                   "join_name":  {
+                                     "type":  "string",
+                                     "pgtype":  "text"
+                                 },
+                   "dnssec":  {
+                                  "type":  "string",
+                                  "pgtype":  "text"
+                              },
+                   "cctld":  {
+                                 "type":  "string",
+                                 "pgtype":  "text"
+                             },
+                   "q1_2001":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q2_2003":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q4_2005":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q2_2009":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q3_2009":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q4_2009":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q3_2010":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q4_2010":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q1_2011":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q2_2012":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q4_2013":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q1_2016":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q1_2017":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q2_2017":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q3_2018":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q4_2018":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q4_2019":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q2_2020":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q3_2020":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "q4_2020":  {
+                                   "type":  "string",
+                                   "pgtype":  "text"
+                               },
+                   "hascable":  {
+                                    "type":  "string",
+                                    "pgtype":  "text"
+                                },
+                   "name":  {
+                                "type":  "string",
+                                "pgtype":  "text"
+                            },
+                   "iso_1":  {
+                                 "type":  "string",
+                                 "pgtype":  "text"
+                             },
+                   "shape_leng":  {
+                                      "type":  "number",
+                                      "pgtype":  "float8"
+                                  },
+                   "shape_area":  {
+                                      "type":  "number",
+                                      "pgtype":  "float8"
+                                  },
+                   "q1_2001_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q2_2003_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q4_2005_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q2_2009_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q3_2009_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q4_2009_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q3_2010_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q4_2010_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q1_2011_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q2_2012_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q4_2013_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q1_2016_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q1_2017_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q2_2017_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q3_2018_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q4_2018_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q4_2019_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q2_2020_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q3_2020_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 },
+                   "q4_2020_t":  {
+                                     "type":  "date",
+                                     "pgtype":  "date"
+                                 }
+               },
+    "total_rows":  1
+}
