@@ -75,6 +75,17 @@
   display: none;
 }
 
+#tcpEmailButton,
+#firstEmailButton {
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+#tcpEmailButton:hover,
+#firstEmailButton:hover {
+  opacity: 0.8;
+}
+
 .colon {
   display: none;
 }
@@ -321,8 +332,8 @@
 #countrySelect{
   position: absolute;
   z-index: 9999;
-  bottom: 10px;
-  left: 0px;
+  top: .75rem;
+  left: 2rem;
   margin-left: 20px;
   margin-bottom: 20px;
   height: 25px;
@@ -409,7 +420,7 @@ table {
 
 /* tooltips */
 
-#uucpDate, #tcpDate, #fidoDate, {
+#uucpDate, #tcpDate, #fidoDate {
     text-align: left;
 }
 

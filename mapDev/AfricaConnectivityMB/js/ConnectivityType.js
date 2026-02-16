@@ -156,6 +156,12 @@ map.on('load', function() {
     
     // load legend
     loadLegend();
+
+    map.on('sourcedata', function(e) {
+        if (e.sourceId === 'connectivity' && e.isSourceLoaded) {
+            populateCountrySelect();
+        }
+    });
 });
 
 // init ui elements
@@ -303,28 +309,56 @@ function populateInfoPanel(feature) {
     // update country name
     var infoPanel = document.getElementById('infoPanel');
     if (infoPanel) {
-        infoPanel.innerHTML = `${props.country} <img width='20' src='https://nsrc.org/nsrc_images/flags/${currentClickCountryCode}.gif'>`;
+        infoPanel.innerHTML = "Connectivity timeline<br><a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + currentClickCountryCode + ".gif'> <b>" + props.country + " (" + currentClickCountryCode + ")</b> <img src='img/NewWindowIcon.png' class='expandButton'></a>";
+        // set the actual URL
+        document.getElementById('connectivityLink').href = 'https://nsrc.org/db/lookup/country.php?ISO=' + currentClickCountryCode;
     }
     
     // update dates
     var fidoDate = document.getElementById('fidoDate');
     var uucpDate = document.getElementById('uucpDate');
     var tcpDate = document.getElementById('tcpDate');
+    var firstDate = document.getElementById('firstDate');
     
     if (fidoDate) fidoDate.textContent = props.fido || 'N/A';
     if (uucpDate) uucpDate.textContent = props.uucp || 'N/A';
     if (tcpDate) tcpDate.textContent = props.tcp_ip || 'N/A';
     
+    // update first email date if it exists
+    var isoCode = props.iso_a2.toUpperCase();
+    if (firstDate && typeof firstEmailData !== 'undefined' && firstEmailData[isoCode]) {
+        var first = firstEmailData[isoCode].Date;
+        var firstDateObj = new Date(first);
+        first = firstDateObj.toLocaleDateString("sv-SE");
+        firstDate.textContent = first;
+        
+        // show the first email row
+        var emailTableRow = document.getElementById('emailTableRow');
+        if (emailTableRow) emailTableRow.style.display = 'table-row';
+    } else {
+        if (firstDate) firstDate.textContent = '';
+        var emailTableRow = document.getElementById('emailTableRow');
+        if (emailTableRow) emailTableRow.style.display = 'none';
+    }
+    
     // email button visibility
     var emailButton = document.getElementById('tcpEmailButton');
-    var isoCode = props.iso_a2.toUpperCase();
     if (emailButton && props.tcp_ip && typeof pingData !== 'undefined' && pingData[isoCode]) {
         emailButton.style.display = 'inline';
-        emailButton.onclick = function() {
-            showEmailModal(isoCode);
-        };
-    } else {
+        emailButton.classList.remove('is-hidden');
+    } else if (emailButton) {
         emailButton.style.display = 'none';
+        emailButton.classList.add('is-hidden');
+    }
+    
+    // first email button visibility
+    var firstEmailButton = document.getElementById('firstEmailButton');
+    if (firstEmailButton && typeof firstEmailData !== 'undefined' && firstEmailData[isoCode]) {
+        firstEmailButton.style.display = 'inline';
+        firstEmailButton.classList.remove('is-hidden');
+    } else if (firstEmailButton) {
+        firstEmailButton.style.display = 'none';
+        firstEmailButton.classList.add('is-hidden');
     }
     
     // show clear button
@@ -422,6 +456,111 @@ function setEmailPanel(country_ISO) {
         firstEmailLink.href = 'https://nsrc.org/db/lookup/report.php?' + pingData[country_ISO].URL;
     }
     
+    // set ModalEmail related spans 
+    document.getElementById("ModalTitleInner").innerHTML = "Initial TCP/IP connectivity email from " + currentClickFeature;
+    document.getElementById("ModalfirstEmailFrom").innerHTML = emailFrom;
+    document.getElementById("ModalfirstEmailCC").innerHTML = emailCCList;
+    document.getElementById("ModalfirstEmailTo").innerHTML = emailToList;
+    document.getElementById("ModalfirstEmailDate").innerHTML = pingData[country_ISO].Date || '';
+    document.getElementById("ModalfirstEmailSubject").innerHTML = pingData[country_ISO].Subject || '';
+    document.getElementById("ModalfirstEmailText").innerHTML = emailBody;
+    
+    // show buttons
+    var expandBtn = document.getElementById('expandEmailButton');
+    var linkBtn = document.getElementById('firstEmailLinkButton');
+    if (expandBtn) expandBtn.style.display = "inline";
+    if (linkBtn) linkBtn.style.display = "inline";
+}
+
+function setFirstEmailPanel(country_ISO) {
+    if (typeof firstEmailData === 'undefined' || !firstEmailData[country_ISO]) {
+        // no email message
+        var noEmail = document.getElementById('noEmail');
+        var emailInner = document.getElementById('emailInner');
+        if (noEmail) {
+            noEmail.innerHTML = "No first email data to display";
+            noEmail.style.display = "block";
+        }
+        if (emailInner) emailInner.style.display = "none";
+        
+        // Hide buttons
+        var expandBtn = document.getElementById('expandEmailButton');
+        var linkBtn = document.getElementById('firstEmailLinkButton');
+        if (expandBtn) expandBtn.style.display = "none";
+        if (linkBtn) linkBtn.style.display = "none";
+        return;
+    }
+    
+    // show email content
+    var noEmail = document.getElementById('noEmail');
+    var emailInner = document.getElementById('emailInner');
+    if (noEmail) noEmail.style.display = "none";
+    if (emailInner) emailInner.style.display = "block";
+    
+    // update header
+    var emailHeader = document.getElementById("emailDataHeader");
+    if (emailHeader) emailHeader.innerHTML = "<b>First known message</b>";
+    
+    // from field
+    var emailFrom = '';
+    if (firstEmailData[country_ISO].From_code && emailContact[firstEmailData[country_ISO].From_code]) {
+        emailFrom = emailContact[firstEmailData[country_ISO].From_code].Name;
+        emailFrom += " &lt;" + emailContact[firstEmailData[country_ISO].From_code].Email + "&gt;";
+    }
+    
+    // to field
+    var emailToList = '';
+    if (firstEmailData[country_ISO].To_code && firstEmailData[country_ISO].To_code !== "") {
+        var toCodeList = firstEmailData[country_ISO].To_code.split(",");
+        emailToList = toCodeList.map(function(code) {
+            var contact = emailContact[code.trim()];
+            return contact ? " " + contact.Name + " &lt;" + contact.Email + "&gt;" : '';
+        }).filter(Boolean).join(", ");
+    }
+    
+    // cc field
+    var emailCCList = '';
+    if (firstEmailData[country_ISO].CC && firstEmailData[country_ISO].CC !== "") {
+        var ccCodeList = firstEmailData[country_ISO].CC.split(",");
+        emailCCList = ccCodeList.map(function(code) {
+            var contact = emailContact[code.trim()];
+            return contact ? " " + contact.Name + " &lt;" + contact.Email + "&gt;" : '';
+        }).filter(Boolean).join(", ");
+    }
+    
+    // email body - use emailBodyData with firstEmailData source
+    var emailBody = (typeof emailBodyData !== 'undefined' && emailBodyData[country_ISO]) 
+        ? emailBodyData[country_ISO].text 
+        : "Email body not available";
+    
+    // populate fields
+    var firstEmailFrom = document.getElementById("firstEmailFrom");
+    var firstEmailTo = document.getElementById("firstEmailTo");
+    var firstEmailCC = document.getElementById("firstEmailCC");
+    var firstEmailDate = document.getElementById("firstEmailDate");
+    var firstEmailSubject = document.getElementById("firstEmailSubject");
+    var firstEmailText = document.getElementById("firstEmailText");
+    var firstEmailLink = document.getElementById('firstEmailLink');
+    
+    if (firstEmailFrom) firstEmailFrom.innerHTML = emailFrom;
+    if (firstEmailTo) firstEmailTo.innerHTML = emailToList;
+    if (firstEmailCC) firstEmailCC.innerHTML = emailCCList;
+    if (firstEmailDate) firstEmailDate.innerHTML = firstEmailData[country_ISO].Date || '';
+    if (firstEmailSubject) firstEmailSubject.innerHTML = firstEmailData[country_ISO].Subject || '';
+    if (firstEmailText) firstEmailText.innerHTML = emailBody;
+    if (firstEmailLink && firstEmailData[country_ISO].URL) {
+        firstEmailLink.href = 'https://nsrc.org/db/lookup/report.php?' + firstEmailData[country_ISO].URL;
+    }
+    
+    // set ModalEmail related spans
+    document.getElementById("ModalTitleInner").innerHTML = "First known message from " + currentClickFeature;
+    document.getElementById("ModalfirstEmailFrom").innerHTML = emailFrom;
+    document.getElementById("ModalfirstEmailCC").innerHTML = emailCCList;
+    document.getElementById("ModalfirstEmailTo").innerHTML = emailToList;
+    document.getElementById("ModalfirstEmailDate").innerHTML = firstEmailData[country_ISO].Date || '';
+    document.getElementById("ModalfirstEmailSubject").innerHTML = firstEmailData[country_ISO].Subject || '';
+    document.getElementById("ModalfirstEmailText").innerHTML = emailBody;
+    
     // show buttons
     var expandBtn = document.getElementById('expandEmailButton');
     var linkBtn = document.getElementById('firstEmailLinkButton');
@@ -438,7 +577,7 @@ function clearSelection() {
     // clear outline
     map.setFilter('connectivity-selected', ['==', ['get', 'cartodb_id'], '']);
     
-    document.getElementById('infoPanel').innerHTML = '';
+    document.getElementById('infoPanel').innerHTML = '<br><br>';
     document.getElementById('fidoDate').textContent = '';
     document.getElementById('uucpDate').textContent = '';
     document.getElementById('tcpDate').textContent = '';
@@ -448,6 +587,9 @@ function clearSelection() {
     if (dnsValueT) dnsValueT.classList.remove('dns-enabled-active');
     
     document.getElementById('tcpEmailButton').style.display = 'none';
+    document.getElementById('tcpEmailButton').classList.add('is-hidden');
+    document.getElementById('firstEmailButton').style.display = 'none';
+    document.getElementById('firstEmailButton').classList.add('is-hidden');
     document.getElementById('clearButton').style.display = 'none';
     
     
@@ -586,46 +728,6 @@ function updateLegendColors() {
 
 // show email modal
 function showEmailModal(isoCode) {
-    if (typeof pingData === 'undefined' || !pingData[isoCode]) return;
-    if (typeof emailContact === 'undefined') return;
-    
-    var emailData = pingData[isoCode];
-    
-    // from field
-    var emailFrom = '';
-    if (emailData.From_code && emailContact[emailData.From_code]) {
-        emailFrom = emailContact[emailData.From_code].Name;
-        emailFrom += " <" + emailContact[emailData.From_code].Email + ">";
-    }
-    
-    // to field
-    var emailTo = '';
-    if (emailData.To_code && emailData.To_code !== "") {
-        var emailToList = emailData.To_code.split(",");
-        emailTo = emailToList.map(function(code) {
-            var contact = emailContact[code.trim()];
-            return contact ? contact.Name + " <" + contact.Email + ">" : '';
-        }).filter(Boolean).join(", ");
-    }
-    
-    // cc field
-    var emailCC = '';
-    if (emailData.CC && emailData.CC !== "") {
-        var emailCCList = emailData.CC.split(",");
-        emailCC = emailCCList.map(function(code) {
-            var contact = emailContact[code.trim()];
-            return contact ? contact.Name + " <" + contact.Email + ">" : '';
-        }).filter(Boolean).join(", ");
-    }
-    
-    document.getElementById('ModalTitleInner').textContent = `First Email: ${emailData.Country}`;
-    document.getElementById('ModalfirstEmailFrom').innerHTML = emailFrom;
-    document.getElementById('ModalfirstEmailTo').innerHTML = emailTo;
-    document.getElementById('ModalfirstEmailCC').innerHTML = emailCC;
-    document.getElementById('ModalfirstEmailDate').innerHTML = emailData.Date || '';
-    document.getElementById('ModalfirstEmailSubject').innerHTML = emailData.Subject || '';
-    document.getElementById('ModalfirstEmailText').innerHTML = '';
-    
     document.getElementById('EmailModal').style.display = 'block';
 }
 
@@ -668,4 +770,59 @@ function setDNSSec() {
 // second button toggle
 function secondButtonToggle() {
     updateLegendColors();
+}
+
+function populateCountrySelect() {
+    const countrySelect = document.getElementById('countrySelect');
+    const features = map.querySourceFeatures('connectivity');
+
+    const countries = [];
+    features.forEach(feature => {
+        const country = feature.properties.country;
+        if (country && !countries.includes(country)) {
+            countries.push(country);
+        }
+    });
+
+    countries.sort();
+
+    countries.forEach(country => {
+        const option = document.createElement('option');
+        option.value = country;
+        option.textContent = country;
+        countrySelect.appendChild(option);
+    });
+}
+
+// handle country selector dropdown
+function selectorInfo() {
+    const countrySelect = document.getElementById('countrySelect');
+    const selectedCountry = countrySelect.value;
+    
+    if (!selectedCountry) return;
+    
+    // find the feature for this country
+    const features = map.querySourceFeatures('connectivity');
+    const feature = features.find(f => f.properties.country === selectedCountry);
+    
+    if (feature) {
+        selectedCountryId = feature.properties.cartodb_id;
+        
+        // update outline
+        map.setFilter('connectivity-selected', ['==', ['get', 'cartodb_id'], selectedCountryId]);
+        
+        populateInfoPanel(feature);
+    }
+}
+
+function emailButtonClicked() {
+    if (currentClickCountryCode) {
+        setEmailPanel(currentClickCountryCode);
+    }
+}
+
+function firstEmailButtonClicked() {
+    if (currentClickCountryCode) {
+        setFirstEmailPanel(currentClickCountryCode);
+    }
 }

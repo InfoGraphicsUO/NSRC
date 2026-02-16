@@ -68,33 +68,35 @@
                           <table>
                           <thead>
                             <tr>
-                              <th colspan="3" style="text-align: center; padding-bottom: 1px;"><span id="infoPanel"></span></th>
+                              <th><img src="img/clearIcon.png" width="17" style="display: none;" class="displayOnMobile clearButton none" onclick="clearSelection()" title="Clear selection" id="clearButton2" ></th> <!-- empty first heading-->
+                              <th colspan="2" style="text-align: center; padding-bottom: 15px;"><span id="infoPanel"><br><br></span></th>
                             </tr>
                           </thead>
                           <tbody id="connectivityTableBody">
                             <tr>
                               <td><input type="checkbox" name="source" class="interactive" id="fido" onclick="setConnectivity();secondButtonToggle()"></td>
-                              <td><label for="fido">FIDO<span class="colon">:</span></label></td>
+                              <td><label>FIDO<span class="colon" style="display: none">:</span> </label></td>
                               <td><span id="fidoDate" class="conDate"></span></td>
                             </tr>
                             <tr>
                               <td><input type="checkbox" name="source" class="interactive" id="uucp" onclick="setConnectivity();secondButtonToggle()"></td>
-                              <td><label for="uucp">UUCP<span class="colon">:</span></label></td>
-                              <td><span id="uucpDate" class="conDate"></span></td>
+                              <td><label>UUCP<span class="colon" style="display: none">:</span></label></td>
+                              <td><span id="uucpDate" class="conDate"> </span></td>
                             </tr>
                             <tr>
                               <td><input type="checkbox" name="source" class="interactive" id="tcp" onclick="setConnectivity();secondButtonToggle()" checked></td>
-                              <td><label for="tcp">TCP/IP<span class="colon">:</span></label></td>
-                              <td><span id="tcpDate" class="conDate"></span> <img id="tcpEmailButton" class="is-hidden" src="img/icons8-email-50.png" title="Display TCP/IP email content"></td>
+                              <td><label for="tcp">TCP/IP<span class="colon" style="display: none">:</span> </label></td>
+                              <td><span id="tcpDate" class="conDate"> </span> <img id="tcpEmailButton" src="img/icons8-email-50.png" title="Display TCP/IP email content" style="display: none" onclick="emailButtonClicked()"></td>
                             </tr>
-                            <tr id="emailTableRow" class="is-hidden">
+                            <tr id="emailTableRow" style="display: none">
                               <td></td> <!-- empty checkbox column-->
                               <td><label>First Email:</label></td>
-                              <td><span id="firstDate" class="conDate"></span> <img id="firstEmailButton" class="is-hidden" src="img/icons8-email-50.png" title="Display first known email content"></td>
+                              <td><span id="firstDate" class="conDate"></span> <img id="firstEmailButton" src="img/icons8-email-50.png" title="Display first known email content" style="display: none" onclick="firstEmailButtonClicked()"></td>
                             </tr>
                             <tr id="dnsTableRow">
-                              <td><input type="checkbox" name="DNS" class="interactive" id="DNS" onclick="setDNSSec()"></td>
-                              <td colspan="2"><label for="DNS">DNSSEC</label></td>
+                              <td><input style="display: flex; min-height: 2.2rem;" type="checkbox" name="DNS" class="interactive" id="DNS" onclick="setDNSSec()"></td>
+                              <td><label>DNSSEC<span id="dns_colon" style="display: inline">&nbsp;</span></label></td>
+                              <td class="fullWidth"><span id="dnsValueT" style="display: none">Enabled</span><br><span id="dnsValueF" style="display: none">Not enabled</span></td>
                             </tr>
                           </tbody>
                           </table>
@@ -106,7 +108,7 @@
 
                     <section id="firstEmails" style="clear: both; padding-top: 5px;" class="hiddenOnMobile">
                       <span id="emailDataHeader"><b>First connection transcripts:</b></span> 
-                        <span id="expandEmailButton"    onclick="document.getElementById('EmailModal').style.display='block'" style= "display:none" title="View transcript in full screen">
+                        <span id="expandEmailButton" onclick="showEmailModal(currentClickCountryCode)" style= "display:none" title="View transcript in full screen">
                               <img  src="img/icons8-expand-12.png" class="expandButton"> 
                         </span>
                            <span id='firstEmailLinkButton'  style= "display:none">
@@ -232,7 +234,7 @@
         </div>  <!-- end helpWindow-HowTo -->
 
       <!-- EmailModal -->
-      <div id="EmailModal" class="w3-modal">
+      <div id="EmailModal" class="w3-modal" onclick="if (event.target === this) { this.style.display='none'; }">
         <div class="w3-modal-content">
           <div class="w3-container">
             
