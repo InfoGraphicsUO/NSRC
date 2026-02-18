@@ -309,7 +309,7 @@ function populateInfoPanel(feature) {
     // update country name
     var infoPanel = document.getElementById('infoPanel');
     if (infoPanel) {
-        infoPanel.innerHTML = "Connectivity timeline<br><a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + currentClickCountryCode + ".gif'> <b>" + props.country + " (" + currentClickCountryCode + ")</b> <img src='img/NewWindowIcon.png' class='expandButton'></a>";
+        infoPanel.innerHTML = "<a href='#' id='connectivityLink' target='_blank' title='Open NSRC connectivity page in a new tab'><img width='20' src='https://nsrc.org/nsrc_images/flags/" + currentClickCountryCode + ".gif'> <b>" + props.country + " (" + currentClickCountryCode + ")</b> <img src='img/NewWindowIcon.png' class='expandButton'></a><br>Connectivity timeline";
         // set the actual URL
         document.getElementById('connectivityLink').href = 'https://nsrc.org/db/lookup/country.php?ISO=' + currentClickCountryCode;
     }
