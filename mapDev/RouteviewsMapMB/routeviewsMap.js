@@ -283,56 +283,73 @@ mapboxgl.accessToken = "pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzd
 var styleLink = 'mapbox://styles/infographics/cm84wbpp1004901rgd5z44uje'
 
 var datapathNSRC = 'https://archive.routeviews.org/mapdata'  // used previously for collectors.csv
-var datapathGeofiles = 'https://archive2.routeviews.org/geojson'  // + '/collectors.geojson' or + '/exchanges.geojson'
+var datapathGeofiles = '/geojson'  // proxied by the local map server
 var datapathLocal = 'data'
 var collectorsData;
 var exchangesData;
 var mergedExchangesData;  // exchanges data with collector properties merged in
 
+function setMergedExchangesData() {
+	if (collectorsData && exchangesData) {
+		mergedExchangesData = mergeData(exchangesData, collectorsData);
+		if (map.loaded() && map.getSource('routeviewsInfo')) {
+			map.getSource('routeviewsInfo').setData(mergedExchangesData);
+			$("#activity-count-total").text(Math.floor(mergedExchangesData.features.length));
+			runLayerQuery();
+		}
+	}
+}
+
+function loadGeoJsonWithFallback(remoteUrl, localUrl, label, onSuccess) {
+	$.ajax({
+		url: remoteUrl,
+		type: "GET",
+		dataType: "json",
+		success: function (data) {
+			console.log('REMOTE: ' + label + ' loaded from remote =', remoteUrl);
+			onSuccess(data);
+		},
+		error: function (xhr, status, error) {
+			console.warn(label + ' remote load failed from ' + remoteUrl + '; falling back to ' + localUrl, status || error);
+			$.ajax({
+				url: localUrl,
+				type: "GET",
+				dataType: "json",
+				success: function (data) {
+					console.log('FALLBACK: ' + label + ' loaded from local fallback =', localUrl);
+					onSuccess(data);
+				},
+				error: function (localError) {
+					console.error(label + ' failed to load from both remote and local sources', localError);
+				}
+			});
+		},
+		cache: false
+	});
+}
+
 // !! loading in data !!
-$.ajax({
-	url: datapathLocal + '/collectors.geojson',
-	type: "GET",
-	dataType: "json",
-	success: function (data) {
+loadGeoJsonWithFallback(
+	datapathGeofiles + '/collectors.geojson',
+	datapathLocal + '/collectors.geojson',
+	'collectors data',
+	function (data) {
 		collectorsData = data;
 		console.log('collectors data =', collectorsData);
-		if (exchangesData) {
-			mergedExchangesData = mergeData(exchangesData, collectorsData);
-			if (map.loaded() && map.getSource('routeviewsInfo')) {
-				map.getSource('routeviewsInfo').setData(mergedExchangesData);
-				$("#activity-count-total").text(Math.floor(mergedExchangesData.features.length));
-				runLayerQuery();
-			}
-		}
-	},
-	error:function(error){
-		console.log(error)
-	},
-	cache: false
-});
+		setMergedExchangesData();
+	}
+);
 
-$.ajax({
-	url: datapathLocal + '/exchanges.geojson',
-	type: "GET",
-	dataType: "json",
-	success: function (data) {
+loadGeoJsonWithFallback(
+	datapathGeofiles + '/exchanges.geojson',
+	datapathLocal + '/exchanges.geojson',
+	'exchanges data',
+	function (data) {
 		exchangesData = data;
 		console.log('exchanges data =', exchangesData);
-		if (collectorsData) {
-			mergedExchangesData = mergeData(exchangesData, collectorsData);
-			if (map.loaded() && map.getSource('routeviewsInfo')) {
-				map.getSource('routeviewsInfo').setData(mergedExchangesData);
-				$("#activity-count-total").text(Math.floor(mergedExchangesData.features.length));
-				runLayerQuery();
-			}
-		}
-	},
-	error:function(error){
-		console.log(error)
-	},
-	cache: false
-});
+		setMergedExchangesData();
+	}
+);
 
 function mergeData(exchangesData, collectorsData) {
 	const collectorMap = {};
