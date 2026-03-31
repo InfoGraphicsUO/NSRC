@@ -374,6 +374,13 @@ var map = new mapboxgl.Map({
 map.setMinZoom(0.6);
 map.getCanvas().style.cursor = 'default'
 map.dragRotate.disable();
+map.on('mousedown', () => {
+	map.getCanvas().style.cursor = 'grabbing';
+});
+map.on('mouseup', () => {
+	map.getCanvas().style.cursor = 'default';
+});
+
 
 
 // // initilizer for JSON data
@@ -755,7 +762,6 @@ function showRegionsF() {
 				map.setLayoutProperty(layer.id, 'visibility', 'visible');
 			}
 		});
-
 	} else {
 		console.log("hide regions")
 		map.setLayoutProperty('Calendar Map Regions', 'visibility', 'none')

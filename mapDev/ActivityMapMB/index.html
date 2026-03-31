@@ -722,7 +722,7 @@ var takeScreenShot = function(fileType) {
     });
 
     map.on('mouseleave', 'nsrc-info', () => {
-        map.getCanvas().style.cursor = '';
+        map.getCanvas().style.cursor = 'default';
         popup.remove();
     });
     mapLoaded = true;

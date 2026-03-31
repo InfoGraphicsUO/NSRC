@@ -1,0 +1,1338 @@
+var takeScreenShot = function(fileType) {
+	// of dates are untouched they are null
+	if (calStartDate == null || calEndDate == null) {
+		calStartDate = 1996;
+		calEndDate = 2030;
+	}
+	//region string
+	var regions = '';
+	for (i = 0; i < regionSelectionList.length; i++) {
+		regions += regionSelectionList[i].replace(/ +(?= )/g, '').trim() + "<br>";
+	}
+	if (regions.length == 0) {
+		regions = 'All regions'
+	}
+
+	map.removeControl(zoomHome);
+	html2canvas(document.getElementById("map"), {
+		useCORS: true,
+		onrendered: function(canvas) {
+			var tempcanvas = document.createElement('canvas');
+			var m = document.getElementById("map");
+			tempcanvas.width = m.clientWidth;
+			tempcanvas.height = m.clientHeight;
+			var context = tempcanvas.getContext('2d');
+			context.drawImage(canvas, 0, 0);
+			var link = $('#download').get(0);
+			link.href = tempcanvas.toDataURL('image/png'); //function blocks CORS
+			if (fileType == 'png') {
+				link.download = 'NSRCmap.png';
+				link.click();
+			} else {
+				var pdf = new jsPDF({
+					orientation: 'landscape',
+					unit: 'px',
+					format: [tempcanvas.width, tempcanvas.height]
+				})
+				pdf.addImage(link.href, 'PNG', 15, 8);
+				pdf.save("NSRCmap.pdf");
+			}
+		}
+	});
+	zoomHome.addTo(map);
+}
+$(function() {
+	if ($(window).width() <= 769) {
+		$('.toggle-side').show();
+		$('#sidebar').hide();
+	}
+	$('.toggle-side').on('click', function() {
+		$('#sidebar').show();
+		$('.toggle-side').hide();
+	})
+	$('.close-side').on('click', function() {
+		$('#sidebar').hide();
+		$('.toggle-side').show();
+	})
+})
+$(window).on('resize', function() {
+	var win = $(this); //this = window
+	if (win.width() >= 769) {
+		$('.toggle-side').hide();
+		$('#sidebar').show();
+	}
+	if (win.width() <= 768) {
+		$('.toggle-side').show();
+		$('#sidebar').hide();
+	}
+});
+// activity colors lookup function used for the popups
+const getActivityColor = {
+	"exchange": '#194B91',
+	"multihop": '#3A9F1D',
+}; //#3e393b grey
+
+
+const getTypeColor = {
+	"exchange": '#194B91',
+	"multihop": '#3A9F1D',
+	// "muiltihop", '#F1A400',
+};
+
+//activity colors array. used by both the chart and the map.
+var activityColors = [getActivityColor["Workshop"], getActivityColor["Assist with infrastructure"], getActivityColor["Presentation or Tutorial"], getActivityColor["Technical conference"]];
+
+var typeColors = [getTypeColor["exchange"], getTypeColor["multihop"], '#000000'];
+//region/country colors used for map labels (darker shades) 
+var countryLabelColors = ['#C3ACBA', '#f8c398', '#edce83', '#a09c57', '#8AC9C1', 'transparent'];
+
+var regionLabelColors = ['#C3ACBA','#bbb794','#8AC9C1','#EFD492','#F9CCA8'];
+
+const getRegionColor = {
+	"AFRINIC": '#C3ACBA',
+	"APNIC": '#bbb794',
+	"ARIN": '#8AC9C1',
+	"LACNIC": '#EFD492',
+	"RIPE NCC": '#F9CCA8'
+};
+
+// Regions colors for HighChart Order from highest to lowest values. TO DO: load these on the fly
+var regionsColors = [getRegionColor["ARIN"], getRegionColor["APNIC"], getRegionColor["LACNIC"],  getRegionColor["RIPE NCC"], getRegionColor["AFRINIC"]];
+
+// Highcharts code
+var typeSelectionList = [];
+var regionSelectionList = [];
+//var sqlActivities = 'SELECT cartodb_id, the_geom, ST_Transform(the_geom_webmercator, 54030) as the_geom_webmercator, name,installed,type,ipv4,ipv6,bmp,rpki,ix_speed FROM collectors_1';
+
+//** BOUNDS **// 
+// bounds example: https://bl.ocks.org/ivanmalagon/4c6607df493cca652624e094568593ec  from https://gis.stackexchange.com/questions/274352/fitting-bounds-with-carto-js
+var apiKey = '43eda04c6cc5db688222b0aaa1f46f8dee6af2e9'; //MASTER FOR DEV 'Kh6_wqgbj-uRyasn1tqvUQ'; // RouteviewsKey
+var username = 'infographics';
+var previousPoint = null;
+var activityTypesChart = new Highcharts.chart({
+	chart: {
+		reflow: true,
+		renderTo: 'activityTypesChart',
+		type: 'bar',
+		height: 85,
+//		width: 270,
+		spacingBottom: 0,
+		// spacingTop: 0,
+		fontFamily: 'Lato',
+		backgroundColor: 'rgba(255, 250, 240, 0)',
+	},
+	title: {
+		text: null
+	},
+	xAxis: {
+		type: 'category',
+		title: {
+			text: null
+		}
+	},
+	yAxis: {
+		//max: 600,
+		min: 0,
+		title: {
+			text: 'Number of exchanges'
+
+		},
+		 labels: {
+            enabled: false
+        }
+	},
+	tooltip: {
+		enabled: true,
+		headerFormat: 'Click to filter map to <small>{point.key}</small>',
+        pointFormat: '',
+        followPointer: true
+	},
+	plotOptions: {
+		bar: {
+			colorByPoint: true, // allows bars to be unique colors
+			allowPointSelect: true,
+			pointPadding: 0,
+            borderWidth: 0,
+            groupPadding: 0,
+            pointWidth: 12
+			//groupPadding: 0 //widest bard touch
+		},
+		series: {
+			point: {
+				events: {
+					click: function(e) {
+						$('#keyword').val(''); //replace string in search box
+						if (e.shiftKey || e.ctrlKey) { //Shift-Click       
+							// check if it was already selected.
+							var index = typeSelectionList.indexOf(this.name);
+							if (index !== -1) {
+								// if it was already selected, remove it from the selection
+								typeSelectionList.splice(index, 1);
+							} else { // otherwise add to list
+								typeSelectionList.push(this.name);
+							}
+						} else { //  regular click
+							//check if any are already selected
+							if (typeSelectionList.length > 1) {
+								//if more than one was selected, high charts treats this click as a clear/reset
+								typeSelectionList = [];
+								//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+								//                      if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+								var series = this.series;
+								for (var i = 0; i < series.data.length; i++) {
+									var point = series.data[i];
+									point.update({
+										color: getTypeColor[point.name]
+									}); // else get color                        
+								}
+								//                    }
+							} else {
+								// one or none were selected, add the new one to the list
+								var index = typeSelectionList.indexOf(this.name);
+								if (index !== -1) {
+									// if it was already selected, remove it from the selection
+									typeSelectionList = [];
+									//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+									//                        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+									var series = this.series;
+									for (var i = 0; i < series.data.length; i++) {
+										var point = series.data[i];
+										point.update({
+											color: getTypeColor[point.name]
+										}); // else get color                        
+									}
+									//                      } 
+								} else {
+									// if it wasn't, it is the new selection
+									typeSelectionList = [this.name];
+								}
+							}
+						}
+						//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+						//              if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+						if (typeSelectionList.length > 0) {
+							//GREY OUT COLORS OF NON SELECTED BARS
+							var series = this.series;
+							for (var i = 0; i < series.data.length; i++) {
+								var point = series.data[i];
+								if (!typeSelectionList.includes(point.name)) { // if not selected
+									point.update({
+										color: '#CCCCCC'
+									}); // make grey
+								} else {
+									point.update({
+										color: getTypeColor[point.name]
+									}); // else get color
+									//                  console.log("clicked on" + point.name)
+								}
+							}
+						}
+						//          }
+						//console.log(typeSelectionList); // print the full list
+						runLayerQuery();
+					}
+				}
+			}
+		}
+	},
+	credits: {
+		enabled: false
+	},
+	legend: {
+		enabled: false
+	},
+	series: [{
+		name: 's1',
+		data: null,
+		cursor: 'pointer',
+		allowPointSelect: false,
+		colors: typeColors, //colors for bar chart
+		dataLabels: {
+			enabled: true,
+			color: '#666666',
+			//            backgroundColor:'red',
+			style: {
+				"textOutline": "1.25px floralwhite",
+			}
+		}
+	}],
+	exporting: {
+		enabled: false
+	},
+    responsive: {
+        rules: [{
+            condition: {
+                maxWidth: 200
+            }
+        }]
+    }
+});
+
+// end high charts
+
+// home extent  
+var lat = 0;
+var lng = 0; // -40 for activity map
+var zoom = 2;
+if (L.Browser.mobile) {
+	var lng = 0;
+	zoom = 0;
+}
+
+mapboxgl.accessToken = "pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzdmx0N3U2dWU5NW8ifQ.fVbTCmIrqILIzv5QGtVJ2Q"
+var styleLink = 'mapbox://styles/infographics/cm84wbpp1004901rgd5z44uje'
+
+var datapathNSRC = 'https://archive.routeviews.org/mapdata'  // used previously for collectors.csv
+var datapathGeofiles = 'https://archive2.routeviews.org/geojson'  // + '/collectors.geojson' or + '/exchanges.geojson'
+var datapathLocal = 'data'
+var collectorsData;
+var exchangesData;
+var mergedExchangesData;  // exchanges data with collector properties merged in
+
+// !! loading in data !!
+$.ajax({
+	url: datapathLocal + '/collectors.geojson',
+	type: "GET",
+	dataType: "json",
+	success: function (data) {
+		collectorsData = data;
+		console.log('collectors data =', collectorsData);
+		if (exchangesData) {
+			mergedExchangesData = mergeData(exchangesData, collectorsData);
+			if (map.loaded() && map.getSource('routeviewsInfo')) {
+				map.getSource('routeviewsInfo').setData(mergedExchangesData);
+				$("#activity-count-total").text(Math.floor(mergedExchangesData.features.length));
+				runLayerQuery();
+			}
+		}
+	},
+	error:function(error){
+		console.log(error)
+	},
+	cache: false
+});
+
+$.ajax({
+	url: datapathLocal + '/exchanges.geojson',
+	type: "GET",
+	dataType: "json",
+	success: function (data) {
+		exchangesData = data;
+		console.log('exchanges data =', exchangesData);
+		if (collectorsData) {
+			mergedExchangesData = mergeData(exchangesData, collectorsData);
+			if (map.loaded() && map.getSource('routeviewsInfo')) {
+				map.getSource('routeviewsInfo').setData(mergedExchangesData);
+				$("#activity-count-total").text(Math.floor(mergedExchangesData.features.length));
+				runLayerQuery();
+			}
+		}
+	},
+	error:function(error){
+		console.log(error)
+	},
+	cache: false
+});
+
+function mergeData(exchangesData, collectorsData) {
+	const collectorMap = {};
+	collectorsData.features.forEach(collector => {
+		collectorMap[collector.properties.name] = collector;
+	});
+
+	exchangesData.features.forEach(exchange => {
+		const collectorName = exchange.properties.collector;
+		const firstCollectorName = collectorName ? collectorName.split(',')[0].trim() : '';
+		if (firstCollectorName && collectorMap[firstCollectorName]) {
+			const collector = collectorMap[firstCollectorName];
+			Object.assign(exchange.properties, {
+				collector_name: collector.properties.name,
+				collector_label: collector.properties.label,
+				collector_country: exchange.properties.country || collector.properties.country,
+				collector_rir_region: collector.properties.rir_region,
+				collector_ipv4: collector.properties.ipv4,
+				collector_ipv6: collector.properties.ipv6,
+				collector_installed: collector.properties.installed,
+				collector_removed: collector.properties.removed,
+				exchanges: collector.properties.exchanges,
+				id: exchange.properties.name,
+			});
+		} else {
+			console.warn(`Collector not found for exchange: "${exchange.properties.name}", expected: "${collectorName}"`);
+			exchange.properties.id = exchange.properties.name;
+		}
+	});
+	return exchangesData;
+}
+
+// Custom Legend Control for Mapbox GL JS
+class LegendControl {
+	onAdd(map) {
+		this._map = map;
+		this._container = document.createElement('div');
+		this._container.className = 'mapboxgl-ctrl mapboxgl-ctrl-group legend';
+		var legendHTML = '<h6 style="margin: 0;"><b>Exchange type:</b></h6>';
+		for (var a in getTypeColor) {
+			legendHTML += '<div><i style="color:' + getTypeColor[a] + ';" class="fas fa-circle fa-sm"></i> ' + a + '</div>';
+		}
+		this._container.innerHTML = legendHTML;
+		return this._container;
+	}
+
+	onRemove() {
+		this._container.parentNode.removeChild(this._container);
+		this._map = undefined;
+	}
+}
+
+// map components
+var zoom = 0.6971;
+
+var map = new mapboxgl.Map({
+	container: 'map',
+	style: styleLink,
+	attributionControl: false,
+	zoom: zoom,
+	minZoom: .6,
+	maxZoom: 8
+})
+
+map.on('load', () => {
+	console.log('here at load')
+	map.addControl(new mapboxgl.AttributionControl({
+        customAttribution: '<a href="https://nsrc.org/" target="_blank">NSRC</a> | <a href="https://infographics.uoregon.edu/" target="_blank">UO InfoGraphics Lab</a> '            
+    }));
+	map.addControl(new mapboxgl.NavigationControl({
+		showCompass: false
+	}), 'top-right')
+	map.addControl(new LegendControl(), 'bottom-left')
+
+	// !add labels here! data is stored in data folder under routeviewsRegionLabels.geojson Could upload the geojson to mapbox as a tileset to get in there with MB Studio, but added here to avoid another tileset upload getting close to monthly upload limit (I've been going crazy with the uploads - March 2025) 
+	map.addSource('regionLabels', {
+		type: 'geojson',
+		data: regionLabels
+	})
+	map.addLayer({
+		'id': 'mapLabels',
+		'type': 'symbol',
+		'source': 'regionLabels',
+		'layout': {
+			'text-field': ['get', 'region'],
+			'text-size': 18
+		},
+		'paint': {
+			'text-color': [
+				'match',
+				['get', 'region'],
+				"ARIN", "hsl(172, 37%, 50%)",
+				"LACNIC", "hsl(43, 74%, 50%)",
+				"RIPE NCC", "hsl(27, 87%, 60%)",
+				"AFRINIC", "hsl(323, 16%, 60%)",
+				"APNIC", "hsl(54, 22%, 50%)",
+				"#ffffff"
+			],
+			'text-opacity': [
+				"step", 
+				["zoom"], 
+				1, 
+				2.5, 
+				0
+			],
+			'text-halo-color': '#ffffff',
+			'text-halo-width': .5,
+			'text-halo-blur': 2
+		}
+	})
+	
+	var mergedData = mergedExchangesData || {features: []};
+	// adding routeviews data
+	map.addSource('routeviewsInfo', {
+		type: 'geojson',
+		data: mergedData
+	})
+	map.addLayer({
+		'id': 'routeviews-info',
+		'type': 'circle',
+		'source': 'routeviewsInfo',
+		'paint': {
+			'circle-radius': [
+				'interpolate', ['linear'], ['zoom'],
+					1, 4, 
+					8, 10
+			],
+			'circle-stroke-width': .5,
+			'circle-stroke-color': 'white',
+			'circle-color': [
+				'match',
+				['get', 'type'],
+				"exchange", '#194B91',
+				"multihop", '#3A9F1D',
+				// "muiltihop", '#F1A400',
+				'#000000'
+			]
+		}
+	})
+	map.addLayer({
+		'id': 'exchangeLabels',
+		'type': 'symbol',
+		'source': 'routeviewsInfo',
+		'layout': {
+			'text-field': ['get', 'name'],
+			'text-size': [
+				'interpolate', 
+				['linear'], 
+				['zoom'],
+				1, 14, 
+				6, 16
+			],
+			'text-variable-anchor': ['bottom-right', 'bottom-left'],
+			'text-justify': 'auto',
+			'text-radial-offset': [
+				'interpolate', 
+				['linear'], 
+				['zoom'],
+				1, .5, 
+				6, .75
+			],
+			'text-max-width': 7
+		},
+		'paint': {
+			'text-color': [
+				'match',
+				['get', 'type'],
+				"exchange", '#194B91',
+				"multihop", '#3A9F1D',
+				// "muiltihop", '#F1A400',
+				'#000000'
+			],
+			'text-halo-color': '#ffffff',
+			'text-halo-width': 1,
+		}
+	})
+
+	if (mergedExchangesData) {
+		$("#activity-count-total").text(Math.floor(mergedExchangesData.features.length));
+	} else {
+		$("#activity-count-total").text(0);
+	}
+
+	// make sure region labels are shown and not blocked by exchange labels
+	map.moveLayer('exchangeLabels', 'mapLabels')
+
+	console.log('runLayerQ() on load')
+	if (mergedExchangesData) {
+		runLayerQuery();
+	}
+})
+
+var customOptions = {
+	autoClose: false,
+	className: 'welcomePopup',
+	pane: 'welcome'
+}
+
+function openInfo() {
+	document.getElementById("helpPanel").style.display = "block"
+}
+function closeInfo(){
+	// CLOSE IT UP !
+	document.getElementById("helpPanel").style.display = "none"
+}
+
+var regionsChart = new Highcharts.chart({
+	chart: {
+		// reflow: false,
+		renderTo: 'regionsChart',
+		type: 'bar',
+		height: 150,
+//        width: 300, // now responsive
+		spacingBottom: 0,
+		fontFamily: 'Lato',
+		spacingLeft: 0,
+		backgroundColor: 'rgba(255, 255, 255, 0)',
+	},
+	title: {
+		text: null
+	},
+	xAxis: {
+		type: 'category',
+		title: {
+			text: null
+		}
+	},
+	yAxis: {
+		min: 0,
+		title: {
+			text: 'Number of exchanges'
+		},
+		labels: {
+            enabled: false
+        }
+	},
+	tooltip: {
+		enabled: true,
+		headerFormat: 'Click to filter map to <small>{point.key}</small>',
+        pointFormat: '',
+        followPointer: true
+	},
+	plotOptions: {
+		bar: {
+			colorByPoint: true, // allows bars to be unique colors
+			allowPointSelect: true,
+            borderWidth: 0,
+            groupPadding: 0,
+            pointWidth: 12,
+			dataLabels: {
+				enabled: true
+			},
+			pointPadding: 0 //wider bars
+		},
+		series: {
+			point: {
+				events: {
+					click: function(e) {
+						$('#keyword').val(''); //replace string in search box
+						if (e.shiftKey || e.ctrlKey) { //Shift-Click       
+							// check if it was already selected.
+							var index = regionSelectionList.indexOf(this.name.trim());
+							if (index !== -1) {
+								// if it was already selected, remove it from the selection
+								regionSelectionList.splice(index, 1);
+							} else { // otherwise add to list
+								regionSelectionList.push(this.name.trim());
+							}
+						} else { //  regular click
+							//check if any are already selected
+							if (regionSelectionList.length > 1) {
+								//if more than one, high charts treats this as a clear/reset
+								regionSelectionList = [];
+								//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+								//                if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+								var series = this.series;
+								for (var i = 0; i < series.data.length; i++) {
+									var point = series.data[i];
+									point.update({
+										color: getRegionColor[point.name.trim()] // trim clears whitespace
+									}); // other get color
+								}
+								//              }
+							} else {
+								// one or none are selected
+								var index = regionSelectionList.indexOf(this.name.trim());
+								if (index !== -1) {
+									// if it was already selected, remove it from the selection
+									regionSelectionList.splice(index, 1);
+									//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+									//                  if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+									var series = this.series;
+									for (var i = 0; i < series.data.length; i++) {
+										var point = series.data[i];
+										point.update({
+											color: getRegionColor[point.name.trim()]
+										}); // other get color
+									}
+									//                }
+								} else {
+									// if it wasn't, it is the new selection
+									regionSelectionList = [this.name.trim()];
+								}
+							}
+						}
+						//DISABLE HIGHCHARTS COLOR CHANGE ON FIREFOX
+						//        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
+						// FOR GREYING OUT NON SELECTED BARs
+						if (regionSelectionList.length > 0) {
+							var series = this.series;
+							for (var i = 0; i < series.data.length; i++) {
+								var point = series.data[i];
+								if (!regionSelectionList.includes(point.name.trim())) { // if not selected
+									point.update({
+										color: '#CCCCCC'
+									}); // make grey
+								} else {
+									point.update({
+										color: getRegionColor[point.name.trim()]
+									}); // other get color
+								}
+							}
+						}
+						//        }
+						console.log(typeSelectionList);
+						runLayerQuery();
+					}
+				}
+			},
+			dataLabels: {
+				enabled: true,
+				color: '#666666'
+			}
+		}
+	},
+	credits: {
+		enabled: false
+	},
+	legend: {
+		enabled: false
+	},
+	series: [{
+		name: 's2',
+		data: null,
+		cursor: 'pointer',
+		allowPointSelect: false,
+		colors: regionsColors //colors for bar chart
+	}],
+	exporting: {
+		enabled: false
+	},
+    responsive: {
+        rules: [{
+            condition: {
+                maxWidth: 250
+            }
+        }]
+    }
+});
+
+// example of refreshRegionsWidget call
+// refreshRegionsWidget([
+//     [
+//         "ARIN",
+//         19
+//     ],
+//     [
+//         "APNIC",
+//         9
+//     ],
+//     [
+//         "LACNIC",
+//         8
+//     ],
+//     [
+//         "RIPE NCC",
+//         8
+//     ],
+//     [
+//         "AFRINIC",
+//         4
+//     ]
+// ])
+
+function refreshRegionsWidget(regionsVar) {
+	regionsChart.series[0].setData(regionsVar, true);
+	 // console.log("here 3");
+	 var chartData = regionsChart.series[0].data
+	 chartData.forEach(region => {
+	   // console.log(region)
+	   region.update({
+		 color: getRegionColor[region.name]
+	   }); // other get color
+	 })
+};
+
+function refreshActivityTypesWidget(activityTypes) {
+	//console.log(activityTypes);
+	activityTypesChart.series[0].setData(activityTypes, true);
+	var chartData = activityTypesChart.series[0].data
+	chartData.forEach(type => {
+	  // console.log(region)
+	  type.update({
+		color: getActivityColor[type.name]
+	  }); // other get color
+	})
+};
+
+function resetLayerQueryR() {
+	$('#keyword').val(''); //replace string in search box
+	console.log("resetting");
+	regionSelectionList = []; //clear selected list 
+	runLayerQuery(); // rerun the query with this list cleared
+	var selectedPoints = regionsChart.getSelectedPoints(); // find what currently selected in the chart 
+	$.each(selectedPoints, function(i, p) {
+		//          console.log("selected point" + p.name);
+		p.select(false); //Set the selection state of the unidentified points to "false"
+	});
+	// RESET COLORS 
+	var series = regionsChart.series[0];
+	for (var i = 0; i < series.data.length; i++) {
+		var point = series.data[i];
+		point.update({
+			color: getRegionColor[point.name]
+		});
+	}
+	regionsChart.redraw(); // redraw the chart now that is has no selection
+};
+
+function resetLayerQueryT() {
+	//console.log("resetting");
+//	$('#keyword').val(''); //replace string in search box
+	calStartDate = null;
+	calEndDate = null;
+    start_timepicker.setDate('1997, 01, 01');
+    end_timepicker.setDate(moment().toDate());
+	runLayerQuery(); // run the layer query (no time involved)
+};
+
+function resetLayerQueryA() {
+	$('#keyword').val(''); //replace string in search box
+	//console.log("resetting");
+	typeSelectionList = []; //clear selected list 
+    // reset filters
+	if (document.getElementById("IP_switch")) {
+		IPval = '-1';
+		document.getElementById("IP_switch").elements["IP_switch"][0].checked = true;
+	}
+	if (document.getElementById("Multihop_switch")) {
+		MultihopVal = '-1';
+		document.getElementById("Multihop_switch").elements["Multihop_switch"][0].checked = true;
+	}
+	if (document.getElementById("Status_switch")) {
+		removedVal = '0';
+		document.getElementById("Status_switch").elements["Status_switch"][1].checked = true;
+	}
+    
+	runLayerQuery(); // rerun the query with this list cleared
+	var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
+	//console.log(selectedPoints)
+	$.each(selectedPoints, function(i, p) {
+		p.select(false); //Set the selection state of the unidentified points to "false"
+	});
+	//RESET COLORS
+	var series = activityTypesChart.series[0];
+	for (var i = 0; i < series.data.length; i++) {
+		var point = series.data[i];
+		point.update({
+			color: getTypeColor[point.name]
+		});
+	}
+	activityTypesChart.redraw();
+    
+};
+
+function resetLayerQueryS() { // use the top reset button to reset everything
+	// console.log("resetting");
+	$('#keyword').val(''); //replace string in search box
+
+	// reset everything else
+	resetLayerQueryT();
+	resetLayerQueryR();
+	resetLayerQueryA();
+	runLayerQuery(); // run the layer query
+};
+
+function showRegionsF() {
+	if (document.getElementById('showRegions').checked == true) {
+		map.getStyle().layers.forEach(function(layer) {
+			if (layer.id.includes('Borders') || layer.id.includes('Routeviews')) {
+				map.setLayoutProperty(layer.id, 'visibility', 'visible');
+			}
+		});
+
+	} else {
+		map.getStyle().layers.forEach(function(layer) {
+			if (layer.id.includes('Borders') || layer.id.includes('Routeviews')) {
+				map.setLayoutProperty(layer.id, 'visibility', 'none');
+			}
+		});
+
+	}
+}
+
+const popup = new mapboxgl.Popup({
+	closeButton: true,
+	closeOnClick: true
+  });
+
+// handling the cursors
+map.getCanvas().style.cursor = 'default';
+map.on('mousedown', () => {
+	map.getCanvas().style.cursor = 'grabbing';
+});
+map.on('mouseup', () => {
+	map.getCanvas().style.cursor = 'default';
+});
+map.on('mouseenter', 'routeviews-info', (e) => {
+	map.getCanvas().style.cursor = 'pointer';
+})
+map.on('mouseleave', 'routeviews-info', (data) => {
+	map.getCanvas().style.cursor = 'default';
+})
+
+// popup info on click
+map.on('click', 'routeviews-info', (e) => {
+	console.log(e)
+	activityDetails(e)
+})
+
+   
+//open popup - note featureover is a carto.js function, not a leaflet function.
+function activityDetails(e) {
+	const coordinates = e.features[0].geometry.coordinates.slice();
+    var data = e.features[0].properties;
+    
+    // exchange name and link
+    var exchangeName = data.name_long || data.name ||'N/A';
+    var exchangeLink = "<a href='" + data.website + "' target='_blank' title='Open exchange page'>"+ exchangeName +"</a>";
+    
+		// handle dates
+    var installedFormatted = '';
+    if (data.collector_installed) {
+        var installedDate = new Date(data.collector_installed);
+        if (installedDate != 'Invalid Date') {
+            installedFormatted = installedDate.toLocaleDateString();
+        }
+    }
+    
+	var removedText = "";
+	if (data.collector_removed) {
+		var removedDate = new Date(data.collector_removed);
+		if (removedDate != 'Invalid Date') {
+			removedText = `<br> Removed: ${removedDate.toLocaleDateString()}`;
+		}
+	}
+
+	// Build collectors section handling multiple collectors
+	var collectorsHtml = ""
+	if (data.collector && collectorsData) {
+		var collectorNames = data.collector.split(',').map(name => name.trim());
+		collectorNames.forEach(function(collectorName) {
+			// Find the collector in collectorsData
+			var collector = collectorsData.features.find(function(feature) {
+				return feature.properties.name === collectorName;
+			});
+
+			if (collector) {
+				var collectorProps = collector.properties;
+				var collectorLink = "<a href='http://archive.routeviews.org/" + collectorName + "/bgpdata/' target='_blank' title='Open BGPdata page'>" + collectorName + "</a>";
+				var ipv4Html = collectorProps.ipv4 ? "<div style='padding-left:20px; text-indent:-10px;'>IPv4: " + collectorProps.ipv4.replaceAll(",", ', ') + "</div>" : "";
+				var ipv6Html = collectorProps.ipv6 ? "<div style='padding-left:20px; text-indent:-10px;'>IPv6: " + collectorProps.ipv6.replaceAll(",", ', ') + "</div>" : "";
+				collectorsHtml += "<h5>Collector: " + collectorLink + ipv4Html + ipv6Html + "</h5>";
+			} else {
+				// If collector not found in data, still show the name
+				collectorsHtml += "<h5>Collector: " + collector + "</h5>";
+			}
+		});
+	}
+
+	// If still no collectors, show a message or empty section
+	if (!collectorsHtml) {
+		collectorsHtml = "<h5>Collector: No collector information available</h5>";
+	}
+
+	// region and country
+	var region = data.rir_region || data.collector_rir_region || 'N/A';
+	var country = data.collector_country || 'N/A';
+	var countryFlag = '';
+	if (country && country !== 'N/A') {
+		countryFlag = "<img src='https://nsrc.org/nsrc_images/flags/" + country.toUpperCase() + ".gif' height='10px'";
+	}
+
+	popupContent = "<h4>Host: " + exchangeLink + "</span></h4>" +
+		(installedFormatted ? "<h5>Installed: "+ installedFormatted + removedText + "</h5>" : "") +
+		"<h5>Region: " + region + " <br>Country: " + country + " " + countryFlag + "</h5>" +
+		collectorsHtml;
+	popup.setLngLat(coordinates).setHTML(popupContent).addTo(map);
+}
+
+var tooltipSpan = document.getElementById('tooltip-span');
+
+var setInitialCount = true;
+
+//// Widget functions   
+
+//fullscreen button
+function expandTools(){
+    //Hardcoded vh values, could use attributes to keep styling dynamic instead
+    if ($('#tools').css('top') == '0px') 
+    {
+        $('#infoWidget').css('z-index', '1000');
+        $('#tools').css('top', '55vh');
+        $('#tools').css('padding-top', '0px');
+        $('#tools').css('height', '45vh');
+        $('iframe').css('height', '45vh');
+    } else {
+        $('#infoWidget').css('z-index', '');
+        $('#tools').css('top', '0vh');
+        $('#tools').css('padding-top', '20px');
+        $('#tools').css('height', '100vh');
+        $('#infoWidget').css('z-index', '0');
+        $('iframe').css('height', '100vh');
+    }
+
+
+}
+
+// properties in data
+// {
+//     collector: "getafix.mnl",
+//     collector_country: "PH",
+//     collector_id: undefined,
+//     collector_installed: "2025-07-09T12:00:00Z",
+//     collector_ipv4: "103.104.19.143,116.89.244.14,103.125.245.11",
+//     collector_ipv6: "2401:fdc0::6447:1,2401:fdc0:0:1::6447:1,2401:fdc0:0:2::6447:1",
+//     collector_label: "getafix.mnl",
+//     collector_name: "getafix.mnl",
+//     collector_removed: null,
+//     collector_rir_region: "APNIC",
+//     exchanges: "GetaFIX Manila,GetaFIX Cebu,GetaFIX Davao",
+//     id: undefined,
+//     name: "GetaFIX Cebu",
+//     name_long: "GetaFIX Cebu - Philippines",
+//     rir_region: "APNIC",
+//     type: "exchange",
+//     website: "https://getafix.ph"
+// }
+
+// update exchange types and regions arrays, also ID array for map.setFilter in rLQ()
+function updateEventCounts(data){
+	console.log('updateEventCounts()')
+	typeCountList = {
+		"exchange": 0,
+		"multihop": 0
+	}
+	regionCountList = {
+		"ARIN": 0,
+		"LACNIC": 0,
+		"AFRINIC": 0,
+		"RIPE NCC": 0,
+		"APNIC": 0
+	}
+	filteredDataIDs = []
+
+	// sort through data and update arrays
+	data.forEach(function(feature)  {
+		// update region counts
+		var region = feature.properties.rir_region
+		if (region) {
+			if (regionCountList.hasOwnProperty(region)) {
+				regionCountList[region]++;
+			} 
+		}
+
+		// update type counts
+		var type = feature.properties.type
+		if(type){
+			if(typeCountList.hasOwnProperty(type)){
+				typeCountList[type]++
+			}
+		}
+
+		if (feature.properties.id != null && feature.properties.id !== undefined) {
+			filteredDataIDs.push(String(feature.properties.id));
+		}
+	});
+
+	// console.log(typeCountList)
+	// console.log(regionCountList)	
+}
+
+function checkDate(fromDate, currentDate, toDate){
+	if (!fromDate || !currentDate || !toDate) {
+		return true; // if any of the dates are null, return true
+	}
+	fromDate = new Date(fromDate).getTime()
+	toDate = new Date(toDate).getTime()
+	currentDate = new Date(currentDate).getTime()
+	if (isNaN(fromDate) || isNaN(currentDate) || isNaN(toDate)) {
+		return true; // if any of the dates are not a number, return true
+	}
+	// console.log("vars =", fromDate, '<=', currentDate, '<=', toDate)
+	return (fromDate <= currentDate && currentDate <= toDate)
+}
+
+function filterData(data){
+	console.log('filterData()', data)
+	// console.log(ScamperVal, RPKIval, BMPval, MultihopVal, IPval)
+	// console.log(typeSelectionList)
+	console.log(calStartDate, calEndDate)
+	if(calStartDate == null){
+		calStartDate == '1997-01-01'
+	}
+	if(calEndDate == null){
+		let yourDate = new Date()
+		calEndDate = yourDate.toISOString().split('T')[0]
+	}
+	
+	let newData = data.features.filter(function (feature) {
+		let removedCondition = (removedVal == 1) ? (feature.properties.collector_removed && feature.properties.collector_removed != '0000-00-00 00:00:00') : true
+		let activeCondition = (removedVal == 0) ? (!feature.properties.collector_removed || feature.properties.collector_removed == '0000-00-00 00:00:00') : true
+		let multihopCondition = (MultihopVal != -1) ? ((MultihopVal == 1 && feature.properties.type === 'multihop') || (MultihopVal == 0 && feature.properties.type !== 'multihop')) : true
+		let ip4Condition = (IPval == 4) ? (!feature.properties.collector_ipv6 || feature.properties.collector_ipv6 == "") : true
+		let ip6Condition = (IPval == 6) ? (feature.properties.collector_ipv6 && feature.properties.collector_ipv6 != "") : true
+		let regionCondition = regionSelectionList.length > 0 ? regionSelectionList.includes(feature.properties.rir_region) : true;
+		let typeCondition = typeSelectionList.length > 0 ? (feature.properties.type && typeSelectionList.includes(feature.properties.type)) : true
+		var searchCondition = searchTerm.length > 0 ? (feature.properties.name.toLowerCase().includes(searchTerm[0]) || 
+			(feature.properties.collector_ipv4 && feature.properties.collector_ipv4.toLowerCase().includes(searchTerm[0])) || 
+			(feature.properties.collector_ipv6 && feature.properties.collector_ipv6.toLowerCase().includes(searchTerm[0]))
+		) : true
+		
+		// checkDate(calStartDate.toString(), installDate, calEndDate) &&
+		let installDate = feature.properties.collector_installed || null
+		let dateCondition = installDate ? checkDate(calStartDate, installDate, calEndDate) : true
+
+		return dateCondition && searchCondition && regionCondition && typeCondition && removedCondition && activeCondition && multihopCondition && ip4Condition && ip6Condition
+	});
+
+	// console.log(newData)
+	return newData
+}
+
+var baseLng = 10
+var baseLat = 10
+const shiftFactor = 0.1 // increase total lat shift value with each successive event in a city
+var shiftValue = 0.1 // latitude increase for each successive event in a city (.3, .6, .9, etc with a shiftFactor of .3)
+const baseShift = 0.1
+function moveChips(jsonData){
+	console.log('moveChips()')
+	jsonData.sort((a, b) => {
+		const lngDiff = a.geometry.coordinates[0] - b.geometry.coordinates[0];
+		if (lngDiff !== 0) return lngDiff;
+		return a.geometry.coordinates[1] - b.geometry.coordinates[1];
+	});
+	console.log('data sorted', jsonData)
+
+	for(value in jsonData){
+		var activity = jsonData[value]
+		currentLng = activity.geometry.coordinates[0]
+		currentLat = activity.geometry.coordinates[1]
+		if(currentLng != 0 && currentLat != 0){
+			if((currentLng == baseLng) && (currentLat == baseLat)){
+				// console.log('Matching lng and lat! shift here', activity.properties.city)
+				activity.geometry.coordinates[1] = (currentLat + shiftValue)
+				shiftValue += shiftFactor
+			} else {
+				// console.log('Change base lng/lat!', activity.properties.city)
+				baseLng = currentLng
+				baseLat = currentLat
+				shiftValue = baseShift
+			}
+		}		
+	}
+	map.getSource('routeviewsInfo').setData({type: 'FeatureCollection', features: jsonData})
+}
+
+var searchTerm=[]
+
+function runLayerQuery(search = null) {
+    console.log('runLayerQuery()');
+	$('#keyword').val(''); //replace string in search box
+	searchTerm.pop()
+	if(search != null){
+		searchTerm.push(search.toString().toLowerCase())
+	}
+
+	let filteredFeatures = filterData(mergedExchangesData || {features: []})
+	$("#activity-count-result").text(Math.floor(filteredFeatures.length));
+
+	// update type, region, and filteredDataIDs array
+	updateEventCounts(filteredFeatures)
+	// chip stacking
+	let eventsCopy = structuredClone(mergedExchangesData?.features || [])
+	moveChips(eventsCopy)
+
+	// Build the filter expressions useing the same filter for both markers and labels
+	let activeColorExpression;
+	let activeLabelVisibilityExpression;
+	let activeOpacityExpression;
+
+	const inactiveFillColor = '#AAA';
+	const inactiveLabelVisibility = 'none';
+	const inactiveOpacity = 0.8;
+
+	if (filteredDataIDs.length > 0) {
+		activeColorExpression = [
+			'case',
+			['in', ['to-string', ['get', 'id']], ['literal', filteredDataIDs]],
+			['match', ['get', 'type'], 'exchange', '#194B91', 'multihop', '#3A9F1D', '#000000'],
+			inactiveFillColor
+		];
+		map.setFilter('exchangeLabels', [
+			'in',
+			['to-string', ['get', 'id']],
+			['literal', filteredDataIDs]
+		]);
+		activeOpacityExpression = [
+			'case',
+			['in', ['to-string', ['get', 'id']], ['literal', filteredDataIDs]],
+			1,
+			inactiveOpacity
+		];
+	} else {
+		// No matches: all points grey
+		activeColorExpression = inactiveFillColor;
+		map.setFilter('exchangeLabels', false);
+		activeOpacityExpression = inactiveOpacity;
+	}
+
+	// Apply paint properties to grey out filtered points
+	map.setPaintProperty('routeviews-info', 'circle-color', activeColorExpression);
+	map.setPaintProperty('routeviews-info', 'circle-opacity', activeOpacityExpression);
+
+	// refresh highcharts 
+	var regionArray = Object.entries(regionCountList).sort((a, b) => b[1] - a[1]);	
+	refreshRegionsWidget(regionArray);
+	var typeArray = Object.entries(typeCountList).sort((a, b) => b[1] - a[1]);	
+	refreshActivityTypesWidget(typeArray)
+
+
+};
+
+function buildRegionQuery() {
+	// build the region SQL statements joined by "OR"s
+	var sql = "(rir_region = '" + regionSelectionList[0] + "'";
+	if (regionSelectionList.length > 1) {
+		for (i = 1; i < regionSelectionList.length; i++) {
+			sql = sql + " OR rir_region = '" + regionSelectionList[i] + "'";
+		}
+	}
+	return sql + ")";
+}
+
+function buildTypeQuery() {
+	// build the language aka type SQL statements joined by "OR"s
+	var sql = "(type = '" + typeSelectionList[0] + "'";
+	if (typeSelectionList.length > 1) {
+		for (i = 1; i < typeSelectionList.length; i++) {
+			sql = sql + " OR type = '" + typeSelectionList[i] + "'";
+		}
+	}
+	return sql + ")";
+}
+var calStartDate = null;
+var calEndDate = null;
+
+
+//End time handlers //
+//TEXT SEARCH HANDLER//
+function setKeyword() {
+	var keyword = $('#keyword').val();
+	if (keyword == "") {
+		return;
+	}
+	//"maintain filters" not checked, reset the selection graphs
+	if (!document.getElementById("resetWidgets").checked) {
+		resetLayerQueryR();
+		resetLayerQueryA();
+		resetLayerQueryT();
+	}
+	// run search
+	runLayerQuery(keyword);
+};
+
+
+
+
+// Exchange type HANDLERS//
+IPval = '-1';
+MultihopVal = '-1';
+removedVal = '0'
+
+function updateIPValue(){
+    IPval = document.getElementById("IP_switch").elements["IP_switch"].value;
+    console.log(document.getElementById("IP_switch").elements["IP_switch"].value);
+    runLayerQuery();
+}
+
+function updateMultihopValue(){
+    MultihopVal = document.getElementById("Multihop_switch").elements["Multihop_switch"].value;
+    console.log(document.getElementById("Multihop_switch").elements["Multihop_switch"].value);
+    runLayerQuery();
+}
+
+function updateRemovedValue(){
+	removedVal = document.getElementById("Status_switch").elements["Status_switch"].value
+	runLayerQuery();
+}
+
+// END Exchange type HANDLERS
+
+
+var input = document.getElementById("keyword");
+input.addEventListener("keyup", function(event) {
+	if (event.keyCode === 13) {
+		event.preventDefault();
+		document.getElementById("searchButton").onclick();
+	}
+});
+
+
+// From BOX(-179.5 -89.9,179.3 82.3) to bounds object
+function parseExtent(extent) {
+	const floatRegex = /-?[0-9]\d*(\.\d+)?/g;
+	const matches = extent.match(floatRegex);
+	var w, s, e, n;
+	w = (Number.parseFloat(matches[0]) > 140) ? 140 : Number.parseFloat(matches[0])
+	w = (w < -140) ? -140 : w
+	e = (Number.parseFloat(matches[2]) > 140) ? 140 : Number.parseFloat(matches[2])
+	e = (e < -140) ? -140 : e
+	s = (Number.parseFloat(matches[1]) > 60) ? 60 : Number.parseFloat(matches[1])
+	s = (s < -60) ? -60 : s
+	n = (Number.parseFloat(matches[3]) > 60) ? 60 : Number.parseFloat(matches[3])
+	n = (n < -60) ? -60 : n
+	// return {
+	//   west: Number.parseFloat(matches[0]),
+	//   south: Number.parseFloat(matches[1]),
+	//   east: Number.parseFloat(matches[2]),
+	//   north: Number.parseFloat(matches[3])
+	// };
+	return {
+		west: w,
+		south: s,
+		east: e,
+		north: n
+	};
+}
+//     report zoom changes for debugging
+     map.on("zoomend", function(){
+        zoomLev = map.getZoom();
+        console.log(zoomLev);
+    });
+
+
+/// working with Pikaday date picker    https://github.com/Pikaday/Pikaday
+var aStartDate;
+var start_timepicker = new Pikaday({
+	field: document.getElementById('startdatetimepicker'),
+	//            defaultDate: moment().toDate(), // uses today
+	defaultDate: new Date('1997, 01, 01'),
+	firstDay: 0,
+	setDefaultDate: true,
+	//minDate: moment().toDate(),  // uses today
+	minDate: new Date('1980, 01, 01'),
+	maxDate: new Date('2100, 12, 31'),
+	yearRange: [1980, 2100],
+	showTime: true,
+	format: 'MMM Do, YYYY',
+	autoClose: false,
+	use24hour: false,
+	onSelect: function() {
+		// moment date formatting https://momentjs.com/docs/#/displaying/format/
+		// var thisDate = document.createTextNode(this.getMoment().format('Do MMMM YYYY') + ' '); // use to print or log
+		aStartDate = this.getMoment();
+		//document.getElementById('selected').innerHTML = aStartDate.format('YYYY-MM-DD');
+		calStartDate = aStartDate.format('YYYY-MM-DD');
+        console.log(calStartDate)
+		runLayerQuery(); // run the layer query (no time involved)
+	}
+});
+var aEndDate;
+var end_timepicker = new Pikaday({
+	field: document.getElementById('enddatetimepicker'),
+	defaultDate: moment().toDate(),  // uses today,
+	firstDay: 0,
+	setDefaultDate: true,
+	minDate: new Date('1980,12,31'),
+    maxDate: moment().toDate(),  // uses today
+	//maxDate: new Date('2100, 12, 31'),
+	yearRange: [1980, 2100],
+	showTime: false,
+	format: 'MMM Do, YYYY',
+	autoClose: false,
+	use24hour: false,
+	onSelect: function() {
+		// moment date formatting https://momentjs.com/docs/#/displaying/format/
+		aEndDate = this.getMoment();
+		// document.getElementById('selected').innerHTML = aDate.format('Do MMMM YYYY');
+		calEndDate = aEndDate.format('YYYY-MM-DD');
+		runLayerQuery(); // run the layer query (no time involved)
+	}
+});

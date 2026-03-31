@@ -156,6 +156,10 @@
    font-family: courier!important;
 }
 
+.mapboxgl-popup-content{
+  border-radius: .5rem;
+}
+
 /*** Email Modal Style ***/
 #emailBodyModal{
   background-color: whitesmoke;

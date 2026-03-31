@@ -1,0 +1,1237 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.190479,
+          25.774513
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.flix",
+        "label": "flix",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "206.41.108.119",
+        "ipv6": "2001:504:40:108::1:119",
+        "installed": "2018-01-19T16:00:00Z",
+        "removed": null,
+        "exchanges": "FL-IX"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.645416,
+          -33.439705
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.chile",
+        "label": "chile",
+        "country": "CL",
+        "rir_region": "LACNIC",
+        "ipv4": "200.16.114.60",
+        "ipv6": "2001:1398:32:177::60",
+        "installed": "2018-01-31T20:00:00Z",
+        "removed": null,
+        "exchanges": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.070597,
+          44.045963
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views2",
+        "label": "route-views2",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "128.223.51.102",
+        "ipv6": "",
+        "installed": "2001-10-30T20:32:00Z",
+        "removed": null,
+        "exchanges": "UO-LAN"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.070597,
+          44.045963
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views3",
+        "label": "route-views3",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "128.223.51.108",
+        "ipv6": "2001:468:d01:33::80df:336c",
+        "installed": "2013-08-13T20:00:00Z",
+        "removed": null,
+        "exchanges": "UO-LAN"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.070597,
+          44.045963
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views4",
+        "label": "route-views4",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "128.223.51.15",
+        "ipv6": "2001:468:d01:33::80df:330f",
+        "installed": "2008-11-28T09:53:00Z",
+        "removed": null,
+        "exchanges": "UO-LAN"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.070597,
+          44.045963
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views6",
+        "label": "route-views6",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "128.223.51.112",
+        "ipv6": "2001:468:d01:33::80df:3370",
+        "installed": "2003-05-03T12:29:00Z",
+        "removed": null,
+        "exchanges": "UO-LAN"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.635836,
+          -23.545988
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "ix-br.gru",
+        "label": "ix-br.gru",
+        "country": "BR",
+        "rir_region": "LACNIC",
+        "ipv4": "187.16.216.223",
+        "ipv6": "2001:12f8::223",
+        "installed": "2011-03-17T16:19:00Z",
+        "removed": null,
+        "exchanges": "IX.br (PTT.br) São Paulo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.635836,
+          -23.545988
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "ix-br2.gru",
+        "label": "ix-br2.gru",
+        "country": "BR",
+        "rir_region": "LACNIC",
+        "ipv4": "187.16.219.166",
+        "ipv6": "2001:12f8::219:166",
+        "installed": "2018-04-25T18:00:00Z",
+        "removed": null,
+        "exchanges": "IX.br (PTT.br) São Paulo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.210476,
+          -22.951728
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.rio",
+        "label": "rio",
+        "country": "BR",
+        "rir_region": "LACNIC",
+        "ipv4": "45.6.52.213",
+        "ipv6": "2001:12f8:0:2::213",
+        "installed": "2019-05-31T21:34:00Z",
+        "removed": null,
+        "exchanges": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.458008,
+          -3.734787
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.fortaleza",
+        "label": "fortaleza",
+        "country": "BR",
+        "rir_region": "LACNIC",
+        "ipv4": "200.219.146.184",
+        "ipv6": "2001:12f8:0:9::184",
+        "installed": "2019-05-31T21:44:00Z",
+        "removed": null,
+        "exchanges": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.898143,
+          52.360607
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.amsix",
+        "label": "amsix",
+        "country": "DE",
+        "rir_region": "RIPE NCC",
+        "ipv4": "185.1.167.72",
+        "ipv6": "2001:7f8:f2:e1::6447:1",
+        "installed": "2018-07-11T23:19:00Z",
+        "removed": null,
+        "exchanges": "LOCIX FRANKFURT"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -85.360419,
+          42.281868
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.chicago",
+        "label": "chicago",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "208.115.136.187",
+        "ipv6": "2001:504:0:4::6447:1",
+        "installed": "2016-06-28T12:00:00Z",
+        "removed": null,
+        "exchanges": "Equinix Chicago"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.459044,
+          39.016613
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.eqix",
+        "label": "eqix",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "206.126.236.142",
+        "ipv6": "2001:504:0:2::6447:1",
+        "installed": "2004-05-17T13:59:00Z",
+        "removed": null,
+        "exchanges": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.160812,
+          37.446047
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.isc",
+        "label": "isc",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "198.32.176.5",
+        "ipv6": "2001:504:d::5",
+        "installed": "2003-11-27T02:00:00Z",
+        "removed": null,
+        "exchanges": "Equinix Palo Alto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.036968,
+          -26.146144
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.jinx",
+        "label": "jinx",
+        "country": "ZA",
+        "rir_region": "AFRINIC",
+        "ipv4": "196.223.14.80",
+        "ipv6": "2001:43F8:1F0::80",
+        "installed": "2012-07-10T00:00:00Z",
+        "removed": "2019-08-15T02:15:00Z",
+        "exchanges": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.867515,
+          -1.329875
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.kixp",
+        "label": "kixp",
+        "country": "KE",
+        "rir_region": "AFRINIC",
+        "ipv4": "196.223.21.54",
+        "ipv6": "2001:43f8:60:1::54",
+        "installed": "2005-10-07T15:44:00Z",
+        "removed": null,
+        "exchanges": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.018955,
+          51.496938
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.linx",
+        "label": "linx",
+        "country": "GB",
+        "rir_region": "RIPE NCC",
+        "ipv4": "195.66.225.222,195.66.237.222",
+        "ipv6": "2001:7f8:4::192f:1,2001:7f8:4:1::192f:1",
+        "installed": "2004-03-16T13:45:00Z",
+        "removed": null,
+        "exchanges": "LINX LON1,LINX LON2"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.19756,
+          -26.13778
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.napafrica",
+        "label": "napafrica",
+        "country": "ZA",
+        "rir_region": "AFRINIC",
+        "ipv4": "196.60.9.68",
+        "ipv6": "2001:43f8:6d0::9:68",
+        "installed": "2018-02-01T02:00:00Z",
+        "removed": null,
+        "exchanges": "NAPAfrica IX Johannesburg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.680792,
+          45.521366
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.nwax",
+        "label": "nwax",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "198.32.195.240",
+        "ipv6": "2001:478:195::240",
+        "installed": "2014-03-25T00:00:00Z",
+        "removed": null,
+        "exchanges": "NWAX"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.170711,
+          39.759534
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.mwix",
+        "label": "mwix",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "206.53.139.49",
+        "ipv6": "2001:504:45:f3e8::49",
+        "installed": "2018-12-19T18:00:00Z",
+        "removed": null,
+        "exchanges": "FD-IX"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.855519,
+          -31.955629
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.perth",
+        "label": "perth",
+        "country": "AU",
+        "rir_region": "APNIC",
+        "ipv4": "218.100.52.52,218.100.54.130,218.100.76.18,218.100.54.2,218.100.78.37,27.106.192.97",
+        "ipv6": "2001:7fa:11:4:0:192f:0:1,2001:7fa:11:5:0:192f:0:1,2001:7fa:11:2:0:192f:0:1,2001:7fa:11:3:0:192f:0:1,2001:7fa:11:1:0:192f:0:1,2001:7fa:11::192f:0:1",
+        "installed": "2012-11-15T21:48:00Z",
+        "removed": null,
+        "exchanges": "NSW-IX,ACT-IX,QLD-IX,SA-IX,VIC-IX,WA-IX"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.397923,
+          37.723407
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.sfmix",
+        "label": "sfmix",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "206.197.187.28",
+        "ipv6": "2001:504:30::ba00:6447:1",
+        "installed": "2015-04-14T20:00:00Z",
+        "removed": null,
+        "exchanges": "SFMIX"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.789842,
+          1.295229
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.sg",
+        "label": "sg",
+        "country": "SG",
+        "rir_region": "APNIC",
+        "ipv4": "27.111.228.208",
+        "ipv6": "2001:de8:4::6447:1",
+        "installed": "2014-06-04T15:44:00Z",
+        "removed": null,
+        "exchanges": "Equinix Singapore"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.915186,
+          43.321724
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.soxrs",
+        "label": "soxrs",
+        "country": "RS",
+        "rir_region": "RIPE NCC",
+        "ipv4": "185.1.27.49",
+        "ipv6": "2001:7f8:1e::49",
+        "installed": "2013-09-29T00:00:00Z",
+        "removed": null,
+        "exchanges": "SOX Serbia"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          151.188147,
+          -33.921391
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.sydney",
+        "label": "sydney",
+        "country": "AU",
+        "rir_region": "APNIC",
+        "ipv4": "45.127.172.100",
+        "ipv6": "2001:de8:6::6447:1",
+        "installed": "2010-08-14T02:00:00Z",
+        "removed": null,
+        "exchanges": "Equinix Sydney"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.39153,
+          33.755456
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.telxatl",
+        "label": "telxatl",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "139.150.100.100",
+        "ipv6": "2001:7f8:1::a500:6447:2",
+        "installed": "2012-02-02T22:46:00Z",
+        "removed": null,
+        "exchanges": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.763411,
+          35.7161
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.wide",
+        "label": "wide",
+        "country": "JP",
+        "rir_region": "APNIC",
+        "ipv4": "202.249.2.166",
+        "ipv6": "2001:200:0:fe00::192f:0",
+        "installed": "2003-07-05T21:29:00Z",
+        "removed": null,
+        "exchanges": "DIX-IE"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.07278,
+          14.647673
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.phoix",
+        "label": "phoix",
+        "country": "PH",
+        "rir_region": "APNIC",
+        "ipv4": "198.32.172.137",
+        "ipv6": "2001:478:172::137",
+        "installed": "2019-08-09T00:00:00Z",
+        "removed": null,
+        "exchanges": "PhOpenIX-Manila"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.209662,
+          5.571443
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.gixa",
+        "label": "gixa",
+        "country": "GH",
+        "rir_region": "AFRINIC",
+        "ipv4": "196.201.2.119",
+        "ipv6": "",
+        "installed": "2019-05-29T00:00:00Z",
+        "removed": null,
+        "exchanges": "GIXA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.070597,
+          44.045963
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views",
+        "label": "route-views",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "128.223.51.103",
+        "ipv6": "2001:468:d01:33::80df:3367",
+        "installed": "1997-11-08T17:24:00Z",
+        "removed": null,
+        "exchanges": "UO-LAN"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.070597,
+          44.045963
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views7",
+        "label": "route-views7",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "128.223.51.113",
+        "ipv6": "2001:468:d01:33::113",
+        "installed": "2024-05-16T00:00:00Z",
+        "removed": null,
+        "exchanges": "UO-LAN"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.689889,
+          13.459861
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.gorex",
+        "label": "gorex",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "192.35.145.25,103.115.193.21,206.197.210.76",
+        "ipv6": "2604:8ac0:3000:3005::2,2001:0de9:4000::15,2606:7C80:3375:50::76",
+        "installed": "2019-08-30T20:00:16Z",
+        "removed": null,
+        "exchanges": "GOREX,MARIIX,DRF IX"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.386322,
+          23.751124
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.bdix",
+        "label": "bdix",
+        "country": "BD",
+        "rir_region": "APNIC",
+        "ipv4": "103.151.196.30",
+        "ipv6": "2001:df3:d680::30",
+        "installed": "2021-04-26T00:00:00Z",
+        "removed": null,
+        "exchanges": "BDIX"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.602906,
+          14.077191
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.bknix",
+        "label": "bknix",
+        "country": "TH",
+        "rir_region": "APNIC",
+        "ipv4": "203.159.68.20",
+        "ipv6": "2001:deb:0:68::20",
+        "installed": "2019-10-29T00:00:00Z",
+        "removed": null,
+        "exchanges": "BKNIX(Thailand)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.977432,
+          -12.12544
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.peru",
+        "label": "peru",
+        "country": "PE",
+        "rir_region": "LACNIC",
+        "ipv4": "45.183.47.201",
+        "ipv6": "2803:cd60:6411:5::ab",
+        "installed": "2021-06-23T05:30:00Z",
+        "removed": null,
+        "exchanges": "PIT - Peru - Lima"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.519062,
+          41.818382
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.siex",
+        "label": "siex",
+        "country": "IT",
+        "rir_region": "RIPE NCC",
+        "ipv4": "185.1.206.9",
+        "ipv6": "2001:7f8:112::9",
+        "installed": "2021-06-23T17:41:00Z",
+        "removed": "2022-04-13T14:00:00Z",
+        "exchanges": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.186815,
+          25.028007
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.uaeix",
+        "label": "uaeix",
+        "country": "AE",
+        "rir_region": "RIPE NCC",
+        "ipv4": "185.1.8.105",
+        "ipv6": "2001:7f8:73::192f:0:1",
+        "installed": "2021-08-07T00:30:00Z",
+        "removed": null,
+        "exchanges": "UAE-IX"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.070597,
+          44.045963
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views5",
+        "label": "route-views5",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "128.223.51.105",
+        "ipv6": "2001:468:d01:33::80df:3369",
+        "installed": "2021-09-27T12:00:00Z",
+        "removed": null,
+        "exchanges": "UO-LAN"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.7578,
+          1.4655
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "decix.jhb",
+        "label": "decix.jhb",
+        "country": "MY",
+        "rir_region": "APNIC",
+        "ipv4": "103.162.254.36,103.119.234.26,103.119.232.32",
+        "ipv6": "2001:df6:480::192f:0:1,2403:4ac0:1::192f:0:1,2403:4ac0::192f:0:1",
+        "installed": "2022-12-20T12:00:00Z",
+        "removed": null,
+        "exchanges": "DE-CIX ASEAN,DE-CIX Kuala Lumpur,DE-CIX Malaysia"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.255753,
+          34.048019
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "pacwave.lax",
+        "label": "pacwave.lax",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "207.231.240.252,207.231.242.252,207.231.241.251,207.231.243.251,207.231.246.252,207.231.249.252",
+        "ipv6": "2001:504:b:20::252,2001:504:b:21::252,2001:504:b:80::251,2001:504:b:81::251,2001:504:b:90::252,2001:504:b:91::251",
+        "installed": "2023-03-30T12:00:00Z",
+        "removed": null,
+        "exchanges": "Pacific Wave"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.003056,
+          40.741389
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views.ny",
+        "label": "ny",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "206.82.105.7",
+        "ipv6": "2001:504:36::192f:0:1",
+        "installed": "2021-11-23T21:14:00Z",
+        "removed": null,
+        "exchanges": "DE-CIX New York"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.673676,
+          -33.447487
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "pit.scl",
+        "label": "pit.scl",
+        "country": "CL",
+        "rir_region": "LACNIC",
+        "ipv4": "45.68.17.253",
+        "ipv6": "2801:14:9000::6447:1",
+        "installed": "2023-08-31T23:45:00Z",
+        "removed": null,
+        "exchanges": "PIT Santiago - PIT Chile"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.898143,
+          52.360607
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "amsix.ams",
+        "label": "amsix.ams",
+        "country": "NL",
+        "rir_region": "RIPE NCC",
+        "ipv4": "80.249.213.84",
+        "ipv6": "2001:7f8:1::a500:6447:2",
+        "installed": "2024-02-22T23:20:00Z",
+        "removed": null,
+        "exchanges": "AMS-IX"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.258278,
+          20.567104
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "pitmx.qro",
+        "label": "pitmx.qro",
+        "country": "MX",
+        "rir_region": "LACNIC",
+        "ipv4": "200.23.206.183",
+        "ipv6": "2803:3440:9025::6447:1",
+        "installed": "2024-02-23T22:15:00Z",
+        "removed": null,
+        "exchanges": "PIT MX"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.2346,
+          33.2625
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "iraq-ixp.bgw",
+        "label": "iraq-ixp.bgw",
+        "country": "IQ",
+        "rir_region": "RIPE NCC",
+        "ipv4": "128.0.45.21",
+        "ipv6": "2a10:fa42:0:6:0:192f:0:1",
+        "installed": "2024-04-13T00:01:00Z",
+        "removed": null,
+        "exchanges": "IRAQ-IXP"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.39153,
+          33.755456
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "cix.atl",
+        "label": "cix.atl",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "206.71.12.119",
+        "ipv6": "2001:504:40:12::1:119",
+        "installed": "2024-07-17T04:00:00Z",
+        "removed": null,
+        "exchanges": "CIX-ATL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.051167,
+          37.488139
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "kinx.icn",
+        "label": "kinx.icn",
+        "country": "KR",
+        "rir_region": "APNIC",
+        "ipv4": "139.150.100.100",
+        "ipv6": "2001:7fa:8::100",
+        "installed": "2024-09-02T01:00:00Z",
+        "removed": null,
+        "exchanges": "KINX"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.5121,
+          41.8989
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "namex.fco",
+        "label": "namex.fco",
+        "country": "IT",
+        "rir_region": "RIPE NCC",
+        "ipv4": "193.201.28.251",
+        "ipv6": "2001:7f8:10::6447",
+        "installed": "2024-11-09T00:01:00Z",
+        "removed": null,
+        "exchanges": "Namex Rome"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.120789,
+          44.481916
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "interlan.otp",
+        "label": "interlan.otp",
+        "country": "RO",
+        "rir_region": "RIPE NCC",
+        "ipv4": "86.104.125.222",
+        "ipv6": "2001:7f8:64:225::6447:1",
+        "installed": "2025-02-25T22:00:00Z",
+        "removed": null,
+        "exchanges": "InterLAN-IX"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.070597,
+          44.045963
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "route-views8",
+        "label": "route-views8",
+        "country": "US",
+        "rir_region": "ARIN",
+        "ipv4": "128.223.51.16",
+        "ipv6": "2001:468:d01:33::16",
+        "installed": "2025-03-11T12:00:00Z",
+        "removed": null,
+        "exchanges": "UO-LAN"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.065,
+          14.275
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "getafix.mnl",
+        "label": "getafix.mnl",
+        "country": "PH",
+        "rir_region": "APNIC",
+        "ipv4": "103.104.19.143,116.89.244.14,103.125.245.11",
+        "ipv6": "2401:fdc0::6447:1,2401:fdc0:0:1::6447:1,2401:fdc0:0:2::6447:1",
+        "installed": "2025-07-09T12:00:00Z",
+        "removed": null,
+        "exchanges": "GetaFIX Manila,GetaFIX Cebu,GetaFIX Davao"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.204,
+          22.419
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "hkix.hkg",
+        "label": "hkix.hkg",
+        "country": "HK",
+        "rir_region": "APNIC",
+        "ipv4": "123.255.90.18",
+        "ipv6": "2001:7fA:0:1::ca28:a012",
+        "installed": "2025-10-10T00:00:00Z",
+        "removed": null,
+        "exchanges": "HKIX"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.998,
+          55.606
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "netnod.mmx",
+        "label": "netnod.mmx",
+        "country": "SE",
+        "rir_region": "RIPE NCC",
+        "ipv4": "194.68.128.32,195.69.119.32,194.68.123.32,195.245.240.32,212.237.192.5,212.237.193.5",
+        "ipv6": "2001:7f8:d:fe::32,2001:7f8:d:fb::32,2001:7f8:d:ff::32,2001:7f8:d:fc::32,2001:7f8:d:202::5,2001:7f8:d:203::5",
+        "installed": "2025-11-05T00:00:00Z",
+        "removed": null,
+        "exchanges": "Netnod"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.826953,
+          -6.234429
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "iix.cgk",
+        "label": "iix.cgk",
+        "country": "ID",
+        "rir_region": "APNIC",
+        "ipv4": "123.108.11.250",
+        "ipv6": "2001:7fa:2:5::40a",
+        "installed": "2025-11-10T12:00:00Z",
+        "removed": null,
+        "exchanges": "IIX-Jakarta"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.06611,
+          9.92986
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "crix.sjo",
+        "label": "crix.sjo",
+        "country": "CR",
+        "rir_region": "LACNIC",
+        "ipv4": "200.107.83.206",
+        "ipv6": "2801:1D:A000:1::1206",
+        "installed": "2025-11-26T16:00:00Z",
+        "removed": null,
+        "exchanges": "CRIX"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.588328,
+          6.449602
+        ]
+      },
+      "properties": {
+        "type": "collector",
+        "name": "ixpn.los",
+        "label": "ixpn.los",
+        "country": "NG",
+        "rir_region": "AFRINIC",
+        "ipv4": "196.216.148.212",
+        "ipv6": "2001:43f8:bb1::212",
+        "installed": "2025-12-18T20:00:00Z",
+        "removed": null,
+        "exchanges": "IXPN Lagos"
+      }
+    }
+  ]
+}
