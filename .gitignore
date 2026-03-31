@@ -1,2 +1,7 @@
 mapDev/RouteviewsMap/data/~$rir_timeseries_transposed.xlsx
 /.idea/
+mapDev/RouteviewsMapMB/__pycache__/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
