@@ -316,6 +316,7 @@ function loadGeoJsonWithFallback(remoteUrl, localUrl, label, onSuccess) {
 				type: "GET",
 				dataType: "json",
 				success: function (data) {
+					console.log("WARNING: Currently using fallback")
 					console.log('FALLBACK: ' + label + ' loaded from local fallback =', localUrl);
 					onSuccess(data);
 				},
@@ -1093,11 +1094,22 @@ function filterData(data){
 	return newData
 }
 
+function chipsDistanceThresholdCheck(a, b, threshold) {
+	// checks if chips are <= a certain distance threshold and returns bool
+	const lngDiff = Math.abs(a.geometry.coordinates[0] - b.geometry.coordinates[0]);
+	const latDiff = Math.abs(a.geometry.coordinates[1] - b.geometry.coordinates[1]);
+
+	return lngDiff <= threshold && latDiff <= threshold
+}
+
+const stackThreshold = 0.12 // distance threshold to apply moveChips function
+
 var baseLng = 10
 var baseLat = 10
-const shiftFactor = 0.1 // increase total lat shift value with each successive event in a city
-var shiftValue = 0.1 // latitude increase for each successive event in a city (.3, .6, .9, etc with a shiftFactor of .3)
-const baseShift = 0.1
+var baseActivity = null
+var stackedChipCount = 0
+const stackLatSpacing = 0.1 // arbitrary latitude spacing for stacked chips
+
 function moveChips(jsonData){
 	console.log('moveChips()')
 	jsonData.sort((a, b) => {
@@ -1111,16 +1123,25 @@ function moveChips(jsonData){
 		var activity = jsonData[value]
 		currentLng = activity.geometry.coordinates[0]
 		currentLat = activity.geometry.coordinates[1]
+
 		if(currentLng != 0 && currentLat != 0){
-			if((currentLng == baseLng) && (currentLat == baseLat)){
-				// console.log('Matching lng and lat! shift here', activity.properties.city)
-				activity.geometry.coordinates[1] = (currentLat + shiftValue)
-				shiftValue += shiftFactor
+			if (baseActivity && chipsDistanceThresholdCheck(baseActivity, activity, stackThreshold)) {
+				console.log('[Routeviews stacking] stacked pair', {
+					base: baseActivity.properties ? baseActivity.properties.name : null,
+					stacked: activity.properties ? activity.properties.name : null,
+					baseCoordinates: baseActivity.geometry.coordinates,
+					stackedCoordinates: activity.geometry.coordinates,
+					lngDiff: Math.abs(currentLng - baseLng),
+					latDiff: Math.abs(currentLat - baseLat)
+				})
+				activity.geometry.coordinates[0] = baseLng;
+				activity.geometry.coordinates[1] = baseLat + ((stackedChipCount + 1) * stackLatSpacing);
+				stackedChipCount += 1;
 			} else {
-				// console.log('Change base lng/lat!', activity.properties.city)
-				baseLng = currentLng
-				baseLat = currentLat
-				shiftValue = baseShift
+				baseLng = currentLng;
+				baseLat = currentLat;
+				baseActivity = activity;
+				stackedChipCount = 0;
 			}
 		}		
 	}
