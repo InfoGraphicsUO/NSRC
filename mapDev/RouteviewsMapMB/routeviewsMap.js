@@ -412,7 +412,7 @@ var map = new mapboxgl.Map({
 	attributionControl: false,
 	zoom: zoom,
 	minZoom: .6,
-	maxZoom: 8
+	maxZoom: 8,
 })
 
 map.on('load', () => {
@@ -424,6 +424,22 @@ map.on('load', () => {
 		showCompass: false
 	}), 'top-right')
 	map.addControl(new LegendControl(), 'bottom-left')
+
+	// put logo on top of attribution (default it gets placed below which looks weird)
+	var mapContainer = map.getContainer();
+	var logo = mapContainer.querySelector('.mapboxgl-ctrl-logo');
+	var bottomRight = mapContainer.querySelector('.mapboxgl-ctrl-bottom-right');
+	var attribution = bottomRight && bottomRight.querySelector('.mapboxgl-ctrl-attrib');
+	if (logo && bottomRight && attribution) {
+		bottomRight.style.right = '0px';
+		bottomRight.style.bottom = '0px';
+		bottomRight.style.display = 'flex';
+		bottomRight.style.flexDirection = 'column';
+		bottomRight.style.alignItems = 'flex-end';
+		logo.style.marginRight = '5px';
+		logo.style.marginBottom = '3px';
+		bottomRight.insertBefore(logo, attribution);
+	}
 
 	// !add labels here! data is stored in data folder under routeviewsRegionLabels.geojson Could upload the geojson to mapbox as a tileset to get in there with MB Studio, but added here to avoid another tileset upload getting close to monthly upload limit (I've been going crazy with the uploads - March 2025) 
 	map.addSource('regionLabels', {
