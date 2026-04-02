@@ -104,9 +104,6 @@ h6 {
 */
 }
 
-#this{
-    border:0px;
-}
 #helpPanel{
   height: 23rem;
   width: 50rem;
@@ -157,6 +154,55 @@ label{
    line-height: 1;
 }
 
+.widgets-shell {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+}
+
+.widgets-grid {
+  --widget-gap: 15px;
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) minmax(0, 6fr) minmax(220px, 4fr);
+  gap: var(--widget-gap);
+  align-items: stretch;
+  width: 100%;
+  min-height: 100%;
+}
+
+.widgets-column {
+  min-width: 0;
+  min-height: 0;
+}
+
+.widgets-column > .widget {
+  margin-bottom: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+#widgets.widgets-column--left {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--widget-gap);
+  height: 100%;
+  padding-top: 0;
+}
+
+#widgets.widgets-column--left > .widget {
+  min-height: 0;
+}
+
+.widgets-column--single {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.widgets-column--single > .widget {
+  flex: 1 1 auto;
+}
+
 #widgets {
   /*overflow: auto;*/
 /*  width: 300px;*/
@@ -176,11 +222,6 @@ label{
   position: relative;
 }
 
-#this{
-  position:static ;
-  padding-top: 10px;
-}
-  
 #search h1 {
   margin-bottom: .1em;
   font-weight: 700;
@@ -455,6 +496,7 @@ roatate pointer
   width: 965px; /* simulating drupal site */
   z-index: 0;
   border-radius: 8px;
+  border: 1px solid #ccc;
   height: 55vh;
   max-height: 600px;
   background-color: #fefefe;
@@ -582,6 +624,11 @@ input{
   padding: 4px 2px;
   width: 200px;
   vertical-align: bottom;
+  margin: 0;
+  height: 26px;
+  box-sizing: border-box;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 #Pikaday input{
@@ -596,6 +643,15 @@ input{
   height: 26px;
   margin: 0px 2px;
  
+}
+
+#search #searchButton {
+  margin: 0;
+  margin-left: -8px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  padding: 0 8px;
+  border-left: 0 !important;
 }
 
 #resetWidgets{
@@ -909,7 +965,20 @@ and (max-device-width : 480px){
     
     #search-toggle-text {
     font-size: smaller;
-}}
+}
+
+    .widgets-grid {
+      grid-template-columns: 1fr;
+    }
+
+    #widgets.widgets-column--left {
+      grid-template-rows: auto auto;
+    }
+
+    .widgets-column--single {
+      height: auto;
+    }
+  }
 
 
 /* SAVE MAP FILE TYPE DROPDOWN */
@@ -1019,12 +1088,67 @@ input:checked + .slider:before {
 
 /* Tab Navigation */
 /*  https://jsfiddle.net/KyleMit/2VmmW/  */
+
+.nav-tabs-shell {
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
 .nav-tabs {
+  display: flex;
     margin: 0;
     padding: 0;
     border: 0px;  
     background-color: white;
+    height: 50px;
+    justify-content: center;
+    align-items: center;
     
+}
+
+#search {
+  width: 100%;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  float: none;
+}
+
+#search .pull-right {
+  float: none !important;
+}
+
+#search #keyword {
+  width: 240px;
+}
+
+#search-toggle-text {
+  margin: 0;
+}
+
+#search .btn,
+#search input,
+#search span {
+  margin: 0;
+}
+
+.nav-tabs-shell .nav-tabs {
+  width: 100%;
+}
+
+.nav-tabs-shell .nav-tabs > li {
+  float: none;
+}
+
+.nav-tabs-shell .nav-tabs > li > a {
+  margin: 0 3px;
 }
 .nav-tabs > li > a {
     background: #f4f4f4;

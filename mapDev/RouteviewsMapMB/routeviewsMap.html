@@ -108,7 +108,9 @@
 <div id="tools"><!-- Start TOOLS -->
     <div class="container">
 
-        <div id="search" class="pull-right" style="float: right; margin-right: 5px">
+        <div class="nav-tabs-shell">
+
+        <div id="search">
             <button id="expandToolsButton" type="button" class="btn btn-default btn-sm pull-right" onclick="expandTools()" title="Expand lower panel"><i class="fas fa-expand-arrows-alt"></i></button>
 <!--            fontAwesome "expand-alt" not working at the moment-->
 <!--
@@ -132,7 +134,7 @@
             <button id="searchButton" type="button" class="btn btn-default btn-sm pull-right" title="Click or use 'return' to search" onclick="setKeyword()"><i class="fas fa-search"></i></button>
 
             
-            <input id="keyword" class="js-keyword pull-right" type="keyword" placeholder="Search exchanges by name or IP">&nbsp;
+            <input id="keyword" class="js-keyword pull-right" type="keyword" placeholder="Search exchanges by name or IP">
             
             <a href="" id='download'></a> <!-- for printing -->
 
@@ -140,17 +142,18 @@
 
 
         <!-- Nav tabs (counted from left-right) -->
-        <ul class="nav nav-tabs" role="tablist">
-        </ul>
+        <!-- <ul class="nav nav-tabs" role="tablist">
+        </ul> -->
+
+    </div>
 
         <!-- Tab panes -->
         <div class="tab-content">
             <div class="tab-pane fade active in" id="tab1">
-                <div class="row">
-                <div class="widget" id="this">
-                    <div class="container-fluid ">
+                <div class="widgets-shell">
+                    <div class="widgets-grid">
                         
-                        <div id="widgets" class="col-xs-2 col-sm-2 col-md-2">
+                        <div id="widgets" class="widgets-column widgets-column--left">
                            <div class="widget col-md-12" id="activity-count-widget">
                                 <h1><span class="activity-count" id="activity-count-result">X</span><br> of <span class="js-activity-count" id="activity-count-total"></span>&nbsp;<span class="js-activity-count" id="activity-count-tense">exchanges</span> visible 
                                 </h1>
@@ -175,7 +178,7 @@
                         </div>
 
 
-                        <div class="col-xs-6 col-sm-6 col-md-6">
+                        <div class="widgets-column widgets-column--single widgets-column--center">
                             <div class=" widget col-md-12" id="ActivityTypeWidget">
                                 <h1>Type of exchange</h1>
                                 <div id="activityTypesChart">
@@ -216,9 +219,9 @@
                               </div> <!-- row -->
                             <!-- </div> -->
                             </div> <!-- End inner widget --> <!-- end ActivityTypeWidget -->
-                        </div> <!-- end left column -->
+                        </div> <!-- end center column -->
 
-                        <div class="col-xs-4 col-sm-4 col-md-4">
+                        <div class="widgets-column widgets-column--single widgets-column--right">
                             <div class=" widget col-md-12" id="RegionsWidget">
                                 <h1>Exchanges by RIR region</h1>
                                 <div id="regionsChart">
@@ -235,10 +238,9 @@
 
                         </div><!-- End right column -->
                                                     
-                    </div><!-- End Widgets -->
+                    </div><!-- End widgets-grid -->
 
-                </div> <!-- container fluid -->
-            </div> <!-- end row-->
+                </div> <!-- end widgets-shell -->
         </div> <!-- end tab 1 -->
     </div> <!-- End Tab content -->
 </div> <!-- End Tools -->
