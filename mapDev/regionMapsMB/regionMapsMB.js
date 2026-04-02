@@ -128,7 +128,7 @@ function getContinentByCountryName(countryName) {
         || countryName == "British Virgin Islands" || countryName == "Virgin Islands" || countryName == "Antigua and Barbuda" || countryName == "Saint Vincent and the Grenadines"
         || countryName == "South Georgia and South Sandwich Islands" || countryName == "Turks and Caicos Islands"
      ) {
-        console.log("Dominican Rep. found")
+        // console.log("Dominican Rep. found")
         return "Caribbean";
     }
 
@@ -154,7 +154,7 @@ function recolor(map){
         }).flatMap(feature => {
             const countryName = feature.properties.name_en;
             const continent = getContinentByCountryName(countryName);
-            console.log("Continent for country (getContinentByCountryName):", countryName, "is", continent);
+            // console.log("Continent for country (getContinentByCountryName):", countryName, "is", continent);
             return [countryName, regionColors[continent] || regionColors["Fallback"]];
         }),
         regionColors["Fallback"] // Default color
@@ -280,7 +280,7 @@ function initializeMap(map){
             }).flatMap(feature => {
                 const countryName = feature.properties.name_en;
                 const continent = getContinentByCountryName(countryName);
-                console.log("Continent for country (getContinentByCountryName):", countryName, "is", continent);
+                // console.log("Continent for country (getContinentByCountryName):", countryName, "is", continent);
                 return [countryName, regionColors[continent] || regionColors["Fallback"]];
             }),
             regionColors["Fallback"] // Default color
@@ -296,7 +296,7 @@ function initializeMap(map){
         let hoveredPolygonISO = null;
 
         map.on('mousemove', 'Country Labels', (e) => {
-            console.log(e.features[0].properties);
+            // console.log(e.features[0].properties);
         });
 
         map.on('zoomend', 'ne-10m-admin-0-countries_fill', (e) => { 
@@ -320,17 +320,17 @@ function initializeMap(map){
                     console.warn(`Using ISO_A2_EH for ${countryName}: ${isoCode}`);
                 }
 
-                console.log("Hovered Country:", countryName, "ISO Code:", isoCode);
+                // console.log("Hovered Country:", countryName, "ISO Code:", isoCode);
 
                 const continent = getContinentByCountryName(countryName);
-                console.log("Country:", countryName, "Continent:", continent);
+                // console.log("Country:", countryName, "Continent:", continent);
 
                 const textColor = regionColors[continent] || regionColors["Fallback"];
-                console.log("Text Color for", countryName, ":", textColor);
+                // console.log("Text Color for", countryName, ":", textColor);
 
                 const darkerColor = darkRegionColors[continent] || darkRegionColors["Fallback"];
 
-                console.log("Continent for country (hover function):", countryName, "is", continent);
+                // console.log("Continent for country (hover function):", countryName, "is", continent);
 
                 if (hoveredPolygonISO !== isoCode) {
                     hoveredPolygonISO = isoCode;
