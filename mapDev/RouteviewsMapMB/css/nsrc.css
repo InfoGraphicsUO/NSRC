@@ -118,6 +118,11 @@ h6 {
   transition: opacity 100ms ease-out;
 }
 
+#infoWidget h6,
+#helpPanel h6{
+  margin: 0;
+}
+
 #helpPanel.helpPanelHidden{
   opacity: 0;
   pointer-events: none;
@@ -144,6 +149,7 @@ h6 {
 }*/
 #infotext{
   cursor: pointer;
+  margin-top: 0px !important;
 }
     
 label{
@@ -278,11 +284,18 @@ label{
 */
 
 #infoWidget{
+  display: grid;
   pointer-events:visible;
   position: relative;
   z-index: 1000;
-  width: 200px;  
-  
+  width: auto;
+  background-color: hsla(0, 0%, 100%, 0.95);
+  padding: 5px;
+  border-radius: 5px;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  margin-top: 5px;
 }
 
 /* info button */ 
@@ -800,7 +813,7 @@ iframe {
   height: 2px;
   width: 22px;
   margin-top: 3px;
-  vertical-align: middle;
+  /* vertical-align: middle; */
 }
 
 
