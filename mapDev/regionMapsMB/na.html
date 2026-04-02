@@ -84,8 +84,8 @@
   mapboxgl.accessToken = 'pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzdmx0N3U2dWU5NW8ifQ.fVbTCmIrqILIzv5QGtVJ2Q';
   
   const bounds = [
-    [-140, 23], // southwest [lng, lat]
-    [-57.0181, 62.916178]  // northeast [lng, lat]
+    [-166, 10], // southwest [lng, lat]
+    [-83.20181, 89.916178]  // northeast [lng, lat]
   ];  
 
   var map = new mapboxgl.Map({
@@ -96,8 +96,11 @@
     bounds: bounds,
     attributionControl: false,
     logoPosition: 'top-right',
-    projection: 'mercator'
-    
+    projection: {
+        name: 'albers',
+        center: [-100, 35], // Projection center
+        parallels: [10, 60] // Standard parallels for North America
+    },
   });
 
     map.scrollZoom.disable();
