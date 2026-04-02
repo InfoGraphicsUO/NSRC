@@ -1314,14 +1314,14 @@ function parseExtent(extent) {
 	const floatRegex = /-?[0-9]\d*(\.\d+)?/g;
 	const matches = extent.match(floatRegex);
 	var w, s, e, n;
-	w = (Number.parseFloat(matches[0]) > 140) ? 140 : Number.parseFloat(matches[0])
-	w = (w < -140) ? -140 : w
-	e = (Number.parseFloat(matches[2]) > 140) ? 140 : Number.parseFloat(matches[2])
-	e = (e < -140) ? -140 : e
-	s = (Number.parseFloat(matches[1]) > 60) ? 60 : Number.parseFloat(matches[1])
-	s = (s < -60) ? -60 : s
-	n = (Number.parseFloat(matches[3]) > 60) ? 60 : Number.parseFloat(matches[3])
-	n = (n < -60) ? -60 : n
+	w = (Number.parseFloat(matches[0]) > 180) ? 180 : Number.parseFloat(matches[0])
+	w = (w < -180) ? -180 : w
+	e = (Number.parseFloat(matches[2]) > 180) ? 180 : Number.parseFloat(matches[2])
+	e = (e < -180) ? -180 : e
+	s = (Number.parseFloat(matches[1]) > 85) ? 85 : Number.parseFloat(matches[1])
+	s = (s < -85) ? -85 : s
+	n = (Number.parseFloat(matches[3]) > 85) ? 85 : Number.parseFloat(matches[3])
+	n = (n < -85) ? -85 : n
 	// return {
 	//   west: Number.parseFloat(matches[0]),
 	//   south: Number.parseFloat(matches[1]),
