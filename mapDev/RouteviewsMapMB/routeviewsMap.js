@@ -566,12 +566,36 @@ var customOptions = {
 }
 
 function openInfo() {
-	document.getElementById("helpPanel").style.display = "block"
+	const helpPanel = document.getElementById('helpPanel');
+	helpPanel.style.display = 'block';
+	requestAnimationFrame(() => {
+		helpPanel.classList.remove('helpPanelHidden');
+	});
 }
 function closeInfo(){
 	// CLOSE IT UP !
-	document.getElementById("helpPanel").style.display = "none"
+	const helpPanel = document.getElementById('helpPanel');
+	helpPanel.classList.add('helpPanelHidden');
+	window.setTimeout(() => {
+		if (helpPanel.classList.contains('helpPanelHidden')) {
+			helpPanel.style.display = 'none';
+		}
+	}, 120);
 }
+
+document.addEventListener('click', (event) => {
+	// listener to close help panel on click outside of the panel
+	const helpPanel = document.getElementById('helpPanel');
+	if (!helpPanel || helpPanel.style.display === 'none') {
+		return;
+	}
+
+	if (event.target.closest('#helpPanel') || event.target.closest('#infoWidget')) {
+		return;
+	}
+
+	closeInfo();
+});
 
 var regionsChart = new Highcharts.chart({
 	chart: {
@@ -881,6 +905,7 @@ map.getCanvas().style.cursor = 'default';
 map.on('mousedown', () => {
 	map.getCanvas().style.cursor = 'grabbing';
 });
+map.on('dragstart', closeInfo); // close help panel if drag map
 map.on('mouseup', () => {
 	map.getCanvas().style.cursor = 'default';
 });
