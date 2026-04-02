@@ -114,6 +114,18 @@ h6 {
   margin: auto;
   position: relative;
   border-radius: 2rem;
+  opacity: 1;
+  transition: opacity 100ms ease-out;
+}
+
+#infoWidget h6,
+#helpPanel h6{
+  margin: 0;
+}
+
+#helpPanel.helpPanelHidden{
+  opacity: 0;
+  pointer-events: none;
 }
 
 #helpExit{
@@ -137,6 +149,7 @@ h6 {
 }*/
 #infotext{
   cursor: pointer;
+  margin-top: 0px !important;
 }
     
 label{
@@ -271,11 +284,18 @@ label{
 */
 
 #infoWidget{
+  display: grid;
   pointer-events:visible;
   position: relative;
   z-index: 1000;
-  width: 200px;  
-  
+  width: auto;
+  background-color: hsla(0, 0%, 100%, 0.95);
+  padding: 5px;
+  border-radius: 5px;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  margin-top: 5px;
 }
 
 /* info button */ 
@@ -793,7 +813,7 @@ iframe {
   height: 2px;
   width: 22px;
   margin-top: 3px;
-  vertical-align: middle;
+  /* vertical-align: middle; */
 }
 
 
@@ -801,9 +821,9 @@ iframe {
     font-family: "Open sans", Helvetica, Arial, sans-serif;
     line-height: 18px;
     color: #555;
-    background: rgba(255, 250, 250, .9);
+    background: rgba(255, 255, 255, 0.9);
     padding: 8px;
-    border: 1px solid #ddd;
+    /* border: 1px solid #ddd; */
     border-radius: 8px;
     word-spacing: 1px;
 }
