@@ -360,11 +360,13 @@ function mergeData(exchangesData, collectorsData) {
 
 	exchangesData.features.forEach(exchange => {
 		const collectorName = exchange.properties.collector;
-		const firstCollectorName = collectorName ? collectorName.split(',')[0].trim() : '';
+		const collectorNames = collectorName ? collectorName.split(',').map(name => name.trim()).filter(Boolean) : [];
+		const firstCollectorName = collectorNames.length ? collectorNames[0] : '';
 		if (firstCollectorName && collectorMap[firstCollectorName]) {
 			const collector = collectorMap[firstCollectorName];
 			Object.assign(exchange.properties, {
 				collector_name: collector.properties.name,
+				collector_count: collectorNames.length,
 				collector_label: collector.properties.label,
 				collector_country: exchange.properties.country || collector.properties.country,
 				collector_rir_region: collector.properties.rir_region,
@@ -377,6 +379,7 @@ function mergeData(exchangesData, collectorsData) {
 			});
 		} else {
 			console.warn(`Collector not found for exchange: "${exchange.properties.name}", expected: "${collectorName}"`);
+			exchange.properties.collector_count = collectorNames.length;
 			exchange.properties.id = exchange.properties.name;
 		}
 	});
@@ -843,9 +846,9 @@ function resetLayerQueryA() {
 		MultihopVal = '-1';
 		document.getElementById("Multihop_switch").elements["Multihop_switch"][0].checked = true;
 	}
-	if (document.getElementById("Status_switch")) {
-		removedVal = '0';
-		document.getElementById("Status_switch").elements["Status_switch"][1].checked = true;
+	if (document.getElementById("Peers_switch")) {
+		peersVal = -1;
+		document.getElementById("Peers_switch").elements["Peers_switch"][0].checked = true;
 	}
     
 	runLayerQuery(); // rerun the query with this list cleared
@@ -1112,8 +1115,8 @@ function filterData(data){
 	}
 	
 	let newData = data.features.filter(function (feature) {
-		let removedCondition = (removedVal == 1) ? (feature.properties.collector_removed && feature.properties.collector_removed != '0000-00-00 00:00:00') : true
-		let activeCondition = (removedVal == 0) ? (!feature.properties.collector_removed || feature.properties.collector_removed == '0000-00-00 00:00:00') : true
+		let peerCount = Number(feature.properties.collector_count || (feature.properties.collector ? feature.properties.collector.split(',').filter(Boolean).length : 0))
+		let peersCondition = (peersVal == -1) ? true : (peersVal == 3 ? peerCount >= 3 : peerCount == peersVal)
 		let multihopCondition = (MultihopVal != -1) ? ((MultihopVal == 1 && feature.properties.type === 'multihop') || (MultihopVal == 0 && feature.properties.type !== 'multihop')) : true
 		let ip4Condition = (IPval == 4) ? (!feature.properties.collector_ipv6 || feature.properties.collector_ipv6 == "") : true
 		let ip6Condition = (IPval == 6) ? (feature.properties.collector_ipv6 && feature.properties.collector_ipv6 != "") : true
@@ -1128,7 +1131,7 @@ function filterData(data){
 		let installDate = feature.properties.collector_installed || null
 		let dateCondition = installDate ? checkDate(calStartDate, installDate, calEndDate) : true
 
-		return dateCondition && searchCondition && regionCondition && typeCondition && removedCondition && activeCondition && multihopCondition && ip4Condition && ip6Condition
+		return dateCondition && searchCondition && regionCondition && typeCondition && peersCondition && multihopCondition && ip4Condition && ip6Condition
 	});
 
 	// console.log(newData)
@@ -1303,7 +1306,7 @@ function setKeyword() {
 // Exchange type HANDLERS//
 IPval = '-1';
 MultihopVal = '-1';
-removedVal = '0'
+peersVal = '-1'
 
 function updateIPValue(){
     IPval = document.getElementById("IP_switch").elements["IP_switch"].value;
@@ -1317,8 +1320,8 @@ function updateMultihopValue(){
     runLayerQuery();
 }
 
-function updateRemovedValue(){
-	removedVal = document.getElementById("Status_switch").elements["Status_switch"].value
+function updatePeersValue(){
+	peersVal = Number(document.getElementById("Peers_switch").elements["Peers_switch"].value)
 	runLayerQuery();
 }
 
