@@ -34,18 +34,19 @@ var takeScreenShot = function(fileType) {
 		  // original html2canvas call
 		  html2canvas(document.getElementById("map"), {
 			useCORS: true,
+			scale: window.devicePixelRatio || 1,
 			onrendered: function (canvas) { 
 				var tempcanvas=document.createElement('canvas');
-				var m = document.getElementById("map");
-				tempcanvas.width=m.clientWidth;
-				tempcanvas.height=m.clientHeight;
+				var mapCanvas = map.getCanvas();
+				tempcanvas.width=mapCanvas.width;
+				tempcanvas.height=mapCanvas.height;
 				var context=tempcanvas.getContext('2d');
 
 				context.fillStyle = "white";
 				context.fillRect(0, 0, tempcanvas.width, tempcanvas.height); // give the canvas a background	
 
-				context.drawImage(map.getCanvas(),0,0) // draw the mapbox map's canvas
-				context.drawImage(canvas, 0,0); // draw the parent divs to the canvas
+				context.drawImage(mapCanvas,0,0) // draw the mapbox map's canvas
+				context.drawImage(canvas, 0,0, canvas.width, canvas.height, 0, 0, tempcanvas.width, tempcanvas.height); // draw the parent divs to the canvas
 				var link = $('#download').get(0);
 				link.href=tempcanvas.toDataURL('image/png');   //function blocks CORS
 
@@ -60,7 +61,7 @@ var takeScreenShot = function(fileType) {
 						unit: 'px',
 						format: [tempcanvas.width/1.7, tempcanvas.height/1.7]
 				})
-					pdf.addImage(link.href, 'PNG',12,8);
+						pdf.addImage(link.href, 'PNG', 0, 0, tempcanvas.width/1.7, tempcanvas.height/1.7);
 					pdf.save("NSRCmap.pdf");
 				}
 			}
