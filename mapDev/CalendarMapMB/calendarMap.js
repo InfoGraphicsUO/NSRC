@@ -14,10 +14,10 @@ var takeScreenShot = function(fileType) {
 		  }
 		
 		  if(calEndDate == null){
-			L.innerHTML = "<center><h4>NSRC Internet Development and Deployment</h4></center>" + "After " + calStartDate +"<br><h6><b>Region Filters:</b></h6>"+ regions +"<h6><b>Activity Filters:</b></h6>" 
+			L.innerHTML = "<center><h4>Upcoming Events</h4></center>" + calStartDate + " to " + calEndDate +"<br><h6><b>Region Filters:</b></h6>"+ regions +"<h6><b>Activity Filters:</b></h6>" 
 		  }
 		  else{
-			L.innerHTML = "<center><h4>NSRC Internet Development and Deployment</h4></center>" + calStartDate + " to " + calEndDate +"<br><h6><b>Region Filters:</b></h6>"+ regions +"<h6><b>Activity Filters:</b></h6>" 
+			L.innerHTML = "<center><h4>Upcoming Events</h4></center>" + calStartDate + " to " + calEndDate +"<br><h6><b>Region Filters:</b></h6>"+ regions +"<h6><b>Activity Filters:</b></h6>" 
 		  }
 		  
 		  for (a in getLanguageColor) {
@@ -189,7 +189,8 @@ console.log(regionsColors)
 var baseLanguages = ['English', 'Spanish', 'French', 'Chinese']
 var languageSelectionList = []; // empty list, so all events (no clause) by default
 var regionSelectionList = []; // empty list, so all events (no clause) by default
-var calStartDate, calEndDate = null; // empty dates by default
+var calStartDate = '1995-06-18';
+var calEndDate = moment().add(10,'years').format('YYYY-MM-DD');
 var eventType = "all"; // all events (no clause) by default
 var sqlActivities1 = $('#sql_template1').html();
 var sqlActivities2 = $('#sql_template2').html();
