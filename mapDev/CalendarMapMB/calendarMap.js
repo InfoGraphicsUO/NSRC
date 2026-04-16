@@ -477,7 +477,7 @@ map.on('load', () => {
 		}
 	})
 
-	// set the intial date on load to todayf
+	// set the initial date on load to today so the map opens in Upcoming mode
 	start_timepicker.setDate(moment().toDate())
 
 	// trials of country filter cholorapleth
@@ -527,6 +527,10 @@ map.on('load', () => {
 
 })  // End map.on load
 
+var dataLink = 'https://nsrc.org/mapdata/workshops.json'     
+$.getJSON(dataLink, function(data){
+	eventDataJSON = data
+})
 
 function setCircleLegend(){
 	circValues=[]
@@ -581,8 +585,11 @@ function activityDetails(featureEvent) {
 	var data = featureEvent.properties
 	//popup.setLatLng(featureEvent.latLng);
 	//console.log(featureEvent.data)
-	var eventFlag = "https://nsrc.org/nsrc_images/flags/" + data.country.toUpperCase() + ".gif"
-	$("#eventFlag").attr('src', eventFlag);
+	var eventCountryCode = safeUpper(data.country)
+	if (eventCountryCode) {
+		var eventFlag = "https://nsrc.org/nsrc_images/flags/" + eventCountryCode + ".gif"
+		$("#eventFlag").attr('src', eventFlag);
+	}
 	$("#eventTitle").text(data.title);
 	//$("#eventLang").attr('color', getLanguageColor[featureEvent.data.language1]);	
     $("#eventLocationLabel").text(data.location_label)
@@ -596,7 +603,7 @@ function activityDetails(featureEvent) {
 	$("#eventContact").text(data.contact_name)
 	$("#eventEmail").attr('href','mailto:'+data.contact_email)
 	
-	$("#eventCountry").text(data.country.toUpperCase())
+	$("#eventCountry").text(eventCountryCode)
 	// $("#eventLink").text(data.url)
 	$("#eventLink").attr('href',data.url)
 
@@ -615,7 +622,7 @@ function activityDetails(featureEvent) {
 	} 
 	if (data.other_language != ""){
 		var langText = $("#eventLang").text()
-		$("#eventLang").text(langText + ",  " + other_language); 	
+		$("#eventLang").text(langText + ",  " + data.other_language); 	
 	}
 	// if (data.date_begin == data.date_end) {
 	// 		$("#eventDates").text(data.date_begin.toString())
@@ -823,11 +830,13 @@ function updateEventCounts(data) {
     data.forEach(function(feature) {
 
 		// update Country counts
-		var countryCodeTest = feature.properties.country.toUpperCase()
-		if(countryTester.hasOwnProperty(countryCodeTest)){
-			countryTester[countryCodeTest]++
-		} else {
-			countryTester[countryCodeTest] = 1
+		var countryCodeTest = safeUpper(feature.properties.country)
+		if (countryCodeTest) {
+			if(countryTester.hasOwnProperty(countryCodeTest)){
+				countryTester[countryCodeTest]++
+			} else {
+				countryTester[countryCodeTest] = 1
+			}
 		}
 		
 		// Update region count
@@ -898,13 +907,36 @@ const shiftFactor = 0.3 // increase total lat shift value with each successive e
 var shiftValue = 0.3 // latitude increase for each successive event in a city (.3, .6, .9, etc with a shiftFactor of .3)
 const baseShift = 0.3
 
+function safeLower(value) {
+	return String(value ?? '').toLowerCase();
+}
+
+function safeUpper(value) {
+	return String(value ?? '').toUpperCase();
+}
+
+function featureMatchesSearch(feature, searchValue) {
+	const query = safeLower(searchValue);
+
+	return [
+		feature.properties.city,
+		feature.properties.region,
+		feature.properties.country,
+		feature.properties.location_label,
+		feature.properties.title
+	].some(value => safeLower(value).includes(query));
+}
+
+
 function moveChips(jsonData){
 	console.log('moveChips()')
+
 	jsonData.sort((a, b) => {
-		const cityA = a.properties.city.toLowerCase();
-		const cityB = b.properties.city.toLowerCase();
+		const cityA = safeLower(a.properties.city);
+		const cityB = safeLower(b.properties.city);
 		return cityA.localeCompare(cityB);
 	});
+
 	console.log('data sorted', jsonData)
 
 	for(value in jsonData){
@@ -927,19 +959,23 @@ function moveChips(jsonData){
 	map.getSource('nsrcInfo').setData({type: 'FeatureCollection', features: jsonData})
 }
 
-function filterData(data){
+function filterData(data, searchValue = null){
 	console.log("filterData()")
+	// var count = 0;
 	let newData = data.features.filter(function (feature) {
-		var eventStartDate = feature.properties.date_begin
-		var remoteProperty = feature.properties.remote
-		var streamingProperty = feature.properties.streaming
-		var longitude = feature.geometry.coordinates[0]
-		var searchCondition = search ? (feature.properties.city.toLowerCase().includes(searchTerm) || feature.properties.country.toLowerCase().includes(searchTerm) || feature.properties.location_label.toLowerCase().includes(searchTerm) || feature.properties.title.toLowerCase().includes(searchTerm)) : true
+		// count += 1;
+		var eventStartDate = feature.properties.date_begin;
+		var remoteProperty = feature.properties.remote;
+		var streamingProperty = feature.properties.streaming;
+		var longitude = feature.geometry.coordinates[0];
+		
+		const searchCondition = searchValue ? featureMatchesSearch(feature, searchValue) : true;
+		
 		let regionCondition = regionSelectionList.length > 0 ? regionSelectionList.includes(feature.properties.region) : true;
 		let languageCondition = languageSelectionList.length > 0 ? languageSelectionList.includes(feature.properties.language1) : true;
-		let virtualCondition = virtualButton.checked == true ? remoteProperty==1 : true
-		let streamingCondition = streamingButton.checked == true ? streamingProperty ==1 : true
-		let inPersonCondition = inPersonButton.checked == true ? remoteProperty != 1: true
+		let virtualCondition = virtualButton.checked == true ? remoteProperty==1 : true;
+		let streamingCondition = streamingButton.checked == true ? streamingProperty ==1 : true;
+		let inPersonCondition = inPersonButton.checked == true ? remoteProperty != 1: true;
 
 		if(virtualButton.checked==true){
 			console.log('virtual in condition!')
@@ -951,9 +987,16 @@ function filterData(data){
 		if(englishBox.checked == false && spanishBox.checked == false && frenchBox.checked == false && chineseBox.checked == false && otherBox.checked == false){
 			return 0
 		}
+		// if (count === 2600) {
+		// 	console.log('Feature properties test:\n' +
+		// 		feature.properties.date_begin + '\n' +
+		// 		feature.properties.region + '\n' +
+		// 		feature.properties.city
+		// 	)
+		// }
 		return checkDate(calStartDate, eventStartDate, endDate) && longitude!=0 && searchCondition && regionCondition && languageCondition && virtualCondition && streamingCondition && inPersonCondition
 	});
-	// console.log('returning filtered newData', newData)
+	console.log('returning filtered newData', newData)
 	return newData
 }
 var searchTerm=[] // holds the current search as a string
@@ -1064,10 +1107,11 @@ function runLayerQuery(search = null) {
 		// search: us -> pulls all usa events, but also cities with us such as Austria -- Issue!
 		  textFilter =    
 		  ['any',
-		    ['in', search.toLowerCase(), ['downcase', ['get', 'city']]],
-		    ['in', search.toLowerCase(), ['downcase', ['get', 'country']]],
-		    ['in', search.toLowerCase(), ['downcase', ['get', 'location_label']]],
-			['in', search.toLowerCase(), ['downcase', ['get', 'title']]]
+		    ['in', search.toLowerCase(), ['downcase', ['coalesce', ['get', 'city'], '']]],
+		    ['in', search.toLowerCase(), ['downcase', ['coalesce', ['get', 'region'], '']]],
+		    ['in', search.toLowerCase(), ['downcase', ['coalesce', ['get', 'country'], '']]],
+		    ['in', search.toLowerCase(), ['downcase', ['coalesce', ['get', 'location_label'], '']]],
+			['in', search.toLowerCase(), ['downcase', ['coalesce', ['get', 'title'], '']]]
 		  ]
 
 		// add activity end date to filter condition
@@ -1077,7 +1121,7 @@ function runLayerQuery(search = null) {
 	console.log('applying filter', activityFilter, map.getSource('nsrcInfo'))
     map.setFilter('nsrc-info', activityFilter)
 
-	let filteredFeatures = filterData(eventDataJSON)
+	let filteredFeatures = filterData(eventDataJSON, search)
 	$("#activity-count-result").text(Math.floor(filteredFeatures.length));
 	updateEventCounts(filteredFeatures)
 	let eventsCopy = structuredClone(filteredFeatures)
