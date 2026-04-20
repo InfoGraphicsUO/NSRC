@@ -213,19 +213,17 @@ const mapNumRange = (num, inMin, inMax, outMin, outMax) =>
 ((num - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
 
 const polygonCountFillColors = {
-	fallback: 'rgb(200, 200, 200)',
-	redDivisor: 1.5,
-	greenOffset: 50,
-	blueDivisor: 1.25,
-	blueOffset: 10
+	fallback: 'rgb(223, 223, 223)',
+	palette: ['#dbfca4', '#bcde85', '#98bf58', '#77a133', '#5d851c', '#5c8c0f']
 };
 
-function countToRgbFill(count, maxCount) {
-	const scaledCount = mapNumRange(count, 0, maxCount, 0, 255)
-	const thisRed = scaledCount / polygonCountFillColors.redDivisor
-	const thisGreen = scaledCount + polygonCountFillColors.greenOffset
-	const thisBlue = scaledCount / polygonCountFillColors.blueDivisor + polygonCountFillColors.blueOffset
-	return `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+function countToPaletteFill(count, maxCount, palette = polygonCountFillColors.palette) {
+	if (maxCount <= 0) {
+		return palette[0]
+	}
+	const normalizedCount = count / maxCount
+	const paletteIndex = Math.min(palette.length - 1, Math.floor(normalizedCount * palette.length))
+	return palette[paletteIndex]
 }
 
 
@@ -541,6 +539,20 @@ map.on('load', () => {
 		'countries-join'
 	);
 
+	map.addLayer(
+		{
+		'id': 'countries-hover-outline',
+		'type': 'line',
+		'source': 'countries',
+		'source-layer': 'country_boundaries',
+		'paint': {
+			'line-color': 'hsl(5, 37%, 50%)',
+			'line-width': 2.5
+		},
+		'filter': ['==', ['get', 'iso_3166_1'], '']
+		}
+	);
+
 })  // End map.on load
 
 var dataLink = 'https://nsrc.org/mapdata/workshops.json'     
@@ -581,15 +593,7 @@ function setCircleLegend(){
 	// console.log('circValues after pushing', circValues)
 	for(var circleID in fewToMostCircles){
 		circle = document.getElementById(`${fewToMostCircles[circleID]}`)
-		// circColor = circValues[circleID]
-		// scaledCount = mapNumRange(circValues[circleID], 0, maxVal, 0, 255)
-		scaledCount = circValues[circleID]
-		// console.log(scaledCount)
-		const thisRed = (scaledCount/1.5) 
-		const thisGreen = (scaledCount) + 50
-		const thisBlue = (scaledCount/1.25 ) + 10
-		// console.log(`rgb(${thisRed}, ${thisGreen},${thisBlue})`)
-		circle.style.color  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+		circle.style.color = countToPaletteFill(circValues[circleID], 255, polygonCountFillColors.palette.slice(0, fewToMostCircles.length))
 	}
 } // end setCircleLegend
 
@@ -881,13 +885,14 @@ function updateEventCounts(data) {
 function clearRegionLabels(){
 	// console.log('clearRegionLabels()')
 	map.setLayoutProperty('Region Labels', 'text-field', [
-        'format',
-        ['get', 'name'], // Keep the original text
-  
-    ]);
+		'format',
+		['get', 'name'] // Keep the original text
+	]);
+
+	map.setFilter('Region Labels', null);
+
 }
 
-// function will place text labels on the map with region counts when the region button is selected
 function showRegionLabels(){
 	// console.log('showRegionLabels()')
 	map.setLayoutProperty('Region Labels', 'text-field', [
@@ -915,6 +920,82 @@ function showRegionLabels(){
 
 	map.setFilter('Region Labels', null);
 
+}
+
+function clearCountryLabels() {
+	map.setLayoutProperty('Country Count Labels', 'text-field', '');
+	map.setLayoutProperty('Country Count Labels', 'visibility', 'none');
+}
+
+function showCountryLabels() {
+	const countryEntries = Object.entries(countryCountList || {});
+	if (countryEntries.length === 0) {
+		clearCountryLabels();
+		return;
+	}
+
+	const countryCountExpression = ['match', ['get', 'iso_3166_1']];
+	countryEntries.forEach(([countryCode, count]) => {
+		countryCountExpression.push(countryCode, count);
+	});
+	countryCountExpression.push(0);
+	map.setLayoutProperty('Country Count Labels', 'text-field', [
+		'format',
+		['to-string', countryCountExpression],
+		{ 'text-color': 'black' }
+	]);
+	map.setLayoutProperty('Country Count Labels', 'visibility', 'visible');
+}
+
+var countryHoverBound = false;
+var currentCountryHoverISO = '';
+
+function clearCountryHoverOutline() {
+	if (map.getLayer('countries-hover-outline')) {
+		map.setFilter('countries-hover-outline', ['==', ['get', 'iso_3166_1'], '']);
+	}
+}
+
+function showCountryHoverOutline(countryISO) {
+	if (map.getLayer('countries-hover-outline')) {
+		map.setFilter('countries-hover-outline', ['==', ['get', 'iso_3166_1'], countryISO]);
+	}
+}
+
+function updateCountryHover(featureEvent) {
+	const countryISO = featureEvent.features[0].properties.iso_3166_1;
+	const countryName = featureEvent.features[0].properties.name_en;
+
+	if (countryISO === 'AQ' || countryISO === currentCountryHoverISO) {
+		return;
+	}
+
+	currentCountryHoverISO = countryISO;
+	showCountryHoverOutline(countryISO);
+
+	const eventCount = countryCountList[countryISO] ?? 0;
+	document.getElementById('country_regionPane').innerHTML =
+		"<h4><img width='30' src='https://nsrc.org/nsrc_images/flags/" + countryISO.toUpperCase() + ".gif' onerror='this.onerror=null;'> " +
+		countryName + "</h4><h5>" +
+		eventCount + " events in " + countryName + " matching current filter<br>";
+	map.getCanvas().style.cursor = 'pointer';
+}
+
+function clearCountryHover() {
+	currentCountryHoverISO = '';
+	clearCountryHoverOutline();
+	document.getElementById('country_regionPane').innerHTML = '';
+	map.getCanvas().style.cursor = 'default';
+}
+
+function bindCountryHoverHandlers() {
+	if (countryHoverBound) {
+		return;
+	}
+
+	map.on('mousemove', 'countries-join', updateCountryHover);
+	map.on('mouseleave', 'countries-join', clearCountryHover);
+	countryHoverBound = true;
 }
 
 var baseLng = 10
@@ -1153,88 +1234,25 @@ function runCountryQuery(search = null) {
 
 	setTimeout(() => {
 		setCircleLegend()
+		showCountryLabels()
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
 		document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
 		
-		const matchExpression = ['match', ['get', 'iso_3166_1']];
-		var maxVal = Math.max(...Object.values(countryCountList));
+		const countryEntries = Object.entries(countryCountList || {});
+		if (countryEntries.length > 0) {
+			const matchExpression = ['match', ['get', 'iso_3166_1']];
+			const maxVal = Math.max(...Object.values(countryCountList));
 
-		for (var country in countryCountList){
-			// console.log(countryCountList[country])
-			var countryCount = countryCountList[country]
-			const rgbColor = countToRgbFill(countryCount, maxVal)
-			matchExpression.push(country, rgbColor)
+			for (const [country, countryCount] of countryEntries) {
+				const rgbColor = countToPaletteFill(countryCount, maxVal)
+				matchExpression.push(country, rgbColor)
+			}
+			matchExpression.push(polygonCountFillColors.fallback)
+			map.setPaintProperty('countries-join', 'fill-color', matchExpression)
+		} else {
+			map.setPaintProperty('countries-join', 'fill-color', polygonCountFillColors.fallback)
 		}
-		matchExpression.push(polygonCountFillColors.fallback)
-		map.setPaintProperty('countries-join', 'fill-color', matchExpression)
-
-		if(document.getElementById('showCountryCB').checked == true){
-			map.on('mousemove', 'countries-join', (data) => {
-				countryISO = data.features[0].properties.iso_3166_1
-				countryName = data.features[0].properties.name_en
-				// block antarctica from searches
-				if(countryISO != "AQ"){
-					var eventCount = countryCountList[countryISO]
-					if(eventCount == null){
-						eventCount=0
-					}
-					
-					content2 = "<h4><img width='30' src='https://nsrc.org/nsrc_images/flags/" + countryISO.toUpperCase() 
-					+ ".gif' onerror='this.onerror=null;'> "
-					+ countryName + "</h4><h5>"
-					+ eventCount + " events in "+ countryName +" matching current filter<br>"
-	
-					document.getElementById("country_regionPane").innerHTML=content2;
-					
-					// highlighting country on hover
-					// country boundaries (on land)
-					map.setPaintProperty('admin-0-boundary', 'line-color', [
-						'case',
-						['!=', ['index-of', countryISO, ['get', 'iso_3166_1']], -1],
-						'hsl(5, 37%, 50%)',
-						'white'
-					]);
-					map.setPaintProperty('admin-0-boundary', 'line-width', [
-						'case',
-						['!=', ['index-of', countryISO, ['get', 'iso_3166_1']], -1],
-						2,
-						1
-					]);
-
-					// disputed boundaries
-					map.setPaintProperty('admin-0-boundary-disputed', 'line-color', [
-						'case',
-						['!=', ['index-of', countryISO, ['get', 'iso_3166_1']], -1],
-						'hsl(5, 37%, 50%)',
-						'white'
-					]);
-					map.setPaintProperty('admin-0-boundary-disputed', 'line-width', [
-						'case',
-						['!=', ['index-of', countryISO, ['get', 'iso_3166_1']], -1],
-						2,
-						1
-					]);
-
-					// country borders (on ocean)
-					map.setPaintProperty('countries-borders', 'line-color', [
-						'case',
-						['==', ['get', 'iso_3166_1'], countryISO],
-						'hsl(5, 37%, 50%)', // Color when hovered
-						'rgba(0,0,0,0)' // Default color
-					]);
-				}
-
-			});
-	
-			map.on('mouseout', 'countries-join', (data) => {
-				document.getElementById("country_regionPane").innerHTML=''
-				map.setPaintProperty('countries-borders', 'line-color', 'rgba(0,0,0,0)');			
-                map.setPaintProperty('admin-0-boundary', 'line-color', 'white');
-				map.setPaintProperty('admin-0-boundary', 'line-width', 1)
-				map.setPaintProperty('admin-0-boundary-disputed', 'line-color', 'white');
-				map.setPaintProperty('admin-0-boundary-disputed', 'line-width', 1)            
-			});
-		}	
+		bindCountryHoverHandlers();
 	},100)
 } // end runCountryQuery()
 
@@ -1248,24 +1266,28 @@ function runRegionQuery(search = null) {
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
 		document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
 		
-		var matchExpression = ['match', ['get', 'Cal_Region']];
-		var maxVal = Math.max(...Object.values(regionCountList));
-		for (const region in regionCountList){
-			var regionCount = regionCountList[region]
-			if(regionCount != 0){
-				var rgbColor = countToRgbFill(regionCount, maxVal)
-				if(region == 'Global'){
-					rgbColor = 'rgba(0,0,0,0)'
+		const regionEntries = Object.entries(regionCountList || {});
+		if (regionEntries.length > 0) {
+			const matchExpression = ['match', ['get', 'Cal_Region']];
+			const maxVal = Math.max(...Object.values(regionCountList));
+			for (const [region, regionCount] of regionEntries) {
+				if(regionCount != 0){
+					let rgbColor = countToPaletteFill(regionCount, maxVal)
+					if(region == 'Global'){
+						rgbColor = 'rgba(0,0,0,0)'
+					}
+					matchExpression.push(region, rgbColor)
 				}
-				matchExpression.push(region, rgbColor)
 			}
+			matchExpression.push(polygonCountFillColors.fallback)
+			if(matchExpression.length < 4){
+				map.setPaintProperty('Calendar Map Regions', 'fill-color', polygonCountFillColors.fallback)
+			} else {
+				map.setPaintProperty('Calendar Map Regions', 'fill-color', matchExpression)
+			}
+		} else {
+			map.setPaintProperty('Calendar Map Regions', 'fill-color', polygonCountFillColors.fallback)
 		}
-		matchExpression.push(polygonCountFillColors.fallback)
-		if(matchExpression.length < 4){
-			matchExpression = polygonCountFillColors.fallback
-		}
-		console.log(matchExpression)
-		map.setPaintProperty('Calendar Map Regions', 'fill-color', matchExpression)
 	
 
 		// hover features for regions
@@ -1343,6 +1365,19 @@ var inPersonButton = document.getElementById('inPersonCB')
 var streamingButton = document.getElementById('streamingCB')
 
 var cityButton = document.getElementById('cityButton')
+
+function syncAggregationPicker() {
+	// default set the aggregation picker to city
+	if (cityButton) {
+		cityButton.checked = agType === 'city';
+	}
+	if (document.getElementById('showCountryCB')) {
+		document.getElementById('showCountryCB').checked = agType === 'country';
+	}
+	if (document.getElementById('showRegionCB')) {
+		document.getElementById('showRegionCB').checked = agType === 'region';
+	}
+}
 
 // function to check if feature property is within the timeline bounds
 function checkDate(fromDate, currentDate, toDate){
@@ -1507,6 +1542,7 @@ map.on("zoomend", function(){
 
 // initial aggregation value
 var agType = "city"    
+syncAggregationPicker();
 
 /// working with Pikaday date picker    https://github.com/Pikaday/Pikaday
 var aStartDate;
@@ -1636,7 +1672,11 @@ function updateIPValue(){
 }
 
 function updateAgValue(){
-	agType = $('input[name="aggregation_switch"]:checked').val();
+	const selectedAgType = $('input[name="aggregation_switch"]:checked').val();
+	if (selectedAgType === agType) {
+		return;
+	}
+	agType = selectedAgType;
 	// console.log(agType) // debugging
     $('#keyword').val(''); //replace string in search box
 	if(agType == "city" ){
@@ -1648,6 +1688,7 @@ function updateAgValue(){
 		document.getElementById("aggregationlegend").style.display="none";//hide legend
 		map.setLayoutProperty('Region Labels', 'visibility', 'visible')
 		map.setFilter('Region Labels', ['!=', ['get', 'name'], 'Global']);
+		clearCountryLabels();
 		map.setLayoutProperty('countries-join', 'visibility', 'none')
 		map.setPaintProperty("Calendar Map Regions", 'fill-color', defaultRegionFill)
 		// turn on all layers with Region Borders in name
@@ -1679,6 +1720,9 @@ function updateAgValue(){
 		});
 		map.setLayoutProperty('countries-join', 'visibility', 'visible')
 		map.setLayoutProperty('nsrc-info', 'visibility', 'none') // hide points so they don't show on hover
+		clearCountryLabels();
+		clearCountryHover();
+		map.setLayoutProperty('countries-hover-outline', 'visibility', 'visible')
 		disableLanguage()
 		clearRegionLabels()
 		// disableEventHover()
@@ -1695,6 +1739,9 @@ function updateAgValue(){
 		map.setLayoutProperty('nsrc-info', 'visibility', 'none') // hide points so they don't show on hover
 	    disableLanguage()
 		map.setLayoutProperty('countries-join', 'visibility', 'none')		
+		clearCountryLabels();
+		clearCountryHover();
+		map.setLayoutProperty('countries-hover-outline', 'visibility', 'none')
 		map.setLayoutProperty('Region Labels', 'visibility', 'visible')
 		map.getStyle().layers.forEach(function(layer) {
 			if (layer.id.includes('Region Borders')) {
