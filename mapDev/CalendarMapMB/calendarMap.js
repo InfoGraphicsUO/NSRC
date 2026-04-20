@@ -8,7 +8,7 @@ var takeScreenShot = function(fileType) {
 		  }
 		  else if(regionSelectionList.length != 0){
 			for(regionSpace in regionSelectionList){
-			  console.log(regionSpace)
+			  // console.log(regionSpace)
 			  regions += '-' + regionSelectionList[regionSpace] + '-'
 			}
 		  }
@@ -184,7 +184,7 @@ const getRegionColor = {
 };
 // Regions colors for HighChart  (follows order of counts of events in chart, may need to be swapped if order of events by region changes)
 var regionsColors = [getRegionColor["Asia/Australia/Pacific"], getRegionColor["Europe"], getRegionColor["Africa"], getRegionColor["Global"], getRegionColor["North America"],getRegionColor["Latin America/Caribbean islands"], getRegionColor["Middle East"]]
-console.log(regionsColors)
+// console.log(regionsColors)
 // Highcharts code
 var baseLanguages = ['English', 'Spanish', 'French', 'Chinese']
 var languageSelectionList = []; // empty list, so all events (no clause) by default
@@ -211,6 +211,22 @@ var zoom = 0.6971;
 
 const mapNumRange = (num, inMin, inMax, outMin, outMax) =>
 ((num - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
+
+const polygonCountFillColors = {
+	fallback: 'rgb(200, 200, 200)',
+	redDivisor: 1.5,
+	greenOffset: 50,
+	blueDivisor: 1.25,
+	blueOffset: 10
+};
+
+function countToRgbFill(count, maxCount) {
+	const scaledCount = mapNumRange(count, 0, maxCount, 0, 255)
+	const thisRed = scaledCount / polygonCountFillColors.redDivisor
+	const thisGreen = scaledCount + polygonCountFillColors.greenOffset
+	const thisBlue = scaledCount / polygonCountFillColors.blueDivisor + polygonCountFillColors.blueOffset
+	return `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+}
 
 
 var regionsChart = Highcharts.chart('regionsChart', {
@@ -253,7 +269,7 @@ var regionsChart = Highcharts.chart('regionsChart', {
 			point: {
 				events: {
 					click: function(e) {
-						console.log('click on regionsChart')
+						// console.log('click on regionsChart')
 						$('#keyword').val(''); //replace string in search box
 						if (e.shiftKey || e.ctrlKey) { //Shift-Click       
 							// check if it was already selected.
@@ -305,9 +321,9 @@ var regionsChart = Highcharts.chart('regionsChart', {
 						//        if(navigator.userAgent.indexOf("Firefox") == -1 ) {
 						// FOR GREYING OUT NON SELECTED BARs
 						if (regionSelectionList.length > 0) {
-							console.log('HERE')
+							// console.log('HERE')
 							var series = this.series;
-							console.log(series.data)
+							// console.log(series.data)
 							for (var i = 0; i < series.data.length; i++) {
 								var point = series.data[i];
 								if (!regionSelectionList.includes(point.name)) { // if not selected
@@ -328,7 +344,7 @@ var regionsChart = Highcharts.chart('regionsChart', {
 						if(agType == "city" ){
 							runLayerQuery(); // run the activity layer query 
 						} else if(agType == "country" ){
-							console.log('at regions chart')
+							// console.log('at regions chart')
 							runCountryQuery(); // run the country query
 						} else if(agType == "region"){
 							runRegionQuery() // run the region query
@@ -538,18 +554,18 @@ function setCircleLegend(){
 	try{
 		// seting for country filter
 		if(agType == 'region'){
-			console.log('REGION TIME')
+			// console.log('REGION TIME')
 			minVal = Math.min(...Object.values(regionCountList));
 			maxVal = Math.max(...Object.values(regionCountList));
 		} else {
-			console.log('COUNTRY TIME', countryCountList)
+			// console.log('COUNTRY TIME', countryCountList)
 			minVal = Math.min(...Object.values(countryCountList));
 			maxVal = Math.max(...Object.values(countryCountList));
 
 		}
 
 	} catch (error){
-		console.log('error in setCircleLegend()')
+		// console.log('error in setCircleLegend()')
 		maxVal = 0
 	}
 	// console.log('maxVal at setCircleLegend()', maxVal)
@@ -562,7 +578,7 @@ function setCircleLegend(){
 	circValues.push(mapNumRange(halfVal, 0, maxVal, 0, 255))
 	circValues.push(mapNumRange(threeQuarterVal, 0, maxVal, 0, 255))
 	circValues.push(mapNumRange(maxVal, 0, maxVal, 0, 255))
-	console.log('circValues after pushing', circValues)
+	// console.log('circValues after pushing', circValues)
 	for(var circleID in fewToMostCircles){
 		circle = document.getElementById(`${fewToMostCircles[circleID]}`)
 		// circColor = circValues[circleID]
@@ -651,7 +667,7 @@ function refreshRegionsWidget(regionsVar) {
 	// console.log(regionsChart)
 	regionsChart.series[0].setData(regionsVar, true);
 	// console.log("here 3");
-	console.log(regionsChart.series[0])
+	// console.log(regionsChart.series[0])
 	var chartData = regionsChart.series[0].data
 	chartData.forEach(region => {
 		// console.log(region)
@@ -704,7 +720,7 @@ function resetLayerQueryT() {
 };
 
 function resetLayerQueryL(){
-	console.log('reset langs list')
+	// console.log('reset langs list')
 	languageSelectionList = []; //clear selected list 
 	document.getElementById("English").checked = true;
 	document.getElementById("Spanish").checked = true;
@@ -746,7 +762,7 @@ function resetLayerQueryA() {
 };
 
 function resetLayerQueryS() { // use the top reset button to reset everything
-	console.log("resetting S"); // debugging
+	// console.log("resetting S"); // debugging
 	//$('#keyword').val(''); //replace string in search box
 	// reset everything else
 	
@@ -764,7 +780,7 @@ $('#showRegions').change(function(){
 
 function showRegionsF() {
 	if (document.getElementById('showRegions').checked == true) {
-		console.log("show regions")
+		// console.log("show regions")
 		map.setLayoutProperty('Calendar Map Regions', 'visibility', 'visible')
 		map.getStyle().layers.forEach(function(layer) {
 			if (layer.id.includes('Region Borders')) {
@@ -772,7 +788,7 @@ function showRegionsF() {
 			}
 		});
 	} else {
-		console.log("hide regions")
+		// console.log("hide regions")
 		map.setLayoutProperty('Calendar Map Regions', 'visibility', 'none')
 		map.getStyle().layers.forEach(function(layer) {
 			if (layer.id.includes('Region Borders')) {
@@ -814,7 +830,7 @@ var refreshNumberOfActivitiesWidget = function(numActivities) {
 
 // // function clears the countryCountList and regionCountList array, repopulates it with info based on filters
 function updateEventCounts(data) {
-	console.log('updateEventCounts()')
+	// console.log('updateEventCounts()')
 	var countryTester = {}
 	regionCountList = {
 		"Latin America/Caribbean islands": 0,
@@ -858,8 +874,8 @@ function updateEventCounts(data) {
 	var sortedRegionObject = Object.fromEntries(sortedRegions);
 	regionCountList=structuredClone(sortedRegionObject)
 
-	console.log('regionCountList after update', regionCountList)
-	console.log('countryCountList after update', countryCountList)
+	// console.log('regionCountList after update', regionCountList)
+	// console.log('countryCountList after update', countryCountList)
 }
 
 function clearRegionLabels(){
@@ -873,7 +889,7 @@ function clearRegionLabels(){
 
 // function will place text labels on the map with region counts when the region button is selected
 function showRegionLabels(){
-	console.log('showRegionLabels()')
+	// console.log('showRegionLabels()')
 	map.setLayoutProperty('Region Labels', 'text-field', [
 		'format',
 		['get', 'name'], // Keep the original text
@@ -929,7 +945,7 @@ function featureMatchesSearch(feature, searchValue) {
 
 
 function moveChips(jsonData){
-	console.log('moveChips()')
+	// console.log('moveChips()')
 
 	jsonData.sort((a, b) => {
 		const cityA = safeLower(a.properties.city);
@@ -937,7 +953,7 @@ function moveChips(jsonData){
 		return cityA.localeCompare(cityB);
 	});
 
-	console.log('data sorted', jsonData)
+	// console.log('data sorted', jsonData)
 
 	for(value in jsonData){
 		var activity = jsonData[value]
@@ -1146,14 +1162,10 @@ function runCountryQuery(search = null) {
 		for (var country in countryCountList){
 			// console.log(countryCountList[country])
 			var countryCount = countryCountList[country]
-			scaledCount = mapNumRange(countryCount, 0, maxVal, 0, 255)
-			const thisRed = (scaledCount/1.5) 
-			const thisGreen = (scaledCount) + 50
-			const thisBlue = (scaledCount/1.25 ) + 10
-			const rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+			const rgbColor = countToRgbFill(countryCount, maxVal)
 			matchExpression.push(country, rgbColor)
 		}
-		matchExpression.push('rgb(200, 200, 200)')
+		matchExpression.push(polygonCountFillColors.fallback)
 		map.setPaintProperty('countries-join', 'fill-color', matchExpression)
 
 		if(document.getElementById('showCountryCB').checked == true){
@@ -1241,21 +1253,16 @@ function runRegionQuery(search = null) {
 		for (const region in regionCountList){
 			var regionCount = regionCountList[region]
 			if(regionCount != 0){
-				scaledCount = mapNumRange(regionCount, 0, maxVal, 0, 255)
-				const thisRed = (scaledCount/1.5) 
-				const thisGreen = (scaledCount) + 50
-				const thisBlue = (scaledCount/1.25 ) + 10
-				var rgbColor  = `rgb(${thisRed}, ${thisGreen},${thisBlue})`
+				var rgbColor = countToRgbFill(regionCount, maxVal)
 				if(region == 'Global'){
 					rgbColor = 'rgba(0,0,0,0)'
 				}
 				matchExpression.push(region, rgbColor)
 			}
 		}
-		matchExpression.push('rgb(200, 200, 200)')
+		matchExpression.push(polygonCountFillColors.fallback)
 		if(matchExpression.length < 4){
-			console.log('no bueno')
-			matchExpression = 'rgb(200,200,200)'
+			matchExpression = polygonCountFillColors.fallback
 		}
 		console.log(matchExpression)
 		map.setPaintProperty('Calendar Map Regions', 'fill-color', matchExpression)
@@ -1459,7 +1466,7 @@ function buildTimeQuery() {
 //TEXT SEARCH HANDLER//
 function setKeyword() {
 	var keyword = $('#keyword').val();
-	console.log(keyword)
+	// console.log(keyword)
 	if (keyword == "") {
 		return;
 	}
@@ -1475,10 +1482,10 @@ function setKeyword() {
         // run search
     
     if(agType == "city" ){
-		console.log('here at setKeyword')
+		// console.log('here at setKeyword')
 		runLayerQuery(keyword); // run the activity layer query 
 	} else if(agType == "country" ){
-		console.log('here at agType==country', keyword)
+		// console.log('here at agType==country', keyword)
 		runCountryQuery(keyword); // run the country query
 	} else if(agType == "region"){
 		runRegionQuery(keyword); // run the region query
@@ -1522,7 +1529,7 @@ var start_timepicker = new Pikaday({
 	autoClose: false,
 	use24hour: false,
 	onSelect: function() {
-		console.log('start_timePicker')
+		// console.log('start_timePicker')
 		// moment date formatting https://momentjs.com/docs/#/displaying/format/
 		// var thisDate = document.createTextNode(this.getMoment().format('Do MMMM YYYY') + ' '); // use to print or log
 		aStartDate = this.getMoment();
@@ -1561,7 +1568,7 @@ var end_timepicker = new Pikaday({
 	autoClose: false,
 	use24hour: false,
 	onSelect: function() {
-		console.log('at end TimePicker')
+		// console.log('at end TimePicker')
 		// moment date formatting https://momentjs.com/docs/#/displaying/format/
 		aEndDate = this.getMoment();
 		// document.getElementById('selected').innerHTML = aDate.format('Do MMMM YYYY');
@@ -1655,7 +1662,7 @@ function updateAgValue(){
 		clearRegionLabels()
 
 	} else if(agType == "country" ){
-		console.log('country query at updateAGvalue()')
+		// console.log('country query at updateAGvalue()')
 		runCountryQuery(); // run the country query
 		document.getElementById('showRegions').checked = false
 		document.getElementById("hoverInstruction").innerHTML = ("Hover over a country for link to table of events")
@@ -1708,7 +1715,7 @@ function updateAgValue(){
 }
 
 function updateDateFilter(){
-	console.log('updateDateFilter()')
+	// console.log('updateDateFilter()')
 	//check with type of date range is selected
 	val = $('input[name="date_switch"]:checked').val();
 	switch(val) {
