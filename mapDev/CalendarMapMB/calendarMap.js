@@ -979,10 +979,12 @@ function updateCountryHover(featureEvent) {
 	showCountryHoverOutline(countryISO);
 
 	const eventCount = countryCountList[countryISO] ?? 0;
+	const regionName = featureEvent.features[0].properties.region;
 	document.getElementById('country_regionPane').innerHTML =
 		"<h4><img width='30' src='https://nsrc.org/nsrc_images/flags/" + countryISO.toUpperCase() + ".gif' onerror='this.onerror=null;'> " +
-		countryName + "</h4><h5>" +
-		eventCount + " events in " + countryName + " matching current filter<br>";
+		countryName + "</h4>" +
+		eventCount + " events in " + countryName + " matching current filter<br>" +
+		buildCountryRegionLinks(countryISO.toUpperCase(), countryName, regionName);
 	map.getCanvas().style.cursor = 'pointer';
 }
 
@@ -999,7 +1001,7 @@ function bindCountryHoverHandlers() {
 	}
 
 	map.on('mousemove', 'countries-join', updateCountryHover);
-	map.on('mouseleave', 'countries-join', clearCountryHover);
+	// map.on('mouseleave', 'countries-join', clearCountryHover);
 	countryHoverBound = true;
 }
 
@@ -1015,6 +1017,33 @@ function safeLower(value) {
 
 function safeUpper(value) {
 	return String(value ?? '').toUpperCase();
+}
+
+function getDateQueryParams() {
+	const val = $('input[name="date_switch"]:checked').val();
+	switch (val) {
+		case 'past':
+			return { range: 'past', label: 'past' };
+		case 'future':
+			return { range: 'upcoming', label: 'upcoming' };
+		case 'all':
+		case 'specified':
+		default:
+			return { range: 'all', label: 'all' };
+	}
+}
+
+function buildCountryRegionLinks(countryCode, countryName, regionName) {
+	const dateQuery = getDateQueryParams();
+	const regionCode = getRegionCode(regionName) || '';
+	const countryUrl = 'https://nsrc.org/calendar/?country=' + countryCode + '&range=' + dateQuery.range;
+	const regionUrl = 'https://nsrc.org/calendar/?region=' + regionCode;
+
+	return (
+		"<h5>" +
+		"View <a href='" + countryUrl + "' target='_top'> table of " + dateQuery.label + " events in <b>" + countryName + "</b></a><br>" +
+		"View <a href='" + regionUrl + "' target='_top'> table of " + dateQuery.label + " events in <b>" + regionName + "</b></a></h5>"
+	);
 }
 
 function featureMatchesSearch(feature, searchValue) {
@@ -1307,8 +1336,7 @@ function runRegionQuery(search = null) {
 				}
 				content2 = "<h5>"
 				+ eventCount + " events in "+ regionName +" matching current filter<br>"
-				// + "View <a href='https://nsrc.org/calendar/?country="+featureEvent.data.iso_a2 +date_query_par+"' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.name_lng + "</b></a><br>"
-				// + "View <a href='https://nsrc.org/calendar/?region=" + getRegionCode(featureEvent.data.regionb) + "' target='_top'> table of " + date_query_string + " events in <b>" + featureEvent.data.regionb + "</b></a></h5>";
+				+ "View <a href='https://nsrc.org/calendar/?region=" + (getRegionCode(regionName) || '') + "' target='_top'> table of " + getDateQueryParams().label + " events in <b>" + regionName + "</b></a></h5>";
 	
 				document.getElementById("country_regionPane").innerHTML=content2;
 			})
@@ -1815,6 +1843,9 @@ function getRegionCode(val){
 			return 'EU';
 			break;
 		case 'Central America and Caribbean': 
+			return 'LAC';
+			break;
+		case 'Latin America/Caribbean islands': 
 			return 'LAC';
 			break;
 		case 'Latin America/Caribbean Islands': 
