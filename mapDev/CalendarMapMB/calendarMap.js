@@ -1424,6 +1424,10 @@ function checkDate(fromDate, currentDate, toDate){
 // functions below disable or enable the language checkboxes
 function disableLanguage(){
 	// document.getElementById("Button").disabled = true
+	const languagePicker = document.querySelector('form#language_switch');
+	if (languagePicker) {
+		languagePicker.classList.add('language-disabled');
+	}
 	document.getElementById("English").disabled = true;
 	document.getElementById("Spanish").disabled = true;
 	document.getElementById("French").disabled = true;
@@ -1431,6 +1435,10 @@ function disableLanguage(){
 	document.getElementById("Other").disabled = true;
 }
 function enableLanguage(){
+	const languagePicker = document.querySelector('form#language_switch');
+	if (languagePicker) {
+		languagePicker.classList.remove('language-disabled');
+	}
 	document.getElementById("English").disabled = false;
 	document.getElementById("Spanish").disabled = false;
 	document.getElementById("French").disabled = false;

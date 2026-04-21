@@ -445,6 +445,38 @@ a {
   max-width: 140px
 }
 
+#widgets label,
+#widgets span,
+#widgets input[type='checkbox'],
+#widgets input[type='radio'],
+#widgets select,
+#widgets button,
+#date_switch label,
+#date_switch input[type='radio'],
+#virtual_switch label,
+#virtual_switch input[type='radio'],
+#virtual_switch input[type='checkbox'],
+#aggregation_switch label,
+#aggregation_switch input[type='radio'],
+#language_switch,
+#language_switch label,
+#language_switch input[type='checkbox'],
+#language_switch option,
+#resetWidgets,
+#showRegions {
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+form#language_switch.language-disabled,
+form#language_switch.language-disabled label,
+form#language_switch.language-disabled input[type='checkbox'] {
+  cursor: not-allowed;
+}
+
 .btn {
   background: rgba(255, 255, 255, 1)
 }
