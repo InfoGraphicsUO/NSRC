@@ -950,7 +950,16 @@ function showCountryLabels() {
 	];
 
 	map.setLayoutProperty('Country Count Labels', 'text-field', countTextField);
+	if (map.setLayerZoomRange) {
+		map.setLayerZoomRange('Country Count Labels', 0, 10);
+	}
+	map.setPaintProperty('Country Count Labels', 'text-opacity', 1);
+	map.setLayoutProperty('Country Count Labels', 'text-allow-overlap', true);
+	map.setLayoutProperty('Country Count Labels', 'text-ignore-placement', true);
 	map.setLayoutProperty('Country Count Labels', 'visibility', 'visible');
+	if (map.getLayer('Country Count Labels')) {
+		map.moveLayer('Country Count Labels');
+	}
 }
 
 var countryHoverBound = false;
