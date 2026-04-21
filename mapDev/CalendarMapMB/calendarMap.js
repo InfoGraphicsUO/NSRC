@@ -939,11 +939,16 @@ function showCountryLabels() {
 		countryCountExpression.push(countryCode, count);
 	});
 	countryCountExpression.push(0);
-	map.setLayoutProperty('Country Count Labels', 'text-field', [
-		'format',
-		['to-string', countryCountExpression],
-		{ 'text-color': 'black' }
-	]);
+	
+	const countTextField = [
+		// only displaying values >0
+		'case',
+		['>', countryCountExpression, 0],
+		['format', ['to-string', countryCountExpression]],
+		'' // empty string for values = 0
+	];
+
+	map.setLayoutProperty('Country Count Labels', 'text-field', countTextField);
 	map.setLayoutProperty('Country Count Labels', 'visibility', 'visible');
 }
 
