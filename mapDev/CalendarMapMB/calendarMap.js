@@ -497,7 +497,8 @@ map.on('load', () => {
 	// trials of country filter cholorapleth
 	map.addSource('countries', {
 		type: 'vector',
-		url: 'mapbox://mapbox.country-boundaries-v1'
+		url: 'mapbox://mapbox.country-boundaries-v1',
+		promoteId: 'iso_3166_1'
 	})
 	map.on('mousedown', () => {
 		map.getCanvas().style.cursor = 'grabbing';
@@ -546,10 +547,10 @@ map.on('load', () => {
 		'source': 'countries',
 		'source-layer': 'country_boundaries',
 		'paint': {
+			'line-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 1, 0],
 			'line-color': 'hsl(5, 37%, 50%)',
 			'line-width': 2.5
 		},
-		'filter': ['==', ['get', 'iso_3166_1'], '']
 		}
 	);
 
@@ -954,16 +955,23 @@ function showCountryLabels() {
 
 var countryHoverBound = false;
 var currentCountryHoverISO = '';
+var lastCountryHoverPaneHtml = '';
 
 function clearCountryHoverOutline() {
-	if (map.getLayer('countries-hover-outline')) {
-		map.setFilter('countries-hover-outline', ['==', ['get', 'iso_3166_1'], '']);
+	if (map.getSource('countries') && currentCountryHoverISO) {
+		map.setFeatureState(
+			{ source: 'countries', sourceLayer: 'country_boundaries', id: currentCountryHoverISO },
+			{ hover: false }
+		);
 	}
 }
 
 function showCountryHoverOutline(countryISO) {
-	if (map.getLayer('countries-hover-outline')) {
-		map.setFilter('countries-hover-outline', ['==', ['get', 'iso_3166_1'], countryISO]);
+	if (map.getSource('countries') && countryISO) {
+		map.setFeatureState(
+			{ source: 'countries', sourceLayer: 'country_boundaries', id: countryISO },
+			{ hover: true }
+		);
 	}
 }
 
@@ -975,23 +983,27 @@ function updateCountryHover(featureEvent) {
 		return;
 	}
 
+	clearCountryHoverOutline();
 	currentCountryHoverISO = countryISO;
 	showCountryHoverOutline(countryISO);
 
 	const eventCount = countryCountList[countryISO] ?? 0;
 	const regionName = featureEvent.features[0].properties.region;
-	document.getElementById('country_regionPane').innerHTML =
+	lastCountryHoverPaneHtml =
 		"<h4><img width='30' src='https://nsrc.org/nsrc_images/flags/" + countryISO.toUpperCase() + ".gif' onerror='this.onerror=null;'> " +
 		countryName + "</h4>" +
 		eventCount + " events in " + countryName + " matching current filter<br>" +
 		buildCountryRegionLinks(countryISO.toUpperCase(), countryName, regionName);
+	document.getElementById('country_regionPane').innerHTML = lastCountryHoverPaneHtml;
 	map.getCanvas().style.cursor = 'pointer';
 }
 
 function clearCountryHover() {
-	currentCountryHoverISO = '';
 	clearCountryHoverOutline();
-	document.getElementById('country_regionPane').innerHTML = '';
+	currentCountryHoverISO = '';
+	if (lastCountryHoverPaneHtml) {
+		document.getElementById('country_regionPane').innerHTML = lastCountryHoverPaneHtml;
+	}
 	map.getCanvas().style.cursor = 'default';
 }
 
@@ -1000,8 +1012,22 @@ function bindCountryHoverHandlers() {
 		return;
 	}
 
+	map.on('mouseenter', 'countries-join', () => {
+		map.getCanvas().style.cursor = 'pointer';
+	});
 	map.on('mousemove', 'countries-join', updateCountryHover);
-	// map.on('mouseleave', 'countries-join', clearCountryHover);
+	map.on('mouseleave', 'countries-join', clearCountryHover);
+	map.on('mousemove', (event) => {
+		const hoveredCountries = map.queryRenderedFeatures(event.point, {
+			layers: ['countries-join']
+		});
+
+		if (hoveredCountries.length === 0) {
+			clearCountryHover();
+		} else {
+			map.getCanvas().style.cursor = 'pointer';
+		}
+	});
 	countryHoverBound = true;
 }
 
