@@ -1305,11 +1305,10 @@ function runRegionQuery(search = null) {
 			const matchExpression = ['match', ['get', 'Cal_Region']];
 			const maxVal = Math.max(...Object.values(regionCountList));
 			for (const [region, regionCount] of regionEntries) {
-				if(regionCount != 0){
+				if (region === 'Global') {
+					matchExpression.push(region, 'rgba(0,0,0,0)')
+				} else if(regionCount != 0){
 					let rgbColor = countToPaletteFill(regionCount, maxVal)
-					if(region == 'Global'){
-						rgbColor = 'rgba(0,0,0,0)'
-					}
 					matchExpression.push(region, rgbColor)
 				}
 			}
