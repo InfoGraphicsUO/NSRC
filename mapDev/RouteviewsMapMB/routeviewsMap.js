@@ -282,7 +282,7 @@ if (L.Browser.mobile) {
 mapboxgl.accessToken = "pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzdmx0N3U2dWU5NW8ifQ.fVbTCmIrqILIzv5QGtVJ2Q"
 var styleLink = 'mapbox://styles/infographics/cm84wbpp1004901rgd5z44uje'
 
-var datapathNSRC = 'https://archive.routeviews.org/mapdata'  // used previously for collectors.csv
+// var datapathNSRC = 'https://archive.routeviews.org/mapdata'  // used previously for collectors.csv
 var datapathGeofiles = '/geojson'  // proxied by the local map server
 var datapathLocal = 'data'
 var collectorsData;
@@ -455,7 +455,8 @@ map.on('load', () => {
 		'source': 'regionLabels',
 		'layout': {
 			'text-field': ['get', 'region'],
-			'text-size': 18
+			'text-size': 18,
+			'text-allow-overlap': true
 		},
 		'paint': {
 			'text-color': [
@@ -519,8 +520,8 @@ map.on('load', () => {
 				'interpolate', 
 				['linear'], 
 				['zoom'],
-				1, 14, 
-				6, 16
+				1, 8, 
+				3, 16
 			],
 			'text-variable-anchor': ['bottom-right', 'bottom-left'],
 			'text-justify': 'auto',
@@ -531,7 +532,7 @@ map.on('load', () => {
 				1, .5, 
 				6, .75
 			],
-			'text-max-width': 7
+			'text-max-width': 7,
 		},
 		'paint': {
 			'text-color': [
@@ -554,7 +555,7 @@ map.on('load', () => {
 	}
 
 	// make sure region labels are shown and not blocked by exchange labels
-	map.moveLayer('exchangeLabels', 'mapLabels')
+	// map.moveLayer('exchangeLabels', 'mapLabels')
 
 	console.log('runLayerQ() on load')
 	if (mergedExchangesData) {
