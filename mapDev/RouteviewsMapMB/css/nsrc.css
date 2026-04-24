@@ -954,7 +954,7 @@ and (max-device-width : 480px){
     }
 
     #search input[type=keyword] {
-	  width: 112px;
+	  width: 122px;
 	}
     
     #rightCol{
@@ -1132,7 +1132,7 @@ input:checked + .slider:before {
 }
 
 #search #keyword {
-  width: 240px;
+  width: 260px;
 }
 
 #search-toggle-text {

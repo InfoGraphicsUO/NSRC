@@ -99,7 +99,7 @@
 
     <div id="helpPanel">
         <img id="helpExit" src="img/exitIcon.png" onclick="closeInfo()">
-        <h3 class="helpText">Map info and instructions</h3><h4 class="helpText"><p>This map is interactive. Zoom using a mouse or the zoom buttons.</p><p><b>Click</b> individual exchanges for details.</p><p><b>Filter</b> exchanges shown on the map by clicking the graphs or selecting toggles. To select multiple graph values, hold down <small><b>SHIFT</b></small> then click multiple bars.</p><p><b>Search</b> for exchanges by IP or name (such as <i>gixa</i>).</p> <p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>
+        <h3 class="helpText">Map info and instructions</h3><h4 class="helpText"><p>This map is interactive. Zoom using a mouse or the zoom buttons.</p><p><b>Click</b> individual exchanges for details.</p><p><b>Filter</b> exchanges shown on the map by clicking the graphs or selecting toggles. To select multiple graph values, hold down <small><b>SHIFT</b></small> then click multiple bars.</p><p><b>Search</b> for exchanges by IP, name, or collector (such as <i>gixa</i>).</p> <p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>
     </div>
   
     
@@ -111,7 +111,6 @@
         <div class="nav-tabs-shell">
 
         <div id="search">
-            <button id="expandToolsButton" type="button" class="btn btn-default btn-sm pull-right" onclick="expandTools()" title="Expand lower panel"><i class="fas fa-expand-arrows-alt"></i></button>
 <!--            fontAwesome "expand-alt" not working at the moment-->
 <!--
             <div class="dropdown pull-right">
@@ -134,7 +133,7 @@
             <button id="searchButton" type="button" class="btn btn-default btn-sm pull-right" title="Click or use 'return' to search" onclick="setKeyword()"><i class="fas fa-search"></i></button>
 
             
-            <input id="keyword" class="js-keyword pull-right" type="keyword" placeholder="Search exchanges by name or IP">
+            <input id="keyword" class="js-keyword pull-right" type="keyword" placeholder="Search exchanges by name, IP, or collector">
             
             <a href="" id='download'></a> <!-- for printing -->
 
@@ -200,7 +199,7 @@
                                     </form>
 
                                     <form id="Peers_switch" title="Number of collectors attached to each exchange">
-                                        <b>Peers</b>
+                                        <b>collector</b>
                                         <label><input type="radio" name="Peers_switch" value="-1" checked onclick="updatePeersValue()"> all</label>
                                         <label><input type="radio" name="Peers_switch" value="1" onclick="updatePeersValue()"> 1</label>
                                         <label><input type="radio" name="Peers_switch" value="2" onclick="updatePeersValue()"> 2</label>

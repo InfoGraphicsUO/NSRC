@@ -421,7 +421,7 @@ var map = new mapboxgl.Map({
 map.on('load', () => {
 	console.log('here at load')
 	map.addControl(new mapboxgl.AttributionControl({
-        customAttribution: '<a href="https://nsrc.org/" target="_blank">NSRC</a> | <a href="https://infographics.uoregon.edu/" target="_blank">UO InfoGraphics Lab</a> '            
+        customAttribution: '<a href="https://nsrc.org/" target="_blank">NSRC</a> | <a href="https://infographics.uoregon.edu/" target="_blank">UO InfoGraphics Lab</a> | <a href="https://www.peeringdb.com/" target="_blank">PeeringDB</a>'            
     }));
 	map.addControl(new mapboxgl.NavigationControl({
 		showCompass: false
@@ -1001,28 +1001,6 @@ var setInitialCount = true;
 
 //// Widget functions   
 
-//fullscreen button
-function expandTools(){
-    //Hardcoded vh values, could use attributes to keep styling dynamic instead
-    if ($('#tools').css('top') == '0px') 
-    {
-        $('#infoWidget').css('z-index', '1000');
-        $('#tools').css('top', '55vh');
-        $('#tools').css('padding-top', '0px');
-        $('#tools').css('height', '45vh');
-        $('iframe').css('height', '45vh');
-    } else {
-        $('#infoWidget').css('z-index', '');
-        $('#tools').css('top', '0vh');
-        $('#tools').css('padding-top', '20px');
-        $('#tools').css('height', '100vh');
-        $('#infoWidget').css('z-index', '0');
-        $('iframe').css('height', '100vh');
-    }
-
-
-}
-
 // properties in data
 // {
 //     collector: "getafix.mnl",
@@ -1113,6 +1091,8 @@ function filterData(data){
 		let yourDate = new Date()
 		calEndDate = yourDate.toISOString().split('T')[0]
 	}
+
+
 	
 	let newData = data.features.filter(function (feature) {
 		let peerCount = Number(feature.properties.collector_count || (feature.properties.collector ? feature.properties.collector.split(',').filter(Boolean).length : 0))
@@ -1122,9 +1102,12 @@ function filterData(data){
 		let ip6Condition = (IPval == 6) ? (feature.properties.collector_ipv6 && feature.properties.collector_ipv6 != "") : true
 		let regionCondition = regionSelectionList.length > 0 ? regionSelectionList.includes(feature.properties.rir_region) : true;
 		let typeCondition = typeSelectionList.length > 0 ? (feature.properties.type && typeSelectionList.includes(feature.properties.type)) : true
-		var searchCondition = searchTerm.length > 0 ? (feature.properties.name.toLowerCase().includes(searchTerm[0]) || 
+		var searchCondition = searchTerm.length > 0 ? (
+			
+			feature.properties.name.toLowerCase().includes(searchTerm[0]) || 
 			(feature.properties.collector_ipv4 && feature.properties.collector_ipv4.toLowerCase().includes(searchTerm[0])) || 
-			(feature.properties.collector_ipv6 && feature.properties.collector_ipv6.toLowerCase().includes(searchTerm[0]))
+			(feature.properties.collector_ipv6 && feature.properties.collector_ipv6.toLowerCase().includes(searchTerm[0])) ||
+			(feature.properties.collector && feature.properties.collector.toLowerCase().includes(searchTerm[0]))
 		) : true
 		
 		// checkDate(calStartDate.toString(), installDate, calEndDate) &&
