@@ -1,3 +1,7 @@
+// IF MAKING CHANGES, PLEASE MAKE SURE YOU ARE VIEWING THEM USING server.py INSTEAD OF VIEW WITH LIVE SERVER
+// for more info, check the top of server.py
+// DATA HOSTED HERE: https://archive2.routeviews.org/geojson
+
 var takeScreenShot = function(fileType) {
 	// of dates are untouched they are null
 	if (calStartDate == null || calEndDate == null) {

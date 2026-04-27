@@ -11,7 +11,7 @@ from urllib.error import URLError, HTTPError
 This script can be used to test the routeviewsMap.html locally. Instead of opening with Live Server,
 which will not currently display the data from the archive2.routeviews.org geojsons, please
 run this following command in the terminal, making sure you have python installed and that
-you are currently in the RouteviewsMapMB:
+you are currently in the directory RouteviewsMapMB (.../nsrcwebmapdev/mapDev/RouteviewsMapMB):
 
 python server.py
 
