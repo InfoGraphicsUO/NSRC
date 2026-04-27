@@ -963,6 +963,7 @@ function showCountryLabels() {
 }
 
 var countryHoverBound = false;
+var regionHoverBound = false;
 var currentCountryHoverISO = '';
 const countryHoverPopup = new mapboxgl.Popup({
 	closeButton: false,
@@ -1013,6 +1014,14 @@ function buildCountryPaneHtml(countryISO, countryName, regionName, eventCount) {
 	);
 }
 
+function buildCountryPanePlaceholderHtml() {
+	const totalEvents = $('#activity-count-result').text() || '0';
+	return (
+		"<h5>" + totalEvents + " total events<br>" +
+		"Click a country for link to table of events</h5>"
+	);
+}
+
 function updateCountryHover(featureEvent) {
 	const countryFeature = featureEvent.features[0];
 	const countryISO = countryFeature.properties.iso_3166_1;
@@ -1045,6 +1054,14 @@ function updateCountryPane(featureEvent) {
 	document.getElementById('country_regionPane').innerHTML = buildCountryPaneHtml(countryISO, countryName, regionName, eventCount);
 }
 
+function showCountryPanePlaceholder() {
+	const countryPane = document.getElementById('country_regionPane');
+	if (countryPane) {
+		countryPane.innerHTML = buildCountryPanePlaceholderHtml();
+		countryPane.style.display = 'block';
+	}
+}
+
 function clearCountryHover() {
 	clearCountryHoverOutline();
 	currentCountryHoverISO = '';
@@ -1075,6 +1092,47 @@ function bindCountryHoverHandlers() {
 		}
 	});
 	countryHoverBound = true;
+}
+
+function updateRegionHover(featureEvent) {
+	const regionFeature = featureEvent.features[0];
+	const regionName = regionFeature.properties.Cal_Region;
+	let eventCount = regionCountList[regionName];
+	if (eventCount == null) {
+		eventCount = 0;
+	}
+
+	document.getElementById('country_regionPane').innerHTML =
+		"<h5>" +
+		eventCount + " events in " + regionName + " matching current filter<br>" +
+		"View <a href='https://nsrc.org/calendar/?region=" + (getRegionCode(regionName) || '') + "' target='_top'> table of " + getDateQueryParams().label + " events in <b>" + regionName + "</b></a></h5>";
+	map.getCanvas().style.cursor = 'pointer';
+}
+
+function clearRegionHover() {
+	document.getElementById('country_regionPane').innerHTML = '';
+	map.getCanvas().style.cursor = 'default';
+}
+
+function bindRegionHoverHandlers() {
+	if (regionHoverBound) {
+		return;
+	}
+
+	map.on('mousemove', 'Calendar Map Regions', updateRegionHover);
+	map.on('mouseleave', 'Calendar Map Regions', clearRegionHover);
+	regionHoverBound = true;
+}
+
+function unbindRegionHoverHandlers() {
+	if (!regionHoverBound) {
+		return;
+	}
+
+	map.off('mousemove', 'Calendar Map Regions', updateRegionHover);
+	map.off('mouseleave', 'Calendar Map Regions', clearRegionHover);
+	regionHoverBound = false;
+	clearRegionHover();
 }
 
 var baseLng = 10
@@ -1339,10 +1397,14 @@ function runCountryQuery(search = null) {
 	runLayerQuery(search)
 
 	setTimeout(() => {
+		if (agType !== 'country') {
+			return;
+		}
 		setCircleLegend()
 		showCountryLabels()
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
 		document.getElementById("hoverInstruction").style.display="block";//get rid of last hover
+		showCountryPanePlaceholder();
 		
 		const countryEntries = Object.entries(countryCountList || {});
 		if (countryEntries.length > 0) {
@@ -1367,6 +1429,9 @@ function runRegionQuery(search = null) {
 	runLayerQuery(search)
 
 	setTimeout(() => {
+		if (agType !== 'region') {
+			return;
+		}
 		setCircleLegend()
 		showRegionLabels()
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
@@ -1395,26 +1460,10 @@ function runRegionQuery(search = null) {
 		}
 	
 
-		// hover features for regions
 		if(document.getElementById('showRegionCB').checked == true){
-			map.on('mousemove', 'Calendar Map Regions', (data) => {
-				// console.log(data)
-				// countryISO = data.features[0].properties.iso_3166_1
-				regionName = data.features[0].properties.Cal_Region
-				var eventCount = regionCountList[regionName]
-				if(eventCount == null){
-					eventCount=0
-				}
-				content2 = "<h5>"
-				+ eventCount + " events in "+ regionName +" matching current filter<br>"
-				+ "View <a href='https://nsrc.org/calendar/?region=" + (getRegionCode(regionName) || '') + "' target='_top'> table of " + getDateQueryParams().label + " events in <b>" + regionName + "</b></a></h5>";
-	
-				document.getElementById("country_regionPane").innerHTML=content2;
-			})
-	
-			map.on('mouseout', 'Calendar Map Regions', (data) => {
-				document.getElementById("country_regionPane").innerHTML=''
-			});
+			bindRegionHoverHandlers();
+		} else {
+			unbindRegionHoverHandlers();
 		}
 		
 	},100)
@@ -1798,6 +1847,7 @@ function updateAgValue(){
 		document.getElementById("country_regionPane").style.display="none";//get rid of last hover
 		document.getElementById("country_regionPane").innerHTML="";
 		clearCountryHover();
+		unbindRegionHoverHandlers();
 		document.getElementById("aggregationlegend").style.display="none";//hide legend
 		map.setLayoutProperty('Region Labels', 'visibility', 'visible')
 		map.setFilter('Region Labels', ['!=', ['get', 'name'], 'Global']);
@@ -1821,7 +1871,7 @@ function updateAgValue(){
 		document.getElementById('showRegions').checked = false
 		document.getElementById("hoverInstruction").innerHTML = ("Click a country for link to table of events")
 		document.getElementById("country_regionPane").style.display="block";//get rid of last hover
-        document.getElementById("country_regionPane").innerHTML="";//get rid of last hover
+		showCountryPanePlaceholder();
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
 		document.getElementById("aggregationlegend").style.display="block";//show legend
 		map.setLayoutProperty('Region Labels', 'visibility', 'none')
@@ -1835,6 +1885,7 @@ function updateAgValue(){
 		map.setLayoutProperty('nsrc-info', 'visibility', 'none') // hide points so they don't show on hover
 		clearCountryLabels();
 		clearCountryHover();
+		unbindRegionHoverHandlers();
 		map.setLayoutProperty('countries-hover-outline', 'visibility', 'visible')
 		disableLanguage()
 		clearRegionLabels()
@@ -1854,6 +1905,7 @@ function updateAgValue(){
 		map.setLayoutProperty('countries-join', 'visibility', 'none')		
 		clearCountryLabels();
 		clearCountryHover();
+		unbindRegionHoverHandlers();
 		map.setLayoutProperty('countries-hover-outline', 'visibility', 'none')
 		map.setLayoutProperty('Region Labels', 'visibility', 'visible')
 		map.getStyle().layers.forEach(function(layer) {
