@@ -548,7 +548,7 @@ map.on('load', () => {
 		'source-layer': 'country_boundaries',
 		'paint': {
 			'line-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 1, 0],
-			'line-color': 'hsl(5, 37%, 50%)',
+			'line-color': 'hsl(35, 100%, 50%)', 
 			'line-width': 2.5
 		},
 		}
@@ -964,7 +964,10 @@ function showCountryLabels() {
 
 var countryHoverBound = false;
 var currentCountryHoverISO = '';
-var lastCountryHoverPaneHtml = '';
+const countryHoverPopup = new mapboxgl.Popup({
+	closeButton: false,
+	closeOnClick: false
+});
 
 function clearCountryHoverOutline() {
 	if (map.getSource('countries') && currentCountryHoverISO) {
@@ -984,35 +987,68 @@ function showCountryHoverOutline(countryISO) {
 	}
 }
 
-function updateCountryHover(featureEvent) {
-	const countryISO = featureEvent.features[0].properties.iso_3166_1;
-	const countryName = featureEvent.features[0].properties.name_en;
-
-	if (countryISO === 'AQ' || countryISO === currentCountryHoverISO) {
-		return;
+function getCountryEventCount(countryISO) {
+	if (!countryCountList || countryCountList[countryISO] == null) {
+		return 0;
 	}
+	return countryCountList[countryISO];
+}
 
-	clearCountryHoverOutline();
-	currentCountryHoverISO = countryISO;
-	showCountryHoverOutline(countryISO);
+function buildCountryHoverPopupHtml(countryISO, countryName, eventCount) {
+	return (
+		"<div class='country-hover-popup'>" +
+		"<div><img width='30' src='https://nsrc.org/nsrc_images/flags/" + countryISO.toUpperCase() + ".gif' onerror='this.onerror=null;'> " + countryName + "</div>" +
+		"<div>" + eventCount + " events</div>" +
+		"<div>Click a country for more info</div>" +
+		"</div>"
+	);
+}
 
-	const eventCount = countryCountList[countryISO] ?? 0;
-	const regionName = featureEvent.features[0].properties.region;
-	lastCountryHoverPaneHtml =
+function buildCountryPaneHtml(countryISO, countryName, regionName, eventCount) {
+	return (
 		"<h4><img width='30' src='https://nsrc.org/nsrc_images/flags/" + countryISO.toUpperCase() + ".gif' onerror='this.onerror=null;'> " +
 		countryName + "</h4>" +
 		eventCount + " events in " + countryName + " matching current filter<br>" +
-		buildCountryRegionLinks(countryISO.toUpperCase(), countryName, regionName);
-	document.getElementById('country_regionPane').innerHTML = lastCountryHoverPaneHtml;
+		buildCountryRegionLinks(countryISO.toUpperCase(), countryName, regionName)
+	);
+}
+
+function updateCountryHover(featureEvent) {
+	const countryFeature = featureEvent.features[0];
+	const countryISO = countryFeature.properties.iso_3166_1;
+	const countryName = countryFeature.properties.name_en;
+
+	if (countryISO === 'AQ') {
+		return;
+	}
+
+	if (countryISO !== currentCountryHoverISO) {
+		clearCountryHoverOutline();
+		currentCountryHoverISO = countryISO;
+		showCountryHoverOutline(countryISO);
+	}
+
+	const eventCount = getCountryEventCount(countryISO);
+	countryHoverPopup
+		.setLngLat(featureEvent.lngLat)
+		.setHTML(buildCountryHoverPopupHtml(countryISO, countryName, eventCount))
+		.addTo(map);
 	map.getCanvas().style.cursor = 'pointer';
+}
+
+function updateCountryPane(featureEvent) {
+	const countryFeature = featureEvent.features[0];
+	const countryISO = countryFeature.properties.iso_3166_1;
+	const countryName = countryFeature.properties.name_en;
+	const regionName = countryFeature.properties.region;
+	const eventCount = getCountryEventCount(countryISO);
+	document.getElementById('country_regionPane').innerHTML = buildCountryPaneHtml(countryISO, countryName, regionName, eventCount);
 }
 
 function clearCountryHover() {
 	clearCountryHoverOutline();
 	currentCountryHoverISO = '';
-	if (lastCountryHoverPaneHtml) {
-		document.getElementById('country_regionPane').innerHTML = lastCountryHoverPaneHtml;
-	}
+	countryHoverPopup.remove();
 	map.getCanvas().style.cursor = 'default';
 }
 
@@ -1025,6 +1061,7 @@ function bindCountryHoverHandlers() {
 		map.getCanvas().style.cursor = 'pointer';
 	});
 	map.on('mousemove', 'countries-join', updateCountryHover);
+	map.on('click', 'countries-join', updateCountryPane);
 	map.on('mouseleave', 'countries-join', clearCountryHover);
 	map.on('mousemove', (event) => {
 		const hoveredCountries = map.queryRenderedFeatures(event.point, {
@@ -1760,6 +1797,7 @@ function updateAgValue(){
 		document.getElementById("hoverInstruction").innerHTML = ("Hover over events for details")
 		document.getElementById("country_regionPane").style.display="none";//get rid of last hover
 		document.getElementById("country_regionPane").innerHTML="";
+		clearCountryHover();
 		document.getElementById("aggregationlegend").style.display="none";//hide legend
 		map.setLayoutProperty('Region Labels', 'visibility', 'visible')
 		map.setFilter('Region Labels', ['!=', ['get', 'name'], 'Global']);
@@ -1781,7 +1819,7 @@ function updateAgValue(){
 		// console.log('country query at updateAGvalue()')
 		runCountryQuery(); // run the country query
 		document.getElementById('showRegions').checked = false
-		document.getElementById("hoverInstruction").innerHTML = ("Hover over a country for link to table of events")
+		document.getElementById("hoverInstruction").innerHTML = ("Click a country for link to table of events")
 		document.getElementById("country_regionPane").style.display="block";//get rid of last hover
         document.getElementById("country_regionPane").innerHTML="";//get rid of last hover
 		document.getElementById("eventPane").style.display="none";//get rid of last hover
