@@ -515,13 +515,19 @@ map.on('load', () => {
 		'type': 'symbol',
 		'source': 'routeviewsInfo',
 		'layout': {
-			'text-field': ['get', 'name'],
+			'text-field': [
+				'step',
+				['zoom'],
+				['get', 'name_short'], // before zoom 3, use short name
+				3, ['get', 'name'], // at zoom 3, change to longer name
+			],
 			'text-size': [
 				'interpolate', 
 				['linear'], 
 				['zoom'],
-				1, 8, 
-				3, 16
+				1, 10, 
+				3, 16,
+				6, 20,
 			],
 			'text-variable-anchor': ['bottom-right', 'bottom-left'],
 			'text-justify': 'auto',
