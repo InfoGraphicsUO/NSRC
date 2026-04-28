@@ -1120,7 +1120,7 @@ function bindRegionHoverHandlers() {
 	}
 
 	map.on('mousemove', 'Calendar Map Regions', updateRegionHover);
-	map.on('mouseleave', 'Calendar Map Regions', clearRegionHover);
+	// map.on('mouseleave', 'Calendar Map Regions', clearRegionHover);
 	regionHoverBound = true;
 }
 
