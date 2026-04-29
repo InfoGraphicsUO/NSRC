@@ -9,7 +9,7 @@ from urllib.error import URLError, HTTPError
 
 '''
 This script can be used to test the routeviewsMap.html locally. Instead of opening with Live Server,
-which will not currently display the data from the archive2.routeviews.org geojsons, please
+which will not currently display the data from the assets.routeviews.org geojsons, please
 run this following command in the terminal, making sure you have python installed and that
 you are currently in the directory RouteviewsMapMB (.../nsrcwebmapdev/mapDev/RouteviewsMapMB):
 
@@ -29,7 +29,7 @@ any changes applied. This does not apply to any other file in the directory.
 
 ROOT_DIR = Path(__file__).resolve().parent
 PORT = 8080
-REMOTE_GEOJSON_BASE = "https://assets.routeviews.org/mapdata"
+REMOTE_GEOJSON_BASE = "https://assets.routeviews.org/mapdata/"
 RELOAD_CHECK_PATH = "/__reload-check"
 ENABLE_LIVE_RELOAD = False
 RELOAD_SCRIPT = """

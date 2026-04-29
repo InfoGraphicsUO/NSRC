@@ -287,7 +287,8 @@ mapboxgl.accessToken = "pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzd
 var styleLink = 'mapbox://styles/infographics/cm84wbpp1004901rgd5z44uje'
 
 // var datapathNSRC = 'https://archive.routeviews.org/mapdata'  // used previously for collectors.csv
-var datapathGeofiles = '/geojson'  // proxied by the local map server
+var isLocalHost = ['localhost', '127.0.0.1', '::1'].indexOf(window.location.hostname) !== -1;
+var datapathGeofiles = isLocalHost ? '/geojson' : 'https://assets.routeviews.org/mapdata';
 var datapathLocal = 'data'
 var collectorsData;
 var exchangesData;
