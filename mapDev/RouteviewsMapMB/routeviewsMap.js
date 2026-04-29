@@ -420,7 +420,7 @@ var map = new mapboxgl.Map({
 	attributionControl: false,
 	zoom: zoom,
 	minZoom: .6,
-	maxZoom: 8,
+	maxZoom: 5.3,
 })
 
 map.on('load', () => {
