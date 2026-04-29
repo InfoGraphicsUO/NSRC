@@ -29,7 +29,7 @@ any changes applied. This does not apply to any other file in the directory.
 
 ROOT_DIR = Path(__file__).resolve().parent
 PORT = 8080
-REMOTE_GEOJSON_BASE = "https://archive2.routeviews.org/geojson"
+REMOTE_GEOJSON_BASE = "https://assets.routeviews.org/mapdata"
 RELOAD_CHECK_PATH = "/__reload-check"
 ENABLE_LIVE_RELOAD = False
 RELOAD_SCRIPT = """
