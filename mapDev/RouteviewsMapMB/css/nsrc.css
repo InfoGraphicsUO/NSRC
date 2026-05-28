@@ -827,6 +827,11 @@ a {
 
 }*/
 
+.widgets-shell {
+  background-color: #f4f4f4
+}
+
+
 .attr {
   bottom: -10px;
   padding: 3px;
@@ -984,6 +989,7 @@ and (max-device-width : 480px){
     .widgets-shell {
       width: 100%;
       margin: 10px 0 0;
+      background-color: #f4f4f4
     }
   }
 
