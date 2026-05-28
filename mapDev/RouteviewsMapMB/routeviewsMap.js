@@ -814,11 +814,16 @@ function refreshActivityTypesWidget(activityTypes) {
 	})
 };
 
-function resetLayerQueryR() {
-	$('#keyword').val(''); //replace string in search box
-	console.log("resetting");
+function resetLayerQueryR(skipRun = false, skipClearKeyword = false) {
+	if (!skipClearKeyword) {
+		$('#keyword').val(''); //replace string in search box
+	}
+	console.log("RESETTING R");
 	regionSelectionList = []; //clear selected list 
-	runLayerQuery(); // rerun the query with this list cleared
+	if (!skipRun) {
+		runLayerQuery(); // rerun the query with this list cleared
+	}
+	
 	var selectedPoints = regionsChart.getSelectedPoints(); // find what currently selected in the chart 
 	$.each(selectedPoints, function(i, p) {
 		//          console.log("selected point" + p.name);
@@ -835,19 +840,29 @@ function resetLayerQueryR() {
 	regionsChart.redraw(); // redraw the chart now that is has no selection
 };
 
-function resetLayerQueryT() {
-	//console.log("resetting");
+function resetLayerQueryT(skipRun = false) {
+	console.log("RESETTING T");
 //	$('#keyword').val(''); //replace string in search box
 	calStartDate = null;
 	calEndDate = null;
-    start_timepicker.setDate('1997, 01, 01');
-    end_timepicker.setDate(moment().toDate());
-	runLayerQuery(); // run the layer query (no time involved)
+	suppressDatePickerQuery = true;
+	try {
+		start_timepicker.setDate('1997, 01, 01');
+		end_timepicker.setDate(moment().toDate());
+	} finally {
+		suppressDatePickerQuery = false;
+	}
+
+	if (!skipRun) {
+		runLayerQuery(); // run the layer query (no time involved)
+	}
 };
 
-function resetLayerQueryA() {
-	$('#keyword').val(''); //replace string in search box
-	//console.log("resetting");
+function resetLayerQueryA(skipRun = false, skipClearKeyword = false) {
+	if (!skipClearKeyword) {
+		$('#keyword').val(''); //replace string in search box
+	}
+	console.log("RESETTING A");
 	typeSelectionList = []; //clear selected list 
     // reset filters
 	if (document.getElementById("IP_switch")) {
@@ -863,7 +878,10 @@ function resetLayerQueryA() {
 		document.getElementById("Peers_switch").elements["Peers_switch"][0].checked = true;
 	}
     
-	runLayerQuery(); // rerun the query with this list cleared
+	if (!skipRun) {
+		runLayerQuery(); // rerun the query with this list cleared
+	}
+
 	var selectedPoints = activityTypesChart.getSelectedPoints(); // find what currently selected in the chart 
 	//console.log(selectedPoints)
 	$.each(selectedPoints, function(i, p) {
@@ -882,13 +900,13 @@ function resetLayerQueryA() {
 };
 
 function resetLayerQueryS() { // use the top reset button to reset everything
-	// console.log("resetting");
+	console.log("RESETTING S");
 	$('#keyword').val(''); //replace string in search box
 
-	// reset everything else
-	resetLayerQueryT();
-	resetLayerQueryR();
-	resetLayerQueryA();
+	// reset everything else (skipRun avoids redundant queries; one runLayerQuery at the end)
+	resetLayerQueryT(true);
+	resetLayerQueryR(true);
+	resetLayerQueryA(true);
 	runLayerQuery(); // run the layer query
 };
 
@@ -1165,14 +1183,14 @@ function moveChips(jsonData){
 
 		if(currentLng != 0 && currentLat != 0){
 			if (baseActivity && chipsDistanceThresholdCheck(baseActivity, activity, stackThreshold)) {
-				console.log('[Routeviews stacking] stacked pair', {
-					base: baseActivity.properties ? baseActivity.properties.name : null,
-					stacked: activity.properties ? activity.properties.name : null,
-					baseCoordinates: baseActivity.geometry.coordinates,
-					stackedCoordinates: activity.geometry.coordinates,
-					lngDiff: Math.abs(currentLng - baseLng),
-					latDiff: Math.abs(currentLat - baseLat)
-				})
+				// console.log('[Routeviews stacking] stacked pair', {
+				// 	base: baseActivity.properties ? baseActivity.properties.name : null,
+				// 	stacked: activity.properties ? activity.properties.name : null,
+				// 	baseCoordinates: baseActivity.geometry.coordinates,
+				// 	stackedCoordinates: activity.geometry.coordinates,
+				// 	lngDiff: Math.abs(currentLng - baseLng),
+				// 	latDiff: Math.abs(currentLat - baseLat)
+				// })
 				activity.geometry.coordinates[0] = baseLng;
 				activity.geometry.coordinates[1] = baseLat + ((stackedChipCount + 1) * stackLatSpacing);
 				stackedChipCount += 1;
@@ -1191,7 +1209,7 @@ var searchTerm=[]
 
 function runLayerQuery(search = null) {
     console.log('runLayerQuery()');
-	$('#keyword').val(''); //replace string in search box
+	// $('#keyword').val(''); //replace string in search box
 	searchTerm.pop()
 	if(search != null){
 		searchTerm.push(search.toString().toLowerCase())
@@ -1276,6 +1294,7 @@ function buildTypeQuery() {
 }
 var calStartDate = null;
 var calEndDate = null;
+var suppressDatePickerQuery = false;
 
 
 //End time handlers //
@@ -1287,9 +1306,9 @@ function setKeyword() {
 	}
 	//"maintain filters" not checked, reset the selection graphs
 	if (!document.getElementById("resetWidgets").checked) {
-		resetLayerQueryR();
-		resetLayerQueryA();
-		resetLayerQueryT();
+		resetLayerQueryR(true, true);
+		resetLayerQueryA(true, true);
+		resetLayerQueryT(true);
 	}
 	// run search
 	runLayerQuery(keyword);
@@ -1388,7 +1407,9 @@ var start_timepicker = new Pikaday({
 		//document.getElementById('selected').innerHTML = aStartDate.format('YYYY-MM-DD');
 		calStartDate = aStartDate.format('YYYY-MM-DD');
         console.log(calStartDate)
-		runLayerQuery(); // run the layer query (no time involved)
+		if (!suppressDatePickerQuery) {
+			runLayerQuery(); // run the layer query (no time involved)
+		}
 	}
 });
 var aEndDate;
@@ -1410,6 +1431,8 @@ var end_timepicker = new Pikaday({
 		aEndDate = this.getMoment();
 		// document.getElementById('selected').innerHTML = aDate.format('Do MMMM YYYY');
 		calEndDate = aEndDate.format('YYYY-MM-DD');
-		runLayerQuery(); // run the layer query (no time involved)
+		if (!suppressDatePickerQuery) {
+			runLayerQuery(); // run the layer query (no time involved)
+		}
 	}
 });
