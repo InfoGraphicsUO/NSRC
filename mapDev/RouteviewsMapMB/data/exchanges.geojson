@@ -6,143 +6,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -77.47441,
-          39.02978
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "route-views.eqix",
-        "name": "Equinix Ashburn",
-        "name_long": "Equinix Internet Exchange Ashburn",
-        "rir_region": "ARIN",
-        "website": "https://ix.equinix.com"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.62442,
-          41.87556
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "route-views.chicago",
-        "name": "Equinix Chicago",
-        "name_long": "Equinix Internet Exchange Chicago",
-        "rir_region": "ARIN",
-        "website": "https://ix.equinix.com"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -122.15985,
-          37.44433
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "route-views.isc",
-        "name": "Equinix Palo Alto",
-        "name_long": "Equinix Internet Exchange Palo Alto",
-        "rir_region": "ARIN",
-        "website": "https://ix.equinix.com"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -0.14406,
-          51.48933
+          -0.12777,
+          51.50745
         ]
       },
       "properties": {
         "type": "exchange",
         "collector": "route-views.linx",
         "name": "LINX LON1",
-        "name_long": "London Internet Exchange Ltd.",
+        "name_short": "LINX LON1",
         "rir_region": "RIPE NCC",
-        "website": "https://www.linx.net/"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          115.86058,
-          -31.9559
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "route-views.perth",
-        "name": "WA-IX",
-        "name_long": "West Australian Internet Exchange",
-        "rir_region": "APNIC",
-        "website": "https://internet.asn.au"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          114.18492,
-          22.35063
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "hkix.hkg",
-        "name": "HKIX",
-        "name_long": "Hong Kong Internet Exchange",
-        "rir_region": "APNIC",
-        "website": "https://www.hkix.net/"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          126.97829,
-          37.56668
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "kinx.icn",
-        "name": "KINX",
-        "name_long": "Korean Internet Neutral Exchange",
-        "rir_region": "APNIC",
-        "website": "https://www.kinx.net/?lang=en"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -118.40511,
-          34.02223
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "pacwave.lax",
-        "name": "Pacific Wave",
-        "name_long": "Pacific Wave Exchange in LA, Sunnyvale and Seattle",
-        "rir_region": "ARIN",
-        "website": "http://www.pacificwave.net/"
+        "website": "https://www.peeringdb.com/org/18",
+        "name_long": "London Internet Exchange Ltd."
       }
     },
     {
@@ -158,9 +33,10 @@
         "type": "exchange",
         "collector": "route-views.wide",
         "name": "DIX-IE",
-        "name_long": "Distributed IX in EDO (former NSPIXP2)",
+        "name_short": "DIX-IE",
         "rir_region": "APNIC",
-        "website": "http://nspixp.wide.ad.jp/"
+        "website": "https://www.peeringdb.com/org/92",
+        "name_long": "Distributed IX in EDO (former NSPIXP2)"
       }
     },
     {
@@ -176,9 +52,10 @@
         "type": "exchange",
         "collector": "route-views.sydney",
         "name": "Equinix Sydney",
-        "name_long": "Equinix Internet Exchange Sydney",
+        "name_short": "EQX Sydney",
         "rir_region": "APNIC",
-        "website": "https://www.equinix.com"
+        "website": "https://www.peeringdb.com/org/94",
+        "name_long": "Equinix Internet Exchange Sydney"
       }
     },
     {
@@ -186,35 +63,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          12.48293,
-          41.89332
+          -122.15985,
+          37.44433
         ]
       },
       "properties": {
         "type": "exchange",
-        "collector": "namex.fco",
-        "name": "Namex Rome",
-        "name_long": "Nautilus Mediterranean Exchange Point",
-        "rir_region": "RIPE NCC",
-        "website": "https://www.namex.it"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -122.41933,
-          37.779266
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "route-views.sfmix",
-        "name": "SFMIX",
-        "name_long": "San Francisco Metropolitan Internet Exchange",
+        "collector": "route-views.isc",
+        "name": "Equinix Palo Alto",
+        "name_short": "EQX Palo Alto",
         "rir_region": "ARIN",
-        "website": "https://sfmix.org/"
+        "website": "https://www.peeringdb.com/org/7",
+        "name_long": "Equinix Internet Exchange Palo Alto"
       }
     },
     {
@@ -222,17 +82,75 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          103.8195,
-          1.35711
+          -50.43707,
+          -21.22836
         ]
       },
       "properties": {
         "type": "exchange",
-        "collector": "route-views.sg",
-        "name": "Equinix Singapore",
-        "name_long": "Equinix Internet Exchange Singapore",
-        "rir_region": "APNIC",
-        "website": "https://www.equinix.com/data-centers/asia-pacific-colocation/singapore-colocation/singapore-data-center"
+        "collector": "ix-br2.gru",
+        "name": "IX.br (PTT.br) S\u00e3o Paulo",
+        "name_short": "IX.br Sao Paulo",
+        "rir_region": "LACNIC",
+        "website": "https://www.peeringdb.com/org/171",
+        "name_long": "IX.br (PTT.br) S\u00e3o Paulo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.12777,
+          51.50745
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.linx",
+        "name": "LINX LON2",
+        "name_short": "LINX LON2",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.peeringdb.com/org/321",
+        "name_long": "London Internet Exchange Ltd."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.47441,
+          39.02978
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.eqix",
+        "name": "Equinix Ashburn",
+        "name_short": "EQX Ashburn",
+        "rir_region": "ARIN",
+        "website": "https://www.peeringdb.com/org/1",
+        "name_long": "Equinix Internet Exchange Ashburn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.44566,
+          44.81533
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.soxrs",
+        "name": "SOX Serbia",
+        "name_short": "SOX",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.peeringdb.com/org/424",
+        "name_long": "Serbian Open eXchange"
       }
     },
     {
@@ -248,45 +166,10 @@
         "type": "exchange",
         "collector": "route-views.nwax",
         "name": "NWAX",
-        "name_long": "Northwest Access Exchange, Inc.",
+        "name_short": "NWAX",
         "rir_region": "ARIN",
-        "website": "http://www.nwax.net"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -46.63338,
-          -23.55065
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "ix-br.gru,ix-br2.gru",
-        "name": "IX.br (PTT.br) São Paulo",
-        "name_long": "IX.br (PTT.br) São Paulo",
-        "rir_region": "LACNIC",
-        "website": "http://ix.br"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -43.20937,
-          -22.91101
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "route-views.rio",
-        "name": "IX.br (PTT.br) Rio de Janeiro",
-        "name_long": "IX.br (PTT.br) Rio de Janeiro",
-        "rir_region": "LACNIC",
-        "website": "http://ix.br/"
+        "website": "https://www.peeringdb.com/org/165",
+        "name_long": "Northwest Access Exchange, Inc."
       }
     },
     {
@@ -302,9 +185,10 @@
         "type": "exchange",
         "collector": "route-views.kixp",
         "name": "KIXP - Nairobi",
-        "name_long": "Kenya Internet Exchange Point - Nairobi",
+        "name_short": "KIXP",
         "rir_region": "AFRINIC",
-        "website": "https://portal.kixp.or.ke/public-content/policy"
+        "website": "https://www.peeringdb.com/org/236",
+        "name_long": "Kenya Internet Exchange Point - Nairobi"
       }
     },
     {
@@ -312,17 +196,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -157.85568,
-          21.30455
+          -122.40752,
+          37.78794
         ]
       },
       "properties": {
         "type": "exchange",
-        "collector": "route-views.gorex",
-        "name": "DRF IX",
-        "name_long": "DRFortress Exchange",
+        "collector": "route-views.sfmix",
+        "name": "SFMIX",
+        "name_short": "SFMIX",
         "rir_region": "ARIN",
-        "website": "http://www.drfortress.com"
+        "website": "https://www.peeringdb.com/org/155",
+        "name_long": "San Francisco Metropolitan Internet Exchange"
       }
     },
     {
@@ -330,71 +215,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          26.10272,
-          44.43614
+          103.8195,
+          1.35711
         ]
       },
       "properties": {
         "type": "exchange",
-        "collector": "interlan.otp",
-        "name": "InterLAN-IX",
-        "name_long": "InterLAN Internet Exchange Romania",
-        "rir_region": "RIPE NCC",
-        "website": "https://www.interlan.ro/en/"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -0.14406,
-          51.48933
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "route-views.linx",
-        "name": "LINX LON2",
-        "name_long": "London Internet Exchange Ltd.",
-        "rir_region": "RIPE NCC",
-        "website": "http://www.linx.net/"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          20.4569,
-          44.81781
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "route-views.soxrs",
-        "name": "SOX Serbia",
-        "name_long": "Serbian Open eXchange",
-        "rir_region": "RIPE NCC",
-        "website": "https://www.sox.rs"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          144.96317,
-          -37.81425
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "route-views.perth",
-        "name": "VIC-IX",
-        "name_long": "Victorian Internet Exchange",
+        "collector": "route-views.sg",
+        "name": "Equinix Singapore",
+        "name_short": "EQX SG",
         "rir_region": "APNIC",
-        "website": "https://internet.asn.au"
+        "website": "https://www.peeringdb.com/org/158",
+        "name_long": "Equinix Internet Exchange Singapore"
       }
     },
     {
@@ -402,125 +234,37 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          153.0235,
-          -27.46896
+          -87.62442,
+          41.87556
         ]
       },
       "properties": {
         "type": "exchange",
-        "collector": "route-views.perth",
-        "name": "QLD-IX",
-        "name_long": "Queensland Internet Exchange",
-        "rir_region": "APNIC",
-        "website": "https://internet.asn.au"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          55.18854,
-          25.07428
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "route-views.uaeix",
-        "name": "UAE-IX",
-        "name_long": "UAE-IX powered by DE-CIX",
-        "rir_region": "RIPE NCC",
-        "website": "https://www.uae-ix.net/"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.04972,
-          -26.205
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "route-views.napafrica",
-        "name": "NAPAfrica IX Johannesburg",
-        "name_long": "NAPAfrica IX Johannesburg",
-        "rir_region": "AFRINIC",
-        "website": "https://www.napafrica.net"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          138.59993,
-          -34.92818
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "route-views.perth",
-        "name": "SA-IX",
-        "name_long": "South Australian Internet Exchange",
-        "rir_region": "APNIC",
-        "website": "https://internet.asn.au"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -0.20124,
-          5.55711
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "route-views.gixa",
-        "name": "GIXA",
-        "name_long": "Ghana Internet Exchange Association",
-        "rir_region": "AFRINIC",
-        "website": "http://www.gixa.org.gh"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          151.20828,
-          -33.86984
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "route-views.perth",
-        "name": "NSW-IX",
-        "name_long": "New South Wales Internet Exchange",
-        "rir_region": "APNIC",
-        "website": "https://internet.asn.au"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.00602,
-          40.71273
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "route-views.ny",
-        "name": "DE-CIX New York",
-        "name_long": "",
+        "collector": "route-views.chicago",
+        "name": "Equinix Chicago",
+        "name_short": "EQX Chicago",
         "rir_region": "ARIN",
-        "website": "https://www.de-cix.net/locations/new-york"
+        "website": "https://www.peeringdb.com/org/2",
+        "name_long": "Equinix Internet Exchange Chicago"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          149.10127,
+          -35.29759
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.perth",
+        "name": "IX Australia Canberra (ACT-IX)",
+        "name_short": "ACT-IX",
+        "rir_region": "APNIC",
+        "website": "https://www.peeringdb.com/org/976",
+        "name_long": "Australian Capital Territory Internet Exchange"
       }
     },
     {
@@ -536,9 +280,10 @@
         "type": "exchange",
         "collector": "route-views.flix",
         "name": "FL-IX",
-        "name_long": "FL-IX - The Florida Internet Exchange / Community IX - Florida",
+        "name_short": "FL-IX",
         "rir_region": "ARIN",
-        "website": "http://www.communityix.org/index.php/about-fl-ix/"
+        "website": "https://www.peeringdb.com/org/954",
+        "name_long": "FL-IX - The Florida Internet Exchange / Community IX - Florida"
       }
     },
     {
@@ -546,17 +291,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          149.10127,
-          -35.29759
+          151.20828,
+          -33.86984
         ]
       },
       "properties": {
         "type": "exchange",
         "collector": "route-views.perth",
-        "name": "ACT-IX",
-        "name_long": "Australian Capital Territory Internet Exchange",
+        "name": "IX Australia Sydney (NSW-IX)",
+        "name_short": "NSW-IX",
         "rir_region": "APNIC",
-        "website": "https://internet.asn.au"
+        "website": "https://www.peeringdb.com/org/716",
+        "name_long": "New South Wales Internet Exchange"
       }
     },
     {
@@ -572,9 +318,10 @@
         "type": "exchange",
         "collector": "route-views.mwix",
         "name": "FD-IX - Indianapolis",
-        "name_long": "MidWest-IX / FD-IX Indianapolis",
+        "name_short": "FD-IX",
         "rir_region": "ARIN",
-        "website": "http://www.fd-ix.com"
+        "website": "https://www.peeringdb.com/org/986",
+        "name_long": "MidWest-IX / FD-IX Indianapolis"
       }
     },
     {
@@ -582,35 +329,37 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          100.49351,
-          13.75249
+          -43.20937,
+          -22.91101
         ]
       },
       "properties": {
         "type": "exchange",
-        "collector": "route-views.bknix",
-        "name": "BKNIX (Thailand)",
-        "name_long": "Bangkok Neutral Internet Exchange",
-        "rir_region": "APNIC",
-        "website": "https://bknix.co.th"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -70.65045,
-          -33.43778
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "pit.scl",
-        "name": "PIT Santiago - PIT Chile",
-        "name_long": "PIT Chile Santiago/ IXP Chile Santiago",
+        "collector": "route-views.rio",
+        "name": "IX.br (PTT.br) Rio de Janeiro",
+        "name_short": "IX.br Rio de Janeiro",
         "rir_region": "LACNIC",
-        "website": "http://www.pitchile.cl"
+        "website": "https://www.peeringdb.com/org/177",
+        "name_long": "IX.br (PTT.br) Rio de Janeiro"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.52804,
+          -3.79322
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.fortaleza",
+        "name": "IX.br (PTT.br) Fortaleza",
+        "name_short": "IX.br Fortaleza",
+        "rir_region": "LACNIC",
+        "website": "https://www.peeringdb.com/org/710",
+        "name_long": "IX.br (PTT.br) Fortaleza"
       }
     },
     {
@@ -626,9 +375,10 @@
         "type": "exchange",
         "collector": "route-views.phoix",
         "name": "PhOpenIX-Manila",
-        "name_long": "Philippine Open Internet Exchange (Manila)",
+        "name_short": "PHOIX",
         "rir_region": "APNIC",
-        "website": "http://www.phopenix.net"
+        "website": "https://www.peeringdb.com/org/1561",
+        "name_long": "Philippine Open Internet Exchange (Manila)"
       }
     },
     {
@@ -636,17 +386,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -84.38982,
-          33.75447
+          -0.20124,
+          5.55711
         ]
       },
       "properties": {
         "type": "exchange",
-        "collector": "cix.atl",
-        "name": "CIX-ATL",
-        "name_long": "Community IX - Atlanta",
-        "rir_region": "ARIN",
-        "website": "http://www.communityix.org"
+        "collector": "route-views.gixa",
+        "name": "GIXA",
+        "name_short": "GIXA",
+        "rir_region": "AFRINIC",
+        "website": "https://www.peeringdb.com/org/694",
+        "name_long": "Ghana Internet Exchange Association"
       }
     },
     {
@@ -654,71 +405,170 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          8.682095,
+          115.86058,
+          -31.9559
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.perth",
+        "name": "IX Australia Perth (WA-IX)",
+        "name_short": "WA-IX",
+        "rir_region": "APNIC",
+        "website": "https://www.peeringdb.com/org/21",
+        "name_long": "West Australian Internet Exchange"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.04972,
+          -26.205
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.napafrica",
+        "name": "NAPAfrica IX Johannesburg",
+        "name_short": "NAPAfrica IX",
+        "rir_region": "AFRINIC",
+        "website": "https://www.peeringdb.com/org/592",
+        "name_long": "NAPAfrica IX Johannesburg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.00602,
+          40.71273
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.ny",
+        "name": "DE-CIX New York",
+        "name_short": "DE-CIX NY",
+        "rir_region": "ARIN",
+        "website": "https://www.peeringdb.com/org/804",
+        "name_long": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.49351,
+          13.75249
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.bknix",
+        "name": "BKNIX (Thailand)",
+        "name_short": "BKNIX",
+        "rir_region": "APNIC",
+        "website": "https://www.peeringdb.com/org/1025",
+        "name_long": "Bangkok Neutral Internet Exchange"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.1858,
+          22.34922
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "hkix.hkg",
+        "name": "HKIX",
+        "name_short": "HKIX",
+        "rir_region": "APNIC",
+        "website": "https://www.peeringdb.com/org/42",
+        "name_long": "Hong Kong Internet Exchange"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          153.0235,
+          -27.46896
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.perth",
+        "name": "IX Australia Brisbane (QLD-IX)",
+        "name_short": "QLD-IX",
+        "rir_region": "APNIC",
+        "website": "https://www.peeringdb.com/org/576",
+        "name_long": "Queensland Internet Exchange"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.59993,
+          -34.92818
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.perth",
+        "name": "IX Australia Adelaide (SA-IX)",
+        "name_short": "SA-IX",
+        "rir_region": "APNIC",
+        "website": "https://www.peeringdb.com/org/691",
+        "name_long": "South Australian Internet Exchange"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.96317,
+          -37.81425
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.perth",
+        "name": "IX Australia Melbourne (VIC-IX)",
+        "name_short": "VIC-IX",
+        "rir_region": "APNIC",
+        "website": "https://www.peeringdb.com/org/513",
+        "name_long": "Victorian Internet Exchange"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.68209,
           50.11064
         ]
       },
       "properties": {
         "type": "exchange",
-        "collector": "route-views.amsix",
+        "collector": "locix.fra",
         "name": "LOCIX FRANKFURT",
-        "name_long": "LOCIX EXCHANGE FRANKFURT",
+        "name_short": "LOCIX FRA",
         "rir_region": "RIPE NCC",
-        "website": "https://locix.online"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          144.69635,
-          13.46473
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "route-views.gorex",
-        "name": "GOREX",
-        "name_long": "Guam Open Research & Education Exchange",
-        "rir_region": "APNIC",
-        "website": "https://www.hawaii.edu/piren/dashboard/gorex/"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          144.80505,
-          13.44399
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "route-views.gorex",
-        "name": "MARIIX",
-        "name_long": "Mariana Islands Internet Exchange",
-        "rir_region": "APNIC",
-        "website": "https://mariix.net"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          120.98036,
-          14.59045
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "getafix.mnl",
-        "name": "GetaFIX Manila",
-        "name_long": "GetaFIX Manila - Philippines",
-        "rir_region": "APNIC",
-        "website": "https://getafix.ph/"
+        "website": "https://www.peeringdb.com/org/2084",
+        "name_long": "LOCIX EXCHANGE FRANKFURT"
       }
     },
     {
@@ -734,9 +584,10 @@
         "type": "exchange",
         "collector": "route-views.bdix",
         "name": "BDIX",
-        "name_long": "Bangladesh Internet Exchange Trust",
+        "name_short": "BDIX",
         "rir_region": "APNIC",
-        "website": "http://www.bdix.net"
+        "website": "https://www.peeringdb.com/org/2516",
+        "name_long": "Bangladesh Internet Exchange Trust"
       }
     },
     {
@@ -744,54 +595,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -77.03059,
-          -12.04598
+          55.18854,
+          25.07428
         ]
       },
       "properties": {
         "type": "exchange",
-        "collector": "route-views.peru",
-        "name": "PIT - Peru - Lima",
-        "name_long": "PIT Lima",
-        "rir_region": "LACNIC",
-        "website": "http://www.pit.net"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          103.8195,
-          1.35711
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "decix.jhb",
-        "name": "DE-CIX ASEAN",
-        "name_long": "DE-CIX ASEAN (Singapore, Malaysia, Brunei, Manila, Indonesia)",
-        "country": "SG",
-        "rir_region": "APNIC",
-        "website": "https://www.de-cix.asia/"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          101.70222,
-          3.15266
-        ]
-      },
-      "properties": {
-        "type": "exchange",
-        "collector": "decix.jhb",
-        "name": "DE-CIX Kuala Lumpur",
-        "name_long": "",
-        "rir_region": "APNIC",
-        "website": "https://www.de-cix.net/en/locations/kuala-lumpur"
+        "collector": "route-views.uaeix",
+        "name": "UAE-IX",
+        "name_short": "UAE-IX",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.peeringdb.com/org/587",
+        "name_long": "UAE-IX powered by DE-CIX"
       }
     },
     {
@@ -807,9 +622,10 @@
         "type": "exchange",
         "collector": "decix.jhb",
         "name": "DE-CIX Malaysia",
-        "name_long": "",
+        "name_short": "DE-CIX MY",
         "rir_region": "APNIC",
-        "website": "https://www.de-cix.net/de/locations/malaysia"
+        "website": "https://www.peeringdb.com/org/3474",
+        "name_long": ""
       }
     },
     {
@@ -817,17 +633,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          123.83,
-          10.47
+          101.69424,
+          3.1517
         ]
       },
       "properties": {
         "type": "exchange",
-        "collector": "getafix.mnl",
-        "name": "GetaFIX Cebu",
-        "name_long": "GetaFIX Cebu - Philippines",
+        "collector": "decix.jhb",
+        "name": "DE-CIX Kuala Lumpur",
+        "name_short": "DE-CIX KL",
         "rir_region": "APNIC",
-        "website": "https://getafix.ph"
+        "website": "https://www.peeringdb.com/org/3473",
+        "name_long": ""
       }
     },
     {
@@ -835,17 +652,75 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -60.675,
-          2.82153
+          103.8195,
+          1.35711
         ]
       },
       "properties": {
         "type": "exchange",
-        "collector": "route-views.fortaleza",
-        "name": "IX.br (PTT.br) Boa Vista",
-        "name_long": "IX.br (PTT.br) Boa Vista",
+        "collector": "decix.jhb",
+        "name": "DE-CIX ASEAN",
+        "name_short": "DE-CIX ASEAN",
+        "rir_region": "APNIC",
+        "website": "https://www.peeringdb.com/org/3472",
+        "name_long": "DE-CIX ASEAN (Singapore, Malaysia, Brunei, Manila, Indonesia)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.24277,
+          34.05369
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "pacwave.lax",
+        "name": "Pacific Wave",
+        "name_short": "Pacific Wave",
+        "rir_region": "ARIN",
+        "website": "https://www.peeringdb.com/org/82",
+        "name_long": "Pacific Wave Exchange in LA, Sunnyvale and Seattle"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.65107,
+          -33.4377
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "pit.scl",
+        "name": "PIT Santiago - PIT Chile",
+        "name_short": "PIT Santiago",
         "rir_region": "LACNIC",
-        "website": "http://ix.br"
+        "website": "https://www.peeringdb.com/org/1514",
+        "name_long": "PIT Chile Santiago/ IXP Chile Santiago"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.89245,
+          52.37308
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "amsix.ams",
+        "name": "AMS-IX",
+        "name_short": "AMS-IX",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.peeringdb.com/org/26",
+        "name_long": "Amsterdam Internet Exchange"
       }
     },
     {
@@ -861,9 +736,10 @@
         "type": "exchange",
         "collector": "pitmx.qro",
         "name": "PIT MX",
-        "name_long": "",
+        "name_short": "PIT MX",
         "rir_region": "LACNIC",
-        "website": "http://www.pit.mx/"
+        "website": "https://www.peeringdb.com/org/4051",
+        "name_long": ""
       }
     },
     {
@@ -879,9 +755,181 @@
         "type": "exchange",
         "collector": "iraq-ixp.bgw",
         "name": "IRAQ-IXP",
-        "name_long": "",
+        "name_short": "IRAQ-IXP",
         "rir_region": "RIPE NCC",
-        "website": "https://www.iraqixp.com/"
+        "website": "https://www.peeringdb.com/org/4302",
+        "name_long": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.03059,
+          -12.04598
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.peru",
+        "name": "PIT - Peru - Lima",
+        "name_short": "PIT Lima",
+        "rir_region": "LACNIC",
+        "website": "https://www.peeringdb.com/org/2680",
+        "name_long": "PIT Lima"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.69635,
+          13.46473
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.gorex",
+        "name": "GOREX",
+        "name_short": "GOREX",
+        "rir_region": "ARIN",
+        "website": "https://www.peeringdb.com/org/2116",
+        "name_long": "Guam Open Research & Education Exchange"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.80505,
+          13.44399
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.gorex",
+        "name": "MARIIX",
+        "name_short": "MARIIX",
+        "rir_region": "APNIC",
+        "website": "https://www.peeringdb.com/org/2301",
+        "name_long": "Mariana Islands Internet Exchange"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.38982,
+          33.75447
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "cix.atl",
+        "name": "CIX-ATL",
+        "name_short": "CIX-ATL",
+        "rir_region": "ARIN",
+        "website": "https://www.peeringdb.com/org/1668",
+        "name_long": "Community IX - Atlanta"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.97829,
+          37.56668
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "kinx.icn",
+        "name": "KINX",
+        "name_short": "KINX",
+        "rir_region": "APNIC",
+        "website": "https://www.peeringdb.com/org/52",
+        "name_long": "Korean Internet Neutral Exchange"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -157.85568,
+          21.30455
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "route-views.gorex",
+        "name": "DRF IX",
+        "name_short": "DRF IX",
+        "rir_region": "APNIC",
+        "website": "https://www.peeringdb.com/org/267",
+        "name_long": "DRFortress Exchange"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.48293,
+          41.89332
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "namex.fco",
+        "name": "Namex Rome",
+        "name_short": "Namex",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.peeringdb.com/org/121",
+        "name_long": "Nautilus Mediterranean Exchange Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10268,
+          44.43614
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "interlan.otp",
+        "name": "InterLAN-IX",
+        "name_short": "InterLAN-IX",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.peeringdb.com/org/270",
+        "name_long": "InterLAN Internet Exchange Romania"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.98036,
+          14.59045
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "getafix.mnl",
+        "name": "GetaFIX Manila",
+        "name_short": "GetaFIX Manila",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.peeringdb.com/org/2345",
+        "name_long": "GetaFIX Manila - Philippines"
       }
     },
     {
@@ -897,9 +945,10 @@
         "type": "exchange",
         "collector": "getafix.mnl",
         "name": "GetaFIX Davao",
-        "name_long": "GetaFIX Davao - Philippines",
+        "name_short": "GetaFIX Davao",
         "rir_region": "APNIC",
-        "website": "https://getafix.ph"
+        "website": "https://www.peeringdb.com/org/4327",
+        "name_long": "GetaFIX Davao - Philippines"
       }
     },
     {
@@ -907,17 +956,151 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          106.816666,
-          -6.200000
+          123.83,
+          10.47
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "getafix.mnl",
+        "name": "GetaFIX Cebu",
+        "name_short": "GetaFIX Cebu",
+        "rir_region": "APNIC",
+        "website": "https://www.peeringdb.com/org/3558",
+        "name_long": "GetaFIX Cebu - Philippines"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          59.32512,
+          18.07109
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "netnod.mmx",
+        "name": "Netnod STK BLUE MTU1500",
+        "name_short": "Netnod STK BLUE 1500",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.peeringdb.com/org/2846",
+        "name_long": "Netnod AB"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.07109,
+          59.32512
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "netnod.mmx",
+        "name": "Netnod Stockholm BLUE -- MTU 4770",
+        "name_short": "Netnod STK B 4770",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.peeringdb.com/org/2847",
+        "name_long": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.07109,
+          59.32512
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "netnod.mmx",
+        "name": "Netnod Stockholm GREEN -- MTU1500",
+        "name_short": "Netnod STK G 1500",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.peeringdb.com/org/70",
+        "name_long": "Netnod AB"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.07109,
+          59.32512
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "netnod.mmx",
+        "name": "Netnod Stockholm GREEN -- MTU4470",
+        "name_short": "Netnod Stockholm GREEN MTU4470",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.peeringdb.com/org/2845",
+        "name_long": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.60701,
+          55.71146
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "netnod.mmx",
+        "name": "Netnod Copenhagen BLUE -- MTU9K",
+        "name_short": "Netnod CPH B 9000",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.peeringdb.com/org/2868",
+        "name_long": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.60701,
+          55.71146
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "netnod.mmx",
+        "name": "Netnod Copenhagen GREEN -- MTU9K",
+        "name_short": "Netnod CPH G 9000",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.peeringdb.com/org/193",
+        "name_long": "Netnod AB"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.82717,
+          -6.1754
         ]
       },
       "properties": {
         "type": "exchange",
         "collector": "iix.cgk",
         "name": "IIX-Jakarta",
-        "name_long": "Indonesia Internet Exchange",
+        "name_short": "IIX-Jakarta",
         "rir_region": "APNIC",
-        "website": "https://iix.net.id/"
+        "website": "https://www.peeringdb.com/org/210",
+        "name_long": "Indonesia Internet Exchange"
       }
     },
     {
@@ -925,17 +1108,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -84.054062,
-          9.909580
+          -84.07961,
+          9.93277
         ]
       },
       "properties": {
         "type": "exchange",
         "collector": "crix.sjo",
         "name": "CRIX",
-        "name_long": "Costa Rica Internet Exchange",
-        "rir_region": "LACNIC",
-        "website": "https://crix.cr/"
+        "name_short": "CRIX",
+        "website": "https://www.peeringdb.com/org/1023",
+        "name_long": "Costa Rica Internet Exchange"
       }
     },
     {
@@ -943,17 +1126,37 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          3.588328,
-          6.449602
+          3.39418,
+          6.45506
         ]
       },
       "properties": {
         "type": "exchange",
         "collector": "ixpn.los",
         "name": "IXPN Lagos",
-        "name_long": "IXPN Lagos",
+        "name_short": "IXPN Lagos",
         "rir_region": "AFRINIC",
-        "website": "http://www.ixp.net.ng/"
+        "website": "https://www.peeringdb.com/org/488",
+        "name_long": "Internet Exchange Point of Nigeria"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.68209,
+          50.11064
+        ]
+      },
+      "properties": {
+        "type": "exchange",
+        "collector": "decix.fra",
+        "name": "DE-CIX Frankfurt",
+        "name_short": "DE-CIX FfM",
+        "rir_region": "RIPE NCC",
+        "website": "https://www.peeringdb.com/org/31",
+        "name_long": "DE-CIX Frankfurt"
       }
     },
     {
@@ -969,6 +1172,7 @@
         "type": "multihop",
         "collector": "route-views,route-views2,route-views3,route-views4,route-views5,route-views6,route-views7,route-views8",
         "name": "RouteViews UO-LAN",
+        "name_short": "UO-LAN",
         "name_long": "University of Oregon",
         "rir_region": "ARIN",
         "website": "https://www.routeviews.org/"

@@ -286,9 +286,9 @@ if (L.Browser.mobile) {
 mapboxgl.accessToken = "pk.eyJ1IjoiaW5mb2dyYXBoaWNzIiwiYSI6ImNqaTR0eHhnODBjeTUzdmx0N3U2dWU5NW8ifQ.fVbTCmIrqILIzv5QGtVJ2Q"
 var styleLink = 'mapbox://styles/infographics/cm84wbpp1004901rgd5z44uje'
 
-// var datapathNSRC = 'https://archive.routeviews.org/mapdata'  // used previously for collectors.csv
+const routeviewsMapdataHost = 'assets' // previously archive or archive2
 var isLocalHost = ['localhost', '127.0.0.1', '::1'].indexOf(window.location.hostname) !== -1;
-var datapathGeofiles = isLocalHost ? '/geojson' : 'https://assets.routeviews.org/mapdata';
+var datapathGeofiles = isLocalHost ? '/geojson' : `https://${routeviewsMapdataHost}.routeviews.org/mapdata`  // used previously for collectors.
 var datapathLocal = 'data'
 var collectorsData;
 var exchangesData;

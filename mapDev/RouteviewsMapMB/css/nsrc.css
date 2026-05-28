@@ -528,7 +528,7 @@ roatate pointer
   border-radius: 8px;
   height: 45vh;
 /*  max-height: 615px;*/
-  background-color: white;
+  background-color: #f4f4f4;
   font-size: 12px;
 }
 
@@ -970,6 +970,7 @@ and (max-device-width : 480px){
 
     .widgets-grid {
       grid-template-columns: 1fr;
+      background-color: #f4f4f4;
     }
 
     #widgets.widgets-column--left {
