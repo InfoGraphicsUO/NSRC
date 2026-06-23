@@ -520,6 +520,9 @@ map.on('load', () => {
 		'layout': {
 			'visibility': 'none'
 		},
+		'paint': {
+			'fill-color': 'rgba(0,0,0,0)',
+		},
 		'filter': worldview_filter
 		},
 		'admin-1-boundary-bg'
