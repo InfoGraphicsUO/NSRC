@@ -144,7 +144,7 @@
                              <label><input type="radio" name="virtual_switch" value="remote" id="remoteCB" onclick="updateIPValue()" > Virtual </label>
                              <label><input type="radio" name="virtual_switch" value="inPerson" id="inPersonCB" onclick="updateIPValue()" > In person</label>
                             
-                            <label title="In person meeting option"><input type="checkbox" name="virtual_switch" value="streaming" id="streamingCB" onclick="updateIPValue()" disabled> Streaming</label>
+                            <label id="streamingOption" title="In person meeting option" style="display: none;"><input type="checkbox" name="virtual_switch" value="streaming" id="streamingCB" onclick="updateIPValue()" disabled> Streaming</label>
                     </form> 
                      
                     <form id="aggregation_switch" title="Show events that are in specific cites, or aggregated to country or region">
@@ -204,7 +204,7 @@
               <a href="" id='download'></a>
               <br><input type="checkbox" id="resetWidgets"><span> Maintain filters during search</span><hr>
               <h1 align="center"><span class="js-activity-count" id="activity-count-result">x</span>  Events
-              <span id="hoverInstruction">Hover over events for details</span></h1>
+              <span id="hoverInstruction">Hover and click on events for details</span></h1>
               <div id="country_regionPane" style="display:none"></div>
             <div id="eventPane" style="display:none">
             

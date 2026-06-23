@@ -477,6 +477,11 @@ form#language_switch.language-disabled input[type='checkbox'] {
   cursor: not-allowed;
 }
 
+form#language_switch.language-black-labels,
+form#language_switch.language-black-labels label {
+  color: #000 !important;
+}
+
 .btn {
   background: rgba(255, 255, 255, 1)
 }
