@@ -2,49 +2,6 @@
 // for more info, check the top of server.py
 // DATA HOSTED HERE: https://assets.routeviews.org/mapdata
 
-var takeScreenShot = function(fileType) {
-	// of dates are untouched they are null
-	if (calStartDate == null || calEndDate == null) {
-		calStartDate = 1996;
-		calEndDate = 2030;
-	}
-	//region string
-	var regions = '';
-	for (i = 0; i < regionSelectionList.length; i++) {
-		regions += regionSelectionList[i].replace(/ +(?= )/g, '').trim() + "<br>";
-	}
-	if (regions.length == 0) {
-		regions = 'All regions'
-	}
-
-	map.removeControl(zoomHome);
-	html2canvas(document.getElementById("map"), {
-		useCORS: true,
-		onrendered: function(canvas) {
-			var tempcanvas = document.createElement('canvas');
-			var m = document.getElementById("map");
-			tempcanvas.width = m.clientWidth;
-			tempcanvas.height = m.clientHeight;
-			var context = tempcanvas.getContext('2d');
-			context.drawImage(canvas, 0, 0);
-			var link = $('#download').get(0);
-			link.href = tempcanvas.toDataURL('image/png'); //function blocks CORS
-			if (fileType == 'png') {
-				link.download = 'NSRCmap.png';
-				link.click();
-			} else {
-				var pdf = new jsPDF({
-					orientation: 'landscape',
-					unit: 'px',
-					format: [tempcanvas.width, tempcanvas.height]
-				})
-				pdf.addImage(link.href, 'PNG', 15, 8);
-				pdf.save("NSRCmap.pdf");
-			}
-		}
-	});
-	zoomHome.addTo(map);
-}
 $(function() {
 	if ($(window).width() <= 769) {
 		$('.toggle-side').show();
@@ -418,6 +375,7 @@ var map = new mapboxgl.Map({
 	container: 'map',
 	style: styleLink,
 	attributionControl: false,
+	preserveDrawingBuffer: true,
 	zoom: zoom,
 	minZoom: .6,
 	maxZoom: 5.3,
@@ -1436,3 +1394,122 @@ var end_timepicker = new Pikaday({
 		}
 	}
 });
+
+var takeScreenShot = function(fileType) {
+	var mapEl = document.getElementById("map");
+	map.resize();
+
+	// draw legend
+	var dpr = window.devicePixelRatio || 1;
+	var exportWidth = mapEl.clientWidth;
+	var exportHeight = mapEl.clientHeight;
+	var tempcanvas = document.createElement('canvas');
+	tempcanvas.width = Math.round(exportWidth * dpr);
+	tempcanvas.height = Math.round(exportHeight * dpr);
+	var context = tempcanvas.getContext('2d');
+	context.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+	context.fillStyle = "#ffffff";
+	context.fillRect(0, 0, exportWidth, exportHeight);
+	context.drawImage(map.getCanvas(), 0, 0, exportWidth, exportHeight);
+
+	var regions = '';
+	if (regionSelectionList.length == 0) {
+		regions = "All regions";
+	} else {
+		regions = regionSelectionList.join(', ');
+	}
+
+	var startLabel = calStartDate == null ? 1996 : calStartDate;
+	var endLabel = calEndDate == null ? 2030 : calEndDate;
+	var typeLines = [];
+	for (var a in getTypeColor) {
+		if (typeSelectionList.includes(a) || typeSelectionList.length == 0) {
+			typeLines.push({ label: a, color: getTypeColor[a] });
+		}
+	}
+
+	var pad = 10;
+	var lineH = 16;
+	var boxW = 220;
+	var boxH = pad * 2 + 22 + lineH * 3 + typeLines.length * lineH + 8;
+	var boxX = 8;
+	var boxY = exportHeight - boxH - 8;
+
+	context.fillStyle = "rgba(255, 250, 250, 0.95)";
+	context.strokeStyle = "#cccccc";
+	context.lineWidth = 1;
+	roundRect(context, boxX, boxY, boxW, boxH, 12);
+	context.fill();
+	context.stroke();
+
+	var textX = boxX + pad;
+	var textY = boxY + pad + 12;
+	context.fillStyle = "#333333";
+	context.font = "bold 14px 'Open Sans', Helvetica, Arial, sans-serif";
+	context.fillText("Routeviews Exchanges", textX, textY);
+
+	textY += lineH + 2;
+	context.font = "12px 'Open Sans', Helvetica, Arial, sans-serif";
+	context.fillText(startLabel + " to " + endLabel, textX, textY);
+
+	textY += lineH + 4;
+	context.font = "bold 12px 'Open Sans', Helvetica, Arial, sans-serif";
+	context.fillText("Region Filters:", textX, textY);
+	textY += lineH;
+	context.font = "12px 'Open Sans', Helvetica, Arial, sans-serif";
+	context.fillText(regions, textX, textY);
+
+	textY += lineH + 4;
+	context.font = "bold 12px 'Open Sans', Helvetica, Arial, sans-serif";
+	context.fillText("Exchange type:", textX, textY);
+	for (var i = 0; i < typeLines.length; i++) {
+		textY += lineH;
+		context.beginPath();
+		context.fillStyle = typeLines[i].color;
+		context.arc(textX + 5, textY - 4, 5, 0, Math.PI * 2);
+		context.fill();
+		context.fillStyle = "#333333";
+		context.font = "12px 'Open Sans', Helvetica, Arial, sans-serif";
+		context.fillText(typeLines[i].label, textX + 16, textY);
+	}
+
+	// attribution
+	var attrib = "NSRC | UO InfoGraphics Lab | PeeringDB | © Mapbox © OpenStreetMap";
+	context.font = "11px 'Open Sans', Helvetica, Arial, sans-serif";
+	context.fillStyle = "rgba(255,255,255,0.85)";
+	var attribWidth = context.measureText(attrib).width;
+	var attribX = exportWidth - attribWidth - 12;
+	var attribY = exportHeight - 10;
+	context.fillStyle = "rgba(0,0,0,0.45)";
+	context.fillRect(attribX - 6, attribY - 12, attribWidth + 12, 18);
+	context.fillStyle = "#ffffff";
+	context.fillText(attrib, attribX, attribY);
+
+	var link = $('#download').get(0);
+	link.href = tempcanvas.toDataURL('image/png');
+
+	if (fileType == 'png') {
+		link.download = 'NSRCmap.png';
+		link.click();
+	} else {
+		var pdf = new jsPDF({
+			orientation: 'landscape',
+			unit: 'px',
+			format: [tempcanvas.width / 1.7, tempcanvas.height / 1.7]
+		});
+		pdf.addImage(link.href, 'PNG', 0, 0, tempcanvas.width / 1.7, tempcanvas.height / 1.7);
+		pdf.save("NSRCmap.pdf");
+	}
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+	var radius = Math.min(r, w / 2, h / 2);
+	ctx.beginPath();
+	ctx.moveTo(x + radius, y);
+	ctx.arcTo(x + w, y, x + w, y + h, radius);
+	ctx.arcTo(x + w, y + h, x, y + h, radius);
+	ctx.arcTo(x, y + h, x, y, radius);
+	ctx.arcTo(x, y, x + w, y, radius);
+	ctx.closePath();
+}

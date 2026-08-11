@@ -94,12 +94,13 @@
         </div>
     </div> <!-- container-fluid -->
 
-    <div id="map">    
+    <div id="map">
+      <div id="screenshotLegend" class="legend" style="position: absolute;"></div>
     </div>
 
     <div id="helpPanel">
         <img id="helpExit" src="img/exitIcon.png" onclick="closeInfo()">
-        <h3 class="helpText">Map info and instructions</h3><h4 class="helpText"><p>This map is interactive. Zoom using a mouse or the zoom buttons.</p><p><b>Click</b> individual exchanges for details.</p><p><b>Filter</b> exchanges shown on the map by clicking the graphs or selecting toggles. To select multiple graph values, hold down <small><b>SHIFT</b></small> then click multiple bars.</p><p><b>Search</b> for exchanges by IP, name, or collector (such as <i>gixa</i>).</p> <p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>
+        <h3 class="helpText">Map info and instructions</h3><h4 class="helpText"><p>This map is interactive. Zoom using a mouse or the zoom buttons.</p><p><b>Click</b> individual exchanges for details.</p><p><b>Filter</b> exchanges shown on the map by clicking the graphs or selecting toggles. To select multiple graph values, hold down <small><b>SHIFT</b></small> then click multiple bars.</p><p><b>Search</b> for exchanges by IP, name, or exchange (such as <i>gixa</i>).</p> <p>Return to these instructions by clicking <i class='fa fa-info-circle infoButton'></i>.</p></h4>
     </div>
   
     
@@ -111,18 +112,14 @@
         <div class="nav-tabs-shell">
 
         <div id="search">
-<!--            fontAwesome "expand-alt" not working at the moment-->
-<!--
-            <div class="dropdown pull-right">
-                <button class="btn btn-default btn-sm" >Save Map</button>
+            <div class="dropdown pull-right" style="margin-left:2px;">
+                <button class="btn btn-default btn-sm">Save Map</button>
                 <div class="dropdown-content">
                     <a onclick="takeScreenShot('png')">PNG</a>
                     <a onclick="takeScreenShot('pdf')">PDF</a>
-                </div> &nbsp;
-
+                </div>
             </div>
--->
-           
+
             <a href="javascript:resetLayerQueryS();">
                 <button type="button" class="btn btn-default btn-sm pull-right" title="Reset all filters">Reset</button>
             </a>
@@ -133,7 +130,7 @@
             <button id="searchButton" type="button" class="btn btn-default btn-sm pull-right" title="Click or use 'return' to search" onclick="setKeyword()"><i class="fas fa-search"></i></button>
 
             
-            <input id="keyword" class="js-keyword pull-right" type="keyword" placeholder="Search exchanges by name, IP, or collector">
+            <input id="keyword" class="js-keyword pull-right" type="keyword" placeholder="Search exchanges by name, IP, or exchange">
             
             <a href="" id='download'></a> <!-- for printing -->
 
